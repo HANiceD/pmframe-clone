@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>100 个产品设计框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/main.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f7f4;
+    --surface2: #f0ede8;
+    --border: #e8e4de;
+    --border-dark: #d4cfc8;
+    --text: #1a1916;
+    --text-secondary: #6b6660;
+    --text-muted: #9b9590;
+    --accent: #1a1916;
+
+    --cat-discovery: #e8f5ee;
+    --cat-discovery-text: #1a5c38;
+    --cat-discovery-border: #b8dfc8;
+    --cat-define: #e8eef8;
+    --cat-define-text: #1a3a6b;
+    --cat-define-border: #b8cce8;
+    --cat-ideation: #fdf3e3;
+    --cat-ideation-text: #7a4a0a;
+    --cat-ideation-border: #f0d4a0;
+    --cat-validation: #fce8e8;
+    --cat-validation-text: #7a1a1a;
+    --cat-validation-border: #f0b8b8;
+    --cat-execution: #ede8f8;
+    --cat-execution-text: #3a1a6b;
+    --cat-execution-border: #c8b8e8;
+    --cat-growth: #e8f8e8;
+    --cat-growth-text: #1a5a1a;
+    --cat-growth-border: #b8dbb8;
+    --cat-system: #f8e8f3;
+    --cat-system-text: #6b1a52;
+    --cat-system-border: #e8b8d8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* PAGE MAX WIDTH — 1600px limits grid to ≤6 columns */
+  header, .controls, .fav-section, .grid-wrap, footer {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* HEADER */
+  header {
+    padding: 64px 48px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    align-items: end;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+
+  .site-domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .domain-pmf {
+    color: #1a7a4a;
+    font-weight: 500;
+    cursor: default;
+    transition: all 0.4s ease;
+    display: inline-block;
+  }
+
+  .domain-pmf:hover {
+    background: linear-gradient(90deg, #1a7a4a, #2a9d5c, #f5a623, #e8734a, #d94f8c, #7b61ff, #1a7a4a);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pmf-gradient 2s linear infinite;
+    transform: scale(1.08);
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes pmf-gradient {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .header-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* CONTROLS */
+  .controls {
+    padding: 28px 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 0 1 220px;
+    min-width: 140px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  #search {
+    width: 100%;
+    height: 33px;
+    padding: 0 14px 0 36px;
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  #search:focus { border-color: var(--text); }
+  #search::placeholder { color: var(--text-muted); }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border-dark);
+    background: var(--bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .filter-btn.active {
+    background: var(--text);
+    color: #ffffff;
+    border-color: var(--text);
+  }
+
+  .controls-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .count-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .map-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid var(--border-dark);
+    border-radius: 100px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .map-link:hover {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--text);
+  }
+  .map-link svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* GRID */
+  .grid-wrap { padding: 32px 48px 64px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--bg);
+    padding: 22px 24px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .card:hover { background: var(--surface); }
+
+  .card-ghost {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    width: 100px;
+    height: 100px;
+    opacity: 0.07;
+    color: #9b9590;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .card-ghost svg { width: 100%; height: 100%; display: block; }
+  .card:hover .card-ghost { opacity: 0.13; }
+
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+
+  .card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    position: relative;
+    z-index: 1;
+  }
+
+
+  /* TAG COLORS */
+  .tag-discovery { background: var(--cat-discovery); color: var(--cat-discovery-text); }
+  .tag-define    { background: var(--cat-define);    color: var(--cat-define-text); }
+  .tag-ideation  { background: var(--cat-ideation);  color: var(--cat-ideation-text); }
+  .tag-validation{ background: var(--cat-validation);color: var(--cat-validation-text); }
+  .tag-execution { background: var(--cat-execution); color: var(--cat-execution-text); }
+  .tag-growth    { background: var(--cat-growth);    color: var(--cat-growth-text); }
+  .tag-system    { background: var(--cat-system);    color: var(--cat-system-text); }
+
+  /* MODAL */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,25,22,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 640px;
+    height: 560px;
+    max-height: 90vh;
+    overflow: hidden;
+    position: relative;
+    animation: slideUp 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    z-index: 5;
+    border-radius: 4px;
+    border: none;
+    background: rgba(255,255,255,0.7);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    color: var(--text-muted);
+    transition: all 0.12s;
+    line-height: 1;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.95); color: var(--text); }
+
+  /* Modal prev/next arrows — children of .overlay */
+  .modal-nav {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    cursor: pointer;
+    font-size: 22px;
+    color: rgba(255,255,255,0.8);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    line-height: 1;
+    margin: 0 8px;
+  }
+  .modal-nav:hover { background: rgba(255,255,255,0.3); color: #fff; border-color: rgba(255,255,255,0.5); }
+
+  .modal-nav-hint {
+    position: fixed;
+    bottom: calc(50vh - 240px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.04em;
+    padding: 6px 16px;
+    border-radius: 100px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    z-index: 101;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .modal-nav-hint.show {
+    opacity: 1;
+    animation: hintFade 2.5s ease forwards;
+  }
+  @keyframes hintFade {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .modal-nav { display: none; }
+  }
+
+  .modal-hero {
+    padding: 56px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 12px 12px 0 0;
+    flex-shrink: 0;
+  }
+
+  .modal-cat-pill {
+    position: absolute;
+    top: 16px; left: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    background: rgba(255,255,255,0.7);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .modal-hero-svg {
+    width: 220px; height: 155px;
+    opacity: 0.25;
+  }
+
+  .modal-hero-svg svg { width: 100%; height: 100%; display: block; }
+
+  /* Assemble animation for modal SVG */
+  .modal-hero-svg svg > * {
+    opacity: 0;
+    transform-origin: center;
+    animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .modal-hero-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+  .modal-hero-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+  .modal-hero-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+  .modal-hero-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+  .modal-hero-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+  .modal-hero-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+  .modal-hero-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+  .modal-hero-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+  .modal-hero-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+  .modal-hero-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+  .modal-hero-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+  .modal-hero-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+  .modal-hero-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+  .modal-hero-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+  @keyframes assembleIn {
+    to { opacity: 1; transform: translate(0,0) rotate(0deg); }
+  }
+
+  /* Hero pill favorite button */
+  .modal-fav-pill {
+    position: absolute; top: 16px; right: 50px; z-index: 5;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+    background: rgba(255,255,255,0.7); padding: 4px 10px; border-radius: 4px;
+    color: var(--text-muted); cursor: pointer; border: none;
+    transition: all 0.15s; display: flex; align-items: center; gap: 4px;
+  }
+  .modal-fav-pill:hover { background: rgba(255,255,255,0.9); }
+  .modal-fav-pill.is-fav { color: #b88010; background: rgba(255,240,200,0.85); }
+  .modal-fav-pill.is-fav:hover { background: rgba(255,230,170,0.95); }
+
+  .modal-split {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .modal-content {
+    flex: 1.618;
+    padding: 28px 32px 32px;
+    overflow-y: auto;
+  }
+
+  .modal-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .modal-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .modal-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .modal-cta:hover { opacity: 0.85; }
+
+  .modal-meta {
+    flex: 1;
+    padding: 28px 24px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 0 0 12px 0;
+    overflow-y: auto;
+  }
+
+  .modal-meta .m-item {
+    display: flex; flex-direction: column; gap: 3px;
+  }
+
+  .modal-meta .m-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+
+  .modal-meta .m-value {
+    font-size: 13px; color: var(--text); font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    .modal { height: auto; max-height: 88vh; }
+    .modal-meta { display: none; }
+    .modal-hero { padding: 32px 24px; }
+    .modal-content { padding: 20px 24px 24px; }
+    .modal-nav-hint { display: none; }
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 80px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* 中等宽度：controls-right 换行时撑满整行，搜索框左对齐延展 */
+  @media (min-width: 601px) and (max-width: 1100px) {
+    .controls-right { flex: 1 1 100%; margin-left: 0; }
+    .search-wrap { flex: 1; min-width: 0; }
+  }
+
+  @media (max-width: 900px) {
+    header { grid-template-columns: 1fr; }
+    .header-quote { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 32px; }
+    .controls { padding: 16px 20px; gap: 10px; }
+    .grid-wrap { padding-left: 20px; padding-right: 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .controls-right { flex: 1 1 100%; margin-left: 0; }
+    .search-wrap { flex: 1; min-width: 0; }
+    h1 { font-size: 36px; }
+  }
+
+  /* FAVORITES SECTION */
+  .fav-section { padding: 32px 48px 0; }
+  .fav-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .fav-header-icon { font-size: 14px; color: var(--accent); }
+  .fav-header-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  .fav-header-line { flex: 1; height: 1px; background: var(--border); }
+  .fav-header-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+  .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; border: 1px solid var(--border); }
+  .fav-empty { grid-column: 1 / -1; padding: 40px 24px; text-align: center; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+  .fav-empty-hint { display: block; margin-top: 6px; font-size: 12px; opacity: 0.7; }
+
+  /* Star button on cards */
+  .fav-star {
+    position: absolute; top: 8px; right: 8px; z-index: 5;
+    width: 28px; height: 28px; border: none; background: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text-muted);
+    opacity: 0; transition: opacity 0.15s, color 0.15s, transform 0.15s;
+    border-radius: 50%;
+  }
+  .card:hover .fav-star { opacity: 0.6; }
+  .fav-star:hover { opacity: 1 !important; transform: scale(1.15); }
+  .fav-star.is-fav { opacity: 1; color: #e8a820; }
+  .fav-star.is-fav:hover { color: #c88a10; }
+
+  .filter-btn.fav-filter { border-color: #e8c870; color: #9a7210; background: #fdf8ec; }
+  .filter-btn.fav-filter.active { background: #5a4a10; color: #fff; border-color: #5a4a10; }
+
+  @media (max-width: 600px) {
+    .fav-section { padding: 20px 20px 0; }
+    .fav-grid { grid-template-columns: 1fr; }
+    .fav-star { opacity: 0.5; }
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 80px;
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .footer-note {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 600px) {
+    footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+
+  .header-left { display: flex; flex-direction: column; }
+
+  .header-quote {
+    align-self: end;
+    padding: 20px 0 4px 24px;
+    border-left: 2px solid var(--border-dark);
+    max-width: 320px;
+    position: relative;
+    cursor: default;
+  }
+
+  .quote-en, .quote-cn {
+    transition: opacity 0.25s ease;
+  }
+
+  .quote-cn {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .header-quote:hover .quote-en { opacity: 0; }
+  .header-quote:hover .quote-cn { opacity: 1; }
+
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .quote-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+/* Collection Toggle */
+.toggle-nav { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.toggle-nav a { padding: 6px 16px; font-size: 12px; font-family: 'JetBrains Mono', monospace; text-decoration: none; color: var(--text-secondary); transition: all 0.15s; letter-spacing: 0.02em; }
+.toggle-nav a.active { background: var(--text); color: var(--bg); }
+.toggle-nav a:hover:not(.active) { background: var(--surface2); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="site-domain"><span class="domain-pmf">PMF</span>rame.works</div>
+    <h1>100 个<br><em>产品设计框架</em></h1>
+    <p class="header-desc">从用户洞察到系统思维，覆盖产品全链路的核心工具集。点击任意框架查看详细说明与使用步骤。</p>
+  </div>
+  <div class="header-quote" id="header-quote"></div>
+
+  <div class="toggle-nav">
+    <a href="index.html" class="active">100 产品框架</a>
+    <a href="thinking.html">928 思维模型</a>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="filters" id="filters"></div>
+  <div class="controls-right">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="搜索框架名称或关键词…" oninput="render()">
+    </div>
+    <a class="map-link" href="canvas.html" title="框架地图 — 按阶段与杠杆二维索引">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="9" r="1.5"/><circle cx="12" cy="16" r="1.5"/><circle cx="6" cy="15" r="1"/><circle cx="17" cy="16.5" r="1"/><circle cx="11" cy="8" r="1"/><rect x="2" y="2" width="20" height="20" rx="3"/></svg>
+      框架地图
+    </a>
+  </div>
+</div>
+
+<div class="fav-section" id="fav-section" style="display:none">
+  <div class="fav-header">
+    <span class="fav-header-icon">★</span>
+    <span class="fav-header-title">我的常用</span>
+    <span class="fav-header-line"></span>
+    <span class="fav-header-count" id="fav-count"></span>
+  </div>
+  <div class="fav-grid" id="fav-grid"></div>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <button class="modal-nav modal-nav-prev" id="modal-prev" style="visibility:hidden" onclick="event.stopPropagation()">‹</button>
+  <div class="modal" id="modal"></div>
+  <button class="modal-nav modal-nav-next" id="modal-next" style="visibility:hidden" onclick="event.stopPropagation()">›</button>
+  <div class="modal-nav-hint" id="modal-hint">← → 切换框架</div>
+</div>
+
+<footer>
+  <span class="footer-domain"><span class="domain-pmf footer-pmf">PMF</span>rame.works</span>
+  <span class="footer-note">© 2026 <a href="https://luyu.us/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Luyu Zhang</a></span>
+</footer>
+
+<script src="quotes.js"></script>
+<script src="svgs/viz-templates.js"></script>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/favorites.js"></script>
+<script>
+const CATS = [
+  { key: 'all',        label: '全部' },
+  { key: 'discovery',  label: '用户洞察' },
+  { key: 'define',     label: '问题定义' },
+  { key: 'ideation',   label: '创意生成' },
+  { key: 'validation', label: '验证测试' },
+  { key: 'execution',  label: '执行落地' },
+  { key: 'growth',     label: '增长策略' },
+  { key: 'system',     label: '系统思维' },
+];
+
+const CAT_LABELS = {
+  discovery: '用户洞察', define: '问题定义', ideation: '创意生成',
+  validation: '验证测试', execution: '执行落地', growth: '增长策略', system: '系统思维'
+};
+
+
+const FW = [
+  { n: '设计思维', cat: 'discovery', slug: 'design-thinking', viz: 'flow', desc: '以人为中心的五步创新方法论，从理解用户需求出发，经过迭代原型与测试，找到真正解决问题的方案。', steps: ['共情 Empathize：深入理解用户', '定义 Define：聚焦核心问题', '创意 Ideate：发散方案', '原型 Prototype：快速构建', '测试 Test：验证迭代'] },
+  { n: '用户旅程地图', cat: 'discovery', slug: 'user-journey-map', viz: 'timeline', desc: '可视化用户从接触产品到完成目标的全程体验，识别情绪高低点与关键痛点，发现设计机会。', steps: ['确定用户角色与场景', '梳理全程触点', '绘制情绪曲线', '标注关键痛点', '挖掘设计机会'] },
+  { n: '同理心地图', cat: 'discovery', slug: 'empathy-map', viz: 'canvas', desc: '从说/想/做/感四个维度立体理解用户，突破表面行为，洞察深层动机与情绪。', steps: ['记录用户「说什么」', '推测「想什么」', '观察「做什么」', '感知「感受什么」', '归纳痛点与收益'] },
+  { n: 'JTBD（任务驱动）', cat: 'discovery', slug: 'jtbd', viz: 'flow', desc: '用户购买产品是为了「雇佣」它完成某项生活任务。关注任务本身而非产品特性，才能找到真实需求。', steps: ['识别用户的情境', '发现驱动行为的动机', '明确期望结果', '找出阻碍因素', '定义成功标准'] },
+  { n: '用户访谈五问法', cat: 'discovery', slug: 'user-interview-five-questions', viz: 'flow', desc: '通过结构化深度访谈，从行为、动机到心理层层递进，挖掘用户真实需求与未被满足的欲望。', steps: ['了解用户背景', '描述具体行为', '探索行动动机', '聚焦痛苦来源', '描绘理想状态'] },
+  { n: 'Kano 模型', cat: 'discovery', slug: 'kano-model', viz: 'matrix', desc: '将产品功能分为必备型、期望型和惊喜型，帮助团队在资源有限时做出正确的功能优先级决策。', steps: ['收集待评估功能', '设计 Kano 问卷', '统计用户反馈', '绘制分类矩阵', '制定差异化策略'] },
+  { n: '服务蓝图', cat: 'discovery', slug: 'service-blueprint', viz: 'canvas', desc: '将服务体验中的前台接触、后台支撑、支持流程全部可视化，系统识别服务断点与优化机会。', steps: ['映射用户行为层', '绘制前台接触点', '梳理后台支撑流程', '标注支持系统', '识别薄弱环节'] },
+  { n: '情境调查法', cat: 'discovery', slug: 'contextual-inquiry', viz: 'flow', desc: '深入用户真实工作或生活场景，边观察边访谈，捕捉在实验室中永远观察不到的自然行为。', steps: ['选择典型用户', '进入真实场景', '观察与同步访谈', '记录关键行为', '提炼行为洞察'] },
+  { n: '亲和图（KJ 法）', cat: 'discovery', slug: 'affinity-diagram', viz: 'tree', desc: '将大量定性研究数据写在便利贴上，通过聚类分组，从混乱信息中发现规律和洞察。', steps: ['收集原始数据', '每条写一张便利贴', '静默分组聚类', '为每组命名归纳', '输出核心洞察'] },
+  { n: '日记研究法', cat: 'discovery', slug: 'diary-study', viz: 'timeline', desc: '要求用户在较长时间内定期记录日记，捕捉随时间变化的自然行为和心理状态。', steps: ['设计结构化日记模板', '招募并培训参与者', '持续记录 1~4 周', '收集汇总分析', '提炼行为模式'] },
+  { n: '马斯克五步法', cat: 'define', slug: 'musk-five-steps', viz: 'flow', desc: '先质疑需求的必要性，再删除多余步骤，之后优化剩余，然后加速，最后才考虑自动化。顺序错误会放大浪费。', steps: ['质疑每个需求的必要性', '删除所有非必要部分', '优化保留下来的环节', '加速整体循环速度', '最后才考虑自动化'] },
+  { n: '5 Why 分析', cat: 'define', slug: 'five-why', viz: 'tree', desc: '对问题连续追问「为什么」五次，穿透表象找到真正的根本原因，而非仅仅修复症状。', steps: ['清晰描述当前问题', '追问第一个「为什么」', '对答案继续追问', '持续深挖约五层', '确认并记录根本原因'] },
+  { n: 'HMW 问题框架', cat: 'define', slug: 'hmw', viz: 'flow', desc: '将研究洞察转化为「我们如何能……」形式的设计机会陈述，既聚焦方向又保留创意空间。', steps: ['梳理用户洞察与痛点', '将每个洞察转写为 HMW 句式', '筛选最有价值的 HMW', '投票选出聚焦方向', '进入创意发散阶段'] },
+  { n: 'POV 陈述', cat: 'define', slug: 'pov-statement', viz: 'flow', desc: '用「用户+需求+洞察」三段式精准定义核心设计问题，确保团队对「我们在解决什么」高度一致。', steps: ['确定目标用户画像', '描述用户的真实需求', '揭示深层洞察原因', '组合成 POV 陈述', '与团队验证一致性'] },
+  { n: '问题树（Issue Tree）', cat: 'define', slug: 'issue-tree', viz: 'tree', desc: '用 MECE 原则将复杂问题逐层分解为子问题树，确保分析不重叠、不遗漏，找到最有价值的解决切入点。', steps: ['明确定义核心问题', '一级 MECE 拆解', '二级以上细化分支', '检验每层 MECE 性', '确定优先攻关分支'] },
+  { n: '冰山模型', cat: 'define', slug: 'iceberg-model', viz: 'pyramid', desc: '问题的表层是事件，水面下依次是模式、结构和心智模式。只处理事件是治标，改变结构才是治本。', steps: ['观察水面上的事件', '识别重复出现的模式', '分析背后的系统结构', '揭示深层心智假设', '从根部设计干预方案'] },
+  { n: '双钻模型', cat: 'define', slug: 'double-diamond', viz: 'diamond', desc: '两次发散收敛：先发散探索问题空间收敛到正确问题，再发散创意收敛到正确方案。确保解决的是真问题。', steps: ['发散：广泛探索问题域', '收敛：聚焦核心洞察', '发散：头脑风暴方案', '收敛：筛选最佳方案', '测试与交付'] },
+  { n: '根本原因分析（RCA）', cat: 'define', slug: 'rca', viz: 'tree', desc: '系统化地从故障或缺陷出发，追溯整条因果链，找到导致问题的根本原因并制定消除措施。', steps: ['清楚定义问题边界', '收集相关数据证据', '构建因果关系链', '确认真正的根本原因', '制定并执行纠正措施'] },
+  { n: 'Cynefin 框架', cat: 'define', slug: 'cynefin', viz: 'matrix', desc: '将问题情境分为清晰、繁杂、复杂、混沌四类，每类有对应的决策策略，避免用错误工具解决问题。', steps: ['评估当前情境', '判断问题所属象限', '选择对应的决策模式', '采取行动', '持续感知情境变化'] },
+  { n: '任务界定法', cat: 'define', slug: 'jobs-scoping', viz: 'funnel', desc: '从用户所有可能的任务出发，精确界定产品要解决的 Job 边界，防止范围蔓延和方向漂移。', steps: ['列出用户所有 Jobs', '排除超出范围的 Jobs', '聚焦最核心的 Job', '定义成功衡量指标', '验证团队理解一致'] },
+  { n: 'SCAMPER', cat: 'ideation', slug: 'scamper', viz: 'flow', desc: '七种系统性创意策略：替换、组合、改编、修改、他用、删除、反转，确保思维不局限于常规路径。', steps: ['Substitute：替换某要素', 'Combine：组合两种概念', 'Adapt：从其他领域借鉴', 'Modify/Magnify：放大或缩小', 'Put to other uses：新用途', 'Eliminate：删减什么', 'Reverse/Rearrange：反转'] },
+  { n: '六顶思考帽', cat: 'ideation', slug: 'six-thinking-hats', viz: 'canvas', desc: '六种颜色帽子代表六种思维角度，团队成员同时戴同一顶帽子，减少争论，确保全面思考。', steps: ['白帽：客观数据与事实', '红帽：直觉与情感', '黑帽：批判性风险', '黄帽：乐观价值', '绿帽：创意与可能性', '蓝帽：思维过程管理'] },
+  { n: '逆向头脑风暴', cat: 'ideation', slug: 'reverse-brainstorming', viz: 'flow', desc: '反转问题，先想「如何让产品彻底失败」，发散出大量坏方案，再逐一反转成有价值的解决思路。', steps: ['明确要解决的目标', '反转成反向问题', '发散所有「坏主意」', '列成清单', '逐条反转为正向解法'] },
+  { n: 'Crazy 8s', cat: 'ideation', slug: 'crazy-eights', viz: 'flow', desc: '将纸折成八格，每格限时一分钟快速草绘一个方案。速度强迫直觉优先，避免过度自我审查。', steps: ['将 A4 纸对折三次成八格', '设定 8 分钟计时器', '每格快速草绘一个方案', '不评价只完成', '分享并圈选最有潜力的'] },
+  { n: '类比思维', cat: 'ideation', slug: 'analogical-thinking', viz: 'flow', desc: '将问题映射到其他行业或领域，借鉴成熟解法后迁移回来。跨行业类比往往是最大的创新来源。', steps: ['清晰描述当前问题', '寻找结构相似的行业', '分析该行业的解法', '提炼可迁移的核心原则', '应用到自己的产品中'] },
+  { n: '价值主张画布', cat: 'ideation', slug: 'value-proposition-canvas', viz: 'canvas', desc: '右侧描述用户的任务、痛点和收益，左侧对应产品的功能、痛点解药和收益制造，寻找精准匹配。', steps: ['描述用户任务', '列出用户痛点', '列出用户期望收益', '设计产品功能', '设计痛点解药', '设计收益制造器'] },
+  { n: 'How Now Wow 矩阵', cat: 'ideation', slug: 'how-now-wow', viz: 'matrix', desc: '将创意按创新程度（普通↔创新）和可行性（难↔易）分入四个象限，重点推进高创新高可行的「Wow」区创意。', steps: ['生成尽量多的创意', '评估每个创意的创新度', '评估每个创意的可行性', '放入对应象限', '优先资源投入 Wow 区'] },
+  { n: '机会解决方案树', cat: 'ideation', slug: 'opportunity-solution-tree', viz: 'tree', desc: '从业务期望结果出发，向下展开机会层，再展开解决方案层，用树状结构保持方向统一。', steps: ['定义期望的业务结果', '发现用户机会（痛点/欲望）', '为每个机会生成方案', '设计小型实验验证', '学习并更新决策树'] },
+  { n: '故事骨架法', cat: 'ideation', slug: 'story-spine', viz: 'flow', desc: '用皮克斯经典叙事模板构建产品愿景故事，让团队和利益相关者快速对齐产品的价值主张。', steps: ['从前有一个（用户画像）…', '每天（现有行为）…', '直到有一天（问题发生）…', '因此（用户需要）…', '最终（产品带来的改变）…'] },
+  { n: 'TRIZ 创新矩阵', cat: 'ideation', slug: 'triz', viz: 'matrix', desc: '源自苏联的系统创新方法，用 40 个发明原理解决工程矛盾，可迁移到产品设计中应对功能冲突。', steps: ['识别产品中的矛盾', '查阅矛盾矩阵', '匹配对应发明原理', '将原理迁移应用', '验证方案效果'] },
+  { n: '痛苦解决方案矩阵', cat: 'ideation', slug: 'pain-solution-matrix', viz: 'matrix', desc: '横轴为用户痛苦程度，纵轴为解决方案成本，优先选择高痛苦低成本象限作为切入点。', steps: ['列出所有用户痛苦', '量化每个痛苦的强度', '估算对应的解决成本', '绘制四象限矩阵', '锁定最优切入区间'] },
+  { n: '精益创业 MVP', cat: 'validation', slug: 'lean-startup-mvp', viz: 'cycle', desc: '用最小可行产品验证最核心的商业假设，通过构建→度量→学习的快速循环避免大规模无效投入。', steps: ['明确最核心的假设', '定义 MVP 的最小范围', '快速构建并推向用户', '度量关键指标', '决定迭代、转型或放弃'] },
+  { n: '心智模型', cat: 'define', slug: 'mental-models', viz: 'canvas', desc: '用户在使用产品前已有一套对世界运作方式的内在假设。产品设计若与心智模型一致，学习成本趋近于零；若对抗，用户会感到困惑甚至放弃。', steps: ['研究用户对同类产品的已有认知', '识别心智模型与产品设计的落差', '调整交互语言与概念模型以匹配', '用可用性测试验证匹配程度', '持续迭代缩小「期望」与「现实」的差距'] },
+  { n: 'A/B 测试框架', cat: 'validation', slug: 'ab-testing', viz: 'flow', desc: '通过对照实验对产品决策进行数据验证，确保变更有统计显著性支撑，而非基于直觉。', steps: ['提出可测试的假设', '设计实验变量', '随机分流用户', '收集足量数据', '判断统计显著性并决策'] },
+  { n: '假设验证板', cat: 'validation', slug: 'assumption-validation-board', viz: 'canvas', desc: '结构化记录假设→实验设计→证据标准→实际结果→决策，将验证过程变成可追溯的资产。', steps: ['清晰写出假设', '设计对应实验', '事先定义成功标准', '执行并收集证据', '基于证据做出决策'] },
+  { n: '用户测试五法则', cat: 'validation', slug: 'usability-testing-five-users', viz: 'cycle', desc: 'Jakob Nielsen 的研究发现：只需 5 个用户即可发现 85% 的可用性问题，迭代比规模更重要。', steps: ['招募 5 个典型用户', '设计任务驱动的测试', '观察行为而非听意见', '快速记录问题', '修复后再测 5 人'] },
+  { n: 'Wizard of Oz 测试', cat: 'validation', slug: 'wizard-of-oz', viz: 'flow', desc: '构建真实的前端界面，后台由人工完成「自动化」部分，让用户在功能真正开发前体验完整流程。', steps: ['构建前台 UI 界面', '安排人员后台手动操作', '用户正常使用体验', '记录用户真实反馈', '评估体验可行性'] },
+  { n: '北极星指标框架', cat: 'validation', slug: 'north-star-metric', viz: 'tree', desc: '找到一个最能代表产品核心价值交付的单一指标，作为全团队的方向感与决策锚点。', steps: ['理解核心商业模式', '识别用户「Aha 时刻」', '选定北极星指标', '拆解驱动子指标', '建立监控与看板'] },
+  { n: '验证学习循环', cat: 'validation', slug: 'validated-learning-loop', viz: 'cycle', desc: '精益创业的核心飞轮：构建最小实验→度量结果→提炼学习→做出坚持或转型的决策。', steps: ['提出待验证假设', '构建实验体', '度量关键行为指标', '提取核心学习', '坚持、优化或转型'] },
+  { n: '精益画布', cat: 'validation', slug: 'lean-canvas', viz: 'canvas', desc: 'Ash Maurya 基于商业模式画布改造，聚焦问题、解决方案、独特价值主张，适合早期创业快速验证。', steps: ['定义核心问题', '描述目标客户细分', '阐述独特价值主张', '设计解决方案', '分析渠道/成本/收入'] },
+  { n: '问题-方案契合', cat: 'validation', slug: 'problem-solution-fit', viz: 'venn', desc: '在投入大量资源之前，先验证问题是否真实存在且足够痛苦，再验证方案是否真正有效。', steps: ['确认问题真实存在', '验证用户认可问题重要性', '方案确实能解决问题', '用户愿意为此付费', '评估规模化可能性'] },
+  { n: '任务完成率测试', cat: 'validation', slug: 'task-completion-rate', viz: 'flow', desc: '量化用户在给定场景下独立完成核心任务的成功比例，是衡量产品可用性最直接的客观指标。', steps: ['清晰定义测试任务', '招募目标用户', '观察完成过程（不提示）', '统计成功/失败/放弃', '定位障碍并迭代'] },
+  { n: '用户故事地图', cat: 'execution', slug: 'user-story-map', viz: 'canvas', desc: '用二维矩阵规划产品功能：横轴是用户活动序列，纵轴是实现深度，帮助团队平衡广度与版本计划。', steps: ['梳理用户活动序列', '在每个活动下拆分任务', '在任务下列出故事点', '画出版本切割线', '对齐迭代计划'] },
+  { n: 'RICE 优先级模型', cat: 'execution', slug: 'rice', viz: 'matrix', desc: '用触达（Reach）×影响（Impact）×信心（Confidence）÷投入（Effort）对需求打分排序，让优先级有数字依据。', steps: ['列出所有待评估需求', '评估每项的 Reach', '评估 Impact（0.25~3）', '评估 Confidence（%）', '估算 Effort（人月）并计算分数'] },
+  { n: 'MoSCoW 方法', cat: 'execution', slug: 'moscow', viz: 'funnel', desc: '将需求快速分为必须有（Must）、应该有（Should）、可以有（Could）、这次不会有（Won\'t）四类。', steps: ['收集所有需求', '分配 Must 核心需求', '分配 Should 重要需求', '分配 Could 锦上添花', '明确 Won\'t 的边界'] },
+  { n: 'Impact Effort 矩阵', cat: 'execution', slug: 'impact-effort-matrix', viz: 'matrix', desc: '将任务按影响力（高/低）与投入（大/小）放入四象限，优先执行高影响低投入的「快速赢」任务。', steps: ['列出所有待做任务', '评估每项的影响力', '估算每项的投入成本', '放入四象限矩阵', '优先推进高影响/低投入区'] },
+  { n: 'Sprint 冲刺框架', cat: 'execution', slug: 'sprint', viz: 'timeline', desc: 'Scrum 的核心执行节奏：以 2 周为一个冲刺，通过规划→执行→评审→回顾的循环持续交付价值。', steps: ['Sprint 规划会：选定目标', '每日站会：同步进度', 'Sprint 执行：专注交付', 'Sprint 评审：展示成果', 'Sprint 回顾：改进流程'] },
+  { n: 'Google Design Sprint', cat: 'execution', slug: 'google-design-sprint', viz: 'flow', desc: 'Google Ventures 提出的 5 天快速方法：在一周内完成从问题定义到用户测试的完整验证循环。', steps: ['周一：理解与定义问题', '周二：发散草图方案', '周三：决策与故事板', '周四：构建高保真原型', '周五：真实用户测试'] },
+  { n: 'Shape Up', cat: 'execution', slug: 'shape-up', viz: 'flow', desc: 'Basecamp 的产品开发方法：先「塑形」清晰的工作范围，再「下注」资源，最后在 6 周内完整交付。', steps: ['塑形 Shaping：模糊变清晰', '下注 Betting：资源分配决策', '构建 Building：6 周自主交付', '无限期拖延一律砍掉', '冷却期复盘与规划下轮'] },
+  { n: 'NOW-NEXT-LATER 路线图', cat: 'execution', slug: 'now-next-later', viz: 'timeline', desc: '用时间视野规划产品方向：Now 是当前执行中的，Next 是近期要做的，Later 是远期方向。', steps: ['确认 Now 正在做什么', '规划 Next 近期优先级', '展望 Later 战略方向', '与相关方对齐共识', '定期滚动更新路线图'] },
+  { n: 'DACI 决策框架', cat: 'execution', slug: 'daci', viz: 'canvas', desc: '为每个决策明确 Driver（推动者）、Approver（审批者）、Contributor（贡献者）、Informed（知情者）四类角色。', steps: ['识别需要决策的事项', '指定唯一 Driver', '确认 Approver', '列出 Contributors', '告知所有 Informed 方'] },
+  { n: 'ICE 评分模型', cat: 'execution', slug: 'ice', viz: 'matrix', desc: '用 Impact（影响）×Confidence（信心）×Ease（容易度）快速为实验和想法打分，适合快速迭代阶段。', steps: ['列出所有实验想法', '评分 Impact（1~10）', '评分 Confidence（1~10）', '评分 Ease（1~10）', '计算 ICE = I×C×E / 3'] },
+  { n: 'OGSM 战略规划', cat: 'execution', slug: 'ogsm', viz: 'pyramid', desc: '从目标（Objective）到具体目标（Goals）到策略（Strategies）到衡量（Measures），打通战略与执行。', steps: ['设定鼓舞人心的 Objective', '制定可衡量的 Goals', '规划达成的 Strategies', '定义 Measures 指标', '定期复盘闭环'] },
+  { n: 'CIRCLES 方法', cat: 'define', slug: 'circles', viz: 'flow', desc: '产品经理必备的面试与设计答题框架，七步覆盖用户理解、功能设计到优先级评估的完整思路。', steps: ['Comprehend 理解情境', 'Identify 识别目标用户', 'Report 列出需求', 'Cut through 取舍优先级', 'List solutions 列出方案', 'Evaluate tradeoffs 权衡', 'Summarize 总结建议'] },
+  { n: '反向工作法', cat: 'define', slug: 'working-backwards', viz: 'flow', desc: '亚马逊的产品开发文化：先写产品上市后的新闻稿和 FAQ，从结果倒推需要构建什么，确保以客户为中心。', steps: ['撰写产品发布新闻稿', '写出预期 FAQ', '识别核心开发挑战', '定义成功衡量指标', '以此驱动开发优先级'] },
+  { n: '事件风暴', cat: 'define', slug: 'event-storming', viz: 'timeline', desc: '领域驱动设计（DDD）的协作工具，用「领域事件」便利贴快速建模复杂业务流程，识别系统边界。', steps: ['发散所有领域事件', '识别触发命令', '找到聚合根', '划定界限上下文', '输出系统架构方向'] },
+  { n: 'AARRR 海盗指标', cat: 'growth', slug: 'aarrr', viz: 'funnel', desc: 'Dave McClure 提出的增长全漏斗框架：获客→激活→留存→变现→推荐，清晰定位增长瓶颈。', steps: ['Acquisition 获客渠道', 'Activation 激活首次价值', 'Retention 留存用户', 'Revenue 实现变现', 'Referral 驱动口碑推荐'] },
+  { n: '增长飞轮', cat: 'growth', slug: 'growth-flywheel', viz: 'cycle', desc: '识别产品中存在的自我强化正向循环，集中力量消除摩擦、加速关键节点，让飞轮越转越快。', steps: ['找到核心价值驱动点', '识别正向闭环结构', '消除循环中的摩擦', '加速最慢的关键节点', '持续监控飞轮转速'] },
+  { n: 'Hook 上钩模型', cat: 'growth', slug: 'hook-model', viz: 'cycle', desc: 'Nir Eyal 的用户习惯养成四步模型：触发→行动→多变奖励→投入，帮助产品成为用户生活的一部分。', steps: ['外部/内部触发 Trigger', '最小化行动成本 Action', '设计多变奖励 Reward', '增加用户投入 Investment', '触发新一轮循环'] },
+  { n: 'PMF 框架', cat: 'growth', slug: 'pmf', viz: 'venn', desc: '产品市场契合（PMF）是增长的前提。用「40% 测试」和留存曲线判断是否已达到 PMF。', steps: ['定义目标用户', '识别「不可或缺」功能', '调研 40% 失望度测试', '聚焦最爱你的用户', '放大 PMF 信号再扩张'] },
+  { n: '竞争定位地图', cat: 'growth', slug: 'competitive-positioning-map', viz: 'matrix', desc: '选择两个对用户最重要的核心维度，将自己与竞争对手可视化标注，识别差异化空间与市场空白。', steps: ['选择两个核心竞争维度', '标注主要竞争对手位置', '标注自身当前位置', '识别未占据的空白区', '确定差异化定位方向'] },
+  { n: '蓝海策略（ERRC）', cat: 'growth', slug: 'blue-ocean-errc', viz: 'canvas', desc: '用消除-减少-增加-创造四个动作重塑行业价值曲线，跳出红海竞争，开创无竞争的新市场空间。', steps: ['消除行业默认要素', '减少过度投入的要素', '增加被忽视的要素', '创造行业从未有过的要素', '绘制差异化价值曲线'] },
+  { n: 'LTV-CAC 框架', cat: 'growth', slug: 'ltv-cac', viz: 'flow', desc: '用户终身价值（LTV）与获客成本（CAC）的比值是判断增长健康度的核心指标，通常需要 LTV/CAC ≥ 3。', steps: ['计算用户 LTV', '精确计算各渠道 CAC', '分析 LTV/CAC 比值', '按渠道优化投放效率', '提升 LTV 以改善整体比值'] },
+  { n: 'GTM 上市策略', cat: 'growth', slug: 'gtm', viz: 'flow', desc: '产品上市前必须回答五个核心问题：目标用户是谁、如何到达他们、定价如何、说什么故事、什么时候上市。', steps: ['定义目标市场与细分', '设计定价与包装模型', '选择最优分发渠道', '制定核心信息架构', '规划上市节奏与节点'] },
+  { n: '网络效应', cat: 'growth', slug: 'network-effects', viz: 'cycle', desc: '产品对用户的价值随着用户数增长而增长，识别直接/间接/数据三类网络效应并设计放大机制。', steps: ['识别网络效应类型', '找到临界质量节点', '设计冷启动破局方案', '加速网络密度建设', '构建竞争防御壁垒'] },
+  { n: 'StoryBrand 故事品牌', cat: 'growth', slug: 'storybrand', viz: 'flow', desc: '用英雄旅程框架重构产品传播：用户是英雄，产品是向导，提供工具帮英雄战胜障碍赢得胜利。', steps: ['用户是主角英雄', '产品是帮助者向导', '定义用户面临的问题', '产品提供清晰解法', '呼吁行动与成功愿景'] },
+  { n: 'STP 市场定位', cat: 'growth', slug: 'stp', viz: 'funnel', desc: '市场营销三步法：将市场细分（Segmentation）→ 选择目标市场（Targeting）→ 明确定位（Positioning）。', steps: ['Segmentation 市场细分', 'Targeting 选择目标细分', 'Positioning 确立定位', '制定差异化营销策略', '持续评估与调整'] },
+  { n: 'Fogg 行为模型', cat: 'growth', slug: 'fogg-behavior-model', viz: 'venn', desc: 'BJ Fogg 提出：行为 = 动机 × 能力 × 触发。三者同时到位行为才会发生，产品设计要降低能力门槛。', steps: ['评估并提升用户动机', '最大化降低行为难度', '在最佳时机设计触发', '测试行为完成路径', '持续迭代优化'] },
+  { n: 'JTBD 增长矩阵', cat: 'growth', slug: 'jtbd-growth-matrix', viz: 'matrix', desc: '将所有用户任务按重要性和满足程度作图，找到高重要/低满足的欠缺区，这里藏着最大增长机会。', steps: ['列出用户所有 Jobs', '评估每个 Job 的重要性', '评估每个 Job 的满足程度', '找出机会空间', '针对机会区设计方案'] },
+  { n: '同理心路线图', cat: 'discovery', slug: 'empathy-driven-roadmap', viz: 'timeline', desc: '用用户痛苦程度作为路线图优先级的核心驱动，把最严重的用户痛苦放在最前面解决。', steps: ['系统收集用户痛点', '量化每个痛苦的严重程度', '将痛点对应到产品功能', '按痛苦程度排序路线图', '持续追踪痛苦缓解数据'] },
+  { n: '第一性原理', cat: 'system', slug: 'first-principles', viz: 'tree', desc: '拆解所有假设到最基本的物理/逻辑事实，从零开始重新推导解决方案，而非从类比和惯例出发。', steps: ['识别要解决的核心问题', '质疑所有已有假设', '拆解到基本原理层', '从第一原理重建方案', '持续验证与校准'] },
+  { n: '系统思维', cat: 'system', slug: 'systems-thinking', viz: 'venn', desc: '关注系统中的反馈循环、涌现现象和非线性关系，而非头痛医头的线性因果分析。', steps: ['识别系统边界', '找到关键变量与关系', '画出因果回路图', '找到高杠杆干预点', '监控意外的副作用'] },
+  { n: 'Wardley 战略地图', cat: 'system', slug: 'wardley-mapping', viz: 'matrix', desc: '将价值链中的所有组件按照「演进阶段」（创新→定制→产品→商品）标注，制定差异化战略。', steps: ['从用户需求出发', '绘制完整价值链', '标注各组件演进阶段', '识别战略选项', '制定行动路线图'] },
+  { n: 'Three Horizons 三视野', cat: 'system', slug: 'three-horizons', viz: 'timeline', desc: 'H1 优化核心业务，H2 建立新增长引擎，H3 探索未来选项。三个层次同时运营，保持创新组合。', steps: ['H1：优化延伸核心业务', 'H2：建立新兴增长来源', 'H3：播种未来种子', '设定三层资源分配比例', '定期检查与调整组合'] },
+  { n: '平台生态系统画布', cat: 'system', slug: 'platform-ecosystem-canvas', viz: 'canvas', desc: '设计多边平台时，需要定义参与方、价值交换规则、准入门槛和治理机制，才能形成健康生态。', steps: ['识别所有参与方角色', '设计各方价值交换', '定义平台准入规则', '设计治理与激励机制', '规划冷启动破局策略'] },
+  { n: '商业模式画布', cat: 'system', slug: 'business-model-canvas', viz: 'canvas', desc: 'Alexander Osterwalder 的九模块商业画布：价值主张为核心，左侧是运营，右侧是市场，底部是财务。', steps: ['价值主张', '客户细分', '渠道通路', '客户关系', '收入来源/关键资源/关键活动/重要合作/成本结构'] },
+  { n: '产品生命周期管理', cat: 'system', slug: 'product-lifecycle', viz: 'timeline', desc: '产品经历导入、成长、成熟、衰退四个阶段，每个阶段需要截然不同的战略与资源配置。', steps: ['导入期：教育市场', '成长期：快速扩张', '成熟期：巩固份额', '衰退期：利润收割或转型', '评估是否重生迭代'] },
+  { n: '反脆弱设计', cat: 'system', slug: 'antifragile-design', viz: 'cycle', desc: 'Nassim Taleb 的概念：真正强大的系统不只是抵抗波动，而是从不确定性和压力中获益变得更好。', steps: ['识别当前脆弱点', '引入冗余与备份', '设计小规模随机试验', '建立不对称的期权', '从失败中系统性获益'] },
+  { n: '约束理论', cat: 'system', slug: 'theory-of-constraints', viz: 'cycle', desc: '任何系统都有一个决定整体速度的瓶颈。持续找到并解除最薄弱环节，是提升系统产出的最有效方法。', steps: ['识别当前系统约束', '充分利用现有约束', '其他环节配合约束', '提升或消除约束', '防止惯性，寻找新约束'] },
+  { n: '系统基模', cat: 'system', slug: 'systems-archetypes', viz: 'cycle', desc: '八种常见系统原型（如饮鸩止渴、公地悲剧）揭示反复出现的系统问题结构，帮助提前预见陷阱。', steps: ['学习八种系统原型', '识别当前系统结构', '与已知原型模式对比', '预判长期负面后果', '重新设计底层结构'] },
+  { n: '创新组合平衡', cat: 'system', slug: 'jobs-portfolio', viz: 'matrix', desc: '在「利用现有资源做好核心业务」和「探索未知机会布局未来」之间动态分配资源，保持组合平衡。', steps: ['盘点现有创新投资组合', '评估每项的风险与回报', '调整探索与开发比例', '设定周期性检查节点', '根据结果动态再平衡'] },
+  { n: '形态图法', cat: 'ideation', slug: 'morphological-chart', viz: 'tree', desc: '将产品的功能分解为多个独立维度，每个维度列出可选项，通过系统性组合穷举可能的方案空间。', steps: ['将问题分解为独立维度', '为每个维度列出可选项', '系统/随机组合各维度', '评估组合方案', '选择并深化最优组合'] },
+  { n: '创新扩散曲线', cat: 'ideation', slug: 'innovation-diffusion-curve', viz: 'timeline', desc: '从创新者到落后者，不同采用阶段的用户有完全不同的动机与需求，需要差异化的产品和传播策略。', steps: ['定位创新者产品策略', '针对早期采用者设计', '跨越「鸿沟」关键节点', '早期大众主流化策略', '晚期大众与落后者策略'] },
+  { n: '四行动框架', cat: 'growth', slug: 'four-actions-framework', viz: 'canvas', desc: '蓝海战略的核心工具：消除/减少/提升/创造，通过重塑价值曲线开创新的竞争空间。', steps: ['消除：哪些要素应彻底删除', '减少：哪些要素应低于行业', '提升：哪些要素应高于行业', '创造：哪些要素从未有过', '绘制新的价值曲线'] },
+  { n: 'SNAP 决策框架', cat: 'execution', slug: 'snap', viz: 'flow', desc: '面向现代用户的销售与产品决策框架：简单（Simple）、有价值（iNvaluable）、对齐（Aligned）、优先（Priority）。', steps: ['Simple：保持极度简洁', 'iNvaluable：体现核心价值', 'Aligned：与用户目标对齐', 'Priority：出现在决策优先时刻', '验证四要素是否同时满足'] },
+  { n: '特性优先级金字塔', cat: 'execution', slug: 'feature-priority-pyramid', viz: 'pyramid', desc: '从底层功能性基础到顶层差异化创新，分层规划功能路线图，确保基础坚实后再追求差异化。', steps: ['底层：核心功能性基础', '二层：可靠性与稳定性', '三层：可用性与易用性', '四层：体验细节优化', '顶层：差异化创新亮点'] },
+  { n: '创意可行性门槛', cat: 'validation', slug: 'threshold-of-viable-ideas', viz: 'funnel', desc: '为创意设定通过筛选的最低可行标准，系统性过滤低质量创意，把资源聚焦在真正有潜力的方向上。', steps: ['定义评估维度', '设定每个维度最低分', '逐项打分筛查', '淘汰不达标创意', '聚焦高分高潜力方向'] },
+  { n: '波特五力模型', cat: 'system', slug: 'porter-five-forces', viz: 'matrix', desc: '从供应商议价能力、买家议价能力、新进入者威胁、替代品威胁、行业竞争强度五个维度分析行业结构，判断市场吸引力与竞争策略。', steps: ['分析现有竞争者的竞争强度', '评估新进入者的威胁', '评估替代品的威胁', '分析供应商的议价能力', '分析买家的议价能力'] },
+  { n: 'PESTLE 分析', cat: 'define', slug: 'pestle', viz: 'canvas', desc: '从政治、经济、社会、技术、法律、环境六个宏观维度扫描外部环境，识别机会与威胁。', steps: ['Political 政治因素', 'Economic 经济因素', 'Social 社会因素', 'Technological 技术因素', 'Legal 法律 + Environmental 环境'] },
+  { n: 'SWOT 分析', cat: 'define', slug: 'swot', viz: 'matrix', desc: '将内部优势/劣势与外部机会/威胁组合成四象限，制定进攻、防御、调整、求生四种战略。', steps: ['Strengths 内部优势', 'Weaknesses 内部劣势', 'Opportunities 外部机会', 'Threats 外部威胁', '制定 SO/WO/ST/WT 策略'] },
+  { n: '用户画像（Persona）', cat: 'discovery', slug: 'persona', viz: 'canvas', desc: '基于真实研究数据构建的虚构典型用户，让团队在设计决策时始终对着"真实的人"而非抽象用户群体。', steps: ['收集定量与定性数据', '聚类识别典型用户群', '为每类用户写画像', '包含目标/行为/痛点/情境', '在设计决策中持续引用'] },
+  { n: '竞品分析框架', cat: 'define', slug: 'competitive-analysis', viz: 'matrix', desc: '系统评估直接竞品、间接竞品与替代方案，找到市场空白与自身差异化的依据。', steps: ['确定竞品范围（直接/间接）', '选定评估维度', '逐项收集对比数据', '绘制竞争全景图', '提炼差异化机会'] },
+  { n: '电梯演讲模板', cat: 'ideation', slug: 'elevator-pitch', viz: 'flow', desc: '用一段 30 秒能说完的结构化话术，清晰传递产品的目标用户、解决问题、核心价值和差异化。', steps: ['对于（目标用户）…', '他们面临（问题/需求）…', '我们的产品是（类别）…', '能够（核心价值）…', '与竞品不同的是（差异化）…'] },
+  { n: 'HEART 框架', cat: 'validation', slug: 'heart', viz: 'canvas', desc: 'Google 提出的用户体验度量框架：幸福感/参与度/采用率/留存率/任务完成率，把体验变成可追踪指标。', steps: ['Happiness 幸福感（NPS/满意度）', 'Engagement 参与度（互动频次）', 'Adoption 采用率（新功能使用）', 'Retention 留存率（回访率）', 'Task success 任务完成率'] },
+  { n: 'PURE 可用性评估', cat: 'validation', slug: 'pure', viz: 'flow', desc: '通过专家走查从实用性、可用性、可靠性、体验四个维度快速评估产品体验质量，无需用户参与。', steps: ['Purposeful 目标明确性', 'Usable 操作可用性', 'Reliable 流程可靠性', 'Enjoyable 体验愉悦性', '输出加权评分与改进建议'] },
+  { n: '需求优先级四象限', cat: 'execution', slug: 'priority-quadrant', viz: 'matrix', desc: '将用户需求按「重要性」与「紧迫性」放入四象限，区分立即做、计划做、委托做和不做。', steps: ['列出所有待处理需求', '评估每项重要性（高/低）', '评估每项紧迫性（高/低）', '放入艾森豪威尔矩阵', '按象限制定行动策略'] },
+  { n: '用户反馈闭环', cat: 'execution', slug: 'user-feedback-loop', viz: 'cycle', desc: '建立从收集反馈→分类归因→排期处理→告知用户的完整闭环，让用户感受到被倾听，提升留存。', steps: ['建立多渠道反馈收集', '按类型与严重度分类', '关联到产品路线图', '优先处理高频高痛反馈', '处理后主动通知反馈用户'] },
+  { n: 'Ansoff 增长矩阵', cat: 'growth', slug: 'ansoff-matrix', viz: 'matrix', desc: '用现有/新产品 × 现有/新市场四象限定义四种增长策略：市场渗透、市场开发、产品开发、多元化。', steps: ['市场渗透：现产品×现市场', '市场开发：现产品×新市场', '产品开发：新产品×现市场', '多元化：新产品×新市场', '评估风险与资源匹配度'] },
+  { n: '价值链分析', cat: 'system', slug: 'value-chain-analysis', viz: 'flow', desc: 'Michael Porter 提出，将企业活动分解为主要活动与支持活动，识别创造差异化竞争优势的关键环节。', steps: ['识别所有主要价值活动', '识别支持活动', '分析每个环节的成本', '找到创造差异化的节点', '制定强化关键环节的策略'] },
+  { n: 'Lean UX 画布', cat: 'validation', slug: 'lean-ux-canvas', viz: 'canvas', desc: '将精益创业思维融入 UX 设计流程，用一张画布对齐问题、假设、MVP 与成功指标，驱动快速验证。', steps: ['定义业务问题', '列出核心假设', '描述目标用户', '设计 MVP 实验', '定义成功指标并启动验证'] },
+];
+
+let active = 'all';
+let searchQ = '';
+
+// Favorites: getFavs/isFav/toggleFav from svgs/favorites.js
+// Wrap toggleFav for index page (re-render after toggle)
+function toggleFavAndRender(slug, ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  toggleFav(slug);
+  render();
+}
+
+const catColors = {
+  discovery:  { bg: '#e8f5ee', text: '#1a5c38', border: '#b8dfc8', label: '用户洞察' },
+  define:     { bg: '#e8eef8', text: '#1a3a6b', border: '#b8cce8', label: '问题定义' },
+  ideation:   { bg: '#fdf3e3', text: '#7a4a0a', border: '#f0d4a0', label: '创意生成' },
+  validation: { bg: '#fce8e8', text: '#7a1a1a', border: '#f0b8b8', label: '验证测试' },
+  execution:  { bg: '#ede8f8', text: '#3a1a6b', border: '#c8b8e8', label: '执行落地' },
+  growth:     { bg: '#e8f8e8', text: '#1a5a1a', border: '#b8dbb8', label: '增长策略' },
+  system:     { bg: '#f8e8f3', text: '#6b1a52', border: '#e8b8d8', label: '系统思维' },
+};
+
+function cardHTML(f, globalIdx) {
+  const c = catColors[f.cat];
+  const num = String(globalIdx + 1).padStart(2, '0');
+  const starred = isFav(f.slug);
+  return `<div class="card" onclick="showModal(${globalIdx})">
+    <div class="card-ghost" data-slug="${f.slug}" data-viz="${f.viz}"></div>
+    <button class="fav-star ${starred ? 'is-fav' : ''}" onclick="toggleFavAndRender('${f.slug}',event)" title="${starred ? '取消收藏' : '收藏'}">
+      ${starred ? '★' : '☆'}
+    </button>
+    <div class="card-num"># ${num}</div>
+    <div class="card-header">
+      <div class="card-name">${f.n}</div>
+      <span class="card-tag tag-${f.cat}" style="background:${c.bg};color:${c.text}">${c.label}</span>
+    </div>
+    <div class="card-desc">${f.desc.substring(0, 60)}…</div>
+  </div>`;
+}
+
+function render() {
+  searchQ = document.getElementById('search').value.toLowerCase();
+  const favs = getFavs();
+
+  // ─── Favorites section ───
+  const favSection = document.getElementById('fav-section');
+  const favGrid = document.getElementById('fav-grid');
+  const favCount = document.getElementById('fav-count');
+
+  if (favs.length > 0 && active === 'all' && !searchQ) {
+    favSection.style.display = '';
+    favCount.textContent = favs.length + ' 个';
+    const favItems = favs.map(slug => {
+      const idx = FW.findIndex(f => f.slug === slug);
+      return idx >= 0 ? { f: FW[idx], idx } : null;
+    }).filter(Boolean);
+    favGrid.innerHTML = favItems.map(item => cardHTML(item.f, item.idx)).join('');
+  } else {
+    favSection.style.display = 'none';
+  }
+
+  // ─── Main grid ───
+  const filtered = FW.filter(f => {
+    const catOk = active === 'all' || f.cat === active;
+    const textOk = !searchQ || f.n.toLowerCase().includes(searchQ) || f.desc.toLowerCase().includes(searchQ);
+    return catOk && textOk;
+  });
+  var countEl = document.getElementById('count');
+  if (countEl) countEl.textContent = `${filtered.length} / ${FW.length}`;
+  const grid = document.getElementById('grid');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty">没有找到匹配的框架，试试其他关键词</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(f => {
+    const globalIdx = FW.indexOf(f);
+    return cardHTML(f, globalIdx);
+  }).join('');
+  loadGhostSvgs(); // loads both fav-grid and main grid card ghosts
+}
+
+var _modalIdx = -1;
+var _hintShown = false;
+
+function showModal(idx) {
+  _modalIdx = idx;
+  const f = FW[idx];
+  const c = catColors[f.cat];
+  const num = String(idx + 1).padStart(2, '0');
+  const svg = (typeof MODAL_SVGS !== 'undefined' && MODAL_SVGS[f.slug]) || _ghostSvgs[f.viz] || '';
+  const m = (typeof MODAL_META !== 'undefined' && MODAL_META[f.slug]) || {};
+  const hasPrev = idx > 0;
+  const hasNext = idx < FW.length - 1;
+  // Update external nav buttons
+  var prevBtn = document.getElementById('modal-prev');
+  var nextBtn = document.getElementById('modal-next');
+  prevBtn.style.visibility = hasPrev ? 'visible' : 'hidden';
+  nextBtn.style.visibility = hasNext ? 'visible' : 'hidden';
+  prevBtn.onclick = function(e) { e.stopPropagation(); showModal(idx - 1); };
+  nextBtn.onclick = function(e) { e.stopPropagation(); showModal(idx + 1); };
+  prevBtn.title = hasPrev ? FW[idx - 1].n : '';
+  nextBtn.title = hasNext ? FW[idx + 1].n : '';
+  document.getElementById('modal').innerHTML = `
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-hero" style="background:${c.bg}">
+      <div class="modal-cat-pill" style="color:${c.text}"># ${num} · ${c.label}</div>
+      <button class="modal-fav-pill ${isFav(f.slug)?'is-fav':''}" onclick="toggleFavAndRender('${f.slug}',event);showModal(${idx})">
+        ${isFav(f.slug) ? '★ 已收藏' : '☆ 收藏'}
+      </button>
+      <div class="modal-hero-svg" style="color:${c.text}">${svg}</div>
+    </div>
+    <div class="modal-split">
+      <div class="modal-content">
+        <div class="modal-title">${f.n}</div>
+        <p class="modal-desc">${f.desc}</p>
+        <a class="modal-cta" href="framework-${f.slug}.html">深入了解 →</a>
+      </div>
+      <div class="modal-meta">
+        ${m.by ? `<div class="m-item"><span class="m-label">提出者</span><span class="m-value">${m.by}</span></div>` : ''}
+        ${m.type ? `<div class="m-item"><span class="m-label">类型</span><span class="m-value">${m.type}</span></div>` : ''}
+        ${m.fit ? `<div class="m-item"><span class="m-label">适合</span><span class="m-value">${m.fit}</span></div>` : ''}
+        ${m.year ? `<div class="m-item"><span class="m-label">活跃年份</span><span class="m-value">${m.year}</span></div>` : ''}
+      </div>
+    </div>
+`;
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('modal').scrollTop = 0;
+  // Show nav hint toast once per session
+  if (!_hintShown) {
+    _hintShown = true;
+    var hint = document.getElementById('modal-hint');
+    hint.classList.remove('show');
+    void hint.offsetWidth; // reflow
+    hint.classList.add('show');
+  }
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('modal-prev').style.visibility = 'hidden';
+  document.getElementById('modal-next').style.visibility = 'hidden';
+  _modalIdx = -1;
+}
+
+// Keyboard: Escape, ←/→, ⌘K
+document.addEventListener('keydown', e => {
+  var isModalOpen = _modalIdx >= 0;
+  if (e.key === 'Escape') closeModal();
+  if (isModalOpen && e.key === 'ArrowLeft' && _modalIdx > 0) {
+    e.preventDefault();
+    showModal(_modalIdx - 1);
+  }
+  if (isModalOpen && e.key === 'ArrowRight' && _modalIdx < FW.length - 1) {
+    e.preventDefault();
+    showModal(_modalIdx + 1);
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    closeModal();
+    var s = document.getElementById('search');
+    s.focus();
+    s.select();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+// Touch swipe on modal
+(function() {
+  var overlay = document.getElementById('overlay');
+  var startX = 0, startY = 0, tracking = false;
+  overlay.addEventListener('touchstart', function(e) {
+    if (_modalIdx < 0) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  overlay.addEventListener('touchend', function(e) {
+    if (!tracking || _modalIdx < 0) return;
+    tracking = false;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return; // too short or vertical
+    if (dx > 0 && _modalIdx > 0) showModal(_modalIdx - 1);         // swipe right → prev
+    if (dx < 0 && _modalIdx < FW.length - 1) showModal(_modalIdx + 1); // swipe left → next
+  }, { passive: true });
+})();
+// Platform-aware placeholder
+(function() {
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  var s = document.getElementById('search');
+  s.placeholder = '搜索… ' + (isMac ? '⌘K' : 'Ctrl+K');
+})();
+
+// Ghost SVG — inline definitions for reliability (no fetch needed)
+const _ghostSvgs = {
+  flow: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="60" r="14" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="14" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="60" r="14" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="3"/><line x1="34" y1="60" x2="46" y2="60" stroke="currentColor" stroke-width="3"/><line x1="74" y1="60" x2="86" y2="60" stroke="currentColor" stroke-width="3"/><polygon points="44,55 44,65 52,60" fill="currentColor"/><polygon points="84,55 84,65 92,60" fill="currentColor"/><path d="M20 36 Q60 16 100 36" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5,4" opacity="0.5"/></svg>',
+  cycle: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="4" opacity="0.3"/><circle cx="60" cy="22" r="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="3"/><circle cx="93" cy="79" r="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="3"/><circle cx="27" cy="79" r="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="3"/><polygon points="78,28 85,36 76,38" fill="currentColor"/><polygon points="34,94 27,86 36,84" fill="currentColor"/></svg>',
+  matrix: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="42" height="42" rx="6" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="3"/><rect x="64" y="14" width="42" height="42" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="3"/><rect x="14" y="64" width="42" height="42" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="3"/><rect x="64" y="64" width="42" height="42" rx="6" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="3"/><line x1="60" y1="8" x2="60" y2="112" stroke="currentColor" stroke-width="2" opacity="0.3"/><line x1="8" y1="60" x2="112" y2="60" stroke="currentColor" stroke-width="2" opacity="0.3"/></svg>',
+  funnel: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="100" height="20" rx="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.5"/><rect x="20" y="38" width="80" height="20" rx="4" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2.5"/><rect x="30" y="62" width="60" height="20" rx="4" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/><rect x="40" y="86" width="40" height="20" rx="4" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2.5"/></svg>',
+  pyramid: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M60 10 L108 105 L12 105 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="3"/><line x1="28" y1="72" x2="92" y2="72" stroke="currentColor" stroke-width="2.5" opacity="0.4"/><line x1="38" y1="50" x2="82" y2="50" stroke="currentColor" stroke-width="2.5" opacity="0.4"/><circle cx="60" cy="32" r="5" fill="currentColor" fill-opacity="0.3"/><circle cx="46" cy="60" r="4" fill="currentColor" fill-opacity="0.2"/><circle cx="74" cy="60" r="4" fill="currentColor" fill-opacity="0.2"/></svg>',
+  diamond: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M8 60 L34 22 L60 60 L86 22 L112 60" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 60 L34 98 L60 60" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="5,4"/><path d="M60 60 L86 98 L112 60" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="5,4"/><circle cx="8" cy="60" r="5" fill="currentColor" fill-opacity="0.3"/><circle cx="34" cy="22" r="5" fill="currentColor" fill-opacity="0.3"/><circle cx="60" cy="60" r="6" fill="currentColor" fill-opacity="0.4"/><circle cx="86" cy="22" r="5" fill="currentColor" fill-opacity="0.3"/><circle cx="112" cy="60" r="5" fill="currentColor" fill-opacity="0.3"/></svg>',
+  tree: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="18" r="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="3"/><line x1="54" y1="27" x2="34" y2="48" stroke="currentColor" stroke-width="3"/><line x1="66" y1="27" x2="86" y2="48" stroke="currentColor" stroke-width="3"/><circle cx="34" cy="56" r="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.5"/><circle cx="86" cy="56" r="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.5"/><line x1="28" y1="63" x2="18" y2="82" stroke="currentColor" stroke-width="2.5"/><line x1="40" y1="63" x2="50" y2="82" stroke="currentColor" stroke-width="2.5"/><line x1="80" y1="63" x2="70" y2="82" stroke="currentColor" stroke-width="2.5"/><line x1="92" y1="63" x2="102" y2="82" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="88" r="6" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="88" r="6" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="88" r="6" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/><circle cx="102" cy="88" r="6" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/></svg>',
+  canvas: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="46" height="46" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/><rect x="64" y="10" width="46" height="20" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/><rect x="64" y="36" width="46" height="20" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="64" width="30" height="46" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/><rect x="44" y="64" width="30" height="46" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/><rect x="78" y="64" width="32" height="46" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/></svg>',
+  venn: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="48" r="32" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="3"/><circle cx="78" cy="48" r="32" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="78" r="32" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="55" r="6" fill="currentColor" fill-opacity="0.25"/></svg>',
+  timeline: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="60" x2="108" y2="60" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="60" r="7" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/><circle cx="48" cy="60" r="7" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/><circle cx="74" cy="60" r="7" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/><circle cx="100" cy="60" r="7" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5"/><path d="M22 40 Q48 18 74 40 Q86 52 100 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.5"/></svg>'
+};
+function loadGhostSvgs() {
+  document.querySelectorAll('.card-ghost[data-slug]').forEach(el => {
+    const svg = (typeof MODAL_SVGS !== 'undefined' && MODAL_SVGS[el.dataset.slug]) || _ghostSvgs[el.dataset.viz];
+    if (svg) el.innerHTML = svg;
+  });
+}
+
+// Build filters
+const fc = document.getElementById('filters');
+const allBtn = document.createElement('button');
+allBtn.className = 'filter-btn active';
+allBtn.textContent = `全部 (${FW.length})`;
+
+allBtn.onclick = () => { active = 'all'; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); allBtn.classList.add('active'); render(); };
+fc.appendChild(allBtn);
+
+Object.entries(catColors).forEach(([key, c]) => {
+  const count = FW.filter(f => f.cat === key).length;
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn';
+  btn.textContent = `${c.label} (${count})`;
+  btn.onclick = () => { active = key; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); render(); };
+  fc.appendChild(btn);
+});
+
+render();
+
+
+(function() {
+  const idx = Math.floor(Math.random() * QUOTES.length);
+  const q = QUOTES[idx];
+  const cn = QUOTES_CN[idx];
+  const attr = `— ${q.by} · ${q.title}`;
+  document.getElementById('header-quote').innerHTML =
+    `<div class="quote-en"><div class="quote-text">"${q.q}"</div><div class="quote-attr">${attr}</div></div>` +
+    `<div class="quote-cn"><div class="quote-text">"${cn}"</div><div class="quote-attr">${attr}</div></div>`;
+})();
+
+
+</script>
+</body>
+</html>

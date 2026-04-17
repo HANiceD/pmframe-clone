@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>商业模式画布 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── BMC CANVAS VISUAL ── */
+.bmc-wrap { margin-top: 40px; overflow-x: auto; }
+.bmc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 2px;
+  background: var(--teal-light);
+  border: 2px solid var(--teal);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 720px;
+}
+.bmc-cell {
+  background: var(--paper);
+  padding: 16px;
+  border: 1px solid var(--teal-mid);
+  min-height: 140px;
+  display: flex; flex-direction: column;
+}
+/* Row 1 spans */
+.bmc-key-partners     { grid-column: 1; grid-row: 1 / 3; }
+.bmc-key-activities   { grid-column: 2; grid-row: 1; }
+.bmc-value-prop       { grid-column: 3; grid-row: 1 / 3; background: var(--teal-light); border-color: var(--teal); }
+.bmc-cust-rel         { grid-column: 4; grid-row: 1; }
+.bmc-cust-seg         { grid-column: 5; grid-row: 1 / 3; }
+/* Row 2 */
+.bmc-key-resources    { grid-column: 2; grid-row: 2; }
+.bmc-channels         { grid-column: 4; grid-row: 2; }
+/* Row 3: bottom spans */
+.bmc-cost             { grid-column: 1 / 3; grid-row: 3; }
+.bmc-revenue          { grid-column: 4 / 6; grid-row: 3; }
+/* Note: row 3 col 3 is empty filler */
+.bmc-bottom-center    { grid-column: 3; grid-row: 3; background: var(--teal-light); border-color: var(--teal); min-height: 80px; }
+
+.bmc-cell-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 4px; font-weight: 500;
+}
+.bmc-cell-cn {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 8px;
+}
+.bmc-cell-desc {
+  font-size: 11px; color: var(--ink3); line-height: 1.55;
+  flex: 1;
+}
+.bmc-vp-center .bmc-cell-label { color: var(--teal); }
+.bmc-vp-center .bmc-cell-cn { font-size: 15px; color: var(--teal); }
+.bmc-vp-center .bmc-cell-desc { color: var(--ink2); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* Nespresso BMC visual */
+.nespresso-bmc {
+  grid-column: 1 / -1;
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.nbmc-title {
+  padding: 16px 20px;
+  background: var(--teal);
+  color: white;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nbmc-title span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; opacity: 0.7; letter-spacing: 0.06em;
+}
+.nbmc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 1px;
+  background: var(--teal-mid);
+}
+.nbmc-cell {
+  background: var(--paper);
+  padding: 14px 16px;
+  min-height: 110px;
+  display: flex; flex-direction: column;
+}
+/* Same span layout as generic BMC */
+.n-key-partners   { grid-column: 1; grid-row: 1 / 3; }
+.n-key-activities { grid-column: 2; grid-row: 1; }
+.n-value-prop     { grid-column: 3; grid-row: 1 / 3; background: var(--teal-light); }
+.n-cust-rel       { grid-column: 4; grid-row: 1; }
+.n-cust-seg       { grid-column: 5; grid-row: 1 / 3; }
+.n-key-resources  { grid-column: 2; grid-row: 2; }
+.n-channels       { grid-column: 4; grid-row: 2; }
+.n-cost           { grid-column: 1 / 3; grid-row: 3; }
+.n-revenue        { grid-column: 4 / 6; grid-row: 3; background: var(--teal-light); }
+.n-bottom-center  { grid-column: 3; grid-row: 3; background: var(--paper2); min-height: 70px; }
+
+.nbmc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 4px;
+}
+.nbmc-heading {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px;
+}
+.nbmc-content { font-size: 11px; color: var(--ink2); line-height: 1.55; flex: 1; }
+
+.chip {
+  font-size: 11px; padding: 3px 8px; border-radius: 3px; line-height: 1.4;
+}
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.nbmc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+/* Patent insight callout */
+.patent-callout {
+  grid-column: 1 / -1;
+  padding: 20px 24px;
+  background: var(--teal-light); border: 1px solid var(--teal-mid);
+  border-left: 3px solid var(--teal);
+  border-radius: 8px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.pc-icon { font-size: 20px; flex-shrink: 0; }
+.pc-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.pc-text strong { color: var(--teal); font-weight: 600; }
+
+/* Razor/blades insight */
+.razor-insight {
+  grid-column: 1 / -1;
+  padding: 20px 24px;
+  background: var(--amber-light); border: 1px solid var(--amber-mid);
+  border-radius: 8px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.ri-icon { font-size: 20px; flex-shrink: 0; }
+.ri-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.ri-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tip-item:last-child { border-bottom: none; }
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  flex-shrink: 0; width: 36px; text-align: right;
+  padding-top: 2px;
+}
+.tip-content { flex: 1; }
+.tip-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tip-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .bmc-grid { grid-template-columns: 1fr 1fr; }
+  .nbmc-grid { grid-template-columns: 1fr 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#76 · 系统思维</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>商业模式<br><em>画布</em></h1>
+  <p class="hero-desc">Alexander Osterwalder 提出的九宫格工具，一页可视化呈现商业模式的全貌：从「为谁创造价值」到「如何盈利」，让战略共识不再需要厚厚的商业计划书。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/business-model-canvas.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: PROBLEM -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>50 页商业计划书，没人看完</h2>
+  <p class="prose">传统商业计划书动辄 50 页，文字密集，逻辑藏在段落之间，读一遍也未必能看清业务全貌。BMC 把整个商业模式压缩到一张纸上，9 个格子，一眼看到底。</p>
+  <p class="prose">BMC 同样适合竞争分析——给竞争对手填一张画布，与自己的对比，战略差异会一眼可见。它也是识别商业模式漏洞最快的工具：某个格子填不上，说明那里有假设未被验证，或有资源缺口未被填补。</p>
+</section>
+
+<!-- SECTION 02: FRAMEWORK STRUCTURE -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>九个格子，一页商业全貌</h2>
+  <p class="prose">画布分三个区域：左侧是「效率侧」（如何运营），中间是「价值主张」（核心），右侧是「市场侧」（如何变现）。底部两行是成本与收入的汇总。</p>
+
+  <div class="bmc-wrap">
+    <div class="bmc-grid">
+
+      <!-- Key Partners -->
+      <div class="bmc-cell bmc-key-partners">
+        <div class="bmc-cell-label">Key Partners</div>
+        <div class="bmc-cell-cn">关键合作伙伴</div>
+        <div class="bmc-cell-desc">谁帮你做你不做的事？哪些外部资源和活动你需要依赖合作方完成？战略联盟、供应商、外包伙伴。</div>
+      </div>
+
+      <!-- Key Activities -->
+      <div class="bmc-cell bmc-key-activities">
+        <div class="bmc-cell-label">Key Activities</div>
+        <div class="bmc-cell-cn">关键业务活动</div>
+        <div class="bmc-cell-desc">你必须做什么才能交付价值主张？生产、问题解决、平台维护——每个商业模式的核心活动都不同。</div>
+      </div>
+
+      <!-- Value Proposition (center, spanning 2 rows) -->
+      <div class="bmc-cell bmc-value-prop bmc-vp-center">
+        <div class="bmc-cell-label">Value Proposition</div>
+        <div class="bmc-cell-cn" style="color:var(--teal);font-size:15px;">价值主张</div>
+        <div class="bmc-cell-desc" style="color:var(--ink2);">你为客户解决什么问题？创造什么价值？为什么用户应该选择你而不是竞争对手？这是画布的核心——所有其他格子都服务于它。</div>
+      </div>
+
+      <!-- Customer Relationships -->
+      <div class="bmc-cell bmc-cust-rel">
+        <div class="bmc-cell-label">Customer Relationships</div>
+        <div class="bmc-cell-cn">客户关系</div>
+        <div class="bmc-cell-desc">你与每类客户如何互动？自助服务、专属服务、社区、共同创造——关系类型决定成本与忠诚度。</div>
+      </div>
+
+      <!-- Customer Segments -->
+      <div class="bmc-cell bmc-cust-seg">
+        <div class="bmc-cell-label">Customer Segments</div>
+        <div class="bmc-cell-cn">客户细分</div>
+        <div class="bmc-cell-desc">你为谁服务？大众市场、利基市场、多边平台——一张画布只针对一个核心客户群。其他群体需要单独的画布。</div>
+      </div>
+
+      <!-- Key Resources -->
+      <div class="bmc-cell bmc-key-resources">
+        <div class="bmc-cell-label">Key Resources</div>
+        <div class="bmc-cell-cn">关键资源</div>
+        <div class="bmc-cell-desc">你需要什么资产才能运转？实物资产、知识产权、人才、资金——识别哪些资源是核心护城河。</div>
+      </div>
+
+      <!-- Channels -->
+      <div class="bmc-cell bmc-channels">
+        <div class="bmc-cell-label">Channels</div>
+        <div class="bmc-cell-cn">渠道</div>
+        <div class="bmc-cell-desc">如何触达并将价值交付给客户？直销、电商、零售、API——渠道也可以成为竞争壁垒。</div>
+      </div>
+
+      <!-- Cost Structure -->
+      <div class="bmc-cell bmc-cost">
+        <div class="bmc-cell-label">Cost Structure</div>
+        <div class="bmc-cell-cn">成本结构</div>
+        <div class="bmc-cell-desc">运行这个商业模式最大的成本是什么？哪些关键资源和活动最昂贵？是成本驱动还是价值驱动？固定成本与可变成本的比例如何？</div>
+      </div>
+
+      <!-- Bottom center (filler) -->
+      <div class="bmc-cell bmc-bottom-center" style="display:flex;align-items:center;justify-content:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);text-align:center;letter-spacing:0.08em;text-transform:uppercase;opacity:0.6;">成本 ←——→ 收入</div>
+      </div>
+
+      <!-- Revenue Streams -->
+      <div class="bmc-cell bmc-revenue">
+        <div class="bmc-cell-label">Revenue Streams</div>
+        <div class="bmc-cell-cn">收入来源</div>
+        <div class="bmc-cell-desc">用户愿意为什么价值付费？一次性交易、订阅、使用费、授权费、广告——多种收入模式可以叠加。哪个利润率最厚？哪个最可持续？</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: WHEN TO USE -->
+<section>
+  <div class="section-label"><span>03</span> 何时使用</div>
+  <h2>六个典型使用场景</h2>
+  <p class="prose">BMC 不只是创业工具——成熟企业在战略转型、新产品线规划或竞争分析时同样高度依赖它。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🌱</div>
+      <div class="sc-title">创业初期设计商业模式</div>
+      <div class="sc-desc">在写商业计划书之前，先用 BMC 在 30 分钟内勾勒出业务全貌，识别哪些格子还是假设，哪些需要验证。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">分析竞争对手的商业结构</div>
+      <div class="sc-desc">给竞争对手填一张 BMC，与自己的对比，战略差异和竞争优劣势会一目了然，远比 SWOT 分析更具体。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💡</div>
+      <div class="sc-title">探索商业模式创新方向</div>
+      <div class="sc-desc">修改某个格子（比如渠道从直销变成平台），观察对其他格子的连锁影响——是探索商业模式创新最快的方式。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">战略转型时的模式重构</div>
+      <div class="sc-desc">当市场变化、技术颠覆或竞争压力迫使转型时，BMC 帮助团队系统地重新审视每个模块的假设。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">向投资人或董事会展示业务全貌</div>
+      <div class="sc-desc">一张 BMC 比 50 页 PPT 更能让听众快速理解业务逻辑，同时也更容易暴露尚未解决的问题。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">新产品线进入市场前的规划</div>
+      <div class="sc-desc">新产品线可能需要完全不同的渠道、客户关系和成本结构——在执行前用 BMC 对齐跨部门的认知。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Nespresso 商业模式分析<br>胶囊咖啡背后的商业天才</h2>
+  <p class="prose">Nespresso 是商业模式画布分析中被引用最多的案例之一。它看似在卖咖啡机，实际上是在卖平台和胶囊的组合——一个典型的剃须刀与刀片（Razor and Blades）模式，而 BMC 能让这一逻辑清晰呈现。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Nespresso</div>
+        <div class="case-subtitle">高端咖啡品牌 · 商业模式 BMC 分析</div>
+      </div>
+      <div class="case-year-badge">Nestlé · 1986–今</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">👥</div>
+        <div class="panel-title">客户细分 × 价值主张</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">S</div><span><strong>富裕咖啡爱好者：</strong>在家享受精品咖啡馆品质，无需专业技能</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">S</div><span><strong>办公室买家（B2B）：</strong>为员工提供高品质咖啡，展示企业品位</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">S</div><span><strong>礼品购买者：</strong>高端咖啡机作为礼品，附带品牌溢价和情感价值</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">V</div><span><strong>核心价值主张：</strong>零技能门槛 + 精品咖啡体验 + 品牌仪式感与独特性</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💰</div>
+        <div class="panel-title">收入来源 — 模式的核心秘密</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">!</div><span><strong>不是咖啡机（常被补贴或赠送）：</strong>机器是「剃须刀」，利润极低甚至亏损</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">$</div><span><strong>是胶囊：</strong>每颗成本约 $0.10，售价 $0.70–1.10——毛利率约 85%</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">$</div><span><strong>重复购买，高频：</strong>每台机器每天消耗 2–3 颗胶囊，每年产生数百美元的胶囊收入</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">✓</div><span>这是经典「剃须刀与刀片」模式：平台（机器）廉价，消耗品（胶囊）高利润且锁定用户</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🏪</div>
+        <div class="panel-title">渠道 × 客户关系</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">C</div><span><strong>自营精品店（Boutique）：</strong>不进超市，控制品牌体验和定价权</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">C</div><span><strong>Nespresso 官网直销：</strong>订阅递送，培养回购习惯</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">R</div><span><strong>Nespresso Club 会员：</strong>个性化推荐、白手套服务——客户关系转化为品牌忠诚</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔑</div>
+        <div class="panel-title">关键资源 × 关键合作</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">R</div><span><strong>专利胶囊设计（2012年前）：</strong>核心护城河，过期后竞争格局大变</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">R</div><span><strong>精品店网络与品牌：</strong>专利过期后的第二护城河</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">P</div><span><strong>硬件合作伙伴：</strong>De'Longhi、Breville 等制造机器；Nespresso 专注于胶囊和品牌</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">P</div><span><strong>AAA 可持续品质项目：</strong>与咖啡农场伙伴关系，保障供应链和品牌故事</span></div>
+      </div>
+    </div>
+
+    <!-- Nespresso filled BMC -->
+    <div class="nespresso-bmc">
+      <div class="nbmc-title">
+        Nespresso 商业模式画布（已填写）
+        <span>Business Model Canvas · Filled</span>
+      </div>
+      <div class="nbmc-grid">
+
+        <div class="nbmc-cell n-key-partners">
+          <div class="nbmc-label">关键合作伙伴</div>
+          <div class="nbmc-heading">硬件与供应链</div>
+          <div class="nbmc-content">De'Longhi、Breville（机器制造）；咖啡原料农场（AAA项目）；精品铝箔供应商</div>
+        </div>
+
+        <div class="nbmc-cell n-key-activities">
+          <div class="nbmc-label">关键业务活动</div>
+          <div class="nbmc-heading">胶囊 R&D + 零售体验</div>
+          <div class="nbmc-content">胶囊研发与品控；精品店体验设计；咖啡原料采购</div>
+        </div>
+
+        <div class="nbmc-cell n-value-prop">
+          <div class="nbmc-label">价值主张</div>
+          <div class="nbmc-heading" style="color:var(--teal);">零技能的精品咖啡</div>
+          <div class="nbmc-content">在家享受咖啡馆品质；品牌仪式感；简单、快速、独特品种体验</div>
+          <div class="nbmc-chips">
+            <span class="chip chip-teal">零技能门槛</span>
+            <span class="chip chip-teal">精品品质</span>
+            <span class="chip chip-teal">仪式感</span>
+          </div>
+        </div>
+
+        <div class="nbmc-cell n-cust-rel">
+          <div class="nbmc-label">客户关系</div>
+          <div class="nbmc-heading">会员 Club</div>
+          <div class="nbmc-content">Nespresso Club 会员制；个性化推荐；白手套服务与快速递送</div>
+        </div>
+
+        <div class="nbmc-cell n-cust-seg">
+          <div class="nbmc-label">客户细分</div>
+          <div class="nbmc-heading">高端消费者 + B2B</div>
+          <div class="nbmc-content">富裕咖啡爱好者；办公室采购；礼品市场买家</div>
+        </div>
+
+        <div class="nbmc-cell n-key-resources">
+          <div class="nbmc-label">关键资源</div>
+          <div class="nbmc-heading">专利 + 品牌 + 店网</div>
+          <div class="nbmc-content">胶囊专利（2012前）；精品店网络；Nespresso 品牌资产</div>
+        </div>
+
+        <div class="nbmc-cell n-channels">
+          <div class="nbmc-label">渠道</div>
+          <div class="nbmc-heading">自营渠道为主</div>
+          <div class="nbmc-content">自营精品店；nespresso.com；精选零售（不进超市）</div>
+        </div>
+
+        <div class="nbmc-cell n-cost">
+          <div class="nbmc-label">成本结构</div>
+          <div class="nbmc-heading">精品店成本高，但支撑定价权</div>
+          <div class="nbmc-content">精品店运营成本高（但维护品牌溢价）；胶囊制造规模效应强；咖啡采购与 R&D</div>
+        </div>
+
+        <div class="nbmc-cell n-bottom-center" style="display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);text-align:center;letter-spacing:0.06em;text-transform:uppercase;">Razor &amp; Blades<br>Model</div>
+        </div>
+
+        <div class="nbmc-cell n-revenue">
+          <div class="nbmc-label">收入来源</div>
+          <div class="nbmc-heading" style="color:var(--teal);">胶囊 = 核心收入</div>
+          <div class="nbmc-content">机器低利润/亏损（剃须刀）；胶囊每颗 85%+ 毛利（刀片）；订阅递送放大复购</div>
+          <div class="nbmc-chips">
+            <span class="chip chip-teal">高毛利胶囊</span>
+            <span class="chip chip-teal">重复购买</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Razor/blades insight -->
+    <div class="razor-insight">
+      <div class="ri-icon">🔪</div>
+      <div class="ri-text">
+        <strong>剃须刀与刀片模式：</strong>BMC 让 Nespresso 的商业逻辑一目了然——机器（剃须刀）是进入点，胶囊（刀片）才是印钞机。这个模式的前提是专利保护。2012 年 Nespresso 的核心专利到期后，竞品胶囊涌入，BMC 上「关键资源」格子里的「专利」消失了，整个模式受到威胁。
+      </div>
+    </div>
+
+    <!-- Patent expiry callout -->
+    <div class="patent-callout">
+      <div class="pc-icon">💡</div>
+      <div class="pc-text">
+        <strong>专利到期的启示：</strong>当关键资源（专利）消失时，BMC 立刻显示出哪些模块需要重新强化。Nespresso 的回答是：<strong>品牌、Club 体验、精品店网络</strong>——这三者比专利更难被复制。这正是 BMC 在战略思考中的核心价值：当一个格子的假设失效时，系统地重新审视整个画布。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: TIPS -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>五个让 BMC 真正有价值的原则</h2>
+  <p class="prose">BMC 被误用的频率和正确使用一样高。这五个原则让它从「填表格」变成真正的战略工具。</p>
+
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-content">
+        <div class="tip-title">从「客户细分」开始，因为所有其他格子都服务于此</div>
+        <div class="tip-desc">大多数人从价值主张或关键活动开始填——这是典型错误。先问「你在为谁服务」，画布的其他 8 个格子才有方向。不同的客户群需要完全不同的画布。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-content">
+        <div class="tip-title">价值主张要写成「我们帮助（谁）解决（什么问题）通过（方式）」</div>
+        <div class="tip-desc">「我们提供高质量的咖啡」不是价值主张，它是产品描述。「我们帮助忙碌的专业人士在家享受到咖啡馆品质的咖啡，无需任何专业技能」才是。价值主张必须连接客户问题与你的解决方案。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-content">
+        <div class="tip-title">检查成本结构与收入流：是否可持续？谁的利润最厚？</div>
+        <div class="tip-desc">很多商业模式在 BMC 上看起来合理，但成本结构与收入流一对照就会发现问题：高成本、低毛利的格子组合是不可持续的。标注每个收入来源的毛利率，让财务逻辑可视化。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-content">
+        <div class="tip-title">用 BMC 分析 3 个竞争对手，差异会一眼可见</div>
+        <div class="tip-desc">把自己和三个竞争对手的 BMC 并排放置，颜色标注差异之处。你会立即发现：你们选择了相同的渠道？不同的客户关系模式？还是在价值主张上有本质差异？这比 Porter 五力更直观。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-content">
+        <div class="tip-title">每个格子都是一个假设——标注你还不确定的部分</div>
+        <div class="tip-desc">BMC 填写完之后，用不同颜色标注：绿色 = 已验证，黄色 = 有迹象但未充分验证，红色 = 纯假设。这张图立刻变成了你的验证路线图——红色格子就是最高优先级的测试对象。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>一张 A3 纸颠覆了商业计划书的百年传统</h2>
+  <p class="prose">商业模式画布由瑞士商业理论家 Alexander Osterwalder 在其博士论文基础上发展而来，2010 年随《商业模式新生代》的出版正式进入主流，以九个构建块的可视化工具彻底改变了创业团队和企业战略部门规划商业模式的方式。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Osterwalder 博士论文奠定九构建块模型</div>
+        <div class="tl-detail">Alexander Osterwalder 在洛桑大学（HEC Lausanne）完成博士论文《商业模式本体论》（The Business Model Ontology），在导师 Yves Pigneur 指导下，系统梳理了商业模式的构成要素，首次提出包含九个构建块的结构化框架，为画布工具的诞生打下学术基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2008</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">画布工具原型发布，开始众包迭代</div>
+        <div class="tl-detail">Osterwalder 与 Pigneur 将画布工具的草稿版本发布到网络，邀请全球 470 位实践者共同参与修订和完善。这种"众包写书"的方式本身就是商业模式创新的一次实验，也让画布在正式出版前就积累了大量真实用户反馈。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《商业模式新生代》出版，引爆全球</div>
+        <div class="tl-detail">《商业模式新生代》（Business Model Generation）正式出版，凭借独特的大开本视觉设计和丰富的企业案例，迅速成为全球管理类书籍的现象级畅销书。商业模式画布被 Apple、GE 等数百家企业引入内部培训，成为战略讨论的标准语言。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">精益画布与价值主张画布相继衍生</div>
+        <div class="tl-detail">Ash Maurya 将商业模式画布改造为更适合早期创业团队的精益画布（Lean Canvas），以问题—解决方案取代部分传统模块。Osterwalder 本人随后推出价值主张画布（Value Proposition Canvas），对客户与价值主张两个核心模块进行深度展开，形成完整的画布工具家族。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Strategyzer 平台数字化推广全球</div>
+        <div class="tl-detail">Osterwalder 创立 Strategyzer 公司，推出在线工具平台，将商业模式画布与配套的培训体系、实战工作坊方法论数字化打包推广。全球超过 500 万人次通过 Strategyzer 平台学习和使用画布，商业模式画布成为全球传播最广的商业工具之一。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-lean-canvas.html">
+      <span class="rt-e-name">精益画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：更聚焦创业假设验证的精简版本</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-value-proposition-canvas.html">
+      <span class="rt-e-name">价值主张画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：深化价值主张与客户需求的匹配</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-platform-ecosystem-canvas.html">
+      <span class="rt-e-name">平台生态系统画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将商业模式延伸为平台生态设计</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='business-model-canvas';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>第一性原理 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--teal); flex-shrink: 0;
+  line-height: 1.3; width: 24px;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* ── 3-STEP PROCESS ── */
+.three-steps {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px; margin-top: 32px;
+}
+.three-step {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  position: relative;
+}
+.ts-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 12px;
+}
+.ts-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.ts-desc { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.ts-example {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 12px; color: var(--ink3); line-height: 1.6;
+}
+.ts-example.step1 { background: var(--rose-light); border: 1px solid var(--rose-mid); }
+.ts-example.step2 { background: var(--amber-light); border: 1px solid var(--amber-mid); }
+.ts-example.step3 { background: var(--teal-light); border: 1px solid var(--teal-mid); }
+
+/* Comparison table */
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-top: 32px;
+}
+.compare-box {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.cb-title {
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.cb-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2); line-height: 1.55;
+  margin-bottom: 10px;
+}
+.cb-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+/* Domain questions */
+.domain-questions {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 12px; margin-top: 20px;
+}
+.dq-card {
+  padding: 16px 18px;
+  border: 1px solid var(--teal-light);
+  border-radius: 8px;
+  background: var(--teal-light);
+}
+.dq-domain {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 8px;
+}
+.dq-q { font-size: 13px; color: var(--ink2); line-height: 1.6; font-style: italic; }
+
+/* Cost curve */
+.cost-compare {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 24px; background: var(--paper);
+}
+.cost-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cost-bars { display: flex; flex-direction: column; gap: 16px; }
+.cost-row { display: flex; align-items: center; gap: 16px; }
+.cost-label { font-size: 13px; color: var(--ink2); width: 220px; flex-shrink: 0; }
+.cost-track { flex: 1; height: 28px; background: var(--paper3); border-radius: 4px; overflow: hidden; position: relative; }
+.cost-fill {
+  height: 100%; border-radius: 4px;
+  animation: fillBar 1.2s ease forwards; width: 0;
+  display: flex; align-items: center; padding-left: 12px;
+}
+@keyframes fillBar { to { width: var(--w); } }
+.cost-fill-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: white; white-space: nowrap; }
+.cost-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink3); width: 60px; text-align: right; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .three-steps { grid-template-columns: 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .domain-questions { grid-template-columns: 1fr 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#71 · 系统思维</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>第一性<em>原理</em></h1>
+  <p class="hero-desc">拒绝类比和经验主义，将问题分解到最基本的、不可再拆解的事实，再从这些事实出发重新构建解决方案。埃隆·马斯克用这个方法将火箭制造成本降低了 90%。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/first-principles.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 框架原理 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>10 倍改进，而不是 10%</h2>
+  <p class="prose">大多数思维是类比性的——我们观察别人做了什么，在此基础上做出小幅改进。「这就是行业的运作方式。」「竞品就是这样定价的。」「历史上这个问题都是这么解决的。」</p>
+  <p class="prose">第一性原理思维打破这一切。它问的是：<strong>从物理和逻辑层面，什么是我们绝对确知的？</strong>然后从这些基本事实重新构建答案。这比类比思维更难、更慢，但它是唯一能实现 10 倍改进而非 10% 改进的路径。</p>
+  <p class="prose">亚里士多德将其定义为：「在任何一个领域中，第一性原理是其他一切所依赖的、不可再被简化的基本命题。」在现代产品和商业实践中，这意味着：找到所有「理所当然」的假设，逐一问清楚——这是不可改变的物理限制，还是一个我们从未质疑过的行业惯例？</p>
+</section>
+
+<!-- SECTION 02: 三步流程 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三步分解与重建</h2>
+  <p class="prose">第一性原理不是一个工具，而是一种思维过程。它始终分为三个阶段：识别假设 → 剥离至基本事实 → 从事实重建。每个阶段都需要对抗大脑的惯性。</p>
+
+  <div class="three-steps">
+    <div class="three-step">
+      <div class="ts-num">1</div>
+      <div class="ts-title">识别当前假设</div>
+      <div class="ts-desc">列出所有「理所当然」的假设。这是最难的一步——因为最深的假设往往是你根本没意识到自己在做的假设。</div>
+      <div class="ts-example step1">
+        <strong style="color:var(--rose);">示例假设（待质疑）</strong><br>
+        「火箭造价 6500 万美元」<br>
+        「电池成本 600 美元/kWh」<br>
+        「火箭是一次性的」
+      </div>
+    </div>
+    <div class="three-step">
+      <div class="ts-num">2</div>
+      <div class="ts-title">剥离假设，找到基本事实</div>
+      <div class="ts-desc">持续追问「为什么？它实际上是由什么构成的？」直到到达物理或逻辑上不可再拆分的层次。</div>
+      <div class="ts-example step2">
+        <strong style="color:var(--amber);">追问过程</strong><br>
+        火箭由什么做的？铝、钛、铜、碳纤维<br>
+        这些原材料市价 → 约为成品价的 3%<br>
+        结论：97% 是假设，不是物理限制
+      </div>
+    </div>
+    <div class="three-step">
+      <div class="ts-num">3</div>
+      <div class="ts-title">从基本事实重建</div>
+      <div class="ts-desc">基于你现在确知的「真相」重新设计解决方案，不受原有行业惯例的约束。答案往往违反直觉，这正是它有价值的原因。</div>
+      <div class="ts-example step3">
+        <strong style="color:var(--teal);">重建结论</strong><br>
+        SpaceX 自建工厂制造所有组件<br>
+        成本 → $7M/次（而非 $65M）<br>
+        且钢铁可以重复使用，为何不回收？
+      </div>
+    </div>
+  </div>
+
+  <!-- Analogical vs First Principles comparison -->
+  <div class="compare-grid" style="margin-top:32px;">
+    <div class="compare-box" style="background:var(--rose-light);border-color:var(--rose-mid);">
+      <div class="cb-title" style="color:var(--rose);">类比思维（Analogical Thinking）</div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>「行业最佳实践是这样的，我们跟进」</span></div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>「竞品定价 X，我们定 X-10%」</span></div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>「这个技术方案历来如此」</span></div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>结果：10% 改进，在已知范围内优化</span></div>
+    </div>
+    <div class="compare-box" style="background:var(--teal-light);border-color:var(--teal-mid);">
+      <div class="cb-title" style="color:var(--teal);">第一性原理思维</div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>「这个成本里有多少是物理必然，多少是惯例？」</span></div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>「如果我们从零出发定价，应该是多少？」</span></div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>「这个技术路线是最优解，还是最熟悉的解？」</span></div>
+      <div class="cb-row"><div class="cb-icon">→</div><span>结果：10 倍改进，重新定义边界</span></div>
+    </div>
+  </div>
+
+  <!-- Domain-specific questions -->
+  <div style="margin-top: 32px;">
+    <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;">不同领域的第一性原理核心问题</p>
+    <div class="domain-questions">
+      <div class="dq-card">
+        <div class="dq-domain">产品设计</div>
+        <div class="dq-q">「用户真正需要完成的任务是什么？（不是我们的产品形态）」</div>
+      </div>
+      <div class="dq-card">
+        <div class="dq-domain">定价策略</div>
+        <div class="dq-q">「如果我们从零开始定价，不参考竞品，价格应该是多少？」</div>
+      </div>
+      <div class="dq-card">
+        <div class="dq-domain">组织设计</div>
+        <div class="dq-q">「如果今天重新设计这个流程，最优结构是什么样？」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">第一性原理不适合所有问题——对低不确定性的成熟领域，类比思维往往更高效。它最有价值的地方是：当「行业惯例」成为你突破的阻力时。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">打破行业惯例的商业模式设计</div>
+      <div class="sc-desc">当所有人都在做同样类型的商业模式时，从基本事实问起：价值是如何创造和传递的？哪些中间层是假设而非必要？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💡</div>
+      <div class="sc-title">产品成本结构的根本性优化</div>
+      <div class="sc-desc">当成本压缩到达「行业极限」时，问一个更根本的问题：这个成本里有多少比例是物理必然，多少是供应链惰性？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">竞品进入市场时重新定义竞争</div>
+      <div class="sc-desc">与其在对手定义的维度上竞争，不如用第一性原理问：用户真正的需求是什么？有没有完全不同的满足方式？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">技术路线的选择</div>
+      <div class="sc-desc">「我们真正需要的技术能力是什么？」而不是「市场上哪个技术栈最流行？」从需求倒推技术选型，而非从技术能力推需求。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价策略重设计</div>
+      <div class="sc-desc">当你的定价是「参考竞品定的」时，问：如果我们是第一个做这件事的人，在不了解任何竞品的情况下，定价逻辑是什么？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">组织架构或工作流程的根本性重思</div>
+      <div class="sc-desc">当流程越来越复杂、效率越来越低时，不要优化现有流程——问：如果我们今天从零设计，为了达成目标，最简单的结构是什么？</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 案例研究 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>SpaceX 火箭成本革命</h2>
+  <p class="prose">2002 年，埃隆·马斯克试图从俄罗斯购买火箭送一个温室到火星。最便宜的报价：单枚 800 万美元。他拒绝了，回到美国——不是因为没有钱，而是因为他决定用第一性原理重新推算火箭的真实成本。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">SpaceX</div>
+        <div class="case-subtitle">航天制造 · 第一性原理成本革命</div>
+      </div>
+      <div class="case-year-badge">2002–2023</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">❌</div>
+        <div class="panel-title">起点：被质疑的假设</div>
+      </div>
+      <div style="padding: 14px; background: var(--rose-light); border-radius: 6px; border-left: 3px solid var(--rose); margin-bottom: 12px;">
+        <p style="font-size:14px;font-style:italic;color:var(--rose);line-height:1.6;">「火箭造价 6500 万美元，这就是火箭的成本。」</p>
+      </div>
+      <p style="font-size:13px;color:var(--ink3);line-height:1.6;">这个假设在航天工业存在了几十年。没有人质疑它——因为竞争缺失，因为技术复杂，因为「历来如此」。</p>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔍</div>
+        <div class="panel-title">第一性原理拆解过程</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">1</div><span>火箭是什么做的？→ 铝合金、钛合金、铜、碳纤维</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">2</div><span>这些原材料市场价格是多少？→ 约为成品火箭成本的 3%</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">3</div><span>结论：97% 的成本来自供应链、垄断、利润、缺乏竞争</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">4</div><span>如果自己制造，按原材料加合理加工成本，应该是多少？</span></div>
+      </div>
+    </div>
+
+    <div style="grid-column: 1 / -1;">
+      <div class="cost-compare">
+        <div class="cost-title">成本对比：传统航天 vs. SpaceX 第一性原理</div>
+        <div class="cost-bars">
+          <div class="cost-row">
+            <div class="cost-label">传统火箭发射成本（行业）</div>
+            <div class="cost-track">
+              <div class="cost-fill" style="--w:100%;background:var(--rose);">
+                <span class="cost-fill-label">$65M / 次</span>
+              </div>
+            </div>
+            <div class="cost-val">$65M</div>
+          </div>
+          <div class="cost-row">
+            <div class="cost-label">SpaceX Falcon 1 首发（2006）</div>
+            <div class="cost-track">
+              <div class="cost-fill" style="--w:11%;background:var(--amber);animation-delay:0.2s">
+                <span class="cost-fill-label">$7M</span>
+              </div>
+            </div>
+            <div class="cost-val" style="color:var(--amber);">$7M</div>
+          </div>
+          <div class="cost-row">
+            <div class="cost-label">SpaceX Falcon 9（可复用，2020s）</div>
+            <div class="cost-track">
+              <div class="cost-fill" style="--w:46%;background:var(--teal);animation-delay:0.3s">
+                <span class="cost-fill-label">$30M（+ 回收一级）</span>
+              </div>
+            </div>
+            <div class="cost-val" style="color:var(--teal);">$30M</div>
+          </div>
+          <div class="cost-row">
+            <div class="cost-label">原材料成本（纯物理必然）</div>
+            <div class="cost-track">
+              <div class="cost-fill" style="--w:3%;background:var(--ink3);animation-delay:0.4s">
+              </div>
+            </div>
+            <div class="cost-val">~$2M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🚀</div>
+        <div class="panel-title">第二次突破：火箭可复用性</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">第一性原理的再次应用——质疑「火箭是一次性的」这个假设</p>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">Q</div><span>假设：「火箭是一次性的，这就是它的本质。」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">F</div><span>基本事实：钢铁不会在大气层中燃烧。物理上，降落火箭助推器是可解的问题。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>重建：如果最贵的部件可以重复使用，为什么每次都要扔掉？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>结果：Falcon 9 助推器可回收，单次发射成本再降 50%</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📈</div>
+        <div class="panel-title">市场颠覆结果</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>2023 年，SpaceX 年发射次数超过所有其他国家总和</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Starlink 基于低成本发射，用 4000+ 颗卫星实现全球互联网覆盖</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>NASA 等机构开始向 SpaceX 购买发射服务，而非自行研发</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>整个商业航天行业被迫降价，新一波太空创业公司得以出现</span></div>
+      </div>
+    </div>
+
+    <div style="grid-column: 1 / -1; padding: 20px 24px; background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: 8px;">
+      <p style="font-size:14px;font-weight:600;color:var(--teal);margin-bottom:8px;">这个框架不只适用于火箭</p>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.7;">下次你面对「这就是行业惯例」时，问一次：<strong style="color:var(--teal);">这是物理限制，还是我们没有质疑过的假设？</strong>如果是后者，第一性原理就是你的工具。Tesla 用它重新定义了电池成本和汽车制造，Airbnb 用它质疑「酒店是住宿的唯一形态」，Stripe 用它质疑「支付集成必须需要银行和复杂对接」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用技巧 -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>让第一性原理真正生效</h2>
+  <p class="prose">这个框架的陷阱在于：很容易将「质疑假设」停留在表面，而没有真正挖掘到基本事实的层次。以下是让它真正产生突破性结果的关键实践。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">1</div>
+      <div class="tip-text"><strong>从「为什么它必须是这样？」开始——不是「怎么做得更好」。</strong>「更好」是类比思维的方向，「必须是这样吗？」是第一性原理的方向。在你问「怎么改进」之前，先问「为什么存在」和「是否必须如此」。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">2</div>
+      <div class="tip-text"><strong>找到「物理/逻辑层面的真相」与「行业惯例/历史原因」的边界。</strong>电池的化学成分成本是物理事实，制造商的利润率是行业惯例。物理事实是不可改变的下限，惯例是可以突破的空间。明确两者的边界，才知道重建的起点在哪里。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">3</div>
+      <div class="tip-text"><strong>第一性原理得出的答案往往违反常识——这正是它有价值的原因。</strong>「火箭可以重复使用」「汽车可以不用发动机」「酒店不需要自己拥有房间」——这些答案在被验证之前都像疯话。如果你的第一性原理结论听起来合理且平庸，说明你还没挖到足够深的层次。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">4</div>
+      <div class="tip-text"><strong>不要对所有事都用第一性原理——对高度成熟、低不确定性的问题，类比更高效。</strong>该买什么牌子的椅子？用类比。该如何为你的革命性产品定价？用第一性原理。这个框架是高能耗的认知工具，要用在真正值得重新定义的问题上，而不是所有决策。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">5</div>
+      <div class="tip-text"><strong>结果要用数字验证：「原材料成本 X%」「物理限制是 Y」——让重建有锚点。</strong>「我们可以更便宜」是类比思维。「原材料成本是 $80/kWh，行业在卖 $600/kWh，差距来自 X、Y、Z，其中 X 和 Y 是可以消除的」——这才是第一性原理的具体性。没有数字，它就只是哲学练习。</div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从亚里士多德的逻辑到马斯克的火箭</h2>
+  <p class="prose">第一性原理的哲学根源可追溯至古希腊亚里士多德，他将「第一性原理」定义为「无法从其他命题推导出来、本身即为知识起点的基本命题」。两千多年后，这一古老的逻辑工具被埃隆·马斯克搬进 SpaceX 的工程师会议，成为颠覆传统产业成本假设的利器，并由此引发全球创业和产品设计领域的广泛讨论。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">公元前 350 年</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">亚里士多德定义第一性原理</div>
+        <div class="tl-detail">亚里士多德在《后分析篇》中提出，真正的知识体系必须建立在无法被进一步还原的「第一性原理」之上。这一逻辑起点的概念奠定了西方演绎推理传统，并在科学革命中被伽利略、笛卡尔等人发扬光大。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">17世纪</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">笛卡尔方法论强化第一性原理实践</div>
+        <div class="tl-detail">笛卡尔在《方法论》中提出「普遍怀疑法」，主张对一切既有知识系统性地存疑，从最基本的确定事实出发重建认知体系。「我思故我在」正是他用第一性原理重建认识论的典范。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2002</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">马斯克创立 SpaceX，亲身实践</div>
+        <div class="tl-detail">埃隆·马斯克在研究火箭制造成本后，拒绝接受「火箭就是贵」的行业共识，从物理材料成本出发重新推算，发现火箭原材料仅占整体售价的 2%。这一思维方式使 SpaceX 将发射成本压缩至传统供应商的十分之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">马斯克公开阐述第一性原理思维</div>
+        <div class="tl-detail">马斯克在 TED 访谈和多次公开演讲中明确表达第一性原理思维方式，将其与「类比思维」对比，指出大多数人的思维只是在已有经验上做微调，而第一性原理要求从物理事实出发重新推演。这番表述被广泛转载，引发全球产品和创业社区热议。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s—至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品与创业社区广泛应用</div>
+        <div class="tl-detail">第一性原理思维被引入产品策略、商业模式设计和技术选型等领域，成为对抗「我们一直都是这么做的」思维定势的标准工具。Netflix、Airbnb、字节跳动等公司将其作为企业文化的核心认知方法之一。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-musk-five-steps.html">
+      <span class="rt-e-name">马斯克五步法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：拆解本质后用五步法执行优化</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-issue-tree.html">
+      <span class="rt-e-name">问题树（Issue Tree）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将本质问题拆解为结构化议题树</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-systems-thinking.html">
+      <span class="rt-e-name">系统思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结合系统视角理解要素间的关联</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-analogical-thinking.html">
+      <span class="rt-e-name">类比思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：从本质出发借助类比构建新方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='first-principles';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

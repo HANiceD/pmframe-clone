@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>PESTLE 分析 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --amber: #c8860a;
+  --amber-light: #fdf3e0;
+  --amber-mid: #f5d080;
+  --teal: #1a3a6b;
+  --teal-light: #e8eef8;
+  --rose: #b83a2e;
+  --rose-light: #fbeae8;
+  --line: #dedad2;
+}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── PESTLE GRID ── */
+.pestle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+.pestle-card {
+  padding: 24px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.pestle-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 40px; font-weight: 300;
+  line-height: 1; margin-bottom: 6px;
+  color: var(--teal);
+}
+.pestle-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.pestle-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 10px;
+}
+.pestle-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+.pestle-examples {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.pe-item {
+  font-size: 11px; color: var(--ink3);
+  padding: 4px 8px; background: var(--teal-light);
+  border-radius: 4px; line-height: 1.4;
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.step-item { display: flex; gap: 16px; align-items: flex-start; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+.step-badge {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--teal-light); border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); flex-shrink: 0;
+}
+.step-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.step-content { flex: 1; padding-bottom: 24px; }
+.step-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.step-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header {
+  grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px;
+  color: white; display: flex; align-items: center; justify-content: space-between;
+}
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+.tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s; text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .pestle-grid { grid-template-columns: 1fr 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#89 &middot; 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>PESTLE<em>分析</em></h1>
+  <p class="hero-desc">从政治（Political）、经济（Economic）、社会（Social）、技术（Technological）、法律（Legal）、环境（Environmental）六个宏观维度系统扫描外部环境，识别影响产品和业务的机会与威胁。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/pestle.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>产品死于内部优化，还是死于外部变化？</h2>
+  <p class="prose">大多数产品团队的注意力高度聚焦于内部：用户体验、功能迭代、技术架构、团队协作。这种专注是必要的，但它创造了一个盲区——<strong>宏观环境的变化往往在你意识到之前就已经重塑了你的市场</strong>。一条新的数据隐私法规，一场经济衰退，一种新技术的普及，都可能在几个月内让一个精心打磨的产品面临存亡危机。</p>
+  <p class="prose">PESTLE 分析最早来源于 20 世纪 60 年代的战略管理学，历经多次演变（从 PEST 到 PESTLE）。它的核心价值不是预测未来，而是<strong>系统性地扫描外部变量</strong>，避免团队在战略规划时产生「我们只看到自己能控制的变量」的隧道视野。在产品管理中，宏观环境分析常常被跳过，因为它「感觉不够具体」——而 PESTLE 提供了把模糊的宏观趋势转化为具体产品决策的结构化路径。</p>
+  <p class="prose">对 PM 而言，PESTLE 最实用的场景是「重大决策前的环境扫描」：进入新市场、推出新产品线、制定年度战略之前，用 PESTLE 做一次系统性的外部因素盘点。它不会告诉你答案，但它确保你提出了<strong>正确的问题</strong>——那些在纯内部视角下永远不会被问到的问题。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>六个维度，覆盖所有宏观外部变量</h2>
+  <p class="prose">PESTLE 的六个字母代表六类宏观环境维度。每个维度都是独立的扫描视角，但它们之间也存在相互影响——例如技术变化会带来新的法律需求，经济下行会改变社会消费行为。</p>
+  <div class="pestle-grid">
+    <div class="pestle-card">
+      <div class="pestle-letter">P</div>
+      <div class="pestle-name">政治</div>
+      <div class="pestle-en">Political</div>
+      <div class="pestle-desc">政府政策、监管导向、政治稳定性、税收政策、国际关系对产品运营和市场准入的影响。</div>
+      <div class="pestle-examples">
+        <div class="pe-item">数据本地化政策</div>
+        <div class="pe-item">互联网内容监管</div>
+        <div class="pe-item">补贴 / 限制特定行业</div>
+      </div>
+    </div>
+    <div class="pestle-card">
+      <div class="pestle-letter">E</div>
+      <div class="pestle-name">经济</div>
+      <div class="pestle-en">Economic</div>
+      <div class="pestle-desc">GDP 增长、通货膨胀、消费者购买力、利率、就业率、汇率对用户消费行为和商业模式的影响。</div>
+      <div class="pestle-examples">
+        <div class="pe-item">经济下行 → 用户降级消费</div>
+        <div class="pe-item">融资收紧 → 企业减少 SaaS 订阅</div>
+        <div class="pe-item">汇率波动 → 跨境业务成本</div>
+      </div>
+    </div>
+    <div class="pestle-card">
+      <div class="pestle-letter">S</div>
+      <div class="pestle-name">社会</div>
+      <div class="pestle-en">Social</div>
+      <div class="pestle-desc">人口结构变化、文化趋势、生活方式演变、社会价值观变迁、教育水平对用户行为和需求的影响。</div>
+      <div class="pestle-examples">
+        <div class="pe-item">老龄化 → 无障碍需求增加</div>
+        <div class="pe-item">Z 世代崛起 → 短视频消费习惯</div>
+        <div class="pe-item">健康意识提升 → 新品类机会</div>
+      </div>
+    </div>
+    <div class="pestle-card">
+      <div class="pestle-letter">T</div>
+      <div class="pestle-name">技术</div>
+      <div class="pestle-en">Technological</div>
+      <div class="pestle-desc">新技术出现、技术普及速度、研发投入趋势、自动化程度对产品能力边界和竞争格局的影响。</div>
+      <div class="pestle-examples">
+        <div class="pe-item">AI 大模型 → 产品能力重塑</div>
+        <div class="pe-item">5G 普及 → 实时应用机会</div>
+        <div class="pe-item">云计算成本下降 → 进入门槛降低</div>
+      </div>
+    </div>
+    <div class="pestle-card">
+      <div class="pestle-letter">L</div>
+      <div class="pestle-name">法律</div>
+      <div class="pestle-en">Legal</div>
+      <div class="pestle-desc">消费者保护法、知识产权法、数据隐私法规、就业法律、行业特定合规要求对产品设计和业务运营的约束。</div>
+      <div class="pestle-examples">
+        <div class="pe-item">GDPR / 个人信息保护法</div>
+        <div class="pe-item">未成年人保护法规</div>
+        <div class="pe-item">反垄断审查趋严</div>
+      </div>
+    </div>
+    <div class="pestle-card">
+      <div class="pestle-letter">E</div>
+      <div class="pestle-name">环境</div>
+      <div class="pestle-en">Environmental</div>
+      <div class="pestle-desc">气候变化、可持续发展压力、碳排放要求、自然灾害风险、ESG 投资趋势对企业运营和用户偏好的影响。</div>
+      <div class="pestle-examples">
+        <div class="pe-item">碳中和压力 → 绿色产品溢价</div>
+        <div class="pe-item">极端天气 → 供应链风险</div>
+        <div class="pe-item">ESG 报告要求 → B2B 采购门槛</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>何时启动一次 PESTLE 扫描？</h2>
+  <p class="prose">PESTLE 不是日常工具，它适合在高影响力的战略时间节点使用。频繁使用会造成分析疲劳，而完全不做则会让团队对宏观风险视而不见。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🌍</div>
+      <div class="sc-title">进入新地区市场</div>
+      <div class="sc-desc">每个地区都有独特的政治、法律、文化和经济背景。在做本地化决策之前，PESTLE 帮助团队系统识别哪些因素与本市场不同，哪些是产品必须适配的关键变量。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">年度战略规划</div>
+      <div class="sc-desc">在制定下一年度产品战略时，用 PESTLE 做一次宏观环境更新，识别哪些外部趋势在过去一年发生了重大变化，确保战略基于最新的外部认知而非惯性假设。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🆕</div>
+      <div class="sc-title">新产品品类立项</div>
+      <div class="sc-desc">在决定进入一个全新的产品品类前，PESTLE 帮助评估这个品类的宏观环境是否正在向有利方向发展，还是潜在的法律或政治风险会让进入时机不对。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚠️</div>
+      <div class="sc-title">外部环境突变响应</div>
+      <div class="sc-desc">当市场发生重大事件（重大法规出台、经济危机、技术突破）时，用 PESTLE 快速评估这一事件对产品的六个维度各有什么影响，帮助团队制定快速响应策略。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💼</div>
+      <div class="sc-title">企业级客户提案</div>
+      <div class="sc-desc">向大型企业客户展示产品价值时，展示你对他们所处宏观环境的深刻理解（尤其是他们面临的合规和技术趋势），能显著提升提案的可信度和针对性。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔀</div>
+      <div class="sc-title">商业模式转型评估</div>
+      <div class="sc-desc">当考虑从 B2C 转向 B2B、从订阅制转向交易制等重大商业模式变化时，PESTLE 帮助评估外部环境是否支持这种转型，以及需要注意哪些新的外部约束。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Netflix 的中国市场决策：一次未被充分做的 PESTLE 分析</h2>
+  <p class="prose">Netflix 在 2016 年宣布进入中国市场，但最终未能获得内容播放牌照，被迫在几个月内退出。这个案例展示了当 PESTLE 分析的政治和法律维度被低估时，会发生什么——同时也展示了 Netflix 如何在其他市场做了更充分的 PESTLE 评估，从而取得成功。</p>
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Netflix</div>
+        <div class="case-subtitle">流媒体平台 · 市场扩张与宏观环境评估</div>
+      </div>
+      <div class="case-year-badge">2016—2019</div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🚫</div>
+        <div class="panel-title">中国市场：被低估的 P 和 L 维度</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">P</div>
+          <div>政治：内容监管体制与 Netflix 全球内容策略存在根本性冲突，未提前规划本地内容合规机制</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">L</div>
+          <div>法律：互联网视听许可证的申请周期和不确定性远超预期，没有备选路径</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">T</div>
+          <div>技术：VPN 管控政策使「部分可用」的进入策略难以持续，技术维度评估不足</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">S</div>
+          <div>社会：本土平台（爱奇艺、腾讯视频）已深度融入用户习惯，切换成本被低估</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🌏</div>
+        <div class="panel-title">东南亚市场：PESTLE 驱动的成功策略</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">E</div>
+          <div>经济：识别东南亚手机优先用户群体的支付能力，推出手机专属低价套餐（印度 149 卢比/月）</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">S</div>
+          <div>社会：大量投入本土语言内容制作，识别到本地内容偏好远超全球内容的文化规律</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">T</div>
+          <div>技术：针对 3G 网络覆盖现状优化压缩算法，在低带宽环境提供可用的流媒体体验</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">L</div>
+          <div>法律：提前与各国监管机构建立关系，制定本地内容分级和审查配合机制</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何做一次有深度的 PESTLE 分析</h2>
+  <p class="prose">PESTLE 分析的常见失败模式是变成一份「看起来很全面但什么都是浅尝辄止」的报告。真正有价值的 PESTLE 分析应该聚焦于与你的产品直接相关的高影响力因素，而非面面俱到地列举所有可能的外部变量。</p>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">01</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">范围界定</div>
+        <div class="step-title">明确分析的市场、时间范围和决策目的</div>
+        <div class="step-time">30 分钟</div>
+        <div class="step-text">在开始扫描之前，先回答三个问题：<strong>这次 PESTLE 是为了哪个具体决策？</strong> 分析的地理范围是哪里？时间窗口是未来 1 年还是 3-5 年？这三个边界决定了哪些外部因素是相关的。没有明确范围的 PESTLE 会变成一份无边界的「宏观趋势大杂烩」，无法驱动具体决策。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">02</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">信息收集</div>
+        <div class="step-title">逐维度系统收集外部环境信息</div>
+        <div class="step-time">2-3 天</div>
+        <div class="step-text">为每个维度分配 2-4 小时的专项研究时间。来源建议：政治和法律维度看政府官网、法规数据库、行业协会报告；经济维度看央行报告、机构宏观研究；社会和文化维度看人口统计数据、消费者行为研究；技术维度看技术分析机构报告和学术论文；环境维度看 ESG 评级和碳政策文件。<strong>每个维度输出 3-5 个高影响力因素，而非长篇列举</strong>。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">03</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">影响评估</div>
+        <div class="step-title">对每个因素评估影响程度和确定性</div>
+        <div class="step-time">半天工作坊</div>
+        <div class="step-text">为每个识别出的外部因素标注两个维度：<strong>影响程度（高/中/低）</strong>和<strong>发生概率（高/中/低）</strong>。影响高且概率高的因素需要立即纳入产品策略；影响高但概率低的因素需要建立监控机制和应急预案；影响低的因素可以纳入年度复盘但不影响当前决策。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">04</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">机会威胁转化</div>
+        <div class="step-title">将外部因素转化为产品机会和风险清单</div>
+        <div class="step-time">2-4 小时</div>
+        <div class="step-text">PESTLE 本身只是信息收集框架，它的价值需要通过一步转化来实现：将每个高影响外部因素翻译为<strong>「这对我们的产品意味着什么机会？」</strong>和<strong>「这对我们的产品意味着什么威胁？」</strong>。将所有机会和威胁汇总后，可以与 SWOT 分析对接，为战略制定提供完整的外部输入。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">监控机制</div>
+        <div class="step-title">为关键外部因素建立持续监控机制</div>
+        <div class="step-time">持续进行</div>
+        <div class="step-text">PESTLE 的价值不在于一次性分析，而在于建立对关键外部信号的<strong>持续感知系统</strong>。对每个高影响因素指定一个「责任感知人」（可以轮流）、设置信息来源（特定政府机构 RSS、行业媒体、研究机构 Newsletter），并定义触发复盘的「信号阈值」——例如「监管机构发布讨论稿时，触发一次法律维度重新评估」。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 -->
+<section>
+  <div class="section-label"><span>06</span> 常见陷阱</div>
+  <h2>为什么大多数 PESTLE 分析是浪费时间？</h2>
+  <p class="prose">PESTLE 分析在许多团队中沦为「PPT 里必须有的一页」而非实际决策工具。以下是让 PESTLE 失去价值的几种常见模式。</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">📚</div>
+      <div class="tip-body">
+        <div class="tip-title">变成宏观趋势大百科</div>
+        <div class="tip-text">把所有可能相关的宏观趋势都列进去，每个维度 8-10 条，最后得到一份 60 个因素的列表。这样的 PESTLE 信息密度过高，无法驱动决策。好的 PESTLE 每个维度聚焦 2-3 个高影响因素，宁少勿多。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔗</div>
+      <div class="tip-body">
+        <div class="tip-title">停在环境描述，不转化为行动</div>
+        <div class="tip-text">「人口老龄化是社会维度的重要因素」——然后呢？PESTLE 必须有下一步：这对我们的产品意味着什么具体机会或威胁？如果 PESTLE 报告没有「所以我们应该……」的结论，它就只是信息收集，不是分析工具。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌐</div>
+      <div class="tip-body">
+        <div class="tip-title">用全球视角分析本地市场</div>
+        <div class="tip-text">把「全球宏观趋势」当作所有市场的环境输入，忽略了不同地区在政治、法律、文化上的巨大差异。进入新市场的 PESTLE 必须是针对特定地区的专项分析，而非套用通用版本。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📅</div>
+      <div class="tip-body">
+        <div class="tip-title">做完就归档，从不更新</div>
+        <div class="tip-text">去年做的 PESTLE 报告放在文件夹里无人问津，而今年的市场环境可能已经发生了根本性变化。宏观环境分析需要定期更新，特别是在政策、技术和市场发生重大事件后，应立即触发相关维度的重新评估。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎭</div>
+      <div class="tip-body">
+        <div class="tip-title">六个维度平均用力</div>
+        <div class="tip-text">对每个维度都花相同的时间和篇幅，忽略了不同产品类型对不同维度的敏感度差异。金融科技产品的法律维度权重应该远高于环境维度；消费品牌的社会和环境维度则更关键。根据产品特性分配分析深度。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🤝</div>
+      <div class="tip-body">
+        <div class="tip-title">只有 PM 做，没有跨职能输入</div>
+        <div class="tip-text">法律维度需要法务团队的输入，技术趋势需要工程师的判断，经济和政策需要业务开发团队的洞察。一个人独自完成的 PESTLE 会有严重的盲区。PESTLE 工作坊应该是跨职能协作，而非 PM 的单人任务。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>07</span> 来源与历史</div>
+  <h2>从 ETPS 到 PESTLE：宏观扫描框架半世纪的词汇扩张</h2>
+  <p class="prose">PESTLE 分析的起点是哈佛商学院教授 Francis Aguilar 于 1967 年提出的 ETPS 框架（经济、技术、政治、社会），用于系统性环境扫描（Environmental Scanning）。随后数十年间，不同学者和顾问持续补充维度，经历了 PEST、STEEP、SLEPT 等多种变体，最终演化为加入法律（Legal）和环境（Environment）维度的 PESTLE，成为战略规划、商学院教育和咨询行业中应用最广泛的宏观分析工具之一。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1967</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Francis Aguilar 发表《扫描商业环境》，提出 ETPS 原型</div>
+        <div class="tl-detail">哈佛商学院教授 Francis Aguilar 在其著作《Scanning the Business Environment》中提出了企业需要系统监测四类外部因素——经济（Economic）、技术（Technical）、政治（Political）、社会（Social）——并以 ETPS 首字母缩写命名。这是目前有据可查的最早宏观环境扫描框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1970s–1980s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">PEST 重排顺序成为战略管理课程标准内容</div>
+        <div class="tl-detail">学界和咨询界对 Aguilar 的框架进行重排，将首字母调整为更顺口的 PEST（政治、经济、社会、技术），并纳入哈佛、伦敦商学院等顶尖院校的战略管理课程。PEST 成为波特五力模型的重要补充，共同构成行业分析的标准组合。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980s–1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">STEEP 等变体加入环境与伦理维度</div>
+        <div class="tl-detail">随着环保主义兴起和企业社会责任议题的升温，研究者开始在 PEST 中加入生态环境（Ecological/Environmental）维度，形成 STEEP 等变体。不同学派和咨询机构各自发展出 5-7 维度版本，框架进入多元分化时期。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">PESTLE 版本逐渐成为业界共识</div>
+        <div class="tl-detail">法律环境（Legal）作为独立维度从政治中分离出来——尤其在欧盟一体化进程中监管复杂性显著增加之后——PESTLE 六维度版本逐渐获得更广泛认可。CIPD（英国特许人事发展协会）等专业机构的推广对 PESTLE 版本的标准化起到了重要作用。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s–至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字化转型催生 STEEPLE、PESTLED 等新变体</div>
+        <div class="tl-detail">互联网经济崛起后，部分学者和咨询机构加入数字（Digital）或伦理（Ethical）维度，形成 STEEPLE、PESTLED 等变体。尽管变体众多，PESTLE 仍以简洁和普及度保持主流地位，被麦肯锡、BCG 等咨询机构和 MBA 课程广泛采用为环境分析标准工具。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-swot.html">
+      <span class="rt-e-name">SWOT 分析</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将宏观因素转化为机会与威胁</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-porter-five-forces.html">
+      <span class="rt-e-name">波特五力模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：为五力分析提供宏观环境背景</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-three-horizons.html">
+      <span class="rt-e-name">Three Horizons 三视野</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：宏观趋势帮助规划三视野时间布局</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-competitive-analysis.html">
+      <span class="rt-e-name">竞品分析框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：宏观扫描后深入竞品格局分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='pestle';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

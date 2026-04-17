@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>反向工作法 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 0; margin-top: 32px; }
+.step-item {
+  padding: 20px 16px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.step-item:last-child { border-right: none; }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px; color: var(--line);
+  z-index: 2; background: var(--paper);
+  padding: 2px 0;
+}
+.step-item:last-child .step-arrow { display: none; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1.3; width: 24px;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* ── PRESS RELEASE TEMPLATE ── */
+.pr-template {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pr-header {
+  background: var(--ink);
+  color: white;
+  padding: 16px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.pr-body { padding: 0; }
+.pr-row {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.pr-row:last-child { border-bottom: none; }
+.pr-field {
+  width: 180px; flex-shrink: 0;
+  padding: 16px 20px;
+  background: var(--paper2);
+  border-right: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  display: flex; align-items: flex-start;
+}
+.pr-content {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 13px; color: var(--ink2); line-height: 1.65;
+}
+
+/* ── JOURNEY FLOW ── */
+.journey-flow {
+  display: flex; align-items: center; gap: 0;
+  margin-top: 32px; flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.jf-step {
+  flex: 1; min-width: 120px;
+  padding: 20px 16px;
+  border: 1px solid var(--line);
+  border-right: none;
+  background: var(--paper);
+  text-align: center;
+}
+.jf-step:first-child { border-radius: 8px 0 0 8px; }
+.jf-step:last-child { border-right: 1px solid var(--line); border-radius: 0 8px 8px 0; }
+.jf-icon { font-size: 20px; margin-bottom: 8px; }
+.jf-label { font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.jf-sub { font-size: 10px; color: var(--ink3); line-height: 1.5; }
+.jf-arrow {
+  font-size: 18px; color: var(--amber-mid);
+  flex-shrink: 0; padding: 0 4px;
+}
+
+/* mapping table */
+.mapping-table {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.mt-head {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  background: var(--amber-light);
+  border-bottom: 1px solid var(--amber-mid);
+}
+.mt-col-head {
+  padding: 12px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber); font-weight: 600;
+  border-right: 1px solid var(--amber-mid);
+}
+.mt-col-head:last-child { border-right: none; }
+.mt-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.mt-row:last-child { border-bottom: none; }
+.mt-cell {
+  padding: 14px 20px;
+  font-size: 13px; color: var(--ink2); line-height: 1.55;
+  border-right: 1px solid var(--line);
+}
+.mt-cell:last-child { border-right: none; }
+.mt-cell.highlight { color: var(--amber); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .journey-flow { flex-wrap: wrap; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#55 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>反向<em>工作法</em></h1>
+  <p class="hero-desc">Amazon 的产品开发方法：在写一行代码之前，先为假想中已发布的产品写一篇新闻发布稿和常见问题解答。如果你无法清晰地写出客户价值，那就不值得动手建。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/working-backwards.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 什么是反向工作法 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>先写结局，再写故事</h2>
+  <p class="prose">大多数产品团队从一个功能想法或技术能力出发，然后向前工作——寻找理由来证明它的合理性。Amazon 的反向工作法彻底颠覆了这个顺序。</p>
+  <p class="prose">你要先写出已完成产品的发布公告——就好像它已经存在，用户已经喜爱它一样。如果你写不出一篇令人信服的新闻发布稿，你就没有一个值得构建的产品。这个方法强迫团队在投入任何资源之前，先清晰地回答：我们在为谁解决什么问题？这个问题的答案有多大价值？</p>
+  <p class="prose">这不是文字游戏，而是一种思维纪律。写新闻稿的过程会暴露所有模糊不清的假设，逼迫你提前面对那些「先建再说」方式里会被推迟的艰难决策。</p>
+</section>
+
+<!-- SECTION 02: 两文档流程 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>两份文档，定义一切</h2>
+  <p class="prose">反向工作法的核心产出只有两份文档。它们不是用来对外发布的，而是用来迫使内部团队把模糊的想法变成具体的、可检验的承诺。</p>
+
+  <div class="pr-template">
+    <div class="pr-header">Document 1 · 新闻发布稿 Press Release — 模板结构</div>
+    <div class="pr-body">
+      <div class="pr-row">
+        <div class="pr-field">Headline</div>
+        <div class="pr-content"><strong>一句话说明产品为谁解决了什么问题</strong><br>示例：「CloudNote 让跨设备写作者首次告别同步焦虑，随时随地无缝接续任何设备上的思路」</div>
+      </div>
+      <div class="pr-row">
+        <div class="pr-field">副标题</div>
+        <div class="pr-content">客户受益的具体描述——强调「之后」而非「功能」<br>示例：「用户平均每天节省 23 分钟重新寻找上次中断位置的时间」</div>
+      </div>
+      <div class="pr-row">
+        <div class="pr-field">问题段落</div>
+        <div class="pr-content">客户现有的痛苦是什么？用真实场景描述，不要用抽象词汇。让读者感同身受，觉得「对，这就是我的痛苦」。</div>
+      </div>
+      <div class="pr-row">
+        <div class="pr-field">解决方案</div>
+        <div class="pr-content">产品如何解决这个问题？聚焦用户体验，而非技术实现。用「用户可以……」而非「系统会……」来描述。</div>
+      </div>
+      <div class="pr-row">
+        <div class="pr-field">客户引言</div>
+        <div class="pr-content">一个虚构的真实客户会怎么说？这个引言要听起来真实可信，不像宣传材料。如果你写出了销售话术，说明产品还不够好。</div>
+      </div>
+      <div class="pr-row">
+        <div class="pr-field">团队引言</div>
+        <div class="pr-content">产品负责人的话——说明为什么团队相信这对客户重要，背后的产品理念是什么。</div>
+      </div>
+      <div class="pr-row">
+        <div class="pr-field">行动号召</div>
+        <div class="pr-content">从哪里可以了解/购买/注册？描述用户的下一步行动，确保它清晰可操作。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📋</div>
+        <div class="panel-title">Document 2A · 外部 FAQ</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">客户会问的问题——从购买决策的角度出发</p>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">Q</div><span>这个产品和竞品 X 有什么不同？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">Q</div><span>我现有的数据/工作流能迁移过来吗？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">Q</div><span>价格是多少？有没有免费试用？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">Q</div><span>产品安全可靠吗？我的数据怎么保护？</span></div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">⚙️</div>
+        <div class="panel-title">Document 2B · 内部 FAQ</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:12px;">工程/运营团队会问——技术可行性与成本</p>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">Q</div><span>技术可行吗？需要哪些基础设施？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">Q</div><span>这个承诺要多少人力/多长时间实现？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">Q</div><span>扩展性如何？1000万用户还能支撑吗？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">Q</div><span>需要哪些第三方合作或许可才能实现？</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; padding: 20px 24px; background: var(--amber-light); border: 1px solid var(--amber-mid); border-radius: 8px;">
+    <p style="font-size:13px;color:var(--ink2);line-height:1.7;"><strong style="color:var(--amber);">核心规则：</strong>不断修改新闻稿直到它令人信服。如果你们团队开完一次会议就觉得「这稿子已经足够好了」，几乎可以肯定它还不够好。反向工作法要求 5–10 轮修改是常态——每一轮修改都在消灭一个模糊假设。</p>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">反向工作法在需要从零定义产品价值、或者对齐多方对「我们在做什么」理解时最有效。它不是日常迭代工具，而是大方向决策时的思维纪律。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🌱</div>
+      <div class="sc-title">新产品立项前的价值验证</div>
+      <div class="sc-desc">在分配任何工程资源之前，先用新闻稿测试想法是否清晰，是否真的在解决真实的用户问题。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">现有产品新功能的需求对齐</div>
+      <div class="sc-desc">重大新功能在规划时，用新闻稿格式描述功能价值，帮助产品和工程对齐「为什么做」而非仅仅「做什么」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚧</div>
+      <div class="sc-title">防止功能蔓延（Feature Creep）</div>
+      <div class="sc-desc">每个新功能提案都要能写进新闻稿的「解决方案」段落，否则就是为了功能而功能，而非为客户价值服务。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">向高层展示新方向时的说服工具</div>
+      <div class="sc-desc">比 PPT 更有说服力——新闻稿格式天然把决策者置于「客户视角」，而非「内部功能视角」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨团队早期对齐</div>
+      <div class="sc-desc">产品/工程/市场团队在同一份新闻稿上对齐，比任何会议纪要都更有效地建立共同语言。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏢</div>
+      <div class="sc-title">B2B 产品的价值定义</div>
+      <div class="sc-desc">B2B 产品的客户引言和 FAQ 部分尤其有价值——迫使团队用采购决策者的语言思考，而非工程师的语言。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 案例研究 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Amazon Kindle 的诞生</h2>
+  <p class="prose">Kindle 是反向工作法最经典的案例，由前亚马逊副总裁 Colin Bryar 和 Bill Carr 在《Working Backwards》一书中详细记录。2006 年，Jeff Bezos 宣布每项重大产品计划都必须从一篇新闻稿开始。Kindle 团队在硬件设计开始之前，就已经写好了他们的新闻发布稿。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Amazon Kindle</div>
+        <div class="case-subtitle">电子书阅读器 · Working Backwards 典型案例</div>
+      </div>
+      <div class="case-year-badge">2006–2007</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📰</div>
+        <div class="panel-title">他们写的新闻稿标题</div>
+      </div>
+      <div style="padding: 16px; background: var(--paper2); border-radius: 6px; border-left: 3px solid var(--amber); margin-bottom: 12px;">
+        <p style="font-size:14px;font-style:italic;color:var(--ink);line-height:1.6;">"Amazon Launches Revolutionary Portable Reading Device — Kindle: Read Books, Magazines, Newspapers Wirelessly"</p>
+      </div>
+      <p style="font-size:13px;color:var(--ink3);line-height:1.6;">这个标题里的每一个词都成为了一个硬性技术或商业要求。</p>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">⚡</div>
+        <div class="panel-title">新闻稿暴露的硬性要求</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>「无线」→ 需要 Sprint 运营商网络协议（当时还不存在）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>「60 秒内获取任何书」→ 需要与出版商签授权协议（一本都还没签）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>「无月费」→ 意味着亚马逊要补贴数据流量成本（激进的商业决策）</span></div>
+      </div>
+    </div>
+
+    <div style="grid-column: 1 / -1;">
+      <div class="mapping-table">
+        <div class="mt-head">
+          <div class="mt-col-head">新闻稿中的承诺</div>
+          <div class="mt-col-head">揭示的真实要求</div>
+          <div class="mt-col-head">最终解决方案</div>
+        </div>
+        <div class="mt-row">
+          <div class="mt-cell highlight">「无线传书」</div>
+          <div class="mt-cell">需要蜂窝网络接入，且用户不需要配置 WiFi</div>
+          <div class="mt-cell">与 Sprint 谈判 Whispernet 专线，亚马逊承担流量费</div>
+        </div>
+        <div class="mt-row">
+          <div class="mt-cell highlight">「60 秒内任意一本书」</div>
+          <div class="mt-cell">需要覆盖主流出版商的数字版权授权</div>
+          <div class="mt-cell">用了 18 个月谈下六大出版社授权，开创电子书定价标准</div>
+        </div>
+        <div class="mt-row">
+          <div class="mt-cell highlight">「无月度订阅费」</div>
+          <div class="mt-cell">流量成本必须被硬件售价或内容收入覆盖</div>
+          <div class="mt-cell">Kindle 售价 $399，亚马逊通过电子书销售回收流量成本</div>
+        </div>
+        <div class="mt-row">
+          <div class="mt-cell highlight">「专为阅读设计」</div>
+          <div class="mt-cell">不是平板电脑，需要专门的 E Ink 显示屏</div>
+          <div class="mt-cell">独立采购 E Ink 显示技术，放弃背光，强调电池续航</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px;">
+    <p style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;">产品旅程</p>
+    <div class="journey-flow">
+      <div class="jf-step">
+        <div class="jf-icon">📝</div>
+        <div class="jf-label">新闻稿写成</div>
+        <div class="jf-sub">2006 年<br>硬件设计之前</div>
+      </div>
+      <div class="jf-arrow">→</div>
+      <div class="jf-step">
+        <div class="jf-icon">🔍</div>
+        <div class="jf-label">发现要求</div>
+        <div class="jf-sub">无线协议<br>出版授权<br>商业模式</div>
+      </div>
+      <div class="jf-arrow">→</div>
+      <div class="jf-step">
+        <div class="jf-icon">🤝</div>
+        <div class="jf-label">谈判与建设</div>
+        <div class="jf-sub">Sprint 合同<br>六大出版社<br>E Ink 采购</div>
+      </div>
+      <div class="jf-arrow">→</div>
+      <div class="jf-step">
+        <div class="jf-icon">🚀</div>
+        <div class="jf-label">Kindle 发布</div>
+        <div class="jf-sub">2007 年 11 月<br>$399 售价</div>
+      </div>
+      <div class="jf-arrow">→</div>
+      <div class="jf-step">
+        <div class="jf-icon">⚡</div>
+        <div class="jf-label">5.5 小时售罄</div>
+        <div class="jf-sub">首批库存<br>全部卖完</div>
+      </div>
+      <div class="jf-arrow">→</div>
+      <div class="jf-step">
+        <div class="jf-icon">📈</div>
+        <div class="jf-label">市场颠覆</div>
+        <div class="jf-sub">2009 年电子书<br>超越精装书销量</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; padding: 20px 24px; background: var(--amber-light); border: 1px solid var(--amber-mid); border-radius: 8px;">
+    <p style="font-size:13px;color:var(--ink2);line-height:1.7;">如果没有反向工作法，Kindle 团队可能会先设计出漂亮的硬件，然后在快要发布时才发现——出版商不肯授权，运营商收费太高，「任意一本书、60 秒内」的承诺根本无法兑现。反向工作法迫使他们<strong style="color:var(--amber);">提前 3 年</strong>面对这些问题，并系统性地解决它们。</p>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用技巧 -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>让反向工作法真正生效</h2>
+  <p class="prose">这个方法看起来简单，但执行中有几个关键陷阱。以下是让它真正发挥作用的实践要点。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">1</div>
+      <div class="tip-text"><strong>新闻稿写给普通人看，不要用内部术语或工程语言。</strong>如果你的目标用户是普通消费者，让团队里没有技术背景的人来读，看他们能否理解。读不懂的部分就是还没想清楚的部分。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">2</div>
+      <div class="tip-text"><strong>反复修改 5–10 次是正常的——难写意味着产品还没想清楚。</strong>第一稿几乎总是充满行话、假设和逻辑漏洞。每次修改都应该消除一个不确定性。如果两轮修改后你觉得「差不多了」，说明你还没有足够认真地质疑自己的假设。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">3</div>
+      <div class="tip-text"><strong>用真实的客户痛苦，不要假设——先做研究再写新闻稿。</strong>在写新闻稿之前应该先做一轮用户访谈或数据分析。新闻稿里的「问题描述」段落如果来自假设而非真实观察，整个文档就是建在沙上的。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">4</div>
+      <div class="tip-text"><strong>FAQ 的内部问题部分更难写，也更有价值——逼迫你思考可行性。</strong>外部 FAQ 相对容易，内部 FAQ 才是真正的压力测试。「我们能实现这个承诺吗？」「成本是多少？」「会遇到哪些障碍？」这些问题的答案定义了产品的真实可行性边界。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">5</div>
+      <div class="tip-text"><strong>新闻稿不是对外发布物，但写的时候要假装它会被发布。</strong>这个心理设定至关重要。「只是内部文档」的心态会导致你接受「反正不公开，模糊一点也没关系」的自我妥协。要用「这篇稿件明天就要发给媒体」的严格度来写每一个句子。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从新闻稿开始写产品：亚马逊内部十年实践如何走向全球</h2>
+  <p class="prose">反向工作法是亚马逊独特的产品开发方法论，由杰夫·贝索斯在亚马逊内部推行，要求产品团队在开始任何开发工作前，先撰写一份面向客户的"假想新闻稿"与FAQ文档。这一实践在亚马逊内部沿用十余年后，随着2021年《反向工作法》一书的出版正式进入公众视野，成为全球产品团队理解"以终为始"产品思维的经典案例。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">贝索斯在亚马逊内部推行"新闻稿先行"</div>
+        <div class="tl-detail">贝索斯在亚马逊内部发出著名的"六页备忘录"倡议，要求产品和战略会议用叙事备忘录代替PowerPoint演示。与此同时，"新闻稿/FAQ先行"（PR/FAQ First）成为亚马逊新产品立项的标准流程，强迫团队在动手构建前用客户语言清晰描述产品价值。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2006</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">AWS的诞生成为反向工作法的里程碑验证</div>
+        <div class="tl-detail">亚马逊网络服务（AWS）的早期产品设计遵循了反向工作法：团队从"客户希望按需使用计算能力并按使用量付费"这一核心客户需求出发，倒推技术架构设计。AWS后来成为公有云的定义者，被视为反向工作法最具说服力的成功案例。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2011</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Kindle Fire及系列硬件产品的开发实践</div>
+        <div class="tl-detail">亚马逊在开发Kindle系列与Fire TV等硬件产品时系统应用了反向工作法。产品团队在工程师开始任何技术工作之前，先通过多轮PR/FAQ讨论对齐客户价值主张，这一流程被认为是亚马逊硬件产品能够快速切中客户需求的重要原因之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2021</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《反向工作法》出版，内部方法论公开化</div>
+        <div class="tl-detail">前亚马逊高管科林·布莱尔与比尔·卡尔出版《反向工作法》，首次系统披露了亚马逊内部产品开发流程的核心实践，包括PR/FAQ模板的写作方法、领导力准则如何嵌入产品决策，以及反向工作法与OKR体系的结合方式。该书迅速成为产品管理社区的热门读物。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2021至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">被广泛借鉴与本土化改造</div>
+        <div class="tl-detail">反向工作法在全球产品管理社区引发热议，大量团队尝试将PR/FAQ模板引入自己的产品立项流程。与此同时，亚马逊前员工将这一方法带入Google、Meta、Stripe等公司，并与敏捷、OKR等现有方法论融合，发展出多种本土化变体，使"从客户价值出发倒推产品定义"的思维方式得到更广泛的传播。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-circles.html">
+      <span class="rt-e-name">CIRCLES 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：用结构化方法拆解用户问题与需求</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-daci.html">
+      <span class="rt-e-name">DACI 决策框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：定义产品方向后明确推进决策归属</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-lean-canvas.html">
+      <span class="rt-e-name">精益画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将用户价值主张落实为商业模型</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ogsm.html">
+      <span class="rt-e-name">OGSM 战略规划</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将用户洞察转化为可执行战略规划</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-shape-up.html">
+      <span class="rt-e-name">Shape Up</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将产品定义转化为团队执行任务</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='working-backwards';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Shape Up · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── SHAPE UP CYCLE VISUAL ── */
+.cycle-wrap { margin-top: 40px; }
+
+.cycle-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.cycle-phase {
+  padding: 24px 20px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.cycle-phase:last-child { border-right: none; }
+.cycle-phase-num {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 10px;
+}
+.cycle-phase-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 8px;
+}
+.cycle-phase-title {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  margin-bottom: 8px;
+}
+.cycle-phase-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 10px;
+}
+.cycle-phase-desc { font-size: 12px; color: var(--ink2); line-height: 1.55; }
+.cycle-phase.shaping { background: var(--amber-light); }
+.cycle-phase.betting { background: var(--paper2); }
+.cycle-phase.building { background: var(--paper); }
+.cycle-phase.cooldown { background: var(--paper2); }
+
+/* appetite vs estimate */
+.concept-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.concept-card {
+  padding: 20px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.concept-card.appetite { background: var(--amber-light); border-color: var(--amber-mid); }
+.concept-card.estimate { background: var(--paper2); }
+.concept-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.appetite .concept-card-label { color: var(--amber); }
+.estimate .concept-card-label { color: var(--ink3); }
+.concept-card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  margin-bottom: 8px;
+}
+.appetite .concept-card-title { color: var(--amber); }
+.estimate .concept-card-title { color: var(--ink2); }
+.concept-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+/* hill chart */
+.hill-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.hill-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 20px;
+}
+.hill-chart-svg-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+.hill-svg { width: 100%; height: 160px; }
+.hill-labels {
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.hill-label-up { color: var(--rose); }
+.hill-label-down { color: var(--teal); }
+.hill-tasks {
+  margin-top: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hill-task-row {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; color: var(--ink2);
+}
+.hill-task-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.dot-early { background: var(--rose); }
+.dot-mid { background: var(--amber); }
+.dot-late { background: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.pitch-block {
+  grid-column: 1 / -1;
+  padding: 24px;
+  background: var(--amber-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 10px;
+}
+.pitch-block-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 12px;
+}
+.pitch-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.pitch-note { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+/* metric row */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .cycle-phases { grid-template-columns: 1fr 1fr; }
+  .concept-row { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#49 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Shape <em>Up</em></h1>
+  <p class="hero-desc">Basecamp 发明的产品开发方法：6 周固定周期，固定预算浮动范围，成型问题而非任务清单，消除永无止境的积压。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/shape-up.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>Scrum 的积压清单永远清不完</h2>
+  <p class="prose">Scrum 创造了一个系统性问题：产品积压（Backlog）以比团队消化更快的速度增长。每次 Sprint 规划会，团队要估算他们并不真正理解的工作——Story Point 变成了表演，Velocity 成了政治工具，而不是决策依据。</p>
+  <p class="prose">更深层的问题是：在 Scrum 体系下，「范围」是固定的，「时间」是浮动的——项目总是会延期。Shape Up 把这个逻辑颠倒过来：<strong>时间固定（6 周），范围浮动</strong>。团队在固定的时间预算内找到最好的解法，而不是把一个固定的解法做到完美。</p>
+  <p class="prose">Shape Up 引入了三个核心阶段替代 Sprint 循环：Shaping（成型）在工作被分配前确定问题边界；Betting Table（押注桌）让管理层真正选择他们押注的工作而非管理积压；Building（构建）阶段团队有完全自主权，没有每日站会，没有外部干扰。周期结束，未完成的工作不会自动延续到下一周期——它必须重新被评估是否值得再次押注。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>固定时间，浮动范围</h2>
+  <p class="prose">Shape Up 的核心是一个 8 周的大循环：6 周构建 + 2 周冷却。在 Shaping 阶段，PM 或设计师将问题「成型」为一个 Pitch——不是详细规格，而是足够清晰的问题描述加上粗略解法轮廓。</p>
+
+  <div class="cycle-wrap">
+    <div class="cycle-phases">
+      <div class="cycle-phase shaping">
+        <div class="cycle-phase-num">01</div>
+        <div class="cycle-phase-label">并行进行</div>
+        <div class="cycle-phase-title">Shaping</div>
+        <div class="cycle-phase-duration">持续进行 · 不对外公开</div>
+        <div class="cycle-phase-desc">PM/设计师定义问题边界，写出 Pitch。包含：问题、胃口（Appetite）、粗略解法、不做什么。不是 spec，不是任务清单。</div>
+      </div>
+      <div class="cycle-phase betting">
+        <div class="cycle-phase-num">02</div>
+        <div class="cycle-phase-label">周期开始前</div>
+        <div class="cycle-phase-title">Betting Table</div>
+        <div class="cycle-phase-duration">~2 小时决策会议</div>
+        <div class="cycle-phase-desc">管理层审阅所有 Pitch，选择下一个周期要押注的工作。没有积压，不选就是不做。每个选择都是真正的承诺。</div>
+      </div>
+      <div class="cycle-phase building">
+        <div class="cycle-phase-num">03</div>
+        <div class="cycle-phase-label">主周期</div>
+        <div class="cycle-phase-title">Building</div>
+        <div class="cycle-phase-duration">固定 6 周</div>
+        <div class="cycle-phase-desc">小团队（1 设计师 + 1–2 工程师）全权负责。无每日站会，无外部打断。用 Hill Chart 追踪进度，而非 Story Points。</div>
+      </div>
+      <div class="cycle-phase cooldown">
+        <div class="cycle-phase-num">04</div>
+        <div class="cycle-phase-label">周期结束后</div>
+        <div class="cycle-phase-title">Cool-down</div>
+        <div class="cycle-phase-duration">2 周缓冲</div>
+        <div class="cycle-phase-desc">修复 Bug、技术债、个人探索。也是下一周期 Shaping 的关键时间。让团队喘息，避免永续冲刺的疲惫。</div>
+      </div>
+    </div>
+
+    <div class="concept-row">
+      <div class="concept-card appetite">
+        <div class="concept-card-label">Appetite（胃口）— Shape Up 的核心概念</div>
+        <div class="concept-card-title">「这件事值得用多少时间？」</div>
+        <div class="concept-card-desc">在开始工作之前就决定时间预算。不是估算需要多少时间，而是主动决定愿意投入多少。如果解法在 2 周内做不完，就找更小的解法，而不是延长时间。</div>
+      </div>
+      <div class="concept-card estimate">
+        <div class="concept-card-label">Estimate（估算）— 传统方法的陷阱</div>
+        <div class="concept-card-title">「做完这件事需要多少时间？」</div>
+        <div class="concept-card-desc">估算把控制权交给了工作量本身。当估算超出预期，要么延期要么降质量。Shape Up 认为这个问题本身就是错的——应该先定预算，再找解法。</div>
+      </div>
+    </div>
+
+    <div class="hill-wrap">
+      <div class="hill-title">Hill Chart — 进度可视化（上坡 = 探索未知 · 下坡 = 确定执行）</div>
+      <div class="hill-chart-svg-wrap">
+        <svg class="hill-svg" viewBox="0 0 600 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- hill curve -->
+          <path d="M 20 140 Q 150 10 300 30 Q 450 10 580 140" stroke="var(--line)" stroke-width="2" fill="none"/>
+          <!-- left region fill -->
+          <path d="M 20 140 Q 150 10 300 30 L 300 150 Z" fill="var(--rose-light)" opacity="0.4"/>
+          <!-- right region fill -->
+          <path d="M 300 30 Q 450 10 580 140 L 300 150 Z" fill="var(--teal-light)" opacity="0.4"/>
+          <!-- center divider -->
+          <line x1="300" y1="28" x2="300" y2="150" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <!-- task dots -->
+          <!-- early stage on uphill -->
+          <circle cx="90" cy="90" r="8" fill="var(--rose)" opacity="0.85"/>
+          <text x="90" y="115" text-anchor="middle" fill="var(--rose)" font-size="10" font-family="JetBrains Mono">通知中心</text>
+          <!-- mid uphill -->
+          <circle cx="200" cy="42" r="8" fill="var(--amber)" opacity="0.9"/>
+          <text x="200" y="30" text-anchor="middle" fill="var(--amber)" font-size="10" font-family="JetBrains Mono">消息搜索</text>
+          <!-- past peak, downhill -->
+          <circle cx="400" cy="42" r="8" fill="var(--teal)" opacity="0.9"/>
+          <text x="400" y="30" text-anchor="middle" fill="var(--teal)" font-size="10" font-family="JetBrains Mono">归档功能</text>
+          <!-- late downhill -->
+          <circle cx="510" cy="90" r="8" fill="var(--teal)" opacity="0.7"/>
+          <text x="510" y="115" text-anchor="middle" fill="var(--teal)" font-size="10" font-family="JetBrains Mono">标签系统</text>
+          <!-- axis labels -->
+          <text x="150" y="155" text-anchor="middle" fill="var(--rose)" font-size="11" font-family="JetBrains Mono">上坡 · 发现未知</text>
+          <text x="450" y="155" text-anchor="middle" fill="var(--teal)" font-size="11" font-family="JetBrains Mono">下坡 · 确定执行</text>
+        </svg>
+      </div>
+      <div class="hill-tasks">
+        <div class="hill-task-row">
+          <div class="hill-task-dot dot-early"></div>
+          <span>上坡早期：问题尚未定义清楚，方案未知，充满不确定性</span>
+        </div>
+        <div class="hill-task-row">
+          <div class="hill-task-dot dot-mid"></div>
+          <span>上坡后期：已有解法思路，但实现细节仍在探索中</span>
+        </div>
+        <div class="hill-task-row">
+          <div class="hill-task-dot dot-late"></div>
+          <span>下坡阶段：解法已定，剩余工作是确定性的执行</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">Shape Up 不是所有团队的万能答案，但对于特定的痛点，它是最直接的解药。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">替换中小型团队的 Scrum</div>
+      <div class="sc-desc">10–50 人的产品团队，已经感受到 Sprint 规划和积压管理的沉重负担，想要更少仪式感、更多自主权。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">✂️</div>
+      <div class="sc-title">减少规划会议开销</div>
+      <div class="sc-desc">把每两周一次的 Sprint 规划 + 评审 + 回顾，压缩为每 8 周一次 2 小时的 Betting Table，节省大量协调成本。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚧</div>
+      <div class="sc-title">阻止范围蔓延</div>
+      <div class="sc-desc">Appetite 机制强制在开始前定义「这件事值多少时间」，让团队有权说：「在 6 周内做不到这个范围，我们找更小的解法。」</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎨</div>
+      <div class="sc-title">给设计师更多主导权</div>
+      <div class="sc-desc">Shaping 阶段由 PM 和设计师主导，建筑师级别的设计决策发生在工作分配之前，而不是在开发进行中。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🗂️</div>
+      <div class="sc-title">摆脱 JIRA 驱动的开发</div>
+      <div class="sc-desc">用 Pitch 文档和 Hill Chart 替代 Epic/Story/Task 的层级体系，让团队聚焦于真正的进展而非票据管理。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">构建聚焦功能而非功能汤</div>
+      <div class="sc-desc">每个周期只押注少数几个 Pitch，逼迫团队真正选择最重要的事，而不是把所有「好想法」都装进 Backlog 积灰。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Basecamp × HEY<br>日历功能的 2 周 Appetite</h2>
+  <p class="prose">Shape Up 不仅是 Basecamp 发明的，它也是 Basecamp 构建所有产品的实际方式。Ryan Singer 于 2019 年将这套方法发布为免费电子书，记录了他们用这个方法构建 Basecamp 3 和 HEY 的真实经历。</p>
+  <p class="prose">2020 年发布的 HEY（Basecamp 的电子邮件产品）是 Shape Up 最典型的产品级案例。其中日历视图功能的决策过程，完美展示了 Appetite 与 Estimate 思维的区别。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">HEY by Basecamp</div>
+        <div class="case-subtitle">日历功能 · Shape Up 实战案例 · 2020 年</div>
+      </div>
+      <div class="case-year-badge">2020</div>
+    </div>
+
+    <div class="pitch-block">
+      <div class="pitch-block-label">The Pitch — 实际决策文档（节选重构）</div>
+      <div class="pitch-quote">「Appetite: 2 周。问题：用户无法快速浏览哪些日子有邮件往来。粗略解法：翻转时间线视图，按日历格式展示。不做：不支持 v1 的循环事件。」</div>
+      <div class="pitch-note">这个 Pitch 明确说明了「不做什么」——循环事件在 v1 不在范围内。正是这个边界决策让团队在 2 周内完成了竞争对手花数月才做完的功能。</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">⚡</div>
+        <div class="panel-title">为什么 2 周能做完</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Appetite 先于解法：先定「2 周」，再找「2 周能做到的解法」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>明确「不做什么」：循环事件被显式排除，避免范围蔓延</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>团队全权决定实现细节，无需每步审批</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>6 周构建周期内，日历是其中一个 scope，与其他 scope 并行推进</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📚</div>
+        <div class="panel-title">采用 Shape Up 的其他公司</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Shapeways（3D 打印平台）：公开宣布从 Scrum 迁移至 Shape Up</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Podia（创作者平台）：创始人撰文记录了完整迁移过程</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Tidelift（开源依赖管理）：将 Shape Up 用于核心产品开发</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Ryan Singer 的书已被下载逾百万次，影响了全球数千个团队</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">2周</div>
+        <div class="metric-label">HEY 日历功能的 Appetite</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">6周</div>
+        <div class="metric-label">Shape Up 标准构建周期</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">0</div>
+        <div class="metric-label">积压清单条目（Betting 模式下）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>Shape Up 最容易踩的六个坑</h2>
+  <p class="prose">Shape Up 看起来比 Scrum 简单，但真正实施时，大多数团队会在以下几个环节犯错。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>写 Spec 而不是 Pitch。</strong>Pitch 是粗略解法的描述，留白是刻意设计的——让团队有空间在 Building 阶段找到最好的实现方式。如果你写了详细的 UI 规格，你已经越界了。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>跳过 Shaping 直接进入 Building。</strong>「我们很清楚要做什么，直接开始吧」是最危险的想法。没有 Shaping 的工作会在 6 周内变成无边界的范围爬行，让团队在最后两周陷入混乱。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>保留了积压清单。</strong>Betting Table 模型的精髓是「不选就是不做」——没有自动续期的积压。一旦你保留了 Backlog，Shape Up 就退化成了披着新外衣的 Scrum。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>Building 阶段不信任团队。</strong>6 周内管理层频繁 check-in、要求更新进度报告，会破坏 Shape Up 的核心假设：团队是有能力自我组织的成年人。Hill Chart 是团队给自己看的，不是给管理层汇报的。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>把 Hill Chart 变成强制工具。</strong>Ryan Singer 明确说过，Hill Chart 是可选工具，不是仪式。不是所有项目都需要它，也不应该用它来管控团队。如果团队发现它有用，才使用。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">06</div>
+      <div class="tip-text"><strong>用 Shape Up 管理维护性工作。</strong>Shape Up 是为新功能开发设计的，不适合 Bug 修复、客服响应、基础设施维护等工作。Cool-down 期间可以处理这些，但不要把 Shape Up 的 Betting 机制强行套用在运维工作上。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>37signals用十五年产品实践提炼的反Scrum宣言</h2>
+  <p class="prose">Shape Up由Basecamp（原37signals）产品策略师瑞恩·辛格（Ryan Singer）于2019年以免费电子书形式发布，是对Basecamp十余年产品开发经验的系统性总结。它以六周工作周期为核心，彻底摒弃传统backlog与冲刺模式，提出了一套以"塑形"与"构建"为核心的产品开发哲学。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">37signals发布Basecamp，开始积累产品方法论</div>
+        <div class="tl-detail">杰森·弗里德（Jason Fried）与大卫·海涅迈尔·汉森（DHH）创立的37signals发布项目管理工具Basecamp，团队在没有风险投资、远程协作的约束下摸索出一套高度务实的产品开发方式。团队规模小、决策扁平、避免无意义会议的工作文化成为Shape Up方法论的精神底色。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010年代初</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">六周周期实践逐步成形</div>
+        <div class="tl-detail">Basecamp团队在尝试并放弃多种主流敏捷方法后，逐步确立了以六周为单位的工作节奏：前几周用于"塑形"（Shaping，即充分定义问题边界与解决方案草图），后几周由独立小团队全权负责构建。这种节奏既保留了灵活性，又避免了短冲刺带来的碎片化压力。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">瑞恩·辛格发布《Shape Up》电子书</div>
+        <div class="tl-detail">瑞恩·辛格将Basecamp内部方法论整理成书，以免费在线形式发布于Basecamp官网。书中系统阐述了"塑形""下注""构建"三个阶段，以及"面包屑范围"（breadboarding）和"胖标记草图"（fat marker sketch）等独特工具，引发产品社区的广泛讨论与争鸣。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">成为Scrum替代方案的重要旗帜</div>
+        <div class="tl-detail">疫情加速远程工作普及，Shape Up对异步协作与自主负责制的强调契合了这一时代需求，吸引了大量对传统Scrum产生疲惫感的产品团队。Linear、Notion等知名产品公司公开分享受Shape Up启发的工作方式，使其成为现代产品开发方法论版图上不可忽视的重要流派。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-sprint.html">
+      <span class="rt-e-name">Sprint 冲刺框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：Sprint适合需要持续迭代的开发节奏</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-story-map.html">
+      <span class="rt-e-name">用户故事地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：故事地图细化Pitch中的用户任务流程</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-now-next-later.html">
+      <span class="rt-e-name">NOW-NEXT-LATER 路线图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：路线图呈现多个Cycle的交付规划</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-working-backwards.html">
+      <span class="rt-e-name">反向工作法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：从用户价值倒推塑造功能范围</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='shape-up';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

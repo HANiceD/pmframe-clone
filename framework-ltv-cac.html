@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>LTV-CAC 框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── DASHBOARD ── */
+.dashboard { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; max-width: 760px; }
+
+.formula-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.formula-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.formula-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px;
+}
+.formula-main {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px; color: var(--ink);
+  line-height: 1.7; margin-bottom: 14px;
+  background: var(--paper2);
+  padding: 12px 14px; border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.formula-main .eq-result { color: var(--amber); font-weight: 500; }
+.formula-main .eq-danger { color: var(--rose); font-weight: 500; }
+.formula-worked {
+  font-size: 12px; color: var(--ink3); line-height: 1.6;
+}
+.formula-worked strong { color: var(--ink2); }
+
+/* Gauge */
+.gauge-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.gauge-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 16px;
+}
+.gauge-zones {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr 1fr;
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 64px;
+  margin-bottom: 12px;
+}
+.gauge-zone {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 8px 4px;
+}
+.gz-danger { background: var(--rose-light); }
+.gz-warning { background: var(--amber-light); }
+.gz-healthy { background: var(--teal-light); }
+.gz-efficient { background: #d4f0d8; }
+.gauge-zone-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; text-align: center;
+}
+.gz-danger .gauge-zone-label { color: var(--rose); }
+.gz-warning .gauge-zone-label { color: var(--amber); }
+.gz-healthy .gauge-zone-label { color: var(--teal); }
+.gz-efficient .gauge-zone-label { color: #1a7a30; }
+.gauge-zone-ratio {
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 300;
+  margin-top: 4px;
+}
+.gz-danger .gauge-zone-ratio { color: var(--rose); }
+.gz-warning .gauge-zone-ratio { color: var(--amber); }
+.gz-healthy .gauge-zone-ratio { color: var(--teal); }
+.gz-efficient .gauge-zone-ratio { color: #1a7a30; }
+.gauge-note { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+/* Payback timeline */
+.payback-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.payback-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 16px;
+}
+.payback-timeline {
+  position: relative;
+  height: 60px;
+  margin-bottom: 16px;
+}
+.payback-bar-bg {
+  height: 12px; border-radius: 6px;
+  background: var(--paper3);
+  position: absolute; top: 8px; left: 0; right: 0;
+}
+.payback-bar-fill {
+  height: 12px; border-radius: 6px;
+  background: linear-gradient(to right, var(--rose), var(--amber), var(--teal));
+  position: absolute; top: 8px; left: 0; width: 100%;
+}
+.payback-markers {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between;
+  padding-top: 28px;
+}
+.payback-marker {
+  display: flex; flex-direction: column; align-items: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  position: relative;
+}
+.payback-marker::before {
+  content: '';
+  width: 1px; height: 12px;
+  background: var(--ink3);
+  position: absolute; top: -14px;
+}
+.pm-red { color: var(--rose); }
+.pm-amber { color: var(--amber); }
+.pm-teal { color: var(--teal); }
+.payback-zones {
+  display: flex; justify-content: space-between;
+  font-size: 11px; margin-top: 4px;
+}
+
+/* ── CASE ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* Journey flow */
+.ratio-journey {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.rj-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.rj-timeline {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+}
+.rj-point {
+  padding: 16px 14px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.rj-point:last-child { border-right: none; }
+.rj-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 8px;
+}
+.rj-ratio {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  line-height: 1; margin-bottom: 8px;
+}
+.rj-bad { color: var(--rose); }
+.rj-warn { color: var(--amber); }
+.rj-good { color: var(--teal); }
+.rj-note { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.rj-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper); padding: 2px 0;
+}
+.rj-point:last-child .rj-arrow { display: none; }
+
+/* ── STEPS ── */
+.steps-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 0;
+  position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 64px; flex-shrink: 0;
+}
+.step-num-badge {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--amber-light);
+  border: 2px solid var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber);
+  flex-shrink: 0;
+  z-index: 2;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--amber-mid), var(--line));
+  margin: 4px 0;
+}
+.step-card:last-child .step-connector { display: none; }
+.step-body {
+  flex: 1;
+  padding: 0 0 40px 20px;
+}
+.step-header {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 12px; padding-top: 8px;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  background: var(--paper2);
+  padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.step-content {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 14px;
+}
+.step-who {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--ink3);
+  margin-bottom: 12px;
+}
+.step-who-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .formula-row { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .rj-timeline { grid-template-columns: 1fr 1fr; }
+  .gauge-zones { grid-template-columns: 1fr 1fr; height: auto; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#63 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1><em>LTV-CAC</em><br>框架</h1>
+  <p class="hero-desc">一个客户值多少？获取一个客户花了多少？这两个数字的比值，决定了你的增长引擎是在创造价值还是在烧钱。LTV:CAC 是 SaaS 产品增长健康度最核心的诊断指标。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/ltv-cac.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>增长越快，亏损越多？</h2>
+  <p class="prose">很多快速增长的 SaaS 公司都陷入过同一个陷阱：新用户数量每个月都在增加，MRR 在上升，团队士气高涨——但现金却在快速消耗，投资人开始问「什么时候能盈利？」</p>
+  <p class="prose">问题的根源往往不在增长速度，而在增长质量。如果获取每一个客户的成本（CAC）高于这个客户未来创造的价值（LTV），那么增长越快，亏损越大。这不是规模化，这是加速烧钱。</p>
+  <p class="prose">LTV-CAC 框架强迫团队回答最根本的问题：<strong>我们的获客投入，到底值不值？</strong>David Skok 在 2010 年将这个框架系统化，确立了 SaaS 行业的健康基准：LTV:CAC 至少 3:1，CAC 回收周期不超过 12 个月。这两个数字，成为了 SaaS 融资、定价和增长决策的通用语言。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>增长健康度仪表盘</h2>
+  <p class="prose">LTV-CAC 框架由四个核心概念构成。理解每个数字的计算方式，以及它们如何组合成健康度判断，是正确使用这个框架的前提。</p>
+
+  <div class="dashboard">
+
+    <!-- Formulas -->
+    <div class="formula-row">
+      <div class="formula-card">
+        <div class="formula-label">LTV — 客户生命周期价值</div>
+        <div class="formula-main">
+          LTV = ARPU × (1 / 月流失率) × 毛利率<br>
+          <br>
+          示例：<br>
+          ARPU = ¥800/月<br>
+          月流失率 = 2%<br>
+          毛利率 = 75%<br>
+          <span class="eq-result">LTV = 800 × 50 × 0.75 = ¥30,000</span>
+        </div>
+        <div class="formula-worked">
+          <strong>进阶计算：</strong>考虑扩展收入（Expansion Revenue），已有客户的升级、增购也应计入 LTV。真实 LTV 通常比简单公式高出 20–40%。
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">CAC — 客户获取成本</div>
+        <div class="formula-main">
+          CAC = 季度销售+市场总支出 / 同期新增客户数<br>
+          <br>
+          示例：<br>
+          季度总支出 = ¥300,000<br>
+          新增客户 = 50 人<br>
+          <span class="eq-result">CAC = 300,000 / 50 = ¥6,000</span>
+        </div>
+        <div class="formula-worked">
+          <strong>常见错误：</strong>遗漏销售团队薪资（通常是 CAC 最大的部分）。完整 CAC 包括：广告投放 + 销售人员薪资 + 市场活动 + 工具软件 + 管理分摊。
+        </div>
+      </div>
+    </div>
+
+    <!-- Ratio gauge -->
+    <div class="gauge-card">
+      <div class="gauge-label">LTV:CAC 健康区间（SaaS 行业基准）</div>
+      <div class="gauge-zones">
+        <div class="gauge-zone gz-danger">
+          <div class="gauge-zone-label">危险</div>
+          <div class="gauge-zone-ratio">＜ 1:1</div>
+          <div class="gauge-zone-label" style="font-size:8px;margin-top:4px;">每个客户亏钱</div>
+        </div>
+        <div class="gauge-zone gz-warning">
+          <div class="gauge-zone-label">警告</div>
+          <div class="gauge-zone-ratio">1–3:1</div>
+          <div class="gauge-zone-label" style="font-size:8px;margin-top:4px;">不可持续增长</div>
+        </div>
+        <div class="gauge-zone gz-healthy">
+          <div class="gauge-zone-label">健康</div>
+          <div class="gauge-zone-ratio">3–5:1</div>
+          <div class="gauge-zone-label" style="font-size:8px;margin-top:4px;">SaaS 理想区间</div>
+        </div>
+        <div class="gauge-zone gz-efficient">
+          <div class="gauge-zone-label">高效</div>
+          <div class="gauge-zone-ratio">＞ 5:1</div>
+          <div class="gauge-zone-label" style="font-size:8px;margin-top:4px;">可加速投入</div>
+        </div>
+      </div>
+      <div class="gauge-note">
+        以上方示例计算：LTV ¥30,000 ÷ CAC ¥6,000 = <strong>5:1</strong>——处于高效区间。但注意：&gt;5:1 也可能意味着获客投入不足，正在错过增长机会。
+      </div>
+    </div>
+
+    <!-- Payback period -->
+    <div class="payback-card">
+      <div class="payback-label">CAC 回收周期（Payback Period）</div>
+      <div class="payback-timeline">
+        <div class="payback-bar-bg"></div>
+        <div class="payback-bar-fill"></div>
+        <div class="payback-markers">
+          <div class="payback-marker pm-red">
+            <span>24+ 月</span>
+            <span style="font-size:8px;margin-top:2px;">现金流危险</span>
+          </div>
+          <div class="payback-marker pm-amber">
+            <span>18 月</span>
+            <span style="font-size:8px;margin-top:2px;">需要改善</span>
+          </div>
+          <div class="payback-marker pm-teal">
+            <span>12 月</span>
+            <span style="font-size:8px;margin-top:2px;">行业良好</span>
+          </div>
+          <div class="payback-marker" style="color:#1a7a30;">
+            <span>&lt;6 月</span>
+            <span style="font-size:8px;margin-top:2px;">PLG 最优解</span>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--ink3);line-height:1.6;margin-top:24px;">
+        <strong style="color:var(--ink2);">计算公式：</strong>CAC 回收月数 = CAC ÷ (ARPU × 毛利率)<br>
+        示例：6,000 ÷ (800 × 0.75) = <strong style="color:var(--teal);">10 个月</strong> — 处于健康区间。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">LTV-CAC 不只是一个「投资人展示」的指标，它是产品和增长团队日常决策的指北针。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">融资前的指标准备</div>
+      <div class="sc-desc">Series A/B 投资人必问 LTV:CAC 比率和 CAC 回收周期。在路演前清楚地知道自己的数字，以及背后的改善路径。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价策略决策</div>
+      <div class="sc-desc">提价是否合理？LTV 能否支撑现有 CAC？用 LTV-CAC 框架量化定价调整对增长健康度的影响。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">获客渠道 ROI 比较</div>
+      <div class="sc-desc">不同渠道的 CAC 差异巨大，但 LTV 也不同（不同渠道来的客户留存率不同）。用 LTV:CAC 分渠道比较真实 ROI。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">流失率对增长的影响分析</div>
+      <div class="sc-desc">流失率每下降 1 个百分点，LTV 能提升多少？用数字说服工程和产品团队投入留存改善。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📈</div>
+      <div class="sc-title">客户分层与价值优化</div>
+      <div class="sc-desc">不同客户群的 LTV:CAC 差异可能是 10 倍。识别出高价值客户群，集中资源获取和服务这个群体。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品功能对留存的影响评估</div>
+      <div class="sc-desc">某个新功能上线后，对应客户群的流失率下降了吗？用 LTV 变化量化产品投资的实际价值。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>HubSpot<br>从 1.5:1 到 4.7:1（2011–2014）</h2>
+  <p class="prose">2011 年，HubSpot 的 LTV:CAC 比率约为 1.5:1——他们每获取 1 美元的生命周期价值，就要花掉将近 0.7 美元。CEO Brian Halligan 公开承认了这个问题，并发表了详细的诊断文章。</p>
+  <p class="prose">诊断结论很清晰：CAC 过高，因为主要依赖外向型销售（outbound sales）；LTV 偏低，因为 SMB 客户在 12–18 个月后大量流失。这两个问题都需要从根本上解决，不能只靠运营优化。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">HubSpot</div>
+        <div class="case-subtitle">LTV:CAC 优化 · 从 1.5:1 到 4.7:1 · 2011–2014</div>
+      </div>
+      <div class="case-year-badge">2011–2014</div>
+    </div>
+
+    <!-- Journey timeline -->
+    <div class="ratio-journey">
+      <div class="rj-title">LTV:CAC 比率演变</div>
+      <div class="rj-timeline">
+        <div class="rj-point">
+          <div class="rj-year">2011 年初</div>
+          <div class="rj-ratio rj-bad">1.5:1</div>
+          <div class="rj-note">依赖外向销售，SMB 高流失率，比率处于危险警告区。</div>
+          <div class="rj-arrow">›</div>
+        </div>
+        <div class="rj-point">
+          <div class="rj-year">2012 年</div>
+          <div class="rj-ratio rj-warn">2.2:1</div>
+          <div class="rj-note">博客流量突破 50 万/月，入站 CAC 开始拉低平均 CAC。</div>
+          <div class="rj-arrow">›</div>
+        </div>
+        <div class="rj-point">
+          <div class="rj-year">2013 年</div>
+          <div class="rj-ratio rj-warn">3.4:1</div>
+          <div class="rj-note">中端市场占比提升，客户平均留存延长至 30+ 个月，LTV 上升。</div>
+          <div class="rj-arrow">›</div>
+        </div>
+        <div class="rj-point">
+          <div class="rj-year">2014 IPO</div>
+          <div class="rj-ratio rj-good">4.7:1</div>
+          <div class="rj-note">CAC 回收期 11 个月。此数据写入 S-1 招股书，成为 SaaS 行业基准案例。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">↓</div>
+        <div class="panel-title">降低 CAC 的杠杆：Inbound 内容机器</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">1</div><span>将自身产品（营销软件）用于自身营销——用工具证明工具价值</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">2</div><span>博客读者从零增长至 100 万+/月，有机流量占比超 70%</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">3</div><span>有机渠道 CAC 约为外向销售的 40%，整体 CAC 下降 60%</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">↑</div>
+        <div class="panel-title">提升 LTV 的杠杆：向上市场迁移</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">1</div><span>目标客户从 SMB（月流失 5%+）迁移到中端市场（月流失 1–2%）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">2</div><span>增加产品层级，通过升级和增购获取扩展收入（NRR > 100%）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">3</div><span>平均合同价值（ACV）从 $6K 提升到 $15K+</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">4.7:1</div>
+        <div class="metric-label">IPO 时的 LTV:CAC 比率</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">11月</div>
+        <div class="metric-label">CAC 回收周期（低于行业平均 18 月）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">S-1</div>
+        <div class="metric-label">此 LTV:CAC 数据写入招股书，成为 SaaS 行业参考基准</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">产品经理的关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>LTV:CAC 的改善需要同时从两个方向发力——只降 CAC 或只升 LTV 效果有限。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>「向上市场迁移」是提升 LTV 最快的方式，但会改变产品需求——需要产品决策的支持。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>HubSpot 的最大洞察：自己的产品就是最好的营销工具，这让他们把 CAC 转变成了护城河。</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">→</div>
+        <div class="panel-title">数据来源说明</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Brian Halligan 于 2011 年在博客公开发表 LTV:CAC 诊断分析</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>David Skok 在 for Entrepreneurs 系列文章中引用 HubSpot 作为 SaaS 指标标杆案例</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>2014 年 S-1 招股书中披露了 CAC 回收周期等核心指标</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何诊断和改善你的 LTV:CAC</h2>
+  <p class="prose">这是一个从数据收集到战略决策的完整分析流程。建议每季度完整运行一次，每月监控关键指标变化。</p>
+
+  <div class="steps-flow">
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">计算真实 CAC</div>
+          <div class="step-time">1 天（配合财务）</div>
+        </div>
+        <div class="step-content">
+          汇总上一季度所有销售 + 市场支出：广告投放费、销售团队薪资（含社保和奖金）、工具软件（CRM、广告平台、营销自动化）、线下活动和展会费用、代理商和外包费用、相关管理人员薪资分摊。<br><br>
+          将总支出除以同期新增客户数量，得到平均 CAC。再按获客渠道拆分（自然流量 vs. 付费广告 vs. 销售线索）。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 财务 · 市场负责人</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>最常见的 CAC 低估来自「忘记算销售薪资」。一个月薪 2 万元的销售，每月产出 10 个客户，他一个人贡献的 CAC 就是 2,000 元/客户，还没算 bonus 和管理成本。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">计算分群 LTV</div>
+          <div class="step-time">1 天（配合数据团队）</div>
+        </div>
+        <div class="step-content">
+          不要只算一个「全局 LTV」——它会掩盖掉巨大的差异。按照以下维度分群计算 LTV：获客渠道（有机 / 付费 / 销售外呼）、定价套餐（基础版 / 专业版 / 企业版）、公司规模（SMB / 中端 / 大客户）、行业垂直。<br><br>
+          公式：LTV = 月均收入 × (1 / 月流失率) × 毛利率
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>数据分析师 · 产品经理 · 客户成功团队</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>不同客户群的 LTV 差异可能高达 10 倍。企业版客户的月流失率可能是 0.5%，而免费版用户是 8%。分群分析才能看到真实结构。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">诊断 LTV:CAC 比率</div>
+          <div class="step-time">2 小时</div>
+        </div>
+        <div class="step-content">
+          为每个客户群计算 LTV:CAC 比率。按比率从高到低排列。这张表格会清晰地告诉你：哪个客户群是正向飞轮（高 LTV:CAC），应该加大投入；哪个客户群是价值销毁（低 LTV:CAC），需要改善或退出。<br><br>
+          同时计算各群的 CAC 回收周期，识别现金流压力点。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 增长负责人 · 业务负责人</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>如果你发现某个客户群的 LTV:CAC 远高于其他群，先问：「为什么我们没有专门针对这个群体做产品和营销？」通常这里藏着最大的增长机会。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">识别改善杠杆</div>
+          <div class="step-time">2 小时</div>
+        </div>
+        <div class="step-content">
+          提升 LTV 的三个杠杆：降低流失率（最高影响，每降 1% 月流失，LTV 增加约 50%）、增加扩展收入（升级 + 增购，NRR > 100%）、提高定价（需要产品价值支撑）。<br><br>
+          降低 CAC 的三个杠杆：转向低成本渠道（内容 / 口碑 / PLG 自然增长）、提高转化率（减少漏斗中段流失）、缩短销售周期（减少销售资源消耗）。<br><br>
+          <strong>重要原则：</strong>每次只选一个杠杆优先发力，否则无法清楚地量化每个改善的真实效果。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 增长团队 · 销售负责人</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>在改善 LTV 和降低 CAC 之间，先选 LTV——留存率的改善是复利效应，今天改善的流失率会在未来每个月都体现在 LTV 上，回报会随时间指数级增长。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">设定基准并持续追踪</div>
+          <div class="step-time">每月持续进行</div>
+        </div>
+        <div class="step-content">
+          建立 LTV:CAC 追踪仪表盘，每月更新。设定具体目标：「到 Q4 将 CAC 回收周期缩短到 14 个月以内」「将企业版客户群的 LTV:CAC 提升到 6:1」。<br><br>
+          同时追踪产品变化对 LTV 的影响：某个新功能上线后，该用户群的月流失率是否下降？这是量化产品投资价值最直接的方式。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>数据团队 · 产品经理 · 管理层</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>把 LTV:CAC 仪表盘放进月度业务 Review 的标准议程里。当一个指标进入「每月必看」的清单，它才会真正影响日常决策——否则只是一个季度末的事后诊断。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>SaaS时代最重要的商业健康度诊断指标体系</h2>
+  <p class="prose">LTV-CAC框架（客户终身价值与客户获取成本）随着SaaS（软件即服务）商业模式的崛起在2010年代被系统化为订阅制企业的核心健康度指标。风险投资人大卫·斯科克（David Skok）通过系列博客文章将这对指标及其比值关系普及为评估SaaS业务可持续性的"黄金比例"，深刻影响了硅谷乃至全球SaaS创业生态的商业语言。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1988</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">客户终身价值概念的学术起源</div>
+        <div class="tl-detail">罗伯特·肖（Robert Shaw）等直销营销学者在数据库营销研究中开始系统使用客户终身价值（Customer Lifetime Value, CLV）概念，将客户关系视为可量化的资产。这一学术框架为后来SaaS领域大规模应用CLV指标提供了理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s初</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Salesforce等先驱定义SaaS业务模式</div>
+        <div class="tl-detail">以Salesforce为代表的SaaS公司的兴起，将订阅制收入、月度经常性收入（MRR）与年度经常性收入（ARR）等指标引入商业分析话语体系。与一次性软件销售不同，SaaS业务的经济学本质要求以多期视角评估客户价值，为LTV-CAC框架的应用提供了直接场景。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">David Skok系统化SaaS关键指标框架</div>
+        <div class="tl-detail">风险投资人大卫·斯科克（David Skok）在其博客ForEntrepreneurs发表系列深度文章，系统阐述LTV/CAC比值（≥3被认为健康）、CAC回收期（≤12个月）等SaaS业务判断标准。这些文章成为创业者和投资人引用最广的SaaS分析参考，奠定了LTV-CAC框架的行业话语地位。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013至2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">增长黑客运动与SaaS指标的交叉融合</div>
+        <div class="tl-detail">随着增长黑客运动的兴起，CAC的细分渠道分析（Paid CAC vs. Organic CAC）与LTV的分群分析（Cohort Analysis）被整合进增长实验框架。Stripe、HubSpot等公司的产品增长实践使LTV-CAC分析从财务指标演进为产品决策工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2018至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">PLG时代对指标框架的重构与扩展</div>
+        <div class="tl-detail">产品主导增长（PLG）模式的兴起使CAC的构成发生变化——产品自助获客降低了传统销售成本，但增加了产品引导转化的复杂性。研究者开始引入扩展收入（Expansion Revenue）、净收入留存率（NRR）等指标对LTV-CAC框架进行补充，形成更完整的PLG时代SaaS健康度评估体系。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-aarrr.html">
+      <span class="rt-e-name">AARRR 海盗指标</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用漏斗数据拆解影响 LTV 与 CAC 的环节</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-growth-flywheel.html">
+      <span class="rt-e-name">增长飞轮</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：用单位经济模型验证飞轮的商业可持续性</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pmf.html">
+      <span class="rt-e-name">PMF 框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：健康的 LTV/CAC 比例是契合度的经济印证</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-north-star-metric.html">
+      <span class="rt-e-name">北极星指标框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：将经济指标与用户价值指标对齐</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='ltv-cac';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

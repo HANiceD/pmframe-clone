@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Story Spine · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP CARDS (Story Spine) ── */
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+.map-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 20px 20px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.map-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--amber);
+  opacity: 0.4;
+}
+.map-card:nth-child(3n+2)::before { opacity: 0.7; }
+.map-card:nth-child(3n+3)::before { opacity: 1; }
+.map-letter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.map-phrase {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--ink); line-height: 1.2;
+  margin-bottom: 10px;
+}
+.map-cn {
+  font-size: 12px; color: var(--ink3);
+  margin-bottom: 8px;
+}
+.map-desc { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.map-arrow {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 12px;
+  font-size: 11px; color: var(--ink3);
+  font-family: 'JetBrains Mono', monospace;
+}
+.map-arrow::before {
+  content: '→';
+  color: var(--amber);
+}
+
+/* ── PIXAR CALLOUT ── */
+.pixar-callout {
+  margin-top: 32px;
+  padding: 28px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 10px;
+}
+.callout-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 12px;
+}
+.callout-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--teal); line-height: 1.35;
+  margin-bottom: 12px;
+}
+.callout-body { font-size: 14px; color: var(--ink2); line-height: 1.75; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Finding Nemo Spine panel */
+.nemo-panel {
+  grid-column: 1 / -1;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+}
+.nemo-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 20px;
+}
+.nemo-lines { display: flex; flex-direction: column; gap: 12px; }
+.nemo-line {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.nemo-prompt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.04em;
+  padding-top: 2px;
+}
+.nemo-fill { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── STEPS ── */
+.steps-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 0;
+  position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 64px; flex-shrink: 0;
+}
+.step-num-badge {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--amber-light);
+  border: 2px solid var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber);
+  flex-shrink: 0;
+  z-index: 2;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--amber-mid), var(--line));
+  margin: 4px 0;
+}
+.step-card:last-child .step-connector { display: none; }
+.step-body {
+  flex: 1;
+  padding: 0 0 40px 20px;
+}
+.step-header {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 12px; padding-top: 8px;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  background: var(--paper2);
+  padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 14px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-grid { grid-template-columns: 1fr 1fr; }
+  .nemo-line { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#29 · 创意方法</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Story <em>Spine</em></h1>
+  <p class="hero-desc">一个填空式叙事框架，通过六句强制性起点构建有因果关系的故事弧线。Kenn Adams 为即兴喜剧发明，Pixar 用它开发了《寻找尼莫》《飞屋环游记》等史诗级故事——产品人用它，可以把功能清单变成让人动容的用户叙事。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/story-spine.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>功能清单无法产生共情，叙事弧线可以</h2>
+  <p class="prose">产品经理在描述需求或做产品 Pitch 时，常常陷入「功能清单式」表达——罗列特性，却无法让人产生共情。Story Spine 是一个填空式叙事框架，强迫你把产品故事变成有因果关系的叙事弧线。每一句话都必须从上一句话中生长出来，听者会自然跟着逻辑走，而不是被动接受信息的轰炸。</p>
+  <p class="prose">Story Spine 由 Kenn Adams 为即兴喜剧演员设计，后被 Pixar 的编剧们作为核心故事开发工具广泛使用。它的本质是一个「因果链」——每一句都由上一句引发，让听者自然跟着逻辑走。Pixar 编剧 Emma Coats 将其列为故事开发的第一步，用来检验任何故事的内在逻辑是否成立。</p>
+  <p class="prose">对产品人来说，这个框架最大的价值在于：它会暴露出你对用户场景的理解是否真实。如果你无法完整填完这六句话，说明你对用户的「转折时刻」还没有真正理解清楚。「直到有一天」这一句最难填，也正是产品机会的所在——那个打破现状的触发事件，就是你的产品需要抓住的关键节点。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>六句话 · 一条因果链 · 一个完整的用户故事</h2>
+  <p class="prose">六句话结构，每一句都是强制性起点，必须接续上文。顺序不能改变，每一句缺失都会让因果链断裂。</p>
+
+  <div class="map-grid">
+    <div class="map-card">
+      <div class="map-letter">句 01 · SETUP</div>
+      <div class="map-phrase">Once upon a time…</div>
+      <div class="map-cn">从前，有一个…</div>
+      <div class="map-desc">建立用户背景：这个人是谁、在什么情境下、有什么基本特征</div>
+      <div class="map-arrow">建立世界观与主角</div>
+    </div>
+    <div class="map-card">
+      <div class="map-letter">句 02 · ROUTINE</div>
+      <div class="map-phrase">Every day…</div>
+      <div class="map-cn">每天，ta 都…</div>
+      <div class="map-desc">描述用户的常态行为：在问题出现之前，ta 是怎样处理这件事的</div>
+      <div class="map-arrow">建立「正常」基准线</div>
+    </div>
+    <div class="map-card">
+      <div class="map-letter">句 03 · INCITING EVENT</div>
+      <div class="map-phrase">Until one day…</div>
+      <div class="map-cn">直到有一天…</div>
+      <div class="map-desc">描述引发改变的触发事件——痛苦、契机、或某个打破现状的时刻</div>
+      <div class="map-arrow">产品机会的所在</div>
+    </div>
+    <div class="map-card">
+      <div class="map-letter">句 04 · CONSEQUENCE</div>
+      <div class="map-phrase">Because of that…</div>
+      <div class="map-cn">因为这样…</div>
+      <div class="map-desc">第一个因果结果——触发事件引发了什么？可重复多次叠加因果</div>
+      <div class="map-arrow">每一条是设计决策节点</div>
+    </div>
+    <div class="map-card">
+      <div class="map-letter">句 05 · CLIMAX</div>
+      <div class="map-phrase">Until finally…</div>
+      <div class="map-cn">直到最终…</div>
+      <div class="map-desc">解决方案或产品带来的核心转变——是因果链积累后必然到来的结果</div>
+      <div class="map-arrow">产品价值的核心时刻</div>
+    </div>
+    <div class="map-card">
+      <div class="map-letter">句 06 · NEW NORMAL</div>
+      <div class="map-phrase">Ever since then…</div>
+      <div class="map-cn">从此以后…</div>
+      <div class="map-desc">新常态：用户生活发生了怎样的永久性改变，这个改变是否值得追求</div>
+      <div class="map-arrow">验证产品承诺</div>
+    </div>
+  </div>
+
+  <div class="pixar-callout">
+    <div class="callout-eyebrow">为什么 Pixar 用它？</div>
+    <div class="callout-title">Story Spine 是一个防止「创意自嗨」的反欺骗装置</div>
+    <div class="callout-body">Pixar 编剧总监 Andrew Stanton 在一次 TED 演讲中说：「好故事的秘密是把观众带进一个他们无法抗拒去关心的情感旅程。」Story Spine 强制要求你首先建立一个真实的「每天」——如果你对用户的日常行为描述不真实，后续的因果链就会垮掉。这正是为什么产品人在填写 Story Spine 时，最常被卡住的是「Once upon a time」和「Every day」这两句：你以为你了解用户，直到你真的要用一句话描述他们的日常，才发现自己其实不确定。</div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">任何需要用叙事打动人的场合——说服投资人、对齐团队、设计 onboarding、整合用户研究数据——Story Spine 都能帮你把信息从「清单」变成「故事」。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">产品 Pitch 前期准备</div>
+      <div class="sc-desc">在写 Pitch Deck 之前先完成 Story Spine，确保你的叙事有清晰的因果链，而非功能罗列。故事确定后，PPT 只是载体。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📄</div>
+      <div class="sc-title">PRD 用户场景描述</div>
+      <div class="sc-desc">用六句话框架替代传统的「用户故事」写法，让研发团队真正理解「为什么」要做这个需求，而非只接收「做什么」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔎</div>
+      <div class="sc-title">用户访谈数据整合</div>
+      <div class="sc-desc">把多个用户访谈的碎片化信息，组装成一个完整的 Story Spine——用来检验你提炼出的洞察是否有内在逻辑。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">Onboarding 流程叙事设计</div>
+      <div class="sc-desc">用 Story Spine 设计新用户第一次使用产品的体验弧线，确保每一步都是下一步的自然引导，而非孤立的功能介绍。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💼</div>
+      <div class="sc-title">投资人路演故事线</div>
+      <div class="sc-desc">投资人每天听几十个 Pitch，Story Spine 帮你把「市场痛点→解决方案→新常态」讲成一个有情感张力的叙事，而非数据堆砌。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">👥</div>
+      <div class="sc-title">团队对齐用户问题认知</div>
+      <div class="sc-desc">让产品、设计、研发各自独立填写 Story Spine，再对比六句话的差异——差异最大的地方，就是团队认知分歧最深的地方。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Pixar 用 Story Spine 开发《寻找尼莫》(2003)</h2>
+  <p class="prose">导演 Andrew Stanton 在开发《寻找尼莫》剧本时，用 Story Spine 确立核心叙事弧线。这六句话确定了整部影片的情感骨架——所有的角色设计、场景、对白都从这个框架展开。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Pixar × 寻找尼莫</div>
+        <div class="case-subtitle">Story Spine 真实应用 · Andrew Stanton · 2003</div>
+      </div>
+      <div class="case-year-badge">2003</div>
+    </div>
+
+    <div class="nemo-panel">
+      <div class="nemo-eyebrow">《寻找尼莫》的 Story Spine 还原</div>
+      <div class="nemo-lines">
+        <div class="nemo-line">
+          <div class="nemo-prompt">Once upon a time…</div>
+          <div class="nemo-fill">有一条过度保护孩子的小丑鱼父亲 Marlin，他因为曾经失去伴侣和大部分孩子，对唯一的儿子 Nemo 充满了恐惧性的爱。</div>
+        </div>
+        <div class="nemo-line">
+          <div class="nemo-prompt">Every day…</div>
+          <div class="nemo-fill">他把 Nemo 限制在珊瑚礁的安全范围内，用无尽的警告代替陪伴，试图用控制来阻止悲剧再次发生。</div>
+        </div>
+        <div class="nemo-line">
+          <div class="nemo-prompt">Until one day…</div>
+          <div class="nemo-fill">Nemo 为了证明自己向父亲的禁令发出挑战，独自游向大洋，被人类潜水员带走放进了悉尼的一个鱼缸里。</div>
+        </div>
+        <div class="nemo-line">
+          <div class="nemo-prompt">Because of that…</div>
+          <div class="nemo-fill">Marlin 不得不离开他恐惧的大海，踏上寻找儿子的旅程；因为这样，他遇见了患有短期失忆的 Dory，并在一次次险境中开始学会信任与放手。</div>
+        </div>
+        <div class="nemo-line">
+          <div class="nemo-prompt">Until finally…</div>
+          <div class="nemo-fill">Marlin 克服了内心的恐惧，Nemo 凭借自己的勇气和机智逃出鱼缸，父子在大海中重聚。</div>
+        </div>
+        <div class="nemo-line">
+          <div class="nemo-prompt">Ever since then…</div>
+          <div class="nemo-fill">Marlin 学会了放手，Nemo 开始了真正属于自己的成长——而那片曾经令人恐惧的大海，变成了他们共同的冒险空间。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">为什么这个案例对产品人有价值</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>六句话完整呈现了「用户痛点→触发→旅程→解决→新常态」的完整产品逻辑</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>「Because of that」的多次叠加，模拟了产品设计中的因果决策链</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>「Ever since then」是产品承诺的验证——你说用户会改变，真的会吗？</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎬</div>
+        <div class="panel-title">Pixar 内部推广与产品应用</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>创意总监 Brad Bird、Pete Docter 等人均将 Story Spine 列为开发项目的第一步</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Pixar 编剧规则 #4：「从前…每天…直到有一天…因为这样…直到最终…」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>同样的框架被 Google Ventures 用于 Design Sprint 中的 story mapping 阶段</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">$867M</div>
+        <div class="metric-label">《寻找尼莫》全球票房（2003年）——史上最卖座动画电影之一</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">6</div>
+        <div class="metric-label">句话框架，覆盖完整产品叙事弧线：背景→常态→触发→结果→转变→新常态</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">30min</div>
+        <div class="metric-label">产品人完成一个完整 Story Spine 所需时间——暴露用户理解盲区的最快方式</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用步骤 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何真正用好 Story Spine</h2>
+  <p class="prose">Story Spine 看似简单，但要真正发挥作用，每一步都有需要警惕的陷阱。以下是产品人实际使用这个框架的完整操作路径。</p>
+
+  <div class="steps-flow">
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">选定要叙述的核心场景</div>
+          <div class="step-time">15 分钟</div>
+        </div>
+        <div class="step-desc">选择一个最能代表你产品价值的用户场景——不是最复杂的场景，而是最能体现「没有你之前 vs 有了你之后」对比的场景。如果你的产品有多个核心用户类型，为每一类分别做一份 Story Spine，最终选出最有说服力的那个。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>不要选「最典型用户」，选「最能感受到改变的用户」。前者描述现状，后者才能产生叙事张力。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">填写前两句（世界观建立）</div>
+          <div class="step-time">20 分钟</div>
+        </div>
+        <div class="step-desc">「Once upon a time」要描述用户的身份和处境，越具体越好——不是「一个产品经理」，而是「一个在 50 人创业公司负责 B2B SaaS 增长、需要每周向 CEO 汇报数据的产品经理」。「Every day」描述 ta 现在是怎么处理这件事的，这是你产品存在意义的参照系。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>如果你填「Every day」时描述的是你想象中的用户行为，而不是你从访谈/数据中验证过的行为，那说明你需要先做用户研究再来填这个框架。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">找到「直到有一天」的转折点</div>
+          <div class="step-time">30 分钟</div>
+        </div>
+        <div class="step-desc">这是最难的一步，也是最重要的。转折点不是「用户发现了你的产品」，而是「打破用户现有日常的那个事件或时刻」——可以是一次工作失误、一个外部压力、一个对比体验、一个新的认知。这个转折点定义了你产品的「进入时机」：你在什么节点出现在用户生命中，才是最自然的？</div>
+        <div class="step-tip"><strong>实战贴士：</strong>好的「Until one day」有外部性——不是用户主动选择改变，而是某件事逼着 ta 不得不做出改变。这个外部触发就是你的 growth trigger，也是你 marketing 应该出现的场景。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">连接因果链到解决方案</div>
+          <div class="step-time">20 分钟</div>
+        </div>
+        <div class="step-desc">「Because of that」可以重复多次——每一个「因为这样」都代表一个产品设计决策节点。从触发事件到「直到最终」中间可以有 2-4 个「Because of that」，每一条都在追问：上一步的结果，逻辑上会导致用户做什么、需要什么、体验到什么？这个过程会暴露你的产品流程设计是否有逻辑断层。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>如果你的「Because of that」链条感觉跳跃、需要补充很多背景才能成立，说明你的产品流程中存在用户理解断层——那正是你需要重点设计的功能节点。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">验证「从此以后」是否真实</div>
+          <div class="step-time">15 分钟</div>
+        </div>
+        <div class="step-desc">「Ever since then」是你的产品承诺：你承诺用户的生活会永久性地改变。用真实用户反馈来检验这一句——你现有的用户真的体验到了这个「新常态」吗？如果你还没有用户，这一句就是你的产品假设，需要在第一版上线后立刻进行验证。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>把完成的 Story Spine 朗读给一个不了解你产品的人听。如果 ta 在听完后说「哦，所以你的产品是帮用户做 X 的」，并且 X 正是你想传达的——恭喜，你的叙事成功了。如果 ta 的理解有偏差，说明你的因果链有漏洞。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从即兴剧场的舞台口诀到皮克斯的故事炼金术</h2>
+  <p class="prose">故事骨架法（Story Spine）由即兴表演教育家肯·亚当斯（Kenn Adams）于1991年创造，最初是一种帮助即兴演员快速构建连贯故事的舞台练习工具。经由皮克斯（Pixar）编剧的采用与推广，它从剧场工作坊走入全球的产品叙事、用户研究与品牌营销实践。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1991</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">肯·亚当斯在即兴剧场创造故事骨架</div>
+        <div class="tl-detail">即兴表演教育家肯·亚当斯在旧金山湾区的即兴剧场教学中发明了Story Spine练习：以"从前……""每天……""直到有一天……""正因如此……""最终……"等固定句式串联故事结构。这套句式对应着经典叙事的建置、触发事件、上升行动、高潮与结局，帮助演员在压力下快速构建完整故事弧线。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000年代初</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">皮克斯编剧将方法引入动画故事开发</div>
+        <div class="tl-detail">皮克斯编剧团队开始在故事开发工作坊中使用Story Spine，将其与公司内部"故事房间"（Story Room）文化相结合。皮克斯编剧艾玛·科茨（Emma Coats）后来在推特上总结的"皮克斯故事规则"中明确提及这一结构，使其在全球创意社区中获得极高曝光度。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">皮克斯故事规则引爆社交媒体传播</div>
+        <div class="tl-detail">艾玛·科茨在推特上连载的22条皮克斯故事法则广泛传播，其中Story Spine结构被反复引用。这次病毒式传播打破了Story Spine在剧场与电影圈的圈层边界，吸引了大量产品经理、UX设计师与营销人员将其应用于用户故事撰写与产品叙事设计。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品与设计领域深度整合应用</div>
+        <div class="tl-detail">Story Spine被纳入斯坦福d.school、IDEO等机构的设计思维课程，产品经理开始用它来撰写用户旅程故事、功能发布叙事以及向利益相关者汇报的产品愿景。在数字产品领域，它与用户故事（User Story）格式结合，为产品需求文档增添了强大的叙事说服力。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-storybrand.html">
+      <span class="rt-e-name">StoryBrand 故事品牌</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游升级：将故事骨架扩展为品牌叙事框架</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-elevator-pitch.html">
+      <span class="rt-e-name">电梯演讲模板</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将故事结构压缩为简短推介话术</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pov-statement.html">
+      <span class="rt-e-name">POV 陈述</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用POV陈述明确故事主角与核心冲突</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='story-spine';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

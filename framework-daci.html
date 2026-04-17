@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>DACI 决策框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── DACI ROLES ── */
+.daci-roles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 40px;
+  margin-bottom: 32px;
+}
+.daci-role {
+  padding: 24px 20px;
+  border-right: 1px solid var(--line);
+}
+.daci-role:last-child { border-right: none; }
+.daci-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1; margin-bottom: 12px;
+}
+.daci-d .daci-letter { color: var(--amber); }
+.daci-a .daci-letter { color: var(--rose); }
+.daci-c .daci-letter { color: var(--teal); }
+.daci-i .daci-letter { color: var(--ink3); }
+.daci-role-name {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.daci-role-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 12px;
+}
+.daci-role-desc { font-size: 12px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+.daci-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; padding: 3px 8px; border-radius: 3px;
+  display: inline-block;
+}
+.daci-d .daci-count { background: var(--amber-light); color: var(--amber); }
+.daci-a .daci-count { background: var(--rose-light); color: var(--rose); }
+.daci-c .daci-count { background: var(--teal-light); color: var(--teal); }
+.daci-i .daci-count { background: var(--paper3); color: var(--ink3); }
+
+/* DACI assignment table */
+.daci-table {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 720px;
+  margin-top: 32px;
+}
+.daci-table-head {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr 2fr;
+  background: var(--paper2);
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.daci-table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr 2fr;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  gap: 8px;
+  align-items: start;
+}
+.daci-table-row:last-child { border-bottom: none; }
+.dt-decision { color: var(--ink); font-weight: 500; }
+.dt-d { color: var(--amber); font-weight: 600; }
+.dt-a { color: var(--rose); font-weight: 600; }
+.dt-c { color: var(--teal); font-size: 12px; line-height: 1.5; }
+.dt-i { color: var(--ink3); font-size: 12px; line-height: 1.5; }
+
+/* health check */
+.health-check {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+  max-width: 720px;
+}
+.health-item {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.health-bad { background: var(--rose-light); border-color: var(--rose-mid); }
+.health-good { background: var(--teal-light); border-color: var(--teal-mid); }
+.health-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.health-bad .health-badge { color: var(--rose); }
+.health-good .health-badge { color: var(--teal); }
+.health-text { font-size: 13px; line-height: 1.6; }
+.health-bad .health-text { color: var(--rose); }
+.health-good .health-text { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .daci-roles { grid-template-columns: 1fr 1fr; }
+  .daci-table-head, .daci-table-row { grid-template-columns: 1fr; }
+  .health-check { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#51 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>DACI <em>决策框架</em></h1>
+  <p class="hero-desc">对每一个重要决策，明确指定：谁推动（Driver）、谁拍板（Approver）、谁提供输入（Contributor）、谁需要知情（Informed）。消灭「无结论会议」和决策瘫痪。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/daci.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么重要决策总是没有结论？</h2>
+  <p class="prose">你一定经历过这种会议：10 个人坐在会议室里，讨论了 2 小时，最终散会时没有任何决定，只有一句「我们下次再讨论」。</p>
+  <p class="prose">问题的根源通常不是信息不足，而是角色模糊：每个人都觉得自己的意见很重要，但没有人知道谁有权说「就这样定了」。这种结构性的模糊导致会议变成了政治博弈场而非决策场所。</p>
+  <p class="prose">DACI 的洞察很简单：<strong>决策失败不是因为人不够聪明，而是因为从未明确谁能最终拍板。</strong>在会议开始之前，在邮件开头，在文档顶部——把 D、A、C、I 四个角色写清楚，一切都会不同。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四个角色，清晰的权责边界</h2>
+  <p class="prose">每个重要决策只有四种角色，每种角色有严格的人数限制和职责边界。</p>
+
+  <div class="daci-roles">
+    <div class="daci-role daci-d">
+      <div class="daci-letter">D</div>
+      <div class="daci-role-name">推动者</div>
+      <div class="daci-role-en">Driver</div>
+      <div class="daci-role-desc">拥有整个决策过程。安排会议、收集输入、确保决策在截止日期前产生。推动者不做最终决定。</div>
+      <span class="daci-count">仅 1 人</span>
+    </div>
+    <div class="daci-role daci-a">
+      <div class="daci-letter">A</div>
+      <div class="daci-role-name">批准者</div>
+      <div class="daci-role-en">Approver</div>
+      <div class="daci-role-desc">有最终拍板权。听取所有 Contributor 的意见后做出最终决定。若有多个 Approver，需事先指定打破平局的规则。</div>
+      <span class="daci-count">1 人（极少情况 2–3 人）</span>
+    </div>
+    <div class="daci-role daci-c">
+      <div class="daci-letter">C</div>
+      <div class="daci-role-name">贡献者</div>
+      <div class="daci-role-en">Contributor</div>
+      <div class="daci-role-desc">提供专业输入和建议，但没有最终投票权。他们的意见会被 Approver 认真考虑，但不能阻止决策。</div>
+      <span class="daci-count">多人（但越少越好）</span>
+    </div>
+    <div class="daci-role daci-i">
+      <div class="daci-letter">I</div>
+      <div class="daci-role-name">知情者</div>
+      <div class="daci-role-en">Informed</div>
+      <div class="daci-role-desc">在决策做出后告知结果。不参与决策过程，但需要知道结果以调整自己的工作。</div>
+      <span class="daci-count">多人（越完整越好）</span>
+    </div>
+  </div>
+
+  <!-- DACI assignment example -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">示例：「构建移动 App 还是优化移动 Web？」</div>
+  <div class="daci-table">
+    <div class="daci-table-head">
+      <div>决策事项</div>
+      <div>D 推动者</div>
+      <div>A 批准者</div>
+      <div>C 贡献者</div>
+      <div>I 知情者</div>
+    </div>
+    <div class="daci-table-row">
+      <div class="dt-decision">移动端策略：建 App 还是优化 Mobile Web？</div>
+      <div class="dt-d">产品经理 Lisa</div>
+      <div class="dt-a">CPO 张总</div>
+      <div class="dt-c">工程负责人、设计总监、增长负责人、数据分析师</div>
+      <div class="dt-i">销售团队、客户成功、市场部、所有产品开发同学</div>
+    </div>
+  </div>
+
+  <!-- Health check -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-top:28px;margin-bottom:12px;">DACI 健康检查：常见错误分配及其后果</div>
+  <div class="health-check">
+    <div class="health-item health-bad">
+      <div class="health-badge">错误：5 个 Approver</div>
+      <div class="health-text">「我们需要 CEO、CPO、CTO、CFO 和法务总监都同意。」——结果是互相否决，会议永远不会结束。</div>
+    </div>
+    <div class="health-item health-good">
+      <div class="health-badge">正确：1 个 Approver</div>
+      <div class="health-text">「CPO 是最终 Approver，其他人是 Contributor。CPO 会认真听取所有输入后决定。」——决策在一次会议内完成。</div>
+    </div>
+    <div class="health-item health-bad">
+      <div class="health-badge">错误：Driver 当成 Approver</div>
+      <div class="health-text">产品经理既是 Driver 又是 Approver，其他人不清楚该向谁汇报，该听谁的。Driver 陷入既要推动又要决策的双重角色困境。</div>
+    </div>
+    <div class="health-item health-good">
+      <div class="health-badge">正确：Driver ≠ Approver</div>
+      <div class="health-text">产品经理是 Driver（推动流程），CPO 是 Approver（做最终决定）。两个角色分离，职责清晰，执行顺畅。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">任何需要跨部门输入、存在潜在分歧、或者决策影响范围超过单个团队的情况，都应该先定义 DACI 再开始讨论。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">重大技术架构决策</div>
+      <div class="sc-desc">微服务还是单体架构？重写还是重构？这类决策需要多个团队输入，但不能变成无结论的技术辩论。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">产品方向和优先级决策</div>
+      <div class="sc-desc">做 A 功能还是 B 功能？进入新市场还是深耕当前市场？需要 CPO、工程、市场多方输入，但需要一个人拍板。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">合作与采购决策</div>
+      <div class="sc-desc">选择哪家供应商？是否收购某个团队？是否与某家公司建立合作关系？需要法务、财务、产品、业务多方输入。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">跨团队流程变更</div>
+      <div class="sc-desc">要改变上线流程、评审流程、招聘流程……这些变更影响多个团队，不能由一个团队单方面决定。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">预算分配</div>
+      <div class="sc-desc">有限的资源要怎么分配？哪个项目获得更多投入？需要明确谁有最终分配权，避免每个团队都在争资源但没人决策。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚨</div>
+      <div class="sc-title">危机处理和紧急决策</div>
+      <div class="sc-desc">系统宕机、数据泄露、重大 bug——在压力下最容易出现决策真空。DACI 让每个人知道谁在 drive，谁能 approve 行动方案。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Intuit 的并购决策提速<br>从 4 个月到 6 周</h2>
+  <p class="prose">Intuit（TurboTax、QuickBooks、Mint 的母公司）是 DACI 最广泛记录的实践者。他们将这个框架用于从产品决策到公司并购的各类重大决定。</p>
+  <p class="prose">旧体系的痛苦教训来自一次并购评估（2018 年）：12 个人觉得自己有批准权。每次会议结束都有人提出新的反对意见，因为他们相信自己的否决权有效。整个决策过程耗时 4 个月。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Intuit</div>
+        <div class="case-subtitle">用 DACI 重构并购决策流程 · 2018 年</div>
+      </div>
+      <div class="case-year-badge">2018</div>
+    </div>
+
+    <!-- DACI assignment for acquisition -->
+    <div class="case-panel" style="grid-column: 1 / -1; background: var(--amber-light); border-color: var(--amber-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📋</div>
+        <div class="panel-title" style="color: var(--amber); font-size: 15px;">并购决策的 DACI 分配</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;">D · 推动者</div>
+          <div style="font-size:13px;color:var(--ink2);">战略副总裁<br><span style="font-size:12px;color:var(--ink3);">负责整理信息、安排评估会议、确保流程推进</span></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--rose);margin-bottom:6px;">A · 批准者</div>
+          <div style="font-size:13px;color:var(--ink2);">首席产品官（CPO）<br><span style="font-size:12px;color:var(--ink3);">最终决定是否推进收购</span></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;">C · 贡献者</div>
+          <div style="font-size:13px;color:var(--ink2);">CFO、并购负责人、产品线 Lead<br><span style="font-size:12px;color:var(--ink3);">提供财务、战略、产品适配度评估</span></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;">I · 知情者</div>
+          <div style="font-size:13px;color:var(--ink2);">董事会<br><span style="font-size:12px;color:var(--ink3);">决策完成后告知，备案</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">同类决策的时间对比</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>旧体系（12 个隐性 Approver）：<strong>4 个月</strong>才做出决定</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>新体系（DACI 明确角色）：同类型决策降至 <strong>6 周</strong></span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>决策质量并未下降——更少的 Approver 不等于更少的输入，Contributor 的意见仍然被充分收集</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎵</div>
+        <div class="panel-title">Spotify 的类似实践</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Spotify Engineering Culture（2014）记录了类似的 Decider/Facilitator 分离——Decider（Approver）和 Facilitator（Driver）是两个不同角色</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这让 Spotify 从 50 人扩展到 500+ 工程师，<strong>决策速度没有线性降低</strong></span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>核心洞察：组织越大，越需要在会议开始前就写清楚「谁是 Approver」</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">4月→6周</div>
+        <div class="metric-label">同类决策周期缩短（Intuit）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">12→1</div>
+        <div class="metric-label">Approver 数量：从 12 个隐性到 1 个明确</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">0次</div>
+        <div class="metric-label">会议结束后的「我以为我有否决权」争议</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>DACI 失效的六种常见方式</h2>
+  <p class="prose">DACI 是一个极简工具，但细节决定成败。以下是最常见的失效模式和对应的防范方法。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>不要设置多个 Approver。</strong>每增加一个 Approver，决策速度就会指数级下降。如果你发现需要 2 个以上 Approver，要么决策范围太大（拆分），要么组织权责本身有问题（需要更深层的修复）。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>Driver 不等于 Approver，不要把这两个角色混淆。</strong>Driver 的职责是推动过程（安排会议、收集输入），不是做最终决定。当 Driver 试图控制结论时，会议会陷入防御性对话，真正的 Approver 失去参与感。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>Contributor 数量要克制。</strong>把所有相关方都列为 Contributor 看起来民主，实际上让输入收集变得难以管理。问自己：「这个人的专业知识是否真的不可或缺？」如果答案模糊，他们应该是 Informed。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>Informed 的人必须真的被告知，不能省略。</strong>最常见的实施疏漏是忘记通知 Informed 的人。这会制造「为什么没人告诉我？」的抱怨，破坏组织信任。决策完成后，立刻发邮件/消息告知所有 I。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>在会议开始之前，把 DACI 写在文档最顶部。</strong>如果等到会议上再确认角色，往往会因为政治敏感性而协商失败。会议邀请或议程文档的第一行就写：「D：XX，A：XX，C：…，I：…」这让所有人到达时就知道规则。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">06</div>
+      <div class="tip-text"><strong>Approver 做出决定后，不要重新开放决策。</strong>决策后的抱怨者应该被礼貌但坚定地告知：「这个决策已经由 Approver 做出，如果有新的信息，我们可以启动新一轮 DACI 流程重新评估，但我们不会因为不满意就推翻已有决定。」</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>告别"会议结束后不知道谁来做决定"的决策困境</h2>
+  <p class="prose">DACI 决策框架（Driver驱动者—Approver审批者—Contributor贡献者—Informed知情者）起源于 Intuit 公司的内部实践，随着精益产品管理和敏捷团队协作的普及，逐渐成为科技公司中最常用的跨职能决策责任划分工具之一。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1980s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">RACI 矩阵成为项目管理的责任分配标准</div>
+        <div class="tl-detail">RACI（Responsible—Accountable—Consulted—Informed）矩阵在项目管理领域被广泛采用，成为大型组织划清责任边界的标准工具。它为后续面向产品决策的 DACI 变体提供了概念基础，二者的核心逻辑相同：将"做事的人"与"拍板的人"明确区分。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Intuit 开发 DACI 变体以适应产品团队需求</div>
+        <div class="tl-detail">Intuit 在推行快速创新（Design for Delight）文化改革期间，发现传统 RACI 矩阵过于强调汇报层级，不适合跨职能产品团队的敏捷决策场景。工程师与产品团队共同开发了以"Driver"替代"Responsible"的 DACI 变体，强调决策推动者而非任务执行者。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">硅谷产品团队开始广泛分享 DACI 实践</div>
+        <div class="tl-detail">随着 Intuit、Google 等公司前员工的流动，DACI 框架在硅谷产品圈通过博客、内部 Wiki 和会议分享快速传播。Atlassian 将其纳入团队协作方法论体系，并在 Confluence 文档模板中内置 DACI 表格，极大地加速了框架的普及速度。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Atlassian 将 DACI 作为团队协作标准推广</div>
+        <div class="tl-detail">Atlassian 在其团队协作指南（Team Playbook）中正式将 DACI 作为"决策制定"模块的核心框架，提供配套模板和工作坊引导方法。这使 DACI 的受众从硅谷产品社群扩展至全球使用 Jira 和 Confluence 的工程和产品团队。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">远程协作时代，DACI 成为异步决策的关键工具</div>
+        <div class="tl-detail">疫情推动全球远程办公，异步决策成为分布式团队的核心挑战。DACI 框架因其能够在没有实时会议的情况下明确决策所有权，在远程产品团队中的采用率显著上升，成为 Notion、Linear 等现代协作工具内置模板库中的常见决策文档结构。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-circles.html">
+      <span class="rt-e-name">CIRCLES 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：明确决策角色后用框架结构化问题分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-snap.html">
+      <span class="rt-e-name">SNAP 决策框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：厘清决策人后提升对方决策接受速度</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-working-backwards.html">
+      <span class="rt-e-name">反向工作法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：确定责任人后从用户价值倒推方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ogsm.html">
+      <span class="rt-e-name">OGSM 战略规划</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游对齐：将决策责任绑定至战略目标与行动计划</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='daci';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

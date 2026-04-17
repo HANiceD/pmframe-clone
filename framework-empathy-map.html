@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>同理心地图 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184e30;
+  --amber-rgb: 24, 78, 48;
+  --amber-light: #eff8f3;
+  --amber-light-rgb: 239, 248, 243;
+  --amber-mid: #64937a;
+  --amber-mid-rgb: 100, 147, 122;
+  --amber-ink: #163e25;
+  --amber-ink-rgb: 22, 62, 37;
+  --teal: #1a5c38;
+  --teal-rgb: 26, 92, 56;
+  --teal-light: #e8f5ee;
+  --teal-light-rgb: 232, 245, 238;
+  --teal-mid: #8bb09c;
+  --teal-mid-rgb: 139, 176, 156;
+  --rose: #17472b;
+  --rose-rgb: 23, 71, 43;
+  --rose-light: #ecf7f1;
+  --rose-light-rgb: 236, 247, 241;
+  --rose-mid: #81a893;
+  --rose-mid-rgb: 129, 168, 147;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 56px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+h1 em { font-style: italic; color: var(--amber); }
+.hero-desc { font-size: 17px; color: var(--ink2); line-height: 1.75; max-width: 480px; }
+
+.meta-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+}
+.meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.meta-value { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── EMPATHY MAP VISUAL ── */
+.em-wrap { margin-top: 40px; max-width: 780px; }
+.em-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 0;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.em-quadrant {
+  padding: 24px 22px;
+  position: relative;
+  min-height: 200px;
+}
+.em-q-label {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300;
+  margin-bottom: 4px;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.em-q-sublabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: inherit; opacity: 0.6;
+}
+.em-q-items { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.em-q-item {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.5);
+}
+.em-q-item::before { content: '"'; opacity: 0.4; }
+.em-q-item::after { content: '"'; opacity: 0.4; }
+
+.em-says { background: var(--teal-light); border-right: 1px solid rgba(var(--teal-rgb),0.2); color: var(--teal); }
+.em-thinks { background: var(--amber-light); border-left: 1px solid rgba(var(--amber-rgb),0.2); color: var(--amber); }
+.em-does { background: var(--paper2); border-top: 1px solid var(--line); border-right: 1px solid var(--line); color: var(--ink2); }
+.em-feels { background: var(--rose-light); border-top: 1px solid rgba(var(--rose-rgb),0.2); color: var(--rose); }
+
+.em-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 10;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.em-center-icon { font-size: 24px; }
+.em-center-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--ink3);
+  margin-top: 2px;
+}
+
+.em-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.em-bottom-box {
+  padding: 18px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.em-bottom-box.pain { background: var(--rose-light); border-color: var(--rose-mid); }
+.em-bottom-box.gain { background: var(--teal-light); border-color: var(--teal-mid); }
+.em-bottom-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.em-bottom-box.pain .em-bottom-title { color: var(--rose); }
+.em-bottom-box.gain .em-bottom-title { color: var(--teal); }
+.em-bottom-item {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex; gap: 6px;
+}
+.em-bottom-item:last-child { border-bottom: none; }
+.em-bottom-box.pain .em-bottom-item { color: var(--rose); }
+.em-bottom-box.gain .em-bottom-item { color: var(--teal); }
+
+/* ── HISTORY / CASE / STEPS (same as other pages) ── */
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 80px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+.tl-year { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: var(--amber); width: 80px; flex-shrink: 0; text-align: right; padding-top: 2px; }
+.tl-dot { position: absolute; left: 74px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--amber-mid); z-index: 2; }
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header { grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px; color: white; display: flex; align-items: center; justify-content: space-between; }
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.case-vpc-full { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 10px; padding: 28px; background: var(--paper); }
+.cvf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cvf-grid { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 0; align-items: center; }
+.cvf-half { display: flex; flex-direction: column; gap: 0; }
+.cvf-section { padding: 16px 20px; border: 1px solid var(--line); }
+.cvf-section:first-child { border-radius: 8px 8px 0 0; }
+.cvf-section:last-child { border-radius: 0 0 8px 8px; border-top: none; }
+.cvf-section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.cvf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 4px; line-height: 1.4; }
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.cvf-arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 18px; color: var(--amber-mid); }
+.cvf-match-row { grid-column: 1 / -1; margin-top: 20px; padding: 16px 20px; background: var(--amber-light); border-radius: 8px; border: 1px solid var(--amber-mid); display: flex; align-items: center; gap: 16px; }
+.cmr-icon { font-size: 20px; }
+.cmr-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.cmr-text strong { color: var(--amber); font-weight: 600; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 0; margin-top: 32px; }
+.step-item { padding: 20px 16px; border-right: 1px solid var(--line); position: relative; }
+.step-item:last-child { border-right: none; }
+.step-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; color: var(--paper3); line-height: 1; margin-bottom: 8px; }
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--line); z-index: 2; background: var(--paper); padding: 2px 0; }
+.step-item:last-child .step-arrow { display: none; }
+
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .em-grid { grid-template-columns: 1fr; }
+  .em-bottom-row { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cvf-grid { grid-template-columns: 1fr; }
+  .cvf-arrow { display: none; }
+}
+
+/* ── EMPATHY MAP CASE STUDY ── */
+/* ── EMPATHY MAP CASE STUDY ── */
+.em-cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 32px; background: var(--line); border-radius: 10px; overflow: hidden; position: relative; }
+.em-cs-quadrant { padding: 24px; min-height: 180px; }
+.em-cs-q-says { background: var(--teal-light); }
+.em-cs-q-thinks { background: var(--amber-light); }
+.em-cs-q-does { background: var(--paper2); }
+.em-cs-q-feels { background: var(--rose-light); }
+.em-cs-q-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+.em-cs-q-says .em-cs-q-label { color: var(--teal); }
+.em-cs-q-thinks .em-cs-q-label { color: var(--amber); }
+.em-cs-q-does .em-cs-q-label { color: var(--ink3); }
+.em-cs-q-feels .em-cs-q-label { color: var(--rose); }
+.em-cs-quote { font-size: 13px; line-height: 1.6; color: var(--ink2); margin-bottom: 8px; padding-left: 12px; border-left: 2px solid currentColor; opacity: 0.8; }
+.em-cs-q-says .em-cs-quote { border-color: var(--teal); color: var(--ink); }
+.em-cs-q-thinks .em-cs-quote { border-color: var(--amber); color: var(--ink); }
+.em-cs-q-does .em-cs-quote { border-color: var(--ink3); color: var(--ink2); }
+.em-cs-q-feels .em-cs-quote { border-color: var(--rose); color: var(--ink); }
+.em-cs-persona { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border: 1px solid var(--line); border-radius: 50%; width: 80px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 2; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.em-cs-persona-name { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.em-cs-persona-sub { font-size: 9px; color: var(--ink3); margin-top: 2px; }
+.em-cs-below { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.em-cs-pain { padding: 20px; background: var(--rose-light); border-radius: 8px; border: 1px solid var(--rose-mid); }
+.em-cs-gain { padding: 20px; background: var(--teal-light); border-radius: 8px; border: 1px solid var(--teal-mid); }
+.em-cs-section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
+.em-cs-pain .em-cs-section-label { color: var(--rose); }
+.em-cs-gain .em-cs-section-label { color: var(--teal); }
+.em-cs-item { font-size: 13px; color: var(--ink2); line-height: 1.6; padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.em-cs-item:last-child { border-bottom: none; }
+.em-cs-insight { margin-top: 24px; padding: 20px 24px; background: var(--ink); color: white; border-radius: 8px; }
+.em-cs-insight-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.em-cs-insight-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+.em-cs-insight-text strong { color: var(--amber-mid); }
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">用户洞察 · #03</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>同理心<br><em>地图</em></h1>
+  <p class="hero-desc">进入用户的内心。说出来的不是全部，做出来的不是全部，感受到的才是设计的真正起点。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">提出者</span><span class="m-value">Dave Gray (XPLANE)</span>    </div>
+    <div class="m-item"><span class="m-label">来源</span><span class="m-value">2010 年《Gamestorming》</span></div>
+    <div class="m-item"><span class="m-label">适合阶段</span><span class="m-value">用户研究后期 · 产品定义前</span></div>
+    <div class="m-item"><span class="m-label">使用时长</span><span class="m-value">工作坊 1–2 小时 · 个人整理 30 分钟</span>
+  </div>
+  
+      <a class="skill-btn-meta" href="skills/empathy-map.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">同理心地图最擅长处理「研究数据已经有了，但还没形成洞察」的阶段。它是从原始访谈资料到清晰用户理解的一座桥梁，帮助团队快速建立对同一用户的共识。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📝</div>
+      <div class="sc-title">访谈数据整理</div>
+      <div class="sc-desc">将大量访谈笔记、录音整理成结构化的用户洞察，帮助团队形成统一的用户画像。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌱</div>
+      <div class="sc-title">新产品用户洞察</div>
+      <div class="sc-desc">在产品立项阶段快速建立对目标用户的深层理解，特别是隐性需求和情感驱动因素。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨团队对齐</div>
+      <div class="sc-desc">产品、设计、运营对同一用户理解不一致时，通过共同填写同理心地图建立共识。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📣</div>
+      <div class="sc-title">广告传播策略</div>
+      <div class="sc-desc">营销团队可以用同理心地图挖掘用户内心真正在意的情感触点，写出更有共鸣的文案。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌍</div>
+      <div class="sc-title">国际化本地化</div>
+      <div class="sc-desc">进入新市场前，针对当地用户绘制同理心地图，发现文化差异对产品使用的影响。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📞</div>
+      <div class="sc-title">客服改善</div>
+      <div class="sc-desc">分析客服投诉背后用户真实的情感状态，从「解决问题」升级到「理解感受」的服务设计。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK VIZ -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四象限，一个完整的人</h2>
+  <p class="prose">同理心地图把用户分解为四个维度：说出来的话（Says）、内心真实想法（Thinks）、实际行为（Does）、情绪感受（Feels）。四个象限组合在一起，才是一个完整的人。</p>
+
+  <div class="em-wrap">
+    <div class="em-grid">
+      <!-- Top Left: Says (Teal) -->
+      <div class="em-quadrant em-says">
+        <div class="em-q-label">
+          说
+          <span class="em-q-sublabel">Says</span>
+        </div>
+        <div style="font-size: 12px; opacity: 0.7; margin-top: 2px;">用户明确说出来的话</div>
+        <div class="em-q-items">
+          <div class="em-q-item" style="background: rgba(var(--teal-rgb),0.08); color: var(--teal);">我想要一个更简单的界面</div>
+          <div class="em-q-item" style="background: rgba(var(--teal-rgb),0.08); color: var(--teal);">这个功能我经常用不到</div>
+          <div class="em-q-item" style="background: rgba(var(--teal-rgb),0.08); color: var(--teal);">加载速度还可以再快一点</div>
+        </div>
+      </div>
+
+      <!-- Top Right: Thinks (Amber) -->
+      <div class="em-quadrant em-thinks">
+        <div class="em-q-label">
+          想
+          <span class="em-q-sublabel">Thinks</span>
+        </div>
+        <div style="font-size: 12px; opacity: 0.7; margin-top: 2px;">内心真实但不一定说出口的想法</div>
+        <div class="em-q-items">
+          <div class="em-q-item" style="background: rgba(var(--amber-rgb),0.08); color: var(--amber);">别人会怎么看我用这个产品？</div>
+          <div class="em-q-item" style="background: rgba(var(--amber-rgb),0.08); color: var(--amber);">我真的愿意为这个付费吗？</div>
+          <div class="em-q-item" style="background: rgba(var(--amber-rgb),0.08); color: var(--amber);">有没有更好的替代方案？</div>
+        </div>
+      </div>
+
+      <!-- Bottom Left: Does (Paper) -->
+      <div class="em-quadrant em-does">
+        <div class="em-q-label" style="color: var(--ink2);">
+          做
+          <span class="em-q-sublabel" style="color: var(--ink3);">Does</span>
+        </div>
+        <div style="font-size: 12px; color: var(--ink3); margin-top: 2px;">可观察到的实际行为</div>
+        <div class="em-q-items">
+          <div class="em-q-item" style="background: var(--paper3); color: var(--ink2);">只用产品的 20% 核心功能</div>
+          <div class="em-q-item" style="background: var(--paper3); color: var(--ink2);">遇到问题直接搜索外部教程</div>
+          <div class="em-q-item" style="background: var(--paper3); color: var(--ink2);">同时打开多个竞品对比使用</div>
+        </div>
+      </div>
+
+      <!-- Bottom Right: Feels (Rose) -->
+      <div class="em-quadrant em-feels">
+        <div class="em-q-label">
+          感
+          <span class="em-q-sublabel">Feels</span>
+        </div>
+        <div style="font-size: 12px; opacity: 0.7; margin-top: 2px;">情绪感受与内心体验</div>
+        <div class="em-q-items">
+          <div class="em-q-item" style="background: rgba(var(--rose-rgb),0.08); color: var(--rose);">学习成本让我感到焦虑</div>
+          <div class="em-q-item" style="background: rgba(var(--rose-rgb),0.08); color: var(--rose);">数据安全让我有些不安心</div>
+          <div class="em-q-item" style="background: rgba(var(--rose-rgb),0.08); color: var(--rose);">成功完成任务时有成就感</div>
+        </div>
+      </div>
+
+      <!-- Center user circle -->
+      <div class="em-center">
+        <div class="em-center-icon">👤</div>
+        <div class="em-center-label">用户</div>
+      </div>
+    </div>
+
+    <!-- Bottom: Pain & Gain -->
+    <div class="em-bottom-row">
+      <div class="em-bottom-box pain">
+        <div class="em-bottom-title">痛点 Pain</div>
+        <div class="em-bottom-item">→ 功能复杂，学习成本高</div>
+        <div class="em-bottom-item">→ 不确定数据是否安全</div>
+        <div class="em-bottom-item">→ 无法快速完成核心任务</div>
+      </div>
+      <div class="em-bottom-box gain">
+        <div class="em-bottom-title">收益期望 Gain</div>
+        <div class="em-bottom-item">→ 快速上手，即开即用</div>
+        <div class="em-bottom-item">→ 透明的数据隐私控制</div>
+        <div class="em-bottom-item">→ 完成任务后的满足感</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>03</span> 来源与历史</div>
+  <h2>从工作坊工具到设计标配</h2>
+  <p class="prose">同理心地图起源于 Dave Gray 的创意工作坊实践，在《Gamestorming》出版后走向全球，并随着 IDEO 的推广成为设计思维工具箱中最常用的「用户理解」工具之一。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Dave Gray 早期工作坊工具</div>
+        <div class="tl-detail">XPLANE 创始人 Dave Gray 在企业创新工作坊中开发并使用早期版本的同理心地图，帮助团队从用户视角思考问题，但工具本身尚未正式命名和出版。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《Gamestorming》出版正式命名</div>
+        <div class="tl-detail">Dave Gray 与 Sunni Brown、James Macanufo 合著《Gamestorming》出版，同理心地图作为正式工具首次以书面形式呈现，迅速在全球设计和创新社区传播。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IDEO.org 推广到社会创新领域</div>
+        <div class="tl-detail">IDEO 的社会创新部门 IDEO.org 将同理心地图引入人道主义和发展领域的设计项目，证明了其在不同文化背景和低资源环境下的有效性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2017</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">更新版本加入「感受」维度独立</div>
+        <div class="tl-detail">Dave Gray 发布同理心地图 2.0 版本，将「感受（Feels）」从其他维度中独立出来作为单独象限，更强调情感层面的用户体验研究，并增加了「痛点」和「收益」两个底部区域。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字化版本成为 Miro 最受欢迎模板</div>
+        <div class="tl-detail">在远程协作工具爆发的背景下，同理心地图成为 Miro 平台上使用量最高的产品设计模板之一，每年被全球数百万产品团队使用。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Microsoft 如何用同理心地图<br>重新设计 Xbox 无障碍手柄</h2>
+  <p class="prose">Microsoft 在设计 Xbox 无障碍手柄之前，设计团队与 Warfighter Engaged 等残疾退伍军人组织合作，为行动障碍玩家绘制了详细的同理心地图。这个过程颠覆了团队对「游戏需求」的原有假设。</p>
+
+  <div class="case-header" style="margin-top: 40px;">
+    <div>
+      <div class="case-company">Microsoft Xbox</div>
+      <div class="case-subtitle">Xbox 无障碍手柄 · 同理心研究</div>
+    </div>
+    <div class="case-year-badge">2017–2018</div>
+  </div>
+
+  <div style="margin-top:12px; margin-bottom:4px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink3); letter-spacing:0.06em;">用户画像：Alex · 28 岁 · 因战伤失去左手部分功能的退伍军人 · 游戏是维持社交圈的重要方式</div>
+
+  <div class="em-cs-grid">
+    <div class="em-cs-quadrant em-cs-q-says">
+      <div class="em-cs-q-label">说 Says</div>
+      <div class="em-cs-quote">「我只是想和朋友一起玩，不需要什么特殊待遇」</div>
+      <div class="em-cs-quote">「标准手柄用起来太累，我要每隔 20 分钟休息一次」</div>
+      <div class="em-cs-quote">「我不想要儿童版的'简单模式'」</div>
+    </div>
+    <div class="em-cs-quadrant em-cs-q-thinks">
+      <div class="em-cs-q-label">想 Thinks</div>
+      <div class="em-cs-quote">担心朋友因为自己手速慢而觉得拖累队伍</div>
+      <div class="em-cs-quote">希望有人能理解这不是技术问题，是设备适配问题</div>
+      <div class="em-cs-quote">认为市面上的无障碍外设设计感太差，不想示人</div>
+    </div>
+    <div class="em-cs-quadrant em-cs-q-does">
+      <div class="em-cs-q-label">做 Does</div>
+      <div class="em-cs-quote">用嘴咬住手柄的一端来辅助操作</div>
+      <div class="em-cs-quote">在网上购买改装配件，自己用胶带固定</div>
+      <div class="em-cs-quote">把游戏时间集中在朋友较少在线的深夜，减少被观察</div>
+    </div>
+    <div class="em-cs-quadrant em-cs-q-feels">
+      <div class="em-cs-q-label">感 Feels</div>
+      <div class="em-cs-quote">沮丧：花了比普通玩家多 3 倍的精力只为「能玩」</div>
+      <div class="em-cs-quote">孤立感：游戏社群里几乎没有跟他情况相似的人</div>
+      <div class="em-cs-quote">自豪：能克服障碍继续玩本身就让他感到骄傲</div>
+    </div>
+    <div class="em-cs-persona">
+      <div class="em-cs-persona-name">Alex</div>
+      <div class="em-cs-persona-sub">28岁<br>退伍军人</div>
+    </div>
+  </div>
+
+  <div class="em-cs-below">
+    <div class="em-cs-pain">
+      <div class="em-cs-section-label">痛点 Pains</div>
+      <div class="em-cs-item">市面无障碍外设设计感差，不想示人</div>
+      <div class="em-cs-item">标准手柄长时间使用导致疲劳</div>
+      <div class="em-cs-item">朋友不理解其局限，社交压力大</div>
+      <div class="em-cs-item">改装成本高且不稳定，难以依赖</div>
+    </div>
+    <div class="em-cs-gain">
+      <div class="em-cs-section-label">收益 Gains</div>
+      <div class="em-cs-item">游戏是社交纽带而非单纯娱乐</div>
+      <div class="em-cs-item">「能玩」本身就是胜利，不需要完美</div>
+      <div class="em-cs-item">不需要功能等同，需要体验等同</div>
+      <div class="em-cs-item">自定义适配比通用方案更有价值</div>
+    </div>
+  </div>
+
+  <div class="em-cs-insight">
+    <div class="em-cs-insight-label">关键设计转折</div>
+    <div class="em-cs-insight-text">团队原本设计了「残疾模式」（简化操控），同理心地图揭示用户根本不需要「更简单」，而是需要<strong>「同样复杂但更适合的方式」</strong>。这驱使产品转向模块化可定制输入设备——Xbox 自适应手柄最终支持超过 19 个外接插口，让每位用户按需配置自己的专属操控方案。</div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>六步进入用户内心</h2>
+  <p class="prose">填写同理心地图的关键在于区分「用户说的」和「你推断的」。前两个象限基于真实数据，后两个象限允许基于洞察推断，最终归纳出痛点和收益。</p>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">确定目标用户</div>
+      <div class="step-desc">选定一个具体的用户角色，用真实访谈对象的画像而非模糊的「典型用户」。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">收集原始素材</div>
+      <div class="step-desc">整理访谈录音、笔记、观察记录，用便利贴或卡片标注关键话语和行为片段。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">填写「说」和「做」</div>
+      <div class="step-desc">这两个象限最客观，直接来自访谈原话和行为观察，不加主观解读。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">推断「想」和「感」</div>
+      <div class="step-desc">基于前两象限的数据，推断用户没有说出口的想法和情绪体验，标注为假设待验证。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-title">归纳痛点收益</div>
+      <div class="step-desc">从四个象限中提炼出真正的用户痛点和收益期望，这是地图产出的核心结论。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">06</div>
+      <div class="step-title">验证假设</div>
+      <div class="step-desc">对「想」和「感」中的推断设计验证问题，通过后续访谈或 A/B 测试确认或否定。</div>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">✓ 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>用用户的原话填写「说」象限，保留真实语言</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>区分「用户陈述的事实」和「你的解读」，分别标注</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>多人共同填写，集思广益，暴露认知差异</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>把「想」象限中的推断标记为假设，后续去验证</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">✗ 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>四个象限都写「用户觉得产品很好用」这类无效内容</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>「说」和「想」象限内容完全相同，没有区分表面和内心</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>没有用户调研数据，完全靠团队内部想象填写</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>填完地图不形成任何产品决策就归档保存</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-user-journey-map.html">
+      <span class="rt-e-name">用户旅程地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将用户情感认知延展为完整旅程</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-persona.html">
+      <span class="rt-e-name">用户画像（Persona）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将共情洞察提炼为用户画像原型</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-contextual-inquiry.html">
+      <span class="rt-e-name">情境调查法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：实地观察补充地图中的行为假设</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-jtbd.html">
+      <span class="rt-e-name">JTBD（任务驱动）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：从情感痛点挖掘用户真实任务动机</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-diary-study.html">
+      <span class="rt-e-name">日记研究法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：追踪用户真实场景中的情感变化</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='empathy-map';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

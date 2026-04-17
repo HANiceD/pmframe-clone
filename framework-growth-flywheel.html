@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>增长飞轮 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── FLYWHEEL VISUAL ── */
+.flywheel-section { margin-top: 40px; }
+
+.flywheel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.flywheel-diagram {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.flywheel-diagram-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 20px;
+}
+.flywheel-svg-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+.flywheel-svg { width: 320px; height: 320px; }
+
+.flywheel-nodes {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.flywheel-node {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px; color: var(--ink2);
+}
+.flywheel-node.amazon { background: var(--amber-light); }
+.flywheel-node.airbnb { background: var(--teal-light); }
+.node-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  min-width: 20px;
+}
+.amazon .node-num { color: var(--amber); }
+.airbnb .node-num { color: var(--teal); }
+
+/* linear vs flywheel compare */
+.compare-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 0;
+}
+.compare-card {
+  padding: 20px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.compare-card.linear { background: var(--paper2); }
+.compare-card.flywheel-card { background: var(--teal-light); border-color: var(--teal-mid); }
+.compare-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.linear .compare-label { color: var(--ink3); }
+.flywheel-card .compare-label { color: var(--teal); }
+.compare-flow {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.compare-step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink2);
+}
+.compare-arrow { color: var(--ink3); font-size: 11px; }
+.flywheel-card .compare-arrow { color: var(--teal); }
+.compare-node-box {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.linear .compare-node-box { background: var(--paper3); color: var(--ink2); }
+.flywheel-card .compare-node-box { background: rgba(var(--teal-rgb),0.12); color: var(--teal); font-weight: 500; }
+.compare-insight {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px; line-height: 1.55;
+}
+.linear .compare-insight { background: var(--paper3); color: var(--ink2); }
+.flywheel-card .compare-insight { background: rgba(var(--teal-rgb),0.12); color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.napkin-block {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 10px;
+}
+.napkin-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 16px;
+}
+.napkin-flywheel {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0;
+  margin-bottom: 16px;
+}
+.napkin-node {
+  padding: 8px 14px;
+  background: rgba(var(--teal-rgb),0.12);
+  border: 1px solid rgba(var(--teal-rgb),0.3);
+  border-radius: 20px;
+  font-size: 13px; color: var(--teal); font-weight: 500;
+}
+.napkin-arrow {
+  font-size: 16px; color: var(--teal);
+  padding: 0 6px;
+}
+.napkin-note { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--teal); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .flywheel-grid { grid-template-columns: 1fr; }
+  .compare-wrap { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .napkin-flywheel { gap: 4px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#58 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>增长<em>飞轮</em></h1>
+  <p class="hero-desc">将产品的核心用户行为设计成自我强化的闭环：越多用户使用，产品越有价值，吸引更多用户，形成复利式增长。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/growth-flywheel.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>线性增长迟早撞墙</h2>
+  <p class="prose">大多数增长模型是线性的：投广告 → 获取用户 → 期待留存。这个模式在早期有效，但有一个致命缺陷——当广告成本上升、竞争加剧时，增长曲线会不可避免地趋于平缓。你花的每一块钱，换来的用户越来越少。</p>
+  <p class="prose">飞轮模型不同：它是自我强化的闭环，增长会产生更多增长的条件。关键问题不是「如何花钱买增长」，而是「什么机制让我们的产品越用越有价值？」</p>
+  <p class="prose">不是每个产品都有天然的飞轮，但每一个实现了可持续规模增长的产品，都找到了属于自己的飞轮。<strong>飞轮设计的核心问题只有一个：哪一个变量，是让整个系统转速加快的关键节点？</strong></p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>两个经典飞轮，一个核心原则</h2>
+  <p class="prose">飞轮由 4–6 个节点组成，每个节点的增长驱动下一个节点，最后回到起点形成闭环。识别「限速节点」（转速最慢的那一环）是飞轮优化的关键。</p>
+
+  <div class="flywheel-section">
+    <div class="flywheel-grid">
+
+      <!-- Amazon flywheel diagram -->
+      <div class="flywheel-diagram">
+        <div class="flywheel-diagram-title">Amazon 飞轮 — Bezos 餐巾纸草图（2001）</div>
+        <div class="flywheel-svg-wrap">
+          <svg class="flywheel-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- circle guide -->
+            <circle cx="110" cy="110" r="80" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+            <!-- nodes at equal angles (6 nodes) -->
+            <!-- 0: Lower Prices top -->
+            <circle cx="110" cy="30" r="18" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="110" y="26" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono" font-weight="500">低价格</text>
+            <text x="110" y="36" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono">Lower Prices</text>
+            <!-- 1: More Customers upper-right -->
+            <circle cx="179" cy="70" r="18" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="179" y="66" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多客户</text>
+            <text x="179" y="76" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono">Customers</text>
+            <!-- 2: More Traffic lower-right -->
+            <circle cx="179" cy="150" r="18" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="179" y="146" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多流量</text>
+            <text x="179" y="156" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono">Traffic</text>
+            <!-- 3: More Sellers bottom -->
+            <circle cx="110" cy="190" r="18" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="110" y="186" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多卖家</text>
+            <text x="110" y="196" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono">Sellers</text>
+            <!-- 4: More Selection lower-left -->
+            <circle cx="41" cy="150" r="18" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="41" y="146" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多品类</text>
+            <text x="41" y="156" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono">Selection</text>
+            <!-- 5: Better CX upper-left -->
+            <circle cx="41" cy="70" r="18" fill="var(--amber-light)" stroke="var(--amber)" stroke-width="1.5"/>
+            <text x="41" y="66" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono" font-weight="500">更好体验</text>
+            <text x="41" y="76" text-anchor="middle" fill="var(--amber)" font-size="7" font-family="JetBrains Mono">Exp.</text>
+            <!-- arrows (curved arcs between nodes) -->
+            <path d="M 122 35 Q 165 35 168 58" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arrowAmber)"/>
+            <path d="M 183 88 Q 195 110 183 132" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arrowAmber)"/>
+            <path d="M 168 162 Q 150 185 128 188" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arrowAmber)"/>
+            <path d="M 92 188 Q 70 185 52 162" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arrowAmber)"/>
+            <path d="M 37 132 Q 25 110 37 88" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arrowAmber)"/>
+            <path d="M 52 58 Q 65 35 98 33" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arrowAmber)"/>
+            <!-- center label -->
+            <text x="110" y="107" text-anchor="middle" fill="var(--ink3)" font-size="9" font-family="JetBrains Mono">AMAZON</text>
+            <text x="110" y="119" text-anchor="middle" fill="var(--ink3)" font-size="9" font-family="JetBrains Mono">FLYWHEEL</text>
+            <defs>
+              <marker id="arrowAmber" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+        <div class="flywheel-nodes">
+          <div class="flywheel-node amazon"><span class="node-num">01</span> 低价格 → 更多客户流量</div>
+          <div class="flywheel-node amazon"><span class="node-num">02</span> 更多流量 → 吸引更多第三方卖家</div>
+          <div class="flywheel-node amazon"><span class="node-num">03</span> 更多卖家 → 更丰富的商品品类</div>
+          <div class="flywheel-node amazon"><span class="node-num">04</span> 更好体验 → 规模效应摊薄成本</div>
+          <div class="flywheel-node amazon"><span class="node-num">05</span> 成本降低 → 实现更低价格（回到起点）</div>
+        </div>
+      </div>
+
+      <!-- Airbnb flywheel diagram -->
+      <div class="flywheel-diagram">
+        <div class="flywheel-diagram-title">Airbnb 飞轮 — 双边市场经典案例</div>
+        <div class="flywheel-svg-wrap">
+          <svg class="flywheel-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="110" r="80" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+            <!-- 5 nodes -->
+            <!-- top: More Hosts -->
+            <circle cx="110" cy="32" r="18" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="110" y="28" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多房东</text>
+            <text x="110" y="38" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono">Hosts</text>
+            <!-- upper-right: More Listings -->
+            <circle cx="176" cy="76" r="18" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="176" y="72" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多房源</text>
+            <text x="176" y="82" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono">Listings</text>
+            <!-- lower-right: More Travelers -->
+            <circle cx="176" cy="144" r="18" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="176" y="140" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono" font-weight="500">更多旅客</text>
+            <text x="176" y="150" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono">Travelers</text>
+            <!-- bottom: More Revenue/Reviews -->
+            <circle cx="110" cy="188" r="18" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="110" y="184" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono" font-weight="500">收入+口碑</text>
+            <text x="110" y="194" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono">Reviews</text>
+            <!-- left: Trust & Marketing -->
+            <circle cx="44" cy="110" r="18" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="44" y="106" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono" font-weight="500">信任+营销</text>
+            <text x="44" y="116" text-anchor="middle" fill="var(--teal)" font-size="7" font-family="JetBrains Mono">Trust</text>
+            <!-- arrows -->
+            <path d="M 124 38 Q 162 48 165 63" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)"/>
+            <path d="M 182 94 Q 192 110 182 126" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)"/>
+            <path d="M 165 157 Q 148 180 128 186" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)"/>
+            <path d="M 92 186 Q 68 182 55 125" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)"/>
+            <path d="M 44 92 Q 60 50 96 36" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#arrowTeal)"/>
+            <!-- center label -->
+            <text x="110" y="107" text-anchor="middle" fill="var(--ink3)" font-size="9" font-family="JetBrains Mono">AIRBNB</text>
+            <text x="110" y="119" text-anchor="middle" fill="var(--ink3)" font-size="9" font-family="JetBrains Mono">FLYWHEEL</text>
+            <defs>
+              <marker id="arrowTeal" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+        <div class="flywheel-nodes">
+          <div class="flywheel-node airbnb"><span class="node-num">01</span> 更多房东 → 更多目的地选择</div>
+          <div class="flywheel-node airbnb"><span class="node-num">02</span> 更多房源 → 吸引更多旅客搜索</div>
+          <div class="flywheel-node airbnb"><span class="node-num">03</span> 更多旅客 → 更多预订收入+评价</div>
+          <div class="flywheel-node airbnb"><span class="node-num">04</span> 评价积累 → 建立信任，口碑营销</div>
+          <div class="flywheel-node airbnb"><span class="node-num">05</span> 更多信任+收益 → 吸引更多房东加入</div>
+        </div>
+      </div>
+
+      <div class="compare-wrap">
+        <div class="compare-card linear">
+          <div class="compare-label">线性增长模型（会撞墙）</div>
+          <div class="compare-flow">
+            <div class="compare-step"><div class="compare-node-box">投放广告</div></div>
+            <div class="compare-step"><div class="compare-arrow">↓</div><div class="compare-node-box">获取用户</div></div>
+            <div class="compare-step"><div class="compare-arrow">↓</div><div class="compare-node-box">期待留存</div></div>
+            <div class="compare-step"><div class="compare-arrow">↓</div><div class="compare-node-box">增长停滞，再投广告</div></div>
+          </div>
+          <div class="compare-insight">广告成本上升 → 边际获客成本增加 → 增长减速 → 需要更多预算</div>
+        </div>
+        <div class="compare-card flywheel-card">
+          <div class="compare-label">飞轮增长模型（自我强化）</div>
+          <div class="compare-flow">
+            <div class="compare-step"><div class="compare-node-box">推动一个节点</div></div>
+            <div class="compare-step"><div class="compare-arrow">↓</div><div class="compare-node-box">触发下一个节点</div></div>
+            <div class="compare-step"><div class="compare-arrow">↓</div><div class="compare-node-box">回到起点，转速加快</div></div>
+            <div class="compare-step"><div class="compare-arrow">↓</div><div class="compare-node-box">增长产生更多增长</div></div>
+          </div>
+          <div class="compare-insight">每一圈转动都让下一圈更容易 — 这是复利增长的本质</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">飞轮既是设计工具，也是诊断工具——用来设计增长机制，也用来找到增长停滞的根本原因。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">设计新的平台型产品</div>
+      <div class="sc-desc">双边市场（买卖双方、创作者与消费者）天然适合飞轮设计——在产品立项时就要规划哪一边先启动飞轮。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">诊断增长停滞原因</div>
+      <div class="sc-desc">当增长平台期出现，用飞轮模型找出是哪个节点断裂了——是供给侧不足，还是需求侧转化有问题？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏰</div>
+      <div class="sc-title">评估产品的护城河</div>
+      <div class="sc-desc">飞轮转速越快，壁垒越高。用飞轮分析竞争对手，判断他们的优势是否具有自我强化性，还是可以被复制的线性优势。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🕸️</div>
+      <div class="sc-title">规划网络效应产品</div>
+      <div class="sc-desc">网络效应是飞轮的一种特殊形式。设计社区、通讯、市场类产品时，用飞轮模型明确「第 N 个用户如何让第 1 个用户受益」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">投资人路演讲故事</div>
+      <div class="sc-desc">飞轮图比增长曲线更有说服力——它展示了增长的内在逻辑，而不只是过去的结果。向投资人说明为什么你的增长是可持续的。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">制定对抗线性竞争者的策略</div>
+      <div class="sc-desc">当对手依赖广告驱动增长，你的飞轮可以以指数级优势碾压他们——只要你找到并优化了真正的限速节点。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Jeff Bezos 的餐巾纸<br>Amazon 飞轮的诞生（2001）</h2>
+  <p class="prose">2001 年，Amazon 刚刚度过互联网泡沫崩溃，Jeff Bezos 与 Brad Stone 和几位高管在一家餐厅讨论公司的核心增长逻辑。Bezos 在一张餐巾纸上画出了那个改变 Amazon 战略方向的图——这个故事后来被 Brad Stone 记录在《一切成就》（The Everything Store）中。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Amazon</div>
+        <div class="case-subtitle">Bezos 飞轮草图 · The Everything Store 记录 · 2001 年</div>
+      </div>
+      <div class="case-year-badge">2001</div>
+    </div>
+
+    <div class="napkin-block">
+      <div class="napkin-label">原始飞轮逻辑 — 餐巾纸上的六个词</div>
+      <div class="napkin-flywheel">
+        <div class="napkin-node">低价格</div>
+        <div class="napkin-arrow">→</div>
+        <div class="napkin-node">更多客户</div>
+        <div class="napkin-arrow">→</div>
+        <div class="napkin-node">更多卖家活动</div>
+        <div class="napkin-arrow">→</div>
+        <div class="napkin-node">更丰富品类</div>
+        <div class="napkin-arrow">→</div>
+        <div class="napkin-node">更好客户体验</div>
+        <div class="napkin-arrow">→</div>
+        <div class="napkin-node">规模效应降低成本</div>
+        <div class="napkin-arrow">→</div>
+        <div class="napkin-node">低价格</div>
+      </div>
+      <div class="napkin-note">Bezos 识别出「品类选择」和「价格」是两个让飞轮转速最快的节点。此后 Amazon 的每一个重大决策——AWS、Prime、第三方卖家开放——都被拿来问一个问题：「这能让飞轮转得更快吗？」</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔄</div>
+        <div class="panel-title">飞轮思维如何驱动 Amazon 每个大决策</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>AWS（2006）：内部基础设施 → 外部服务 → 新收入流 → 更多基础设施投资，建立独立飞轮</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Prime（2005）：免运费订阅 → 购买频次增加 → 更多品类需求 → 更多卖家加入</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Prime Video（2023+）：Prime 会员看更多内容 → 内容投资增加 → 更好内容 → 更多 Prime 订阅 → 更多购物</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">💡</div>
+        <div class="panel-title">关键洞察：找到你的限速节点</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>飞轮转速取决于最慢的那个节点——Bezos 找到的是「品类广度」和「价格」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Amazon 的所有运营优化（仓储、物流、算法）都指向同一个目标：降低这两个节点的摩擦</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>当一个飞轮饱和，Bezos 不是修补它，而是建立新飞轮（AWS 就是新飞轮）</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">6个</div>
+        <div class="metric-label">Bezos 飞轮的节点数量</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">2001</div>
+        <div class="metric-label">餐巾纸草图年份</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">3个</div>
+        <div class="metric-label">Amazon 因此建立的独立飞轮（零售/AWS/Prime）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>飞轮设计的六个常见错误</h2>
+  <p class="prose">飞轮模型看起来简单，但真正能驱动决策的飞轮图很难画出来。以下是最常见的陷阱。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>把任何圆形图都叫飞轮。</strong>飞轮的核心是「自我强化」——每个节点必须真正驱动下一个节点增长。如果你的循环只是「做好产品 → 用户满意 → 产品变好」，这不是飞轮，是废话。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>节点太多（超过 6 个）。</strong>超过 6 个节点的飞轮通常意味着你没有真正理解核心逻辑。强迫自己压缩到 4–6 个，每个节点都必须是可以被量化和优化的真实变量。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>不找限速节点。</strong>飞轮画完之后，最重要的问题是：「哪个节点现在是瓶颈？」所有的资源应该集中在限速节点上，而不是均匀分布在每个节点。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>飞轮建在付费获客的基础上。</strong>如果飞轮的第一个节点是「投放广告」，那它本质上还是线性增长，只是画成了圆形。真正的飞轮起点是产品内在的价值机制。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>不验证每个节点的因果关系。</strong>飞轮是假说，不是事实。每一条「A → B」都需要数据验证。「更多用户 → 更多口碑」成立吗？在你的产品里，用户会主动推荐吗？先验证，再投入。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">06</div>
+      <div class="tip-text"><strong>飞轮只用于故事，不指导行动。</strong>飞轮最大的价值是告诉团队「该优先投入哪里」。如果飞轮图挂在墙上却不影响任何决策，那它只是一张装饰品。每个季度的 OKR 应该能在飞轮上找到对应的节点。</div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从吉姆·柯林斯的研究到亚马逊的商业引擎</h2>
+  <p class="prose">增长飞轮（Growth Flywheel）的概念最早由管理学者吉姆·柯林斯（Jim Collins）在 2001 年的《从优秀到卓越》中提出，用以描述卓越企业背后那个缓慢启动、一旦转动便自我强化的增长逻辑。亚马逊创始人杰夫·贝索斯读到这一章节后，当场在餐巾纸上画出了亚马逊的飞轮，将其升华为数字时代最著名的增长模型。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">柯林斯在《从优秀到卓越》中提出飞轮概念</div>
+        <div class="tl-detail">吉姆·柯林斯经过五年对 28 家企业的对比研究，发现卓越企业的成功并非来自单一关键决策，而是多个相互强化的要素持续积累的结果——他用沉重的飞轮比喻这一过程：启动艰难，但一旦转动便越来越快。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">贝索斯在餐巾纸上画出亚马逊飞轮</div>
+        <div class="tl-detail">据亚马逊高管 Brad Stone 在《一网打尽》中记载，贝索斯读完柯林斯的飞轮章节后，与同事在餐巾纸上勾勒出亚马逊的增长循环：低价→吸引流量→吸引卖家→更多商品→提升体验→更低成本→更低价格，形成经典的「亚马逊飞轮」。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">增长飞轮进入产品增长方法论</div>
+        <div class="tl-detail">随着 Airbnb、Uber、LinkedIn 等平台型公司的崛起，增长飞轮被产品增长团队（Growth Team）广泛采用，用以描述网络效应、病毒传播和用户留存之间的正反馈循环，成为产品增长策略设计的核心框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">柯林斯出版《飞轮效应》深化实践指南</div>
+        <div class="tl-detail">柯林斯出版专著《Turning the Flywheel》，将飞轮概念从描述性分析工具升级为可操作的战略规划框架，提供了识别、构建和验证飞轮要素的系统方法，被大量企业用于战略复盘和增长模型设计。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-aarrr.html">
+      <span class="rt-e-name">AARRR 海盗指标</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用漏斗指标拆解飞轮各环节表现</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-network-effects.html">
+      <span class="rt-e-name">网络效应</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：识别飞轮中依赖网络效应的增强回路</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pmf.html">
+      <span class="rt-e-name">PMF 框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：飞轮是否转动印证产品市场契合程度</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-hook-model.html">
+      <span class="rt-e-name">Hook 上钩模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用习惯养成机制强化飞轮留存环节</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='growth-flywheel';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Crazy 8s · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── WHY IT WORKS ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+  max-width: 680px;
+}
+.why-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.why-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber-mid); flex-shrink: 0;
+  line-height: 1;
+}
+.why-text { font-size: 13px; color: var(--ink2); line-height: 1.6; padding-top: 4px; }
+.why-text strong { color: var(--ink); }
+
+/* ── 8 PANELS GRID ── */
+.panels-header {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  display: flex; align-items: center; gap: 16px;
+}
+.panels-header::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+.panels-timer {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.timer-badge {
+  background: var(--ink);
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px; font-weight: 500;
+  padding: 8px 18px; border-radius: 6px;
+  letter-spacing: 0.06em;
+}
+.timer-note {
+  font-size: 13px; color: var(--ink3);
+}
+.panels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 0;
+  border: 2px solid var(--amber);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.panel-cell {
+  border-right: 1px solid var(--amber-mid);
+  border-bottom: 1px solid var(--amber-mid);
+  padding: 16px;
+  background: var(--paper);
+  min-height: 140px;
+}
+.panel-cell:nth-child(4n) { border-right: none; }
+.panel-cell:nth-child(5),
+.panel-cell:nth-child(6),
+.panel-cell:nth-child(7),
+.panel-cell:nth-child(8) { border-bottom: none; }
+.panel-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--amber);
+  margin-bottom: 10px;
+  letter-spacing: 0.08em;
+}
+.panel-title {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px;
+}
+.panel-desc { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+
+/* sketchy wireframe elements */
+.sketch-bar {
+  height: 6px; border-radius: 3px;
+  background: var(--paper3);
+  margin-bottom: 4px;
+}
+.sketch-bar.short { width: 60%; }
+.sketch-bar.medium { width: 80%; }
+.sketch-bar.full { width: 100%; }
+.sketch-box {
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  height: 32px;
+  margin-bottom: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--paper3);
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Slackbot highlight */
+.highlight-panel {
+  grid-column: 1 / -1;
+  background: var(--amber-light);
+  border: 1px solid var(--amber-mid);
+  border-radius: 10px;
+  padding: 28px;
+}
+.highlight-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 12px;
+}
+.highlight-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); line-height: 1.4;
+  margin-bottom: 14px;
+}
+.highlight-body { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .panels-grid { grid-template-columns: repeat(2, 1fr); }
+  .panel-cell:nth-child(4n) { border-right: 1px solid var(--amber-mid); }
+  .panel-cell:nth-child(2n) { border-right: none; }
+  .panel-cell:nth-child(5),
+  .panel-cell:nth-child(6) { border-bottom: 1px solid var(--amber-mid); }
+  .panel-cell:nth-child(7),
+  .panel-cell:nth-child(8) { border-bottom: none; }
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#24 · 创意生成</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Crazy <em>8s</em></h1>
+  <p class="hero-desc">把一张纸折成 8 格，设置 8 分钟计时器，每格画一个不同的想法。时间压力阻止了内心的批评者介入。8 分钟结束时，你拥有的不是 8 个版本的同一个想法，而是 8 个真正不同的创意路径。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/crazy-eights.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>创意会议中最大的杀手：过度思考</h2>
+  <p class="prose">传统的「让我们集思广益」会议有一个隐性问题：说话最多、地位最高的人主导了整个会议。其他人的想法在开口之前就被内心的声音否定了——「这个想法不够好」「别人会怎么看我」。</p>
+  <p class="prose">Crazy 8s 用物理约束绕过了所有这些障碍。每格只有 60 秒，没有时间评判，没有时间精雕细琢，也没有时间争论。笔直接落在纸上，想法直接外化，绕过了「先过脑，再开口」的社交过滤层。</p>
+  <p class="prose">更关键的是：8 个格子迫使你超越明显的答案。第 1-3 格通常是最显而易见的方案，第 4-5 格开始出现轻微的变体，真正有创意的想法往往出现在第 6-8 格——那是人们已经用完了「安全牌」之后的地方。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>8 分钟 · 8 格 · 8 个不同的想法</h2>
+  <p class="prose">工具极度简单——一张 A4 纸，对折三次，得到 8 个大小相等的面板。设置计时器，开始。</p>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-text"><strong>时间压力绕过内心批评者</strong><br>60 秒/格，根本没有时间自我评判。</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-text"><strong>手绘比数字工具快 10 倍</strong><br>纸笔直接捕捉想法，无需学习工具。</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-text"><strong>8 迫使你超越显而易见</strong><br>前 3 个是安全牌，第 6-8 个才是真创意。</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-text"><strong>所有人平等参与，无言语主导</strong><br>安静独立地画，消除了权力结构的影响。</div>
+    </div>
+  </div>
+
+  <div class="panels-header" style="margin-top: 40px;">
+    通知系统重设计 · Crazy 8s 示例（8 格内容演示）
+  </div>
+
+  <div class="panels-timer">
+    <div class="timer-badge">8:00</div>
+    <div class="timer-note">计时开始后所有人静默独立草图，结束前不分享</div>
+  </div>
+
+  <div class="panels-grid">
+    <div class="panel-cell">
+      <div class="panel-num">格 01 · 00:60</div>
+      <div class="panel-title">红点 + 数字徽章</div>
+      <div class="sketch-bar full"></div>
+      <div class="sketch-box">🔔 3</div>
+      <div class="sketch-bar short"></div>
+      <div class="panel-desc">最直接的方案：图标角落红点计数</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 02 · 01:00</div>
+      <div class="panel-title">通知中心抽屉</div>
+      <div class="sketch-bar medium"></div>
+      <div class="sketch-box">↓ 下拉展开</div>
+      <div class="sketch-bar short"></div>
+      <div class="panel-desc">从顶部下拉显示所有通知列表</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 03 · 02:00</div>
+      <div class="panel-title">内联嵌入提示</div>
+      <div class="sketch-bar full"></div>
+      <div class="sketch-bar medium"></div>
+      <div class="sketch-box">⚡ 3 条新消息</div>
+      <div class="panel-desc">在内容流中嵌入通知而非独立面板</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 04 · 03:00</div>
+      <div class="panel-title">三态状态指示器</div>
+      <div class="sketch-box" style="border-color: var(--teal-mid); color: var(--teal);">● 正常 ◑ 待处理 ○ 无</div>
+      <div class="sketch-bar short"></div>
+      <div class="panel-desc">借鉴交通灯：仅三种状态，极简展示</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 05 · 04:00</div>
+      <div class="panel-title">按紧急度分层</div>
+      <div class="sketch-box" style="border-color: var(--rose-mid); color: var(--rose);">🔴 紧急</div>
+      <div class="sketch-box" style="border-color: var(--amber-mid); color: var(--amber);">🟡 重要</div>
+      <div class="panel-desc">重要度分层，颜色区分优先级</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 06 · 05:00</div>
+      <div class="panel-title">日历气泡融合</div>
+      <div class="sketch-bar full"></div>
+      <div class="sketch-box">📅 今天 · 5 件待办</div>
+      <div class="sketch-bar medium"></div>
+      <div class="panel-desc">通知与日程合并，减少上下文切换</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 07 · 06:00</div>
+      <div class="panel-title">Bot 助手摘要卡</div>
+      <div class="sketch-box" style="border-color: var(--amber-mid); color: var(--amber);">🤖「你有 3 条需要回复」</div>
+      <div class="sketch-bar medium"></div>
+      <div class="panel-desc">AI 助手主动总结并推荐行动</div>
+    </div>
+    <div class="panel-cell">
+      <div class="panel-num">格 08 · 07:00</div>
+      <div class="panel-title">零通知模式</div>
+      <div class="sketch-bar full"></div>
+      <div class="sketch-box">「专注时段」无打扰</div>
+      <div class="sketch-bar short"></div>
+      <div class="panel-desc">反向思维：最好的通知系统是主动减少通知</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">Crazy 8s 的核心价值在于速度和多样性。任何需要快速产出多样方案、防止单一思路主导的环节，都是它的主场。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">Design Sprint 第二天</div>
+      <div class="sc-desc">Google Design Sprint 标准流程中，Crazy 8s 是 Day 2 的核心活动，为后续的解决方案草图提供原材料。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎨</div>
+      <div class="sc-title">UI/UX 功能快速发散</div>
+      <div class="sc-desc">新功能的交互模式探索：用 8 分钟产出 8 种不同的界面布局，再讨论哪种值得深化。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧊</div>
+      <div class="sc-title">创意僵局的 8 分钟急救</div>
+      <div class="sc-desc">当团队在同一个方案上卡了超过 30 分钟，立刻启动 Crazy 8s，强制多样化思路。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">👥</div>
+      <div class="sc-title">跨职能团队的创意对齐</div>
+      <div class="sc-desc">产品、设计、工程各自画 8 格，对比结果往往揭示出各自隐含的优先级差异，比语言讨论更直接。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">竞品对比后的机会发散</div>
+      <div class="sc-desc">研究完竞品后立刻进行 Crazy 8s：「在这个功能上，8 种不同于竞品的做法是什么？」</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">产品发布页/落地页创意</div>
+      <div class="sc-desc">8 种不同的页面结构、价值主张顺序、视觉焦点——比头脑风暴讨论快 10 倍，且人人参与。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>GV × Slack Sprint (2014)<br>一个 Crazy 8s 草图诞生了 Slackbot</h2>
+  <p class="prose">2014 年，Slack 尚未公开发布，Google Ventures 与团队进行了一次 Design Sprint。彼时 Slack 面对的核心挑战是：如何让新用户在进入一个空白工作区时不感到迷失，并快速理解产品价值？</p>
+  <p class="prose">Sprint 第二天的 Crazy 8s 环节中，一名参与者在 60 秒内草绘了一个想法——一个拥有人格的机器人助手，在用户刚进入工作区时主动打招呼、引导操作。这个草图太粗糙，连名字都没有，但它捕捉到了核心思路：用对话代替文档，用陪伴代替说明书。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">GV × Slack</div>
+        <div class="case-subtitle">Design Sprint · Slackbot 起源 · 2014</div>
+      </div>
+      <div class="case-year-badge">2014</div>
+    </div>
+
+    <div class="highlight-panel">
+      <div class="highlight-eyebrow">那个改变 Slack 命运的 60 秒草图</div>
+      <div class="highlight-quote">「用一个有人格的 Bot，在用户第一次进入工作区时主动打招呼并引导他们发送第一条消息。」</div>
+      <div class="highlight-body">
+        这个草绘在 Crazy 8s 第 7 格出现——即将到达「安全牌」耗尽的边界。正是时间压力强迫参与者放弃了前 6 格的标准方案（帮助文档、功能引导弹窗、步骤教程），直接跳到了更具想象力的领域。这个草图后来演变为 <strong>Slackbot</strong>——Slack 标志性的 onboarding 助手，也是 Slack 用户留存策略的核心机制之一。
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">为什么这个案例说明了 Crazy 8s 的本质价值</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>创意出现在第 7 格——前 6 格的安全牌被逼光之后才出现突破</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>60 秒迫使参与者只画核心概念，不在细节上浪费时间</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>草图粗糙反而促进了讨论——没有人捍卫「设计决策」，只讨论「想法方向」</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">Airbnb 2012 重设计：美照优先的诞生</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Airbnb 2012 年设计 Sprint 的 Crazy 8s 中，胜出的草图只画了一件事：大图</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这个「大幅美观摄影」方向成为「belong anywhere」视觉身份的起点</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>一个不超过 60 秒的草图，定义了 Airbnb 之后十年的品牌视觉语言</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让 Crazy 8s 真正有效的六个关键</h2>
+  <p class="prose">Crazy 8s 看起来傻瓜式简单，但很多团队做完之后觉得「没什么用」——几乎所有这类反馈都源于以下这些典型错误。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>必须用纸笔——不要用数字工具。</strong>数字工具会让你思考「怎么操作工具」而不是「怎么表达想法」。纸笔才能真正达到「思考速度等于画图速度」的状态。任何使用 Figma、白板软件做 Crazy 8s 的团队都在削减其效果。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>严格计时——每格最多 60 秒，不能超时。</strong>一旦开始允许「再给我 30 秒」，整个框架的心理压力机制就会崩解。时间压力不是形式，而是核心机制。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>8 个格子必须是 8 个不同的方向，而不是同一个想法的 8 种变体。</strong>「在按钮上加不同颜色」算 1 个方向，不是 8 个。如果你的 8 格看起来很像，你没有真正完成 Crazy 8s。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>画到结束前，所有人保持安静，不要互相看草图。</strong>一旦有人展示想法，其他人的后续格子就会受到影响，导致趋同而非发散。沉默是 Crazy 8s 的必要条件。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>不要在单个格子上花太长时间——宁可未完成也要继续往下。</strong>未完成的草图有时候比完整的草图更有价值，因为它捕捉到了最原始的概念，没有被「完善」所掩盖。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">06</div>
+      <div class="tip-text"><strong>Crazy 8s 之后要有结构化的分享和投票环节。</strong>单独的草图没有意义——价值在于把所有人的 8 格并排，寻找共鸣主题和意外的创意交叉点。3 分钟每人分享，贴点投票选方向。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>八个格子，八分钟，打破"第一个想法就是最好想法"的思维陷阱</h2>
+  <p class="prose">Crazy 8s 是 Google Ventures 设计冲刺（Design Sprint）体系中的核心构思练习，由 Jake Knapp 在 2010 年前后开发，通过强制在极短时间内产出大量草图想法，帮助团队打破对第一个方案的路径依赖，快速探索创意的边界。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Jake Knapp 在 Google 内部开发快速构思练习</div>
+        <div class="tl-detail">Jake Knapp 在 Google 担任设计师期间，尝试将"速度迫使创造力"的心理机制应用于团队工作坊。他发现当设计时间被极度压缩时，参与者反而会跳过自我审查直接输出本能想法，由此开发了 Crazy 8s 的前身练习，首先在 Gmail 和 Google Hangouts 团队中测试应用。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Google Ventures 将 Crazy 8s 纳入 Design Sprint</div>
+        <div class="tl-detail">Jake Knapp 加入 Google Ventures 后，将多个快速构思工具整合为完整的五日设计冲刺流程，Crazy 8s 成为第二天（Define/Diverge）阶段的核心练习。GV 将 Sprint 方法应用于其投资组合公司，每次工作坊的结果迅速证明了这种强迫性速度练习的有效性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《冲刺》出版，Crazy 8s 走向全球</div>
+        <div class="tl-detail">Jake Knapp、John Zeratsky 和 Braden Kowitz 合著的《冲刺：如何在五天内解决大问题》（Sprint）出版，详细记录了包含 Crazy 8s 的完整设计冲刺流程。这本书被翻译成数十种语言，Crazy 8s 随之成为全球设计工作坊和创新培训中最流行的单项练习之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2017</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">远程协作工具将 Crazy 8s 数字化</div>
+        <div class="tl-detail">Miro、MURAL 等在线白板平台为 Crazy 8s 开发了专用模板，使这个原本依赖纸张和马克笔的练习能够在分布式团队中无缝运行。远程工作的普及进一步扩大了 Crazy 8s 的应用范围，使其从现场工作坊练习演变为全球团队的异步创意工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">被纳入 AI 产品设计与非技术团队的标准工具箱</div>
+        <div class="tl-detail">疫情加速了分布式协作的普及，Crazy 8s 成为产品团队在立项阶段快速发散构思的常规工具，并开始被引入市场、运营等非设计岗位的问题解决工作坊中。其核心价值从"设计练习"升华为"打破路径依赖"的通用创意方法。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：对快速创意进行系统化深化</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-reverse-brainstorming.html">
+      <span class="rt-e-name">逆向头脑风暴</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：突破思维瓶颈产生更多方向</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-how-now-wow.html">
+      <span class="rt-e-name">How Now Wow 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：对8个方案进行可行性与创新度分类</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-google-design-sprint.html">
+      <span class="rt-e-name">Google Design Sprint</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：作为冲刺周中的发散创意环节</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-design-thinking.html">
+      <span class="rt-e-name">设计思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：服务于设计思维中的发展阶段</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='crazy-eights';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

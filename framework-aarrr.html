@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>AARRR 海盗指标 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── FUNNEL VISUAL ── */
+.funnel-wrap { margin-top: 40px; }
+.funnel-stage {
+  display: flex; align-items: stretch; gap: 0;
+  margin-bottom: 3px;
+}
+.funnel-bar-col {
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  width: 240px;
+}
+.funnel-bar {
+  background: var(--amber-light);
+  border: 1px solid var(--amber-mid);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px 20px;
+  text-align: center;
+  transition: background 0.2s;
+}
+.funnel-bar:hover { background: var(--amber-mid); }
+.funnel-stage-label {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--amber);
+  line-height: 1;
+  margin-right: 8px;
+}
+.funnel-stage-name {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+}
+.funnel-stage-cn {
+  font-size: 11px; color: var(--ink3);
+  margin-top: 2px;
+}
+.funnel-metrics {
+  flex: 1;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-left: 16px;
+  background: var(--paper2);
+}
+.fm-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 6px;
+}
+.fm-desc { font-size: 13px; color: var(--ink2); line-height: 1.55; margin-bottom: 8px; }
+.fm-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  font-size: 11px; padding: 3px 8px; border-radius: 3px; line-height: 1.4;
+}
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+
+.funnel-arrow {
+  width: 240px;
+  display: flex; justify-content: center;
+  color: var(--line); font-size: 18px;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.funnel-note {
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light); border: 1px solid var(--amber-mid);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--ink2); line-height: 1.6;
+}
+
+/* Stage widths simulate funnel shape */
+.fs-1 .funnel-bar { width: 220px; }
+.fs-2 .funnel-bar { width: 195px; }
+.fs-3 .funnel-bar { width: 165px; }
+.fs-4 .funnel-bar { width: 140px; }
+.fs-5 .funnel-bar { width: 115px; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* Airbnb AARRR funnel case */
+.case-funnel-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.cff-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cff-stages { display: flex; flex-direction: column; gap: 6px; }
+.cff-row {
+  display: grid; grid-template-columns: 100px 1fr 140px;
+  align-items: center; gap: 16px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper2);
+  position: relative;
+}
+.cff-row.bottleneck {
+  border-color: var(--rose);
+  background: var(--rose-light);
+}
+.cff-stage-name {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+}
+.cff-detail { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.cff-status {
+  font-size: 11px; font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+}
+.status-ok { color: var(--teal); }
+.status-bad { color: var(--rose); font-weight: 600; }
+.status-mid { color: var(--amber); }
+.bottleneck-badge {
+  position: absolute; right: -1px; top: -10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--rose); color: white;
+  padding: 2px 8px; border-radius: 3px;
+}
+
+.case-outcome {
+  grid-column: 1 / -1;
+  padding: 20px 24px;
+  background: var(--amber-light); border: 1px solid var(--amber-mid);
+  border-radius: 8px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.co-icon { font-size: 20px; flex-shrink: 0; }
+.co-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.co-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tip-item:last-child { border-bottom: none; }
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  flex-shrink: 0; width: 36px; text-align: right;
+  padding-top: 2px;
+}
+.tip-content { flex: 1; }
+.tip-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tip-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .funnel-stage { flex-direction: column; }
+  .funnel-bar-col { width: 100%; }
+  .funnel-metrics { margin-left: 0; margin-top: 8px; }
+  .funnel-arrow { width: 100%; }
+  .cff-row { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#57 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>AARRR<br><em>海盗指标</em></h1>
+  <p class="hero-desc">Dave McClure 于 2007 年提出的增长漏斗模型，从获客到营收追踪五个关键环节，让团队找出最需要优化的增长瓶颈，而非盲目追逐表面数字。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/aarrr.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: PROBLEM -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>大多数团队在看错指标</h2>
+  <p class="prose">大多数团队只看总用户数或总收入，却忽视了漏斗的哪个阶段出了问题。AARRR 揭示的是用户在哪里流失——获客量高但留存率为零的产品并没有在增长，它在失血。</p>
+  <p class="prose">AARRR 强迫你同时审视全部五个阶段。当你知道 Retention（留存）只有 5%，继续加大 Acquisition（获客）预算就是在往漏桶里灌水。找到最大的那个洞，先修它。</p>
+</section>
+
+<!-- SECTION 02: FRAMEWORK STRUCTURE -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>五层漏斗，每层一个关键问题</h2>
+  <p class="prose">每个阶段回答一个核心问题，并对应一组可测量的指标。漏斗上宽下窄，每一层都会有用户流失——关键是找出哪层流失比例异常高。</p>
+
+  <div class="funnel-wrap">
+
+    <!-- Stage 1: Acquisition -->
+    <div class="funnel-stage fs-1">
+      <div class="funnel-bar-col">
+        <div class="funnel-bar" style="width:220px;">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;justify-content:center;">
+              <span class="funnel-stage-label">A</span>
+              <span class="funnel-stage-name">Acquisition</span>
+            </div>
+            <div class="funnel-stage-cn">获客</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-metrics">
+        <div class="fm-title">核心问题</div>
+        <div class="fm-desc">用户从哪些渠道发现你？SEO、付费广告、社交媒体、口碑推荐——哪个渠道带来最高质量的用户？</div>
+        <div class="fm-chips">
+          <span class="chip chip-amber">CPA 获客成本</span>
+          <span class="chip chip-amber">渠道转化率</span>
+          <span class="chip chip-amber">流量来源分布</span>
+          <span class="chip chip-amber">落地页转化率</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-arrow">↓</div>
+
+    <!-- Stage 2: Activation -->
+    <div class="funnel-stage fs-2">
+      <div class="funnel-bar-col">
+        <div class="funnel-bar" style="width:195px;">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;justify-content:center;">
+              <span class="funnel-stage-label">A</span>
+              <span class="funnel-stage-name">Activation</span>
+            </div>
+            <div class="funnel-stage-cn">激活</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-metrics">
+        <div class="fm-title">核心问题</div>
+        <div class="fm-desc">用户第一次使用体验好吗？他们有没有到达「啊哈时刻」——那个让他们意识到产品价值的关键节点？</div>
+        <div class="fm-chips">
+          <span class="chip chip-amber">新用户完成核心动作比例</span>
+          <span class="chip chip-amber">首日留存率</span>
+          <span class="chip chip-amber">Onboarding 完成率</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-arrow">↓</div>
+
+    <!-- Stage 3: Retention -->
+    <div class="funnel-stage fs-3">
+      <div class="funnel-bar-col">
+        <div class="funnel-bar" style="width:165px;">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;justify-content:center;">
+              <span class="funnel-stage-label">R</span>
+              <span class="funnel-stage-name">Retention</span>
+            </div>
+            <div class="funnel-stage-cn">留存</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-metrics">
+        <div class="fm-title">核心问题</div>
+        <div class="fm-desc">用户会回来吗？留存是增长的基础——没有留存，获客只是搬水进漏桶。这是五个指标中最重要的一个。</div>
+        <div class="fm-chips">
+          <span class="chip chip-amber">Day 1 / Day 7 / Day 30 留存率</span>
+          <span class="chip chip-amber">DAU/MAU 比</span>
+          <span class="chip chip-amber">流失率 Churn</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-arrow">↓</div>
+
+    <!-- Stage 4: Referral -->
+    <div class="funnel-stage fs-4">
+      <div class="funnel-bar-col">
+        <div class="funnel-bar" style="width:140px;">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;justify-content:center;">
+              <span class="funnel-stage-label">R</span>
+              <span class="funnel-stage-name">Referral</span>
+            </div>
+            <div class="funnel-stage-cn">推荐</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-metrics">
+        <div class="fm-title">核心问题</div>
+        <div class="fm-desc">用户会把产品介绍给别人吗？推荐不等于口碑营销活动——它是产品体验好到用户愿意主动分享的终极测验。</div>
+        <div class="fm-chips">
+          <span class="chip chip-amber">NPS 净推荐值</span>
+          <span class="chip chip-amber">K-factor 病毒系数</span>
+          <span class="chip chip-amber">邀请率</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-arrow">↓</div>
+
+    <!-- Stage 5: Revenue -->
+    <div class="funnel-stage fs-5">
+      <div class="funnel-bar-col">
+        <div class="funnel-bar" style="width:115px;">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;justify-content:center;">
+              <span class="funnel-stage-label">R</span>
+              <span class="funnel-stage-name">Revenue</span>
+            </div>
+            <div class="funnel-stage-cn">营收</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-metrics">
+        <div class="fm-title">核心问题</div>
+        <div class="fm-desc">用户愿意付费了吗？营收是结果而非原因——它由前四个阶段的健康度决定。营收低通常意味着激活或留存出了问题。</div>
+        <div class="fm-chips">
+          <span class="chip chip-amber">ARPU 每用户平均收入</span>
+          <span class="chip chip-amber">LTV 用户生命周期价值</span>
+          <span class="chip chip-amber">付费转化率</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-note">
+      💡 <strong>「海盗」的由来：</strong>五个阶段英文首字母缩写 AARRR 的发音，听起来像海盗的叫声——Dave McClure 在 2007 年的演讲中正是用这个谐音命名这个框架，让人过目不忘。
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: WHEN TO USE -->
+<section>
+  <div class="section-label"><span>03</span> 何时使用</div>
+  <h2>六个典型使用场景</h2>
+  <p class="prose">AARRR 不只是创业公司的工具——任何有用户漏斗的产品都可以从中获益。以下是最适合用 AARRR 框架的情境。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">新产品上线后找优先优化点</div>
+      <div class="sc-desc">上线初期数据混乱，AARRR 帮你快速定位哪个环节最需要投入资源，避免分散精力。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">增长停滞时诊断瓶颈所在</div>
+      <div class="sc-desc">增长曲线平缓时，逐层检查五个指标，往往能找到被忽视的断裂点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">向投资人展示增长健康度</div>
+      <div class="sc-desc">五个维度比单一收入数字更有说服力，能清晰展示业务的可持续性与增长潜力。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧪</div>
+      <div class="sc-title">评估新渠道或营销活动效果</div>
+      <div class="sc-desc">新渠道带来的用户在激活和留存阶段的表现如何？AARRR 让渠道质量一目了然。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨团队对齐增长目标与归属</div>
+      <div class="sc-desc">市场负责获客，产品负责激活和留存，商务负责营收——AARRR 让每个团队的职责边界清晰。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">订阅制产品的健康度监控</div>
+      <div class="sc-desc">SaaS 产品的 Churn 率直接影响 LTV，定期追踪 AARRR 指标是订阅业务的基本功。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Airbnb 早期增长诊断<br>如何用 AARRR 找到增长拐点</h2>
+  <p class="prose">2009–2010 年，Airbnb 流量在增长，但营收却迟迟上不去。创始人 Brian Chesky 和 Joe Gebbia 用漏斗分析逐层拆解，最终找到了一个出乎意料的答案：问题不在获客，在激活。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Airbnb</div>
+        <div class="case-subtitle">短租平台 · 早期增长诊断 2009–2010</div>
+      </div>
+      <div class="case-year-badge">2009–2010</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📈</div>
+        <div class="panel-title">Acquisition — 表现良好</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>Craigslist 交叉发布 hack 有效，带来稳定的房东和租客流量</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>纽约、旧金山等早期市场的用户数量持续增长</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>获客成本相对较低，渠道策略有效</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">⚠️</div>
+        <div class="panel-title">Activation — 严重断裂</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>仅 30% 的注册房东实际发布了房源——激活漏斗在「完成第一次房源发布」这一步严重断裂</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>房源照片质量极差，用手机或低质相机拍摄，无法吸引租客预订</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>房东不知道如何拍出有吸引力的照片，导致发布后也无人预订</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔁</div>
+        <div class="panel-title">Retention — 前提被阻断</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>完成过第一次预订的房东，80%+ 会继续使用平台——留存本身没问题</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>问题是大多数房东从未到达「第一次成功预订」这个里程碑</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📣</div>
+        <div class="panel-title">Referral & Revenue</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>早期市场口碑在 NYC/SF 传播良好，但未能向其他城市扩散</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>营收低直接源于激活低——修复激活就能直接提升营收</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>漏斗诊断结论明确：激活是瓶颈，不是获客，不是留存</span></div>
+      </div>
+    </div>
+
+    <!-- Full funnel diagram -->
+    <div class="case-funnel-full">
+      <div class="cff-title">Airbnb 漏斗健康度诊断 · 2009 年</div>
+      <div class="cff-stages">
+        <div class="cff-row">
+          <div class="cff-stage-name">Acquisition</div>
+          <div class="cff-detail">Craigslist hack 有效，房东和租客流量持续增长</div>
+          <div class="cff-status status-ok">✓ 健康</div>
+        </div>
+        <div class="cff-row bottleneck">
+          <div class="bottleneck-badge">瓶颈 Bottleneck</div>
+          <div class="cff-stage-name">Activation</div>
+          <div class="cff-detail">仅 30% 注册房东完成首次房源发布；照片质量差，预订率极低</div>
+          <div class="cff-status status-bad">✗ 严重断裂</div>
+        </div>
+        <div class="cff-row">
+          <div class="cff-stage-name">Retention</div>
+          <div class="cff-detail">首次成功预订后留存率 80%+，但大多数房东从未到达这里</div>
+          <div class="cff-status status-mid">~ 被阻断</div>
+        </div>
+        <div class="cff-row">
+          <div class="cff-stage-name">Referral</div>
+          <div class="cff-detail">早期市场口碑良好，但因激活低，整体规模受限，传播未能扩展</div>
+          <div class="cff-status status-mid">~ 受限</div>
+        </div>
+        <div class="cff-row">
+          <div class="cff-stage-name">Revenue</div>
+          <div class="cff-detail">营收直接受激活率制约——没有完成房源发布，就没有预订，就没有收入</div>
+          <div class="cff-status status-bad">✗ 连带受损</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-outcome">
+      <div class="co-icon">🎯</div>
+      <div class="co-text">
+        <strong>解决方案：</strong>Airbnb 创始人亲自飞赴纽约，雇用专业摄影师为房源<strong>免费拍摄高质量照片</strong>。结果：NYC 带专业照片的房源，预订量是没有专业照片房源的 <strong>2 倍以上</strong>。这一单点干预直接修复了激活漏斗，18 个月内扩展至 13,000 套房源，带来了 Airbnb 的第一个增长拐点。AARRR 分析让他们避免了把资源浪费在更多获客广告上。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: TIPS -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>五个让 AARRR 真正有效的原则</h2>
+  <p class="prose">AARRR 本身只是框架，这五个原则决定了你能不能用好它。</p>
+
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-content">
+        <div class="tip-title">从留存开始优化，而不是获客</div>
+        <div class="tip-desc">留住一个用户的成本是获取一个新用户成本的 1/10。在留存稳固之前加大获客，是在往漏桶里灌水。先确保用户留下来，再花钱把更多人带进来。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-content">
+        <div class="tip-title">每个阶段只设一个最关键的指标</div>
+        <div class="tip-desc">不要为每个阶段列一个指标清单——这会分散注意力。每个阶段找出那一个「北极星指标」，团队才能真正聚焦。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-content">
+        <div class="tip-title">先找到「啊哈时刻」再优化激活阶段</div>
+        <div class="tip-desc">激活阶段的核心是找到用户第一次感受到产品价值的那个关键动作。Facebook 发现「注册后 10 天内添加 7 个好友」的用户留存率极高——这就是他们的啊哈时刻，也是激活优化的目标。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-content">
+        <div class="tip-title">不要同时解决所有漏斗问题</div>
+        <div class="tip-desc">找到最大的那个漏洞先修。五个阶段同时优化不仅分散资源，还会让你无法判断哪个干预真正有效。串行修复，逐一验证。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-content">
+        <div class="tip-title">Referral 不等于口碑营销，它是产品体验的终极测验</div>
+        <div class="tip-desc">推荐率低说明用户体验本身有问题，不是营销问题。在 Referral 低的时候加大推荐激励，只会短暂拉高数字，用户带来的新用户质量极差。先修体验，Referral 自然会提升。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从一张幻灯片到创业公司的增长圣经</h2>
+  <p class="prose">AARRR 指标体系由美国风险投资人 Dave McClure 于 2007 年在一次演讲中首次提出，凭借其简洁的漏斗结构迅速成为初创公司衡量增长健康度的标准语言。它的绰号"海盗指标"正是来源于五个字母发音连读时的 Arrr！——一声海盗式的怒吼。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2007</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Dave McClure 发布原始演讲稿</div>
+        <div class="tl-detail">Dave McClure 在 Venture Hacks 峰会上发布题为《Startup Metrics for Pirates》的演讲，将创业公司的核心指标归纳为 Acquisition、Activation、Retention、Referral、Revenue 五个环节。这份幻灯片在 SlideShare 上迅速传播，在创业社区引发强烈共鸣。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">500 Startups 将 AARRR 体系化</div>
+        <div class="tl-detail">McClure 创立 500 Startups 加速器后，AARRR 成为所有入营团队的必修框架。通过数百家创业公司的实战验证，框架被进一步细化，每个指标都配上了对应的埋点事件与增长实验方法，逐渐从理论演讲转变为可操作的产品运营手册。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">增长黑客运动的兴起与融合</div>
+        <div class="tl-detail">Sean Ellis 提出"增长黑客"（Growth Hacking）概念后，AARRR 与增长黑客思维相互融合，成为增长团队的核心分析工具。Dropbox、Airbnb 等公司公开分享的增长案例大量采用 AARRR 漏斗分析，进一步巩固了其行业地位。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">AARRR 演化为 RARRA 与其他变体</div>
+        <div class="tl-detail">随着存量竞争时代到来，研究者发现原始框架过于强调获客漏斗，忽视了留存对 LTV 的根本意义。Thomas Petit 等人提出以 Retention 为核心的 RARRA 重排版本，推动 AARRR 从单向漏斗向飞轮模型演化，引发产品界对增长优先级的深度讨论。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">进入中国产品经理主流话语体系</div>
+        <div class="tl-detail">随着字节跳动、美团等互联网公司大规模推行数据驱动产品管理，AARRR 在中国产品圈获得广泛认知，并与本土的 DAU/MAU 运营体系相结合，演变出结合微信生态和短视频分发的本地化应用范式。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-growth-flywheel.html">
+      <span class="rt-e-name">增长飞轮</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用漏斗数据识别驱动飞轮的关键环节</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-north-star-metric.html">
+      <span class="rt-e-name">北极星指标框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：从五阶段指标中提炼最核心增长度量</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ab-testing.html">
+      <span class="rt-e-name">A/B 测试框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：针对漏斗薄弱环节设计对照实验</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ltv-cac.html">
+      <span class="rt-e-name">LTV-CAC 框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结合获客与留存指标评估增长健康度</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pmf.html">
+      <span class="rt-e-name">PMF 框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：用漏斗数据判断是否已达产品市场契合</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='aarrr';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

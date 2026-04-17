@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>验证学习循环 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #671817;
+  --amber-rgb: 103, 24, 23;
+  --amber-light: #fdefef;
+  --amber-light-rgb: 253, 239, 239;
+  --amber-mid: #a96464;
+  --amber-mid-rgb: 169, 100, 100;
+  --amber-ink: #501613;
+  --amber-ink-rgb: 80, 22, 19;
+  --teal: #7a1a1a;
+  --teal-rgb: 122, 26, 26;
+  --teal-light: #fce8e8;
+  --teal-light-rgb: 252, 232, 232;
+  --teal-mid: #c28b8b;
+  --teal-mid-rgb: 194, 139, 139;
+  --rose: #5d1715;
+  --rose-rgb: 93, 23, 21;
+  --rose-light: #fcecec;
+  --rose-light-rgb: 252, 236, 236;
+  --rose-mid: #bb8181;
+  --rose-mid-rgb: 187, 129, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── LOOP DIAGRAM ── */
+.loop-wrap { margin-top: 40px; }
+
+.loop-diagram {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0;
+  margin: 0 auto 48px;
+  max-width: 720px;
+  position: relative;
+}
+
+.loop-node {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1;
+}
+.loop-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px solid;
+  margin-bottom: 16px;
+  position: relative;
+}
+.lc-build { background: var(--rose-light); border-color: var(--rose); }
+.lc-measure { background: var(--amber-light); border-color: var(--amber); }
+.lc-learn { background: var(--teal-light); border-color: var(--teal); }
+
+.loop-circle-label {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  line-height: 1;
+}
+.lc-build .loop-circle-label { color: var(--rose); }
+.lc-measure .loop-circle-label { color: var(--amber); }
+.lc-learn .loop-circle-label { color: var(--teal); }
+
+.loop-circle-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-top: 4px;
+}
+.lc-build .loop-circle-sub { color: var(--rose); }
+.lc-measure .loop-circle-sub { color: var(--amber); }
+.lc-learn .loop-circle-sub { color: var(--teal); }
+
+.loop-annotation {
+  font-size: 12px; color: var(--ink3); line-height: 1.5;
+  text-align: center; max-width: 130px;
+}
+.loop-annotation strong { display: block; font-size: 11px; font-weight: 600; color: var(--ink2); margin-bottom: 3px; }
+
+.loop-arrow {
+  font-size: 24px; color: var(--line);
+  flex-shrink: 0; margin: 0 4px;
+  padding-bottom: 32px;
+}
+
+/* Hypothesis validation types */
+.validation-types { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 40px; }
+.vt-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+}
+.vt-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 8px;
+}
+.vt-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.vt-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* Worked example */
+.worked-example {
+  margin-top: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.we-header {
+  background: var(--ink);
+  padding: 16px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.we-body {
+  display: grid; grid-template-columns: repeat(4,1fr);
+}
+.we-step {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+.we-step:last-child { border-right: none; }
+.we-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 8px;
+}
+.we-step-name {
+  font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px;
+}
+.we-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.we-step-outcome {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px; font-weight: 600;
+}
+.outcome-persist { background: var(--teal-light); color: var(--teal); }
+.outcome-pivot { background: var(--rose-light); color: var(--rose); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Loop iteration table */
+.loop-table {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lt-header {
+  display: grid; grid-template-columns: 80px 1fr 1fr 1fr 1fr;
+  background: var(--paper2);
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.lt-row {
+  display: grid; grid-template-columns: 80px 1fr 1fr 1fr 1fr;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  gap: 16px;
+  align-items: start;
+}
+.lt-row:last-child { border-bottom: none; }
+.lt-loop {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink3);
+}
+.lt-cell { color: var(--ink2); line-height: 1.5; }
+.lt-outcome-pass {
+  display: inline-block;
+  padding: 2px 8px; border-radius: 3px;
+  background: var(--teal-light); color: var(--teal);
+  font-size: 11px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--rose-light);
+  border-radius: 8px;
+  border: 1px solid var(--rose-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--rose); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--rose); }
+.metric-divider { width: 1px; background: var(--rose-mid); align-self: stretch; }
+
+/* ── STEPS ── */
+.steps-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 24px; align-items: flex-start;
+  position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 56px;
+}
+.step-num-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--rose-light);
+  border: 2px solid var(--rose);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300; color: var(--rose);
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 32px;
+  background: var(--line);
+  margin: 4px 0;
+}
+.step-body {
+  flex: 1;
+  padding: 0 0 40px;
+}
+.step-card:last-child .step-body { padding-bottom: 0; }
+.step-card:last-child .step-connector { display: none; }
+
+.step-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 4px;
+}
+.step-title {
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.step-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  color: var(--rose);
+  background: var(--rose-light);
+  padding: 2px 8px; border-radius: 3px;
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.7;
+  margin-bottom: 12px;
+  margin-top: 8px;
+}
+.step-who {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--ink3); margin-bottom: 12px;
+}
+.step-who-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--paper2);
+  border-left: 3px solid var(--rose);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--rose); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .loop-diagram { flex-direction: column; }
+  .loop-arrow { transform: rotate(90deg); padding-bottom: 0; }
+  .we-body { grid-template-columns: 1fr 1fr; }
+  .validation-types { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .lt-header, .lt-row { grid-template-columns: 60px 1fr 1fr; }
+  .lt-header > *:nth-child(4),
+  .lt-header > *:nth-child(5),
+  .lt-row > *:nth-child(4),
+  .lt-row > *:nth-child(5) { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#39 · 验证测试</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>验证<em>学习循环</em></h1>
+  <p class="hero-desc">Build → Measure → Learn 是精益产品开发的核心循环。目标不是「构建产品」，而是以最快速度验证你的假设是否正确。每一轮循环都从一个假设开始，用最小代价测试它，量化结果，然后决定坚持还是转向。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/validated-learning-loop.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>建了几个月，学到的是「全错了」</h2>
+  <p class="prose">产品团队最常见的失败模式不是执行力不足，而是在错误的方向上高效执行。团队花 3 个月构建了完整功能，上线后才发现用户根本没有这个需求，或者愿意付费的用户数量远低于预期。</p>
+  <p class="prose">问题的根源在于：大多数团队把「建东西」当成目标，而不是把「学习」当成目标。验证学习循环（Validated Learning Loop）重新定义了这个优先级：<strong>学习是第一目标，构建是学习的手段，而不是目的本身。</strong></p>
+  <p class="prose">每一轮循环的本质是一个科学实验：提出假设 → 设计最小测试 → 测量结果 → 根据数据学习。循环越快，你花在错误方向上的时间就越少。Dropbox 用一段视频代替产品，在写一行代码之前就验证了核心假设。这就是循环思维的威力。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三个阶段，一个永不停止的循环</h2>
+  <p class="prose">验证学习循环不是线性流程，而是一个加速迭代的飞轮。每一圈都让你的假设更精准，你的产品更接近真实的市场需求。</p>
+
+  <div class="loop-wrap">
+    <!-- Loop Diagram -->
+    <div class="loop-diagram">
+      <div class="loop-node">
+        <div class="loop-circle lc-build">
+          <div class="loop-circle-label">Build</div>
+          <div class="loop-circle-sub">构建</div>
+        </div>
+        <div class="loop-annotation">
+          <strong>最小实验体</strong>
+          不是完整功能——是测试假设的最小手段：视频、落地页、人工模拟
+        </div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-node">
+        <div class="loop-circle lc-measure">
+          <div class="loop-circle-label">Measure</div>
+          <div class="loop-circle-sub">测量</div>
+        </div>
+        <div class="loop-annotation">
+          <strong>一个指标</strong>
+          提前定义，不看虚荣指标。关键行为数据：转化率、留存、支付意愿
+        </div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-node">
+        <div class="loop-circle lc-learn">
+          <div class="loop-circle-label">Learn</div>
+          <div class="loop-circle-sub">学习</div>
+        </div>
+        <div class="loop-annotation">
+          <strong>验证或推翻假设</strong>
+          假设成立 → 坚持（Persevere）<br>假设失败 → 转向（Pivot）
+        </div>
+      </div>
+    </div>
+
+    <!-- Three types of validated learning -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:20px;">三种验证学习类型</div>
+    <div class="validation-types">
+      <div class="vt-card">
+        <div class="vt-num">类型 01</div>
+        <div class="vt-title">用户存在验证</div>
+        <div class="vt-desc">这批目标用户真的存在吗？他们有足够大的规模和触达方式？在任何功能开发前先验证市场存在。</div>
+      </div>
+      <div class="vt-card">
+        <div class="vt-num">类型 02</div>
+        <div class="vt-title">问题验证</div>
+        <div class="vt-desc">他们真的有你设想的那个问题吗？问题是否严重到值得花钱解决？80% 的产品失败死在这一步没被验证。</div>
+      </div>
+      <div class="vt-card">
+        <div class="vt-num">类型 03</div>
+        <div class="vt-title">方案验证</div>
+        <div class="vt-desc">你的具体解决方案能解决这个问题吗？用户愿意为这个方案付费？方案验证必须在前两步之后进行。</div>
+      </div>
+    </div>
+
+    <!-- Worked example -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin: 32px 0 16px;">一轮循环的完整示例</div>
+    <div class="worked-example">
+      <div class="we-header">假设 → 构建 → 测量 → 学习</div>
+      <div class="we-body">
+        <div class="we-step">
+          <div class="we-step-label">假设</div>
+          <div class="we-step-name">初始假设</div>
+          <div class="we-step-text">「远程工作者愿意为更好的异步沟通工具每月支付 $20」</div>
+        </div>
+        <div class="we-step">
+          <div class="we-step-label">Build</div>
+          <div class="we-step-name">最小实验</div>
+          <div class="we-step-text">一个落地页 + 功能描述 + 「立即预购」按钮（2 天开发）</div>
+        </div>
+        <div class="we-step">
+          <div class="we-step-label">Measure</div>
+          <div class="we-step-name">核心指标</div>
+          <div class="we-step-text">点击「预购」的比率（预设成功标准：访客 → 点击率 ≥ 8%）</div>
+        </div>
+        <div class="we-step">
+          <div class="we-step-label">Learn</div>
+          <div class="we-step-name">学习结论</div>
+          <div class="we-step-text">实际点击率 12% → 假设成立
+            <div class="we-step-outcome outcome-persist">Persevere → 下一轮循环</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">验证学习循环适用于任何需要「在不确定中做决策」的场景。不确定性越高，循环速度就越重要。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">0→1 新产品验证</div>
+      <div class="sc-desc">创业初期假设最多、风险最大。用循环快速排除最危险的假设，把资源集中在真正有价值的方向上。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">新功能上线前的测试</div>
+      <div class="sc-desc">功能开发前先用最小原型测试假设：「用户会用这个功能吗？」一周的实验可以避免三个月的开发浪费。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">增长策略实验</div>
+      <div class="sc-desc">每个增长假设都是一个循环：假设某个渠道会带来高质量用户 → 小规模投放 → 测量 CAC 和留存 → 决定是否扩大。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价策略验证</div>
+      <div class="sc-desc">不要靠直觉定价。用循环测试：不同价格点的转化率、不同套餐组合的选择偏好、付费意愿的实际上限。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品转向决策</div>
+      <div class="sc-desc">当增长停滞时，循环帮助你系统性地测试新方向，而不是靠感觉决定是否 Pivot，减少决策的情绪成分。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">B2B 销售假设验证</div>
+      <div class="sc-desc">企业客户的决策流程复杂，用循环快速验证：谁是真正的决策者？什么价值主张最有说服力？哪个行业最先打开？</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Dropbox：用一段视频<br>验证了一个十亿美元假设</h2>
+  <p class="prose">2007 年，Drew Houston 有一个关于文件同步的想法，但构建一个跨平台、可靠的同步客户端需要数年工程工作。他没有先写代码——他先跑了一个验证学习循环。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Dropbox</div>
+        <div class="case-subtitle">文件同步产品验证 · 2007–2008</div>
+      </div>
+      <div class="case-year-badge">2007–2008</div>
+    </div>
+
+    <!-- Loop table -->
+    <div class="loop-table">
+      <div class="lt-header">
+        <div>循环</div>
+        <div>假设</div>
+        <div>构建（实验）</div>
+        <div>测量</div>
+        <div>学习结论</div>
+      </div>
+      <div class="lt-row">
+        <div class="lt-loop">Loop 1</div>
+        <div class="lt-cell">「人们想要一个简单的跨设备文件同步方式」</div>
+        <div class="lt-cell">3 分钟演示视频——展示一个不存在的产品如何工作（2 天制作）</div>
+        <div class="lt-cell">观看视频后加入候补名单的人数</div>
+        <div class="lt-cell"><span class="lt-outcome-pass">✓ 验证</span> 一夜之间 75,000 个注册，0 行产品代码</div>
+      </div>
+      <div class="lt-row">
+        <div class="lt-loop">Loop 2</div>
+        <div class="lt-cell">「用户会主动邀请他人加入以换取额外存储空间」</div>
+        <div class="lt-cell">推荐计划：邀请朋友 = 双方各得 500MB 免费空间（2 小时工程）</div>
+        <div class="lt-cell">推荐注册率，以及推荐用户的留存率</div>
+        <div class="lt-cell"><span class="lt-outcome-pass">✓ 验证</span> 注册量永久增长 60%，推荐用户留存更高</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">75,000</div>
+        <div class="metric-label">一夜注册数（0 行产品代码）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">+60%</div>
+        <div class="metric-label">推荐计划带来的注册增长</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">18+ 月</div>
+        <div class="metric-label">避免的潜在无效开发时间</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">🎯</div>
+        <div class="panel-title">为什么这个循环有效</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">→</div><span>视频是验证「需求是否存在」的最小手段——不需要产品本身</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">→</div><span>「加入候补名单」是真实的行为承诺，而非问卷调查的口头意向</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">→</div><span>Drew 在第一个循环结束前完全没有构建任何同步功能</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>「最小实验体」不一定是代码，视频、落地页、人工操作都可以</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Dropbox 在完整产品发布前完成了 3–4 轮循环，节省了 18+ 个月</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>每一轮循环的学习是下一轮循环假设的输入——这是飞轮加速的原理</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用步骤 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何运行一轮完整的验证循环</h2>
+  <p class="prose">验证学习循环不是模糊的理念，而是一套可操作的流程。以下五步是一轮完整循环的标准操作——第一次跑完需要 1–4 周，之后每轮都会更快。</p>
+
+  <div class="steps-flow">
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">明确假设</div>
+          <div class="step-duration">30 分钟</div>
+        </div>
+        <div class="step-desc">把最危险的假设写成可证伪的陈述：「我们相信 [X]。当 [可测量结果] 在 [实验时间内] 出现时，我们就知道这是对的。」每轮循环只测试一个假设——同时测试多个假设会导致你无法判断是哪个变量起了作用。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>PM + 产品负责人（核心决策者必须在场）</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>先列出所有假设，按「最危险」（如果错了损失最大）排序，从第一条开始。不要从「最容易验证」的假设开始，那是在拖延面对真正的风险。</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">设计最小实验</div>
+          <div class="step-duration">1–2 天</div>
+        </div>
+        <div class="step-desc">找到测试这个假设的最便宜方式。可选手段：落地页（Smoke Test）、用户访谈、Wizard of Oz（人工模拟系统行为）、纸质原型、演示视频、预售页面。核心原则：抵制「先把功能做完整再测试」的冲动，那样你学到的是最慢的。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>PM + 设计师（或工程师，取决于实验类型）</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>问自己：「如果我们不写任何后端代码，用什么方式能在 48 小时内测试这个假设？」通常你会找到一个你没想到的方法。</div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">预设成功标准</div>
+          <div class="step-duration">在实验开始前</div>
+        </div>
+        <div class="step-desc">在看到任何数据之前，明确定义「多少才算验证成功」。例如：「60% 的用户点击 CTA」或「20 人中有 12 人表示愿意付费」。这一步的关键是防止「移动球门柱」——数据出来后，大脑会自动找理由解释为什么低于预期的结果也算成功。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>PM + 相关利益方（必须在实验开始前签字确认）</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>把成功标准写进实验记录，让利益相关方在实验开始前确认。「事后定义」的成功标准没有任何价值，只会强化确认偏误。</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">运行并测量</div>
+          <div class="step-duration">1–4 周</div>
+        </div>
+        <div class="step-desc">执行实验，收集你预先定义的那一个指标。不要被次要数据分散注意力——会话时长、页面浏览量等虚荣指标会让你觉得实验「看起来不错」，但无法告诉你假设是否成立。只看你在步骤 3 定义的那个数字。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>PM 主导；工程师 / 数据分析师支持数据收集</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>确定实验的截止日期，到期就停，不要因为「数据还不够多」而无限延长。如果样本量不足，这本身就是一个学习结论：用户触达比你想象的更难。</div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">学习并决策</div>
+          <div class="step-duration">2 小时</div>
+        </div>
+        <div class="step-desc">对照步骤 3 的成功标准，做出明确决策：达到标准 → <strong>坚持（Persevere）</strong>，开始下一个假设的循环；未达到标准 → <strong>转向（Pivot）</strong>，修改核心假设，或<strong>重试（Persist）</strong>，用不同方式重新测试同一假设。无论结果如何，立即文档化学习结论，立即启动下一轮循环。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>PM + 核心团队 + 产品负责人</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>「实验失败」不是失败，是学习。真正的失败是花了四周时间做实验，然后两周后才看数据，又两周后才开会讨论。循环的速度是竞争优势。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>将科学方法引入创业：一个循环如何重写产品开发规则</h2>
+  <p class="prose">验证学习循环是精益创业方法论的核心引擎，由埃里克·莱斯在2008至2011年间系统化提出。它将科学实验的思想逻辑——假设、实验、测量、学习——移植到产品开发过程中，主张用最小成本的实验代替大规模的功能开发，通过可量化的数据验证商业假设，从而避免"构建没有人需要的产品"这一创业最常见的失败模式。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">史蒂夫·布兰克奠定客户验证基础</div>
+        <div class="tl-detail">史蒂夫·布兰克出版《四步创业法》，提出在产品开发前通过系统化的客户访谈验证假设，"先验证再开发"的理念深刻影响了莱斯等下一代创业思想家。布兰克的客户开发理论是验证学习循环最直接的思想来源之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2008</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">莱斯在博客首次系统阐述精益创业方法</div>
+        <div class="tl-detail">曾师从布兰克的埃里克·莱斯通过个人博客"Startup Lessons Learned"开始系统阐述精益创业方法论，将"构建—测量—学习"（Build-Measure-Learn）三步循环定义为创业公司的基本工作节奏。其文章迅速在硅谷创业社区引发广泛共鸣。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2009</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IMVU案例成为验证学习的标志性实践</div>
+        <div class="tl-detail">莱斯以其在虚拟社交平台IMVU的联合创始人经历作为核心案例，展示了如何通过快速发布不完美的MVP并持续测量用户行为，来验证产品假设并指导迭代方向。IMVU的增长历程成为验证学习循环从理论到实践的最具说服力的证明。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2011</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《精益创业》出版，验证学习成为全球创业圣经</div>
+        <div class="tl-detail">莱斯出版《精益创业》，将"验证学习"（Validated Learning）明确定义为衡量创业进展的真正货币，区别于传统的功能交付数量或收入规模。该书翻译成30余种语言，成为全球创业生态系统中影响力最广的方法论著作。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">验证学习融入大企业创新体系</div>
+        <div class="tl-detail">GE、微软、宝洁等大型企业相继将验证学习循环引入内部创新项目管理，催生了"企业精益创业"（Corporate Lean Startup）实践领域。与此同时，OKR体系中的"信心评分"机制和A/B测试文化的普及，使验证学习循环的核心理念在产品团队中以具体工具形式落地生根。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-lean-startup-mvp.html">
+      <span class="rt-e-name">精益创业 MVP</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：每轮学习循环驱动下一版MVP迭代</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-assumption-validation-board.html">
+      <span class="rt-e-name">假设验证板</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用假设验证板管理每轮循环的假设</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ab-testing.html">
+      <span class="rt-e-name">A/B 测试框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游执行：A/B测试是验证学习循环的关键实验手段</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-north-star-metric.html">
+      <span class="rt-e-name">北极星指标框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证方向：循环结果检验北极星指标是否朝好的方向</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='validated-learning-loop';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

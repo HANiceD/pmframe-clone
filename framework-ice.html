@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ICE 评分模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── ICE FORMULA ── */
+.ice-formula {
+  display: flex; align-items: center; gap: 16px;
+  margin: 32px 0;
+  padding: 24px 28px;
+  background: var(--amber-light);
+  border: 1px solid var(--amber-mid);
+  border-radius: 10px;
+  max-width: 580px;
+}
+.ice-formula-part {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.ice-formula-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 40px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.ice-formula-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--amber);
+}
+.ice-formula-op {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber-mid); line-height: 1;
+}
+.ice-formula-eq {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--ink3); line-height: 1;
+}
+.ice-formula-result {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.ice-formula-result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink2);
+}
+.ice-formula-result-range {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+}
+
+/* ICE dimensions */
+.ice-dimensions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.ice-dim {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+.ice-dim:last-child { border-right: none; }
+.ice-dim-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.ice-dim-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.ice-dim-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ice-dim-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 8px;
+}
+.ice-dim-desc { font-size: 12px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+.ice-dim-scale {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--ink3);
+}
+.ice-scale-bar {
+  flex: 1; height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--paper3), var(--amber));
+}
+.ice-scale-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+/* ICE scoring table */
+.ice-table {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+.ice-table-head {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr 1.2fr;
+  background: var(--paper2);
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.ice-table-row {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr 1.2fr;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  gap: 8px;
+  align-items: center;
+}
+.ice-table-row:last-child { border-bottom: none; }
+.ice-table-row.top-row { background: var(--amber-light); }
+.it-idea { color: var(--ink); }
+.it-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500;
+  text-align: center;
+}
+.it-i { color: var(--amber); }
+.it-c { color: var(--teal); }
+.it-e { color: var(--rose); }
+.it-total {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); text-align: center;
+}
+.it-total-head { color: var(--amber); }
+.it-rank {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; padding: 2px 8px; border-radius: 3px;
+  background: var(--amber-light); color: var(--amber);
+  text-align: center; display: inline-block;
+}
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .ice-dimensions { grid-template-columns: 1fr; }
+  .ice-dim { border-right: none; border-bottom: 1px solid var(--line); }
+  .ice-dim:last-child { border-bottom: none; }
+  .ice-table-head, .ice-table-row { grid-template-columns: 1fr; }
+  .ice-formula { flex-wrap: wrap; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#52 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>ICE <em>评分模型</em></h1>
+  <p class="hero-desc">对每个增长实验或功能想法，用三个维度打分后相乘：影响力（Impact）× 信心度（Confidence）× 易实现性（Ease）。30 分钟内把 15 个想法排出优先级，终结「我感觉这个更重要」的内耗。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/ice.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>增长团队为什么总在讨论「感觉」？</h2>
+  <p class="prose">增长团队每周都能产生大量实验想法。问题不是想法不够多，而是如何在有限的执行资源下，快速决定从哪里开始。</p>
+  <p class="prose">没有结构化框架时，优先级讨论会退化为政治博弈：声音最大的人赢，或者资历最深的人赢。高影响力但执行成本低的快速验证机会被忽略，而「重量级」功能（因为听起来更有价值）挤占了实验资源。</p>
+  <p class="prose">Sean Ellis 在构建 GrowthHackers 时需要一个工具，让增长团队在每周例会上快速排出下周要跑的 Top 3 实验。ICE 的核心洞察：<strong>只需要三个维度，相乘得出分数，讨论分歧而非讨论感受。</strong>数字不是最终答案，但它让对话变得具体。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三个维度相乘，最高 1000 分</h2>
+
+  <!-- Formula -->
+  <div class="ice-formula">
+    <div class="ice-formula-part">
+      <div class="ice-formula-letter">I</div>
+      <div class="ice-formula-name">Impact</div>
+    </div>
+    <div class="ice-formula-op">×</div>
+    <div class="ice-formula-part">
+      <div class="ice-formula-letter">C</div>
+      <div class="ice-formula-name">Confidence</div>
+    </div>
+    <div class="ice-formula-op">×</div>
+    <div class="ice-formula-part">
+      <div class="ice-formula-letter">E</div>
+      <div class="ice-formula-name">Ease</div>
+    </div>
+    <div class="ice-formula-eq">=</div>
+    <div class="ice-formula-result">
+      <div class="ice-formula-letter" style="color:var(--ink2);">ICE</div>
+      <div class="ice-formula-result-label">Score</div>
+      <div class="ice-formula-result-range">1–1000</div>
+    </div>
+  </div>
+
+  <div class="ice-dimensions">
+    <div class="ice-dim">
+      <div class="ice-dim-header">
+        <div class="ice-dim-letter">I</div>
+        <div>
+          <div class="ice-dim-name">影响力</div>
+          <div class="ice-dim-en">Impact</div>
+        </div>
+      </div>
+      <div class="ice-dim-desc">如果这个实验成功，对核心指标（DAU、转化率、收入）的影响有多大？10 = 改变游戏规则，1 = 可以忽略。</div>
+      <div class="ice-dim-scale">
+        <span class="ice-scale-label">1</span>
+        <div class="ice-scale-bar"></div>
+        <span class="ice-scale-label">10</span>
+      </div>
+    </div>
+    <div class="ice-dim">
+      <div class="ice-dim-header">
+        <div class="ice-dim-letter">C</div>
+        <div>
+          <div class="ice-dim-name">信心度</div>
+          <div class="ice-dim-en">Confidence</div>
+        </div>
+      </div>
+      <div class="ice-dim-desc">你有多大把握这个实验会成功？基于数据、过往实验、类比案例。10 = 有大量证据支持，1 = 纯粹的直觉猜测。</div>
+      <div class="ice-dim-scale">
+        <span class="ice-scale-label">1</span>
+        <div class="ice-scale-bar"></div>
+        <span class="ice-scale-label">10</span>
+      </div>
+    </div>
+    <div class="ice-dim">
+      <div class="ice-dim-header">
+        <div class="ice-dim-letter">E</div>
+        <div>
+          <div class="ice-dim-name">易实现性</div>
+          <div class="ice-dim-en">Ease</div>
+        </div>
+      </div>
+      <div class="ice-dim-desc">执行这个实验有多容易？考虑时间、工程资源、跨团队依赖。10 = 几天内可以完成，1 = 需要数月和多个团队。</div>
+      <div class="ice-dim-scale">
+        <span class="ice-scale-label">1</span>
+        <div class="ice-scale-bar"></div>
+        <span class="ice-scale-label">10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scoring table -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">示例评分表（按 ICE 分数排序）</div>
+  <div class="ice-table">
+    <div class="ice-table-head">
+      <div>实验想法</div>
+      <div style="text-align:center;" class="it-i">I 影响力</div>
+      <div style="text-align:center;" class="it-c">C 信心度</div>
+      <div style="text-align:center;" class="it-e">E 易实现</div>
+      <div style="text-align:center;" class="it-total-head">ICE 分数</div>
+    </div>
+    <div class="ice-table-row top-row">
+      <div class="it-idea">优化注册流程第 3 步（移除可选字段）</div>
+      <div class="it-score it-i">8</div>
+      <div class="it-score it-c">9</div>
+      <div class="it-score it-e">9</div>
+      <div class="it-total">648 <span class="it-rank">#1</span></div>
+    </div>
+    <div class="ice-table-row">
+      <div class="it-idea">推荐计划（邀请好友得 30 天免费）</div>
+      <div class="it-score it-i">9</div>
+      <div class="it-score it-c">7</div>
+      <div class="it-score it-e">6</div>
+      <div class="it-total">378 <span class="it-rank">#2</span></div>
+    </div>
+    <div class="ice-table-row">
+      <div class="it-idea">首页 Hero Banner A/B 测试（新文案）</div>
+      <div class="it-score it-i">6</div>
+      <div class="it-score it-c">8</div>
+      <div class="it-score it-e">8</div>
+      <div class="it-total">384 <span class="it-rank">#2</span></div>
+    </div>
+    <div class="ice-table-row">
+      <div class="it-idea">邮件激活序列（7 天 onboarding drip）</div>
+      <div class="it-score it-i">7</div>
+      <div class="it-score it-c">6</div>
+      <div class="it-score it-e">7</div>
+      <div class="it-total">294 <span class="it-rank">#4</span></div>
+    </div>
+    <div class="ice-table-row">
+      <div class="it-idea">完整的 AI 智能推荐引擎重构</div>
+      <div class="it-score it-i">10</div>
+      <div class="it-score it-c">4</div>
+      <div class="it-score it-e">2</div>
+      <div class="it-total">80 <span class="it-rank">#6</span></div>
+    </div>
+    <div class="ice-table-row">
+      <div class="it-idea">社交登录（添加 Google/Apple 登录）</div>
+      <div class="it-score it-i">5</div>
+      <div class="it-score it-c">5</div>
+      <div class="it-score it-e">5</div>
+      <div class="it-total">125 <span class="it-rank">#5</span></div>
+    </div>
+  </div>
+
+  <p class="prose" style="margin-top:20px;">注意第 5 行：「AI 推荐引擎重构」听起来影响力最大（10 分），但因为信心度低（4 分）、实现难度高（2 分），ICE 分数仅 80，排在最后。这正是 ICE 的价值——<strong>「听起来很重要」不等于「现在应该优先做」。</strong></p>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">ICE 是快速决策工具，专为实验性思维设计。当你面对一个想法清单，需要在有限资源下快速排出执行顺序时，它最有效。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🧪</div>
+      <div class="sc-title">增长实验周期排序</div>
+      <div class="sc-desc">每周增长会议上，用 ICE 给所有提议的实验打分，只跑本周 ICE 最高的 2–3 个。快速、低政治、可量化。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">早期产品快速迭代</div>
+      <div class="sc-desc">产品初期资源极度有限，RICE 所需的 Reach 数据根本不存在。ICE 三个维度靠团队经验就可以打分，够用而不过度。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">功能 Backlog 快速梳理</div>
+      <div class="sc-desc">Backlog 里有 50 个功能请求，季度规划前需要筛出 Top 10。ICE 评分会议 1 小时内完成筛选，比逐一讨论高效 10 倍。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">OKR 关键结果执行排序</div>
+      <div class="sc-desc">OKR 确定后，面对多个可能的执行路径，用 ICE 排出哪些打法先跑，哪些等第一批数据回来再决定。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💡</div>
+      <div class="sc-title">创意工作坊后的想法筛选</div>
+      <div class="sc-desc">头脑风暴产出了 20 个想法，用 ICE 快速从创意发散过渡到行动选择，避免工作坊结束后什么都没有产出。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">A/B 测试计划优先级</div>
+      <div class="sc-desc">测试资源有限，哪个假设先测？ICE 帮你在「我感觉这个更重要」之外，建立一个所有人都能参与的评估过程。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>GrowthHackers 用 ICE<br>从 0 到 9 万用户</h2>
+  <p class="prose">ICE 不是一个书桌上的理论框架，它是 Sean Ellis 为了解决 GrowthHackers 自身增长问题而创造的工具。从 2012 年创立到 2015 年，这个框架驱动了平台从 0 到 90,000+ 注册用户的全过程。</p>
+  <p class="prose">每周，增长团队会产生 10–15 个实验想法（任何人都可以提），所有人对每个想法打 ICE 分，取平均值排序，只执行本周 ICE 最高的 Top 3。这个机制的关键不是分数本身，而是<strong>分歧触发对话</strong>：当有人给某个想法的 Confidence 打 3，另一个人打 8，这个分歧就值得深入讨论——为什么信心度差这么多？谁掌握了对方不知道的信息？</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Dropbox</div>
+        <div class="case-subtitle">推荐计划 vs 首页重设计的 ICE 对决 · 2010</div>
+      </div>
+      <div class="case-year-badge">2009–2012</div>
+    </div>
+
+    <!-- Dropbox ICE comparison -->
+    <div class="case-panel" style="grid-column: 1 / -1; background: var(--amber-light); border-color: var(--amber-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">⚖️</div>
+        <div class="panel-title" style="color: var(--amber); font-size: 15px;">两个增长想法的 ICE 对决</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:var(--paper);border-radius:8px;border:1px solid var(--amber-mid);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">胜出方案</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;">「给空间，得空间」推荐计划</div>
+          <div style="font-size:12px;color:var(--ink2);margin-bottom:12px;">邀请好友双方都获得额外存储空间，利用病毒式传播机制。</div>
+          <div style="display:flex;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;">
+            <span style="color:var(--amber);">I: 9</span>
+            <span style="color:var(--teal);">C: 7</span>
+            <span style="color:var(--rose);">E: 6</span>
+            <span style="color:var(--ink);font-weight:600;">= 378</span>
+          </div>
+        </div>
+        <div style="padding:16px;background:var(--paper);border-radius:8px;border:1px solid var(--line);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;">落败方案</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;">首页重新设计（新视觉 + 文案）</div>
+          <div style="font-size:12px;color:var(--ink2);margin-bottom:12px;">更新首页英雄区域，优化价值主张表达，提升访问转化率。</div>
+          <div style="display:flex;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11px;">
+            <span style="color:var(--amber);">I: 6</span>
+            <span style="color:var(--teal);">C: 5</span>
+            <span style="color:var(--rose);">E: 8</span>
+            <span style="color:var(--ink3);">= 240</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">推荐计划的评分逻辑</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Impact=9：病毒式传播机制，每个新用户带来新用户，<strong>复利效应巨大</strong></span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Confidence=7：Hotmail 的「PS: Get your free email」验证过类似机制的有效性</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Ease=6：需要工程实现双向奖励逻辑，有一定复杂度但可在几周内完成</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📈</div>
+        <div class="panel-title">推荐计划的实际结果</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>推荐计划推出后，Dropbox 在 15 个月内从 <strong>10 万用户增长至 400 万用户</strong></span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>直接注册量提升 60%，成为 Dropbox 增长史上最重要的单一实验</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这个案例后来成为 ICE 框架最广被引用的验证——高 ICE 分数确实对应了高回报</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">40倍</div>
+        <div class="metric-label">用户增长（10 万 → 400 万，15 个月）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">378 vs 240</div>
+        <div class="metric-label">ICE 分数准确预测了哪个实验更值得先跑</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">3年</div>
+        <div class="metric-label">GrowthHackers 用 ICE 驱动增长至 9 万+ 用户</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>ICE 失效的六个常见方式</h2>
+  <p class="prose">ICE 的力量在于简单，但简单也带来了被误用的风险。以下是最常见的失效模式。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>不要一个人单独打分——必须是团队共同评分。</strong>单独打分丧失了 ICE 最大的价值：分歧本身。当团队成员对同一个想法的 Confidence 分数差距超过 3 分，这个分歧一定值得 5 分钟的讨论。你不知道的信息，别人可能知道。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>警惕锚定效应——先评分第一个想法会影响所有后续打分。</strong>让所有人同时提交分数（可以用便签或匿名投票工具），而不是逐一讨论。看到别人的分数前先给出自己的判断，然后再讨论分歧。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>ICE 分数是讨论工具，不是最终判决。</strong>如果一个想法 ICE 分数是最高的，但整个团队都感到强烈不安，这种感受本身就是信息。分数不能替代判断，它只是让判断更有结构、更可讨论。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>Confidence 必须基于证据，不是愿望。</strong>「我相信这个会成功」不是 Confidence 的来源。Confidence 的来源是：过往类似实验的结果、行业数据、用户研究发现、竞品案例。如果你找不到任何证据，Confidence 应该低于 5。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>跑完实验后要回顾打分，更新你的评分能力。</strong>如果一个 ICE=400 的实验失败了，或者一个 ICE=120 的实验意外成功，都要复盘：哪个维度的判断出了偏差？这种校准让团队的打分越来越准确。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">06</div>
+      <div class="tip-text"><strong>ICE 适合战术决策，不适合战略决策。</strong>「是否进入东南亚市场」「是否转向企业客户」这类 6 个月级别的战略押注，ICE 的「易实现性」维度失去意义，RICE、OKR 或 NOW-NEXT-LATER 更合适。ICE 是增长实验的工具，不是公司战略的工具。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>增长黑客运动中诞生的极简优先级模型</h2>
+  <p class="prose">ICE评分模型由增长黑客先驱Sean Ellis于2010年代初提出，最初用于解决增长团队面临的实验优先级难题。模型以Impact（影响力）、Confidence（信心度）、Ease（易执行性）三个维度的均值为依据，将复杂的优先级判断转化为可量化的数字，极大提升了高速迭代团队的决策效率。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2007</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Sean Ellis提出"增长黑客"概念</div>
+        <div class="tl-detail">Sean Ellis在Dropbox等硅谷公司担任增长顾问期间，开始系统化思考如何以低成本、高速度推动用户增长。他于2007年首次使用"Growth Hacker"一词，并着手构建一套可复制的增长实验体系。这一概念的提出为ICE模型的诞生提供了方法论土壤。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">ICE模型在GrowthHackers社区正式推广</div>
+        <div class="tl-detail">Sean Ellis创立GrowthHackers社区后，将ICE评分作为增长实验优先级排序的核心工具进行推广。社区成员在实践中不断验证和完善这一模型，使其成为增长团队的标准流程之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">增长黑客方法论走向主流</div>
+        <div class="tl-detail">随着《增长黑客》等著作的出版以及Facebook、Twitter等公司增长团队成功案例的曝光，ICE模型随增长黑客方法论一起被科技行业广泛接受。许多初创公司开始将ICE评分纳入日常产品迭代流程。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">衍生变体与工具集成</div>
+        <div class="tl-detail">基于ICE模型，业界出现了多种变体，如加入Reach（触达范围）维度的RICE模型（Intercom团队提出）。各类产品管理工具如Aha!、Productboard也将ICE/RICE评分内置为优先级模块，进一步固化了这套简洁评分框架在产品管理领域的地位。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-rice.html">
+      <span class="rt-e-name">RICE 优先级模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">深化评分：RICE增加触达维度使评分更全面准确</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-moscow.html">
+      <span class="rt-e-name">MoSCoW 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：定量评分后用分类法与团队沟通优先级</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-impact-effort-matrix.html">
+      <span class="rt-e-name">Impact Effort 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">可视化补充：将ICE评分结果映射到矩阵直观展示</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-priority-quadrant.html">
+      <span class="rt-e-name">需求优先级四象限</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：四象限适合快速可视化分类讨论需求</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='ice';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

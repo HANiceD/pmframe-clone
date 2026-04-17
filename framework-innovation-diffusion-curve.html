@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>创新扩散曲线 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── ADOPTER SEGMENTS ── */
+.adopter-strip {
+  margin-top: 40px;
+  display: flex; gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 760px;
+}
+.seg {
+  flex: 1;
+  padding: 20px 16px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.seg:last-child { border-right: none; }
+.seg.seg-teal { background: var(--teal-light); }
+.seg-pct {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.seg-teal .seg-pct { color: var(--teal); }
+.seg:not(.seg-teal) .seg-pct { color: var(--ink3); }
+.seg-name {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px;
+}
+.seg-desc { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+.seg-teal .seg-desc { color: var(--teal); }
+
+/* Diffusion bell+S curve chart */
+.diff-chart-wrap { margin-top: 40px; max-width: 760px; }
+.diff-chart {
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Chasm callout */
+.chasm-box {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--rose-light);
+  border: 1px solid var(--rose-mid);
+  border-radius: 8px;
+  max-width: 680px;
+}
+.chasm-box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 8px;
+}
+.chasm-box-text {
+  font-size: 14px; color: var(--ink2); line-height: 1.7;
+}
+.chasm-box-text strong { color: var(--ink); }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--teal); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--teal);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--teal-mid), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title {
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid var(--teal-mid);
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 16px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--teal-light);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--teal); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .adopter-strip { flex-wrap: wrap; }
+  .adopter-strip .seg { min-width: 120px; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#83 · 系统思维</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>创新<em>扩散曲线</em></h1>
+  <p class="hero-desc">不同用户群体在不同时间采纳新产品，形成一条钟形曲线。真正危险的不是曲线本身——而是早期采用者与早期大众之间那道看不见的鸿沟（Chasm）。大多数创业公司在这里无声消亡。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/innovation-diffusion-curve.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么早期成功不代表主流成功？</h2>
+  <p class="prose">产品发布后，总有一批热情的早期用户涌入——他们容忍 Bug、给出积极反馈、自发传播。创始团队误以为这就是增长信号，开始加大投入。然后，增长突然停了。新用户不来了，老用户也开始流失。这就是鸿沟（Chasm）。</p>
+  <p class="prose">Everett Rogers 在 1962 年研究农业技术的传播时发现：新事物的采纳者不是均匀分布的，而是按照心理特征分成五个截然不同的群体。每个群体的采纳动机、信息渠道、信任机制都完全不同。Geoffrey Moore 在 1991 年的《跨越鸿沟》中进一步发现：这五个群体之间存在一道深渊——特别是在早期采用者（Early Adopters）和早期大众（Early Majority）之间。</p>
+  <p class="prose">这个框架解决的核心问题是：<strong>我现在的增长策略是否适合当前正在尝试触达的用户群？</strong>在早期采用者阶段有效的产品定位和营销，在早期大众面前往往适得其反。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>五类采用者与致命鸿沟</h2>
+  <p class="prose">创新扩散曲线描绘了两条曲线的叠加：采用率（钟形曲线）和累计采用率（S 形曲线）。关键不在于曲线本身，而在于你正在服务哪个群体——以及这个群体的下一个群体需要什么。</p>
+
+  <!-- Adopter strip -->
+  <div class="adopter-strip">
+    <div class="seg">
+      <div class="seg-pct">2.5%</div>
+      <div class="seg-name">创新者</div>
+      <div class="seg-desc">技术爱好者，主动寻找新事物，接受风险，容忍不完美</div>
+    </div>
+    <div class="seg seg-teal">
+      <div class="seg-pct">13.5%</div>
+      <div class="seg-name">早期采用者</div>
+      <div class="seg-desc">愿景家，寻求竞争优势，影响力强，为产品背书</div>
+    </div>
+    <div class="seg">
+      <div class="seg-pct">34%</div>
+      <div class="seg-name">早期大众</div>
+      <div class="seg-desc">实用主义者，等待同行验证，需要参考案例，风险厌恶</div>
+    </div>
+    <div class="seg">
+      <div class="seg-pct">34%</div>
+      <div class="seg-name">晚期大众</div>
+      <div class="seg-desc">怀疑主义者，被迫采用，需要极简操作，价格敏感</div>
+    </div>
+    <div class="seg">
+      <div class="seg-pct">16%</div>
+      <div class="seg-name">落后者</div>
+      <div class="seg-desc">传统主义者，抵制变化，可能永远不采用</div>
+    </div>
+  </div>
+
+  <!-- Bell + S curve chart -->
+  <div class="diff-chart-wrap">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin:24px 0 16px;">采用率曲线（钟形）与累计采用率（S 曲线）</div>
+    <div class="diff-chart">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 760 320" preserveAspectRatio="none">
+        <!-- Background segments -->
+        <rect x="0" y="0" width="60" height="280" fill="#f2f0eb" />
+        <rect x="60" y="0" width="130" height="280" fill="#e4f4ef" opacity="0.6" />
+        <!-- Chasm zone -->
+        <rect x="190" y="0" width="32" height="280" fill="#fbeae8" opacity="0.8" />
+        <rect x="222" y="0" width="200" height="280" fill="#f2f0eb" opacity="0.4" />
+        <rect x="422" y="0" width="200" height="280" fill="#f2f0eb" opacity="0.3" />
+        <rect x="622" y="0" width="138" height="280" fill="#f2f0eb" opacity="0.2" />
+
+        <!-- Bell curve (adoption rate) -->
+        <path d="M30,270 C50,265 70,240 100,160 C120,110 145,60 175,30 C195,10 215,8 240,20 C265,32 285,65 310,110 C340,165 365,215 395,248 C420,270 450,278 490,278 C530,275 570,268 620,265 C660,263 700,264 730,265" fill="none" stroke="var(--teal)" stroke-width="2.5" />
+        <!-- Fill under bell -->
+        <path d="M30,280 C50,275 70,250 100,168 C120,118 145,68 175,38 C195,18 215,16 240,28 C265,40 285,73 310,118 C340,173 365,223 395,256 C420,278 450,285 490,285 C530,282 570,275 620,272 C660,270 700,271 730,272 L730,280 Z" fill="var(--teal)" opacity="0.08" />
+
+        <!-- S curve (cumulative) -->
+        <path d="M30,278 C60,278 80,275 100,268 C120,258 140,238 165,208 C185,182 200,158 220,136 C240,114 265,96 295,80 C320,66 345,56 375,50 C405,44 435,42 465,42 C495,42 525,44 555,50 C590,58 625,70 660,78 C690,84 715,84 730,84" fill="none" stroke="var(--teal-mid)" stroke-width="2" stroke-dasharray="6,3" />
+
+        <!-- Chasm indicator line -->
+        <line x1="206" y1="0" x2="206" y2="280" stroke="var(--rose)" stroke-width="1.5" stroke-dasharray="4,3" />
+
+        <!-- Segment dividers -->
+        <line x1="60" y1="260" x2="60" y2="280" stroke="var(--line)" stroke-width="1" />
+        <line x1="190" y1="260" x2="190" y2="280" stroke="var(--line)" stroke-width="1" />
+        <line x1="422" y1="260" x2="422" y2="280" stroke="var(--line)" stroke-width="1" />
+        <line x1="622" y1="260" x2="622" y2="280" stroke="var(--line)" stroke-width="1" />
+
+        <!-- Chasm label -->
+        <text x="206" y="16" font-family="monospace" font-size="9" fill="var(--rose)" text-anchor="middle">鸿沟</text>
+        <!-- Arrow at chasm -->
+        <text x="206" y="30" font-family="monospace" font-size="11" fill="var(--rose)" text-anchor="middle">↓</text>
+
+        <!-- Segment labels -->
+        <text x="30" y="298" font-family="monospace" font-size="9" fill="var(--ink3)" text-anchor="middle">创新者</text>
+        <text x="125" y="298" font-family="monospace" font-size="9" fill="var(--teal)" text-anchor="middle">早期采用者</text>
+        <text x="320" y="298" font-family="monospace" font-size="9" fill="var(--ink3)" text-anchor="middle">早期大众</text>
+        <text x="520" y="298" font-family="monospace" font-size="9" fill="var(--ink3)" text-anchor="middle">晚期大众</text>
+        <text x="680" y="298" font-family="monospace" font-size="9" fill="var(--ink3)" text-anchor="middle">落后者</text>
+
+        <!-- Legend -->
+        <line x1="20" y1="312" x2="50" y2="312" stroke="var(--teal)" stroke-width="2.5" />
+        <text x="55" y="316" font-family="monospace" font-size="9" fill="var(--ink3)">采用率</text>
+        <line x1="130" y1="312" x2="160" y2="312" stroke="var(--teal-mid)" stroke-width="2" stroke-dasharray="6,3" />
+        <text x="165" y="316" font-family="monospace" font-size="9" fill="var(--ink3)">累计采用率</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Chasm callout -->
+  <div class="chasm-box">
+    <div class="chasm-box-label">Geoffrey Moore 的鸿沟洞见（1991）</div>
+    <div class="chasm-box-text">早期采用者是「愿景家」，他们购买的是<strong>革命性的变化前景</strong>；早期大众是「实用主义者」，他们购买的是<strong>经过验证的生产力工具</strong>。这两类用户想要的东西根本不同——用吸引早期采用者的方式去接触早期大众，只会让他们望而却步。大多数创业公司在没意识到这个差异的情况下，把所有营销预算都烧在了错误的信息和渠道上。</div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">创新扩散曲线是增长分析和市场策略的基础诊断工具，适用于任何需要「明白我们现在服务谁、下一步该怎么走」的决策场景。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🗺️</div>
+      <div class="sc-title">新产品上市策略制定</div>
+      <div class="sc-desc">决定首批种子用户应该是谁、如何找到他们、用什么信息触达。早期策略应该全力服务创新者和早期采用者，不要过早稀释焦点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">增长停滞原因诊断</div>
+      <div class="sc-desc">增长突然放缓？首先判断你是否在鸿沟边缘：早期用户活跃度高但新用户转化低，这是典型的鸿沟信号，而非产品问题。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">选择跨越鸿沟的攻坚市场</div>
+      <div class="sc-desc">跨越鸿沟不能同时服务所有人。需要选定一个「滩头阵地」细分市场——一个足够小、可以完全主导的垂直领域，建立参考案例。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📢</div>
+      <div class="sc-title">营销信息与渠道调整</div>
+      <div class="sc-desc">不同采用者群体的信任机制不同。判断当前用户属于哪个阶段，相应调整：科技博客和口碑（早期）vs. 行业协会和分析师报告（大众）。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏢</div>
+      <div class="sc-title">B2B 企业销售策略</div>
+      <div class="sc-desc">企业采购者通常是早期大众或晚期大众。进入企业市场需要的是「我们的竞争对手已经在用」的参考案例，而不是「这是未来的技术」的愿景叙事。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品功能路线图优先级</div>
+      <div class="sc-desc">不同采用者阶段对产品要求不同。创新者接受 Bug，但早期大众需要稳定性和集成能力。路线图决策应与当前主力用户群的需求匹配。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Salesforce 跨越鸿沟<br>（1999–2004）</h2>
+  <p class="prose">1999 年，Marc Benioff 创立 Salesforce，提出「No Software」——第一家完全基于云的 CRM，彼时所有 CRM 都是本地部署软件。这是一场彻底的革命，也几乎让公司死在鸿沟里。</p>
+  <p class="prose">Salesforce 的早期采用者是那些热爱「颠覆传统软件」叙事的技术创始人和风险投资支持的初创公司。他们喜欢大胆、反叛的品牌形象，容忍早期产品的不成熟。但当 Salesforce 试图进入企业（早期大众）时，遭遇了强烈抵制：「把公司数据放在别人的服务器上？绝对不行。」</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Salesforce</div>
+        <div class="case-subtitle">从初创颠覆者到企业主流 · 1999–2004</div>
+      </div>
+      <div class="case-year-badge">1999–2004</div>
+    </div>
+
+    <!-- Early vs Late Adopter gap -->
+    <div class="case-panel" style="grid-column:1/-1;background:var(--rose-light);border-color:var(--rose-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">⚠️</div>
+        <div class="panel-title" style="color:var(--rose);font-size:15px;">鸿沟：两种用户，两种世界观</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--rose-mid);">
+          <div style="font-size:12px;font-weight:600;color:var(--teal);margin-bottom:8px;">早期采用者（初创 / 技术公司）</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">喜欢「杀死软件」的革命叙事<br>低预算 → 看重低前期成本<br>容忍 Bug，接受不完美<br>通过 HN / 科技博客发现产品</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--rose-mid);">
+          <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:8px;">早期大众（中大型企业）</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">需要「已被验证」的安全感<br>关心安全合规、SLA、数据主权<br>需要同行参考案例才敢决策<br>通过行业分析师和销售团队了解产品</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🎯</div>
+        <div class="panel-title">四步鸿沟跨越策略</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">1</div><span>选定滩头市场：聚焦中型金融服务公司（特定垂直行业 + 特定规模），不做泛泛的企业市场营销。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">2</div><span>创造同类参考案例：在该垂直行业积累 10 个深度成功案例，让目标企业可以打电话问同行使用体验。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">3</div><span>切换信息框架：从「颠覆软件！」变为「你的竞争对手已经在用这个」——实用主义者需要的是跟随理由，不是冒险精神。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">4</div><span>增加早期大众必需的功能：安全认证（SOC 2）、SLA 协议、管理员控制台、SSO 集成——这些对早期采用者不重要，对早期大众是门槛。</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>鸿沟跨越需要 4 年刻意策略——不是自然发生的增长</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>不要用同一套信息同时服务两类用户，会两边都失去</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Geoffrey Moore 后来将 Salesforce 案例写入《跨越鸿沟》修订版作为教学案例</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">4 年</div>
+        <div class="metric-label">刻意策略的鸿沟跨越时间</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">$1.1B</div>
+        <div class="metric-label">2004 年 IPO 市值</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">$26B</div>
+        <div class="metric-label">2023 年营收 · 全球 CRM 第一</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何应用创新扩散曲线</h2>
+  <p class="prose">这套步骤适用于：判断产品当前所在位置、诊断增长瓶颈、制定跨越鸿沟的行动计划。</p>
+
+  <div class="steps-flow">
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">01</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">识别当前用户位置</div>
+          <div class="step-time">1 小时</div>
+        </div>
+        <div class="step-desc">调查你的现有用户库：他们属于哪个采用者群体？<br><br>
+        <strong>创新者信号：</strong>主动提供大量技术反馈，用 Product Hunt / HN 发现产品，容忍 Bug 并帮你报告，讨论未来愿景而非当下需求。<br>
+        <strong>早期采用者信号：</strong>愿意为竞争优势付溢价，积极参与 Beta 测试，在行业会议上谈论你的产品。<br>
+        <strong>早期大众信号：</strong>抱怨缺少某些功能（与成熟工具比较），询问谁还在用你的产品，需要详细的 ROI 证明，对未完成功能容忍度极低。<br><br>
+        如果你的用户中早期大众开始增多，注意——鸿沟就在眼前。</div>
+        <div class="step-tip"><strong>关键提示：</strong>别用人口统计特征来区分采用者——用<strong>心理特征和行为</strong>。同一个年龄、职位的人可以是创新者也可以是落后者。</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">02</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">诊断是否正在跨越鸿沟</div>
+          <div class="step-time">1 小时</div>
+        </div>
+        <div class="step-desc">三个鸿沟警告信号，符合两条以上即可确认：<br><br>
+        <strong>信号 1 — 增长曲线转折：</strong>增长速度在没有明显外部原因的情况下突然减半或停滞。早期采用者已接近饱和，但主流用户还没进来。<br>
+        <strong>信号 2 — 早期用户与新用户行为分裂：</strong>原有用户仍然活跃且满意，但新用户的激活率和留存率显著低于历史水平。<br>
+        <strong>信号 3 — 定价阻力改变性质：</strong>不再是「太贵了」，而是「能不能给我看看其他大公司用你们的案例」。这是早期大众需要社会证明的典型信号。</div>
+        <div class="step-tip"><strong>关键提示：</strong>鸿沟可以伪装成产品问题。在盲目增加功能之前，先排除「我们正在跨越鸿沟」这个假设。</div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">03</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">选择攻坚细分市场</div>
+          <div class="step-time">2 小时</div>
+        </div>
+        <div class="step-desc">跨越鸿沟的核心策略是「滩头阵地」（Beachhead）——完全主导一个足够小但有代表性的细分市场，再以此为据点扩散。<br><br>
+        <strong>滩头市场选择标准：</strong><br>
+        • 足够小：你可以在 6–12 个月内获得该细分的主导地位<br>
+        • 有参考价值：该细分内的案例对你下一步想进入的市场有影响力<br>
+        • 需求明确：该细分有一个清晰的、你可以完全满足的核心用例<br>
+        • 可触达：你知道如何找到并接触这个细分的决策者<br><br>
+        例子：Salesforce 选择了「中型金融服务公司的销售团队」，而不是「所有企业」。</div>
+        <div class="step-tip"><strong>关键提示：</strong>选滩头市场时的最大错误是选择太大的目标。「我们服务所有 B2B 公司」不是滩头，是海洋。越窄越好，先赢再扩张。</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">04</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">调整产品与信息</div>
+          <div class="step-time">Sprint 周期</div>
+        </div>
+        <div class="step-desc">早期大众与早期采用者对产品和信息的要求完全不同，需要系统性调整：<br><br>
+        <strong>信息层面：</strong>去掉所有「革命性」「颠覆」「未来」的措辞，换成「已有 X 家同类公司在使用」「平均提升效率 Y%」「集成你现有的工具 Z」。<br>
+        <strong>产品层面：</strong>增加安全合规功能、与主流工具的集成、管理员控制、数据导出。减少实验性功能，提高稳定性。<br>
+        <strong>销售流程层面：</strong>准备详细的 RFP 回答模板、安全白皮书、ROI 计算器。早期大众的采购流程远比早期采用者复杂。<br>
+        <strong>参考案例层面：</strong>主动在滩头细分内建立 3–5 个深度成功案例，允许潜在客户直接联系参考用户。</div>
+        <div class="step-tip"><strong>关键提示：</strong>不要同时对早期采用者和早期大众用两套不同的信息——这会让品牌定位混乱。等你完全穿越鸿沟再做品牌统一。</div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">05</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">扩散策略与渠道匹配</div>
+          <div class="step-time">持续执行</div>
+        </div>
+        <div class="step-desc">不同采用者群体获取信息和建立信任的渠道截然不同。你的推广渠道必须与当前目标群体匹配：<br><br>
+        <strong>创新者 / 早期采用者：</strong>Product Hunt、Hacker News、技术播客、Twitter / X、创始人博客、行业会议演讲、口碑传播。<br>
+        <strong>早期大众：</strong>Gartner / Forrester 分析师报告（Magic Quadrant 入选）、行业协会推荐、同行 CDO/CTO 的参考、专业媒体（非科技媒体），以及直销团队的客户成功故事。<br><br>
+        持续跟踪：用季度用户调研监测用户群体构成是否在向更主流方向移动，以此调整投入比例。</div>
+        <div class="step-tip"><strong>关键提示：</strong>Gartner Magic Quadrant 入选对早期大众的影响力远大于任何技术博客。如果你在跨越鸿沟，把进入分析师报告作为一个明确的战略目标。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>解码创新传播规律的里程碑理论</h2>
+  <p class="prose">创新扩散曲线由美国社会学家埃弗雷特·罗杰斯（Everett Rogers）在1962年出版的经典著作《创新的扩散》（Diffusion of Innovations）中首次系统提出。罗杰斯通过分析数百项农业、医疗与技术创新的传播案例，归纳出创新者、早期采用者、早期大众、晚期大众与落后者五类采用者群体，以及驱动创新跨越不同群体的关键因素，为产品推广、市场策略与技术政策提供了至今仍具指导意义的理论框架。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1943</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">杂交玉米研究：扩散理论的经验起点</div>
+        <div class="tl-detail">布莱斯·瑞安（Bryce Ryan）与尼尔·格罗斯（Neal Gross）对美国爱荷华州农民采用杂交玉米的研究，首次系统记录了创新在社会系统中的S型扩散曲线。这项研究成为罗杰斯后续综合分析数百个扩散案例的重要基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1962</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">埃弗雷特·罗杰斯出版《创新的扩散》</div>
+        <div class="tl-detail">罗杰斯在俄亥俄州立大学任教期间完成这部奠基性著作，综合了506项扩散研究，提出创新扩散的四大核心要素：创新本身、传播渠道、时间与社会系统。书中的采用者分类（创新者2.5%、早期采用者13.5%等）与S型扩散曲线成为社会科学与商业分析的经典工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1991</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">杰弗里·摩尔提出"跨越鸿沟"理论</div>
+        <div class="tl-detail">市场咨询顾问杰弗里·摩尔（Geoffrey Moore）在《跨越鸿沟》中指出，高科技产品在早期采用者与早期大众之间存在一个深不可测的"鸿沟"，大多数创新在此折戟。这一洞见将罗杰斯的学术理论转化为科技公司市场进入策略的实战指南，使扩散曲线在硅谷产品圈获得极大关注。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1995至2003</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">互联网浪潮验证并放大扩散理论</div>
+        <div class="tl-detail">互联网产品的爆炸式增长提供了前所未有的扩散案例，Web浏览器、电子邮件、电商等技术的普及轨迹高度吻合罗杰斯模型预测。这一时期的案例研究使扩散曲线成为风险投资、产品规划与增长策略的必备分析框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2003至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字时代的理论更新与产品管理应用</div>
+        <div class="tl-detail">社交网络与病毒式传播机制的出现对传统扩散路径提出了挑战，研究者开始探讨网络效应如何加速或改变扩散曲线形态。在产品管理实践中，团队借助扩散曲线设计分层用户运营策略，针对不同采用者群体制定差异化的激活、留存与推荐方案。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-product-lifecycle.html">
+      <span class="rt-e-name">产品生命周期管理</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：对应扩散阶段与产品生命周期阶段</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-jobs-portfolio.html">
+      <span class="rt-e-name">创新组合平衡</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：依据扩散阶段调整创新组合配置</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-network-effects.html">
+      <span class="rt-e-name">网络效应</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">分析工具：判断网络效应如何加速用户采纳</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-aarrr.html">
+      <span class="rt-e-name">AARRR 海盗指标</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：不同扩散阶段对应不同增长漏斗策略</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='innovation-diffusion-curve';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

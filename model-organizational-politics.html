@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>组织政治 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #111009; --ink2: #4a4740; --ink3: #8a8780;
+  --paper: #faf9f6; --paper2: #f2f0eb; --paper3: #e8e5de; --line: #dedad2;
+  --amber: #6b4a08; --amber-rgb: 107,74,8; --amber-light: #fdf5e8;
+  --amber-light-rgb: 253,245,232; --amber-mid: #b89040;
+  --amber-mid-rgb: 184,144,64; --amber-ink: #5a3a00;
+  --amber-ink-rgb: 90,58,0;
+  --teal: #7a5810; --teal-rgb: 122,88,16; --teal-light: #fef8ee;
+  --teal-light-rgb: 254,248,238; --teal-mid: #c8a050;
+  --teal-mid-rgb: 200,160,80;
+  --rose: #5a3800; --rose-rgb: 90,56,0; --rose-light: #faf2e0;
+  --rose-light-rgb: 250,242,224; --rose-mid: #a88038;
+  --rose-mid-rgb: 168,128,56;
+}
+html { scroll-behavior: smooth; }
+nav, .hero, section, footer { max-width: 1600px; margin-left: auto; margin-right: auto; }
+body { background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 15px; line-height: 1.65; }
+nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink3); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.15s; }
+.nav-back:hover { color: var(--ink); }
+.nav-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); background: var(--teal-light); padding: 3px 10px; border-radius: 3px; letter-spacing: 0.05em; }
+.hero { background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%); padding: 48px 48px 40px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero .float-svg { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 160px; height: 160px; color: var(--teal); opacity: 0.25; pointer-events: none; }
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc { font-size: 16px; color: var(--ink2); line-height: 1.75; max-width: 520px; margin-bottom: 20px; position: relative; z-index: 1; }
+.meta-inline { display: flex; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 32px; display: flex; align-items: center; gap: 16px; }
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px; }
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 32px; }
+.scenario-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards; }
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 80px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+.tl-year { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: var(--amber); width: 80px; flex-shrink: 0; text-align: right; padding-top: 2px; }
+.tl-dot { position: absolute; left: 74px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--amber-mid); z-index: 2; }
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+.case-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+.case-item { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.case-item:last-child { border-bottom: none; }
+.case-num { width: 36px; height: 36px; border-radius: 50%; background: var(--amber-light); border: 1px solid var(--amber-mid); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 15px; color: var(--amber); flex-shrink: 0; }
+.case-body { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0; margin-top: 32px; }
+.step-item { padding: 20px 16px; border-right: 1px solid var(--line); position: relative; }
+.step-item:last-child { border-right: none; }
+.step-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; color: var(--paper3); line-height: 1; margin-bottom: 8px; }
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--line); z-index: 2; background: var(--paper); padding: 2px 0; }
+.step-item:last-child .step-arrow { display: none; }
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+footer { padding: 48px 48px 40px; text-align: center; border-top: 1px solid var(--line); background: var(--paper); }
+.fc-progress-row { display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 24px; flex-wrap: wrap; }
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 40px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal-light); transition: all 0.2s; text-decoration: none; }
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title, .fc-next-link:hover .fc-nl-label, .fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+.rt-e-list { margin-top: 24px; }
+.rt-e-item { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); text-decoration: none; transition: background 0.15s; }
+.rt-e-item:last-child { border-bottom: none; }
+.rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+.rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+.rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+.rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+.rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+.rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em; color: var(--ink3); background: var(--paper2); border: 1px solid var(--line); padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 4px; }
+.nav-fav-btn:hover { background: var(--paper3); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+.skill-btn-meta { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--teal); background: var(--teal-light); border: 1px solid rgba(var(--teal-rgb),0.2); padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.18s; text-decoration: none; margin-left: auto; align-self: center; }
+.skill-btn-meta:hover { background: var(--teal); color: white; border-color: var(--teal); }
+.skill-btn-meta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero .float-svg svg > * { opacity: 0; transform-origin: center; animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .scenarios { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .skill-btn-meta { display: none !important; }
+  .nav-fav-btn { display: none !important; }
+  .nav-badge { display: none !important; }
+}
+</style>
+<script src="svgs/viz-templates.js"></script>
+<script src="svgs/thinking-progress.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="thinking.html">&larr; 返回模型列表</a>
+  <div class="nav-fav-group">
+    <span class="nav-badge">媒介与组织 &middot; #723</span>
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Thinking Model Deep Dive</div>
+  <h1>组织政治<br><em>Organizational Politics</em></h1>
+  <p class="hero-desc">组织成员为获取或维护个人/群体利益而进行的策略性信息操控，包括有选择性地共享或扣押信息、操纵议程、结成信息联盟、通过信息控制建立权力基础等行为。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">研究者</span><span class="m-value">多项研究</span></div>
+    <div class="m-item"><span class="m-label">分类</span><span class="m-value">媒介与组织</span></div>
+    <div class="m-item"><span class="m-label">年份</span><span class="m-value">经典</span></div>
+    <a class="skill-btn-meta" href="model-skills/organizational-politics.md">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      下载 Skill
+    </a>
+  </div>
+</div>
+
+<section>
+  <div class="section-label"><span>01</span> 核心定义</div>
+  <h2>组织政治</h2>
+  <p class="prose">组织成员为获取或维护个人/群体利益而进行的策略性信息操控，包括有选择性地共享或扣押信息、操纵议程、结成信息联盟、通过信息控制建立权力基础等行为。弗朗西斯克·米纳斯（Jeffrey Pfeffer）等人系统研究了组织政治的运作机制。</p>
+    <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📡</div>
+      <div class="sc-title">组织政治使信息成为权力博弈的工</div>
+      <div class="sc-desc">具而非协作的资源。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏢</div>
+      <div class="sc-title">信息被战略性地操控——对己有利</div>
+      <div class="sc-desc">的信息被放大，对己不利的信息被压制，对他人有利的信息被扣留。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">这种信息生态导致组织决策严重偏</div>
+      <div class="sc-desc">离客观信息基础，转而依赖政治力量平衡。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>02</span> 对信息传递的影响</div>
+  <h2>它如何影响沟通？</h2>
+  <p class="prose">组织政治使信息成为权力博弈的工具而非协作的资源。信息被战略性地操控——对己有利的信息被放大，对己不利的信息被压制，对他人有利的信息被扣留。这种信息生态导致组织决策严重偏离客观信息基础，转而依赖政治力量平衡。</p>
+</section>
+
+<section>
+  <div class="section-label"><span>03</span> 经典研究</div>
+  <h2>关键研究与发现</h2>
+  <p class="prose">- 普费弗（Pfeffer，1981）的权力理论研究系统记录了大型组织中信息控制作为权力基础的运作机制，证明信息不对称是组织政治最重要的资源之一；
+- 弗雷斯和克里斯蒂（Ferris &amp; Kacmar，1992）开发的&quot;组织政治感知量表&quot;（POPS）及后续研究发现，组织政治感知越高的环境中，员工信息共享意愿和上行沟通质量显著下降，且对组织承诺产生负面影响。</p>
+</section>
+
+<section>
+  <div class="section-label"><span>04</span> 日常案例</div>
+  <h2>身边的真实场景</h2>
+    <div class="case-list">
+    <div class="case-item">
+      <div class="case-num">1</div>
+      <div class="case-body">两位副总裁都在争夺即将空缺的总裁职位，其中一位掌握竞争对手的重要市场情报，但因为他的竞争对手负责该市场线，他选择在战略会议上对这一情报保持沉默——等竞争对手在这个市场上犯了错，他再适时&quot;发现问题&quot;并提出解决方案。</div>
+    </div>
+    <div class="case-item">
+      <div class="case-num">2</div>
+      <div class="case-body">公司为此付出了真实的市场损失，代价由整个组织承担。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>05</span> 应对策略</div>
+  <h2>如何识别与应对</h2>
+    <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">建立信息透明化制度</div>
+      <div class="step-desc">将关键决策信息的流通纳入正式记录，减少信息黑箱操作的空间；</div>
+      <div class="step-arrow">&rsaquo;</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">推行&quot;利益冲突申报&quot;机制</div>
+      <div class="step-desc">要求涉及重大信息共享决策的成员公开其潜在利益关联；</div>
+      <div class="step-arrow">&rsaquo;</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">构建基于信息贡献的激励机制</div>
+      <div class="step-desc">对促进信息流通、主动共享有价值信息的成员给予可见奖励，改变&quot;信息垄断&quot;的利益格局。</div>
+      
+    </div>
+  </div>
+    <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">&check; 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>建立信息透明化制度：将关键决策信息的流通纳入正式记录，减少信息黑箱操作的空间；</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>推行&quot;利益冲突申报&quot;机制：要求涉及重大信息共享决策的成员公开其潜在利益关联；</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>构建基于信息贡献的激励机制：对促进信息流通、主动共享有价值信息的成员给予可见奖励，改变&quot;信息垄断&quot;的利益格局。</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">&cross; 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>忽视建立信息透明化制度的存在</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>忽视推行&quot;利益冲突申报&quot;机制的存在</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>忽视构建基于信息贡献的激励机制的存在</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>关联</span></div>
+  <h2>相关概念与模型</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="model-information-asymmetry.html">
+      <span class="rt-e-name">谷仓效应、组织沉默、寒蝉效应、信息不对称、双向沟通不对等</span>
+      <span class="rt-e-sep">&mdash;</span>
+      <span class="rt-e-rel">相关概念</span>
+      <span class="rt-e-arrow">&rarr;</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">&rarr;</span>
+  </a>
+  <div class="fc-bottom">pmframe.works &middot; &copy; 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='organizational-politics';
+  // Generate hero SVG using viz-templates
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl && typeof renderViz==='function'){
+    var steps=["建立信息透明化制度", "推行\"利益冲突申报\"机制", "构建基于信息贡献的激励机制"];
+    var colors={bg:'#fdf5e8',text:'#6b4a08',border:'#f0d0a0'};
+    svgEl.innerHTML=renderViz('tree',steps,colors);
+  }
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

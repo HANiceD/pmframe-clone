@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>双钻模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #183259;
+  --amber-rgb: 24, 50, 89;
+  --amber-light: #eff3fa;
+  --amber-light-rgb: 239, 243, 250;
+  --amber-mid: #647b9e;
+  --amber-mid-rgb: 100, 123, 158;
+  --amber-ink: #162944;
+  --amber-ink-rgb: 22, 41, 68;
+  --teal: #1a3a6b;
+  --teal-rgb: 26, 58, 107;
+  --teal-light: #e8eef8;
+  --teal-light-rgb: 232, 238, 248;
+  --teal-mid: #8b9db9;
+  --teal-mid-rgb: 139, 157, 185;
+  --rose: #172e50;
+  --rose-rgb: 23, 46, 80;
+  --rose-light: #ecf1f9;
+  --rose-light-rgb: 236, 241, 249;
+  --rose-mid: #8194b2;
+  --rose-mid-rgb: 129, 148, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── DIAMOND DIAGRAM ── */
+.diamond-wrap {
+  margin-top: 40px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.diamond-svg-container {
+  width: 100%; max-width: 700px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 32px 28px 24px;
+}
+
+/* Phase cards grid */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+  max-width: 900px;
+}
+.phase-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.phase-card.diamond1 {
+  border-top: 3px solid var(--teal);
+}
+.phase-card.diamond2 {
+  border-top: 3px solid var(--teal);
+  opacity: 0.85;
+}
+.phase-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--ink3); text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.phase-name-cn {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--teal); margin-bottom: 2px;
+}
+.phase-name-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink3);
+  margin-bottom: 14px;
+}
+.phase-kw {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--teal);
+  background: var(--teal-light);
+  display: inline-block; padding: 2px 7px;
+  border-radius: 3px; margin-bottom: 12px;
+}
+.phase-activities {
+  font-size: 12px; color: var(--ink2); line-height: 1.6;
+  margin-bottom: 10px;
+}
+.phase-output-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 4px;
+}
+.phase-output {
+  font-size: 12px; color: var(--ink2); line-height: 1.5;
+}
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Case flow */
+.case-flow {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.cf-title {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 24px;
+}
+.cf-diamonds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.cf-diamond {
+  border: 1px solid var(--teal-mid);
+  border-radius: 8px;
+  background: var(--teal-light);
+  overflow: hidden;
+}
+.cf-diamond-header {
+  background: var(--teal);
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: white;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.cf-diamond-body {
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.cf-phase {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.cf-phase-name {
+  font-size: 12px; font-weight: 600; color: var(--teal);
+  margin-bottom: 6px;
+}
+.cf-phase-desc {
+  font-size: 12px; color: var(--ink2); line-height: 1.55;
+}
+
+.case-insight {
+  grid-column: 1 / -1;
+  margin-top: 4px; padding: 20px 24px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 8px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.insight-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.insight-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.insight-text strong { color: var(--teal); font-weight: 600; }
+
+/* ── TIPS ── */
+.tips-list {
+  display: flex; flex-direction: column; gap: 12px;
+  margin-top: 32px; max-width: 760px;
+}
+.tip-row-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-number {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+  flex-shrink: 0; width: 32px;
+  padding-top: 2px;
+}
+.tip-body {}
+.tip-title {
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.tip-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .phase-grid { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .cf-diamonds { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#17 · 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">DEFINE · 问题定义</div>
+  <h1>双<em>钻</em><br>模型</h1>
+  <p class="hero-desc">由英国设计委员会于 2005 年提出，双钻模型将设计过程拆解为两次「发散→收敛」循环：第一颗钻石找到正确的问题，第二颗钻石找到正确的方案。跳过第一颗钻石，往往意味着把精力押注在了错误的方向上。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/double-diamond.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 — 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么团队总在解决错误的问题？</h2>
+  <p class="prose">绝大多数产品团队在接到需求后会条件反射地跳向解决方案——讨论功能设计、排优先级、写 PRD。这个「问题→方案」的直线反应是人类认知的默认模式，它高效，但危险。双钻模型的核心贡献，是强制在这条直线中间插入两个减速带：先问「这真的是正确的问题吗？」，再问「这真的是正确的方案吗？」</p>
+  <p class="prose">第一颗钻石专门对抗「解决症状而非根因」的陷阱。用户投诉的、数据呈现的、老板指出的，往往都是表象。Discover 阶段通过真实用户研究扩大视野，Define 阶段则收敛出一个清晰、有依据的问题陈述。很多团队把这一步省略，直接相信「问题是显而易见的」，但这种自信在大多数项目复盘中会被证伪。</p>
+  <p class="prose">第二颗钻石同样不可缺少：Develop 阶段要求在锁定方案前真正发散——生成多个候选方案并快速测试，而不是把第一个想法直接送进开发排期。Deliver 阶段的收敛建立在数据和原型测试的基础上，而不是最高职级的偏好。双钻模型把这两套纪律包裹进一个直觉友好的图形，让团队在每个转折点都能自问：「我们现在是在发散，还是在收敛？我们准备好了吗？」</p>
+</section>
+
+<!-- SECTION 02 — 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>两颗钻石，四个阶段</h2>
+  <p class="prose">双钻模型由两个菱形组成，每个菱形代表一次发散→收敛循环。第一颗钻石处理「问题空间」，第二颗钻石处理「方案空间」。四个阶段按顺序推进，但可以在同一颗钻石内部局部迭代。</p>
+
+  <div class="diamond-wrap">
+    <div class="diamond-svg-container">
+      <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <defs>
+          <marker id="arrow-r" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="var(--teal)" opacity="0.5"/>
+          </marker>
+          <marker id="arrow-l" markerWidth="8" markerHeight="6" refX="2" refY="3" orient="auto-start-reverse">
+            <polygon points="8 0, 0 3, 8 6" fill="var(--teal)" opacity="0.5"/>
+          </marker>
+        </defs>
+
+        <!-- Diamond 1: problem space -->
+        <polygon points="10,110 175,18 340,110 175,202" fill="rgba(var(--teal-light-rgb),0.72)" stroke="var(--teal)" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Diamond 2: solution space -->
+        <polygon points="340,110 505,18 690,110 505,202" fill="rgba(var(--teal-mid-rgb),0.26)" stroke="var(--teal)" stroke-width="1.5" stroke-linejoin="round"/>
+
+        <!-- Shared center dot -->
+        <circle cx="340" cy="110" r="5" fill="var(--teal)"/>
+
+        <!-- Phase labels -->
+        <text x="96" y="104" text-anchor="middle" font-size="14" fill="var(--teal)" font-family="'Instrument Sans',sans-serif" font-weight="600">发现</text>
+        <text x="96" y="120" text-anchor="middle" font-size="10" fill="#8a8780" font-family="'JetBrains Mono',monospace">Discover</text>
+
+        <text x="256" y="104" text-anchor="middle" font-size="14" fill="var(--teal)" font-family="'Instrument Sans',sans-serif" font-weight="600">定义</text>
+        <text x="256" y="120" text-anchor="middle" font-size="10" fill="#8a8780" font-family="'JetBrains Mono',monospace">Define</text>
+
+        <text x="420" y="104" text-anchor="middle" font-size="14" fill="var(--teal)" font-family="'Instrument Sans',sans-serif" font-weight="600">发展</text>
+        <text x="420" y="120" text-anchor="middle" font-size="10" fill="#8a8780" font-family="'JetBrains Mono',monospace">Develop</text>
+
+        <text x="585" y="104" text-anchor="middle" font-size="14" fill="var(--teal)" font-family="'Instrument Sans',sans-serif" font-weight="600">交付</text>
+        <text x="585" y="120" text-anchor="middle" font-size="10" fill="#8a8780" font-family="'JetBrains Mono',monospace">Deliver</text>
+
+        <!-- Diamond labels at top -->
+        <text x="175" y="9" text-anchor="middle" font-size="10" fill="var(--teal)" font-family="'JetBrains Mono',monospace" font-weight="500">钻石一 · 问题空间</text>
+        <text x="505" y="9" text-anchor="middle" font-size="10" fill="var(--teal)" font-family="'JetBrains Mono',monospace" font-weight="500">钻石二 · 方案空间</text>
+
+        <!-- Diverge / Converge labels -->
+        <text x="96" y="212" text-anchor="middle" font-size="9" fill="#8a8780" font-family="'JetBrains Mono',monospace">← 发散</text>
+        <text x="256" y="212" text-anchor="middle" font-size="9" fill="#8a8780" font-family="'JetBrains Mono',monospace">收敛 →</text>
+        <text x="420" y="212" text-anchor="middle" font-size="9" fill="#8a8780" font-family="'JetBrains Mono',monospace">← 发散</text>
+        <text x="585" y="212" text-anchor="middle" font-size="9" fill="#8a8780" font-family="'JetBrains Mono',monospace">收敛 →</text>
+
+        <!-- Start and end labels -->
+        <text x="10" y="107" text-anchor="middle" font-size="9" fill="#8a8780" font-family="'JetBrains Mono',monospace">起点</text>
+        <text x="690" y="107" text-anchor="middle" font-size="9" fill="var(--teal)" font-family="'JetBrains Mono',monospace" font-weight="500">交付</text>
+      </svg>
+    </div>
+
+    <!-- 4 phase cards -->
+    <div class="phase-grid">
+      <!-- Discover -->
+      <div class="phase-card diamond1">
+        <div class="phase-num">阶段 01 · 钻石一</div>
+        <div class="phase-name-cn">发现</div>
+        <div class="phase-name-en">Discover</div>
+        <div class="phase-kw">发散</div>
+        <div class="phase-activities">广泛探索问题域，收集原始用户研究数据。保持开放心态，不预设答案。深入田野，访谈真实用户，观察真实行为。</div>
+        <div class="phase-output-label">典型产出</div>
+        <div class="phase-output">用户访谈记录、观察日志、调研报告、竞品分析、用户旅程草图</div>
+      </div>
+      <!-- Define -->
+      <div class="phase-card diamond1">
+        <div class="phase-num">阶段 02 · 钻石一</div>
+        <div class="phase-name-cn">定义</div>
+        <div class="phase-name-en">Define</div>
+        <div class="phase-kw">收敛</div>
+        <div class="phase-activities">综合研究洞察，聚焦核心问题。从海量信息中提炼出清晰、有依据的问题陈述，产出 HMW（如何能…）问题句。</div>
+        <div class="phase-output-label">典型产出</div>
+        <div class="phase-output">亲和图、洞察卡、问题陈述 (POV)、HMW 问题句、设计简报</div>
+      </div>
+      <!-- Develop -->
+      <div class="phase-card diamond2">
+        <div class="phase-num">阶段 03 · 钻石二</div>
+        <div class="phase-name-cn">发展</div>
+        <div class="phase-name-en">Develop</div>
+        <div class="phase-kw">发散</div>
+        <div class="phase-activities">针对已定义的正确问题，发散生成大量创意方案。鼓励奇思妙想，不过早筛选。快速原型制作与小规模用户测试。</div>
+        <div class="phase-output-label">典型产出</div>
+        <div class="phase-output">概念草图、故事板、低保真原型、用户测试报告、方案对比矩阵</div>
+      </div>
+      <!-- Deliver -->
+      <div class="phase-card diamond2">
+        <div class="phase-num">阶段 04 · 钻石二</div>
+        <div class="phase-name-cn">交付</div>
+        <div class="phase-name-en">Deliver</div>
+        <div class="phase-kw">收敛</div>
+        <div class="phase-activities">收敛至最优方案，迭代精炼，最终上线。基于测试数据做决策，而非偏好或直觉。持续度量效果。</div>
+        <div class="phase-output-label">典型产出</div>
+        <div class="phase-output">高保真原型、上线方案、A/B 测试结果、发布计划、效果度量报告</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 — 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">双钻模型最适合那些问题本身尚未清晰的情境。如果你已经有明确的问题陈述和充分的用户研究，可以直接从第二颗钻石开始；但当问题边界模糊时，跳过第一颗钻石几乎必然导致方向偏差。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">用户投诉增加但根因不明</div>
+      <div class="sc-desc">数据显示问题存在，但你不确定核心矛盾在哪里。第一颗钻石帮你找到真正的根因，而不是直接修补表象。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🗺️</div>
+      <div class="sc-title">新功能规划启动前</div>
+      <div class="sc-desc">在写 PRD 前用双钻流程验证功能方向。很多功能在 Define 阶段会被发现根本不是用户真正需要的。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品战略重新定位</div>
+      <div class="sc-desc">当产品增长触顶或市场环境变化，重新回到第一颗钻石，重新审视用户任务是否发生了根本性变化。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨团队共识建立</div>
+      <div class="sc-desc">不同团队对「问题是什么」各执一词时，双钻流程提供结构化的共同语言，让分歧在 Define 阶段得到数据支撑的解决。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏥</div>
+      <div class="sc-title">服务设计改造</div>
+      <div class="sc-desc">端到端的服务体验改造（医疗、政务、金融等）特别适合双钻，因为问题往往藏在流程的深处，需要 Discover 阶段的深度调研才能显现。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚖️</div>
+      <div class="sc-title">功能方向争议解决</div>
+      <div class="sc-desc">当团队内部对做 A 还是做 B 争论不休时，退一步回到问题定义层面——争议往往源于对「我们在解决什么问题」的隐性分歧。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 — 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>NHS × IDEO 改善<br>急诊室患者体验</h2>
+  <p class="prose">2013 年，英国国家医疗服务体系 (NHS) 联合 IDEO 启动医院患者体验改造项目。表面问题很清晰：患者满意度低，急诊等待时间长。但如果团队直接跳入「如何缩短等待时间」这个解决方案模式，他们会错过真正的问题所在。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">NHS × IDEO</div>
+        <div class="case-subtitle">英国国家医疗服务体系 · 急诊室患者体验改造</div>
+      </div>
+      <div class="case-year-badge">2013</div>
+    </div>
+
+    <!-- Diamond 1 panels -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🔍</div>
+        <div class="panel-title">钻石一：Discover — 深度调研</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">D</div><span>研究员在 6 家 NHS 医院进行数周沉浸式调研，访谈 200+ 名患者及家属</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">D</div><span>跟随护士进行影子观察，记录患者在等待室的实际行为与情绪状态</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">D</div><span>发现关键现象：患者最频繁的行为不是问「还要等多久」，而是不断向周围人询问「他们知道我在这里吗」</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">🎯</div>
+        <div class="panel-title">钻石一：Define — 重新定义问题</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>反直觉洞察：患者焦虑的根本原因不是等待时间过长，而是<strong>不知道自己在等什么</strong></span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>旧问题框架：「如何缩短急诊等待时间？」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>新 HMW 问题：「如何让患者在等待过程中始终感到被告知和被关心？」</span></div>
+      </div>
+    </div>
+
+    <!-- Diamond 2 panels -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">钻石二：Develop — 方案发散</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>生成 60+ 个概念方案：数字状态屏、护士主动签到脚本、物理引导系统、SMS 实时更新等</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>从中筛选 8 个方案进行纸质原型和角色扮演测试</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>测试发现：低成本的「可见性」方案效果优于高成本的技术方案</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🚀</div>
+        <div class="panel-title">钻石二：Deliver — 方案落地</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>部署「患者旅程看板」：简单可见的看板，显示每位患者的当前状态和下一步</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>培训护士团队主动沟通脚本：定期主动向患者说明进展</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>结果：患者满意度提升 28%——尽管实际等待时间几乎没有变化</span></div>
+      </div>
+    </div>
+
+    <!-- Case flow overview -->
+    <div class="case-flow">
+      <div class="cf-title">双钻过程全览：问题重定义如何改变结果</div>
+      <div class="cf-diamonds">
+        <div class="cf-diamond">
+          <div class="cf-diamond-header">钻石一 · 问题空间</div>
+          <div class="cf-diamond-body">
+            <div class="cf-phase">
+              <div class="cf-phase-name">Discover — 发现</div>
+              <div class="cf-phase-desc">6 家医院沉浸式调研 · 200+ 患者访谈 · 护士影子观察 → 发现患者最焦虑的不是等多久，而是「不知道发生了什么」</div>
+            </div>
+            <div class="cf-phase">
+              <div class="cf-phase-name">Define — 定义</div>
+              <div class="cf-phase-desc">从「缩短等待时间」转向「提升信息透明度」。新 HMW：<em>如何让患者在等待中始终感到被告知？</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="cf-diamond">
+          <div class="cf-diamond-header">钻石二 · 方案空间</div>
+          <div class="cf-diamond-body">
+            <div class="cf-phase">
+              <div class="cf-phase-name">Develop — 发展</div>
+              <div class="cf-phase-desc">60+ 个方案创意 → 筛出 8 个原型 → 纸质模型与角色扮演测试 → 低成本可见性方案胜出</div>
+            </div>
+            <div class="cf-phase">
+              <div class="cf-phase-name">Deliver — 交付</div>
+              <div class="cf-phase-desc">患者旅程看板 + 护士主动沟通脚本 → 满意度 +28%，实际等待时间几乎不变</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key insight -->
+    <div class="case-insight">
+      <div class="insight-icon">💬</div>
+      <div class="insight-text">
+        <strong>核心启示：</strong>正确定义问题（第一颗钻石）比找到方案（第二颗钻石）更难，也更重要。NHS 案例中，如果团队直接进入解决方案模式，可能会投入大量资源在扩充急诊人手或优化排班系统上，而真正的问题——<strong>信息透明度</strong>——会被完全忽视。一张低成本的看板，打败了无数昂贵的技术方案。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 — 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>用好双钻的五条原则</h2>
+  <p class="prose">双钻模型看起来简单，但在实际执行中有几个高频失误点。以下五条建议来自大量团队的实践教训。</p>
+
+  <div class="tips-list">
+    <div class="tip-row-item">
+      <div class="tip-number">1</div>
+      <div class="tip-body">
+        <div class="tip-title">第一颗钻石不能跳过</div>
+        <div class="tip-desc">当老板说「我们已经知道问题是什么了，直接开始做方案吧」时，这是最危险的时刻。「已知问题」往往是假设，不是事实。哪怕只给第一颗钻石一周时间，也比零调研好得多。抵制跳过的冲动，尤其是在时间压力最大的时候。</div>
+      </div>
+    </div>
+    <div class="tip-row-item">
+      <div class="tip-number">2</div>
+      <div class="tip-body">
+        <div class="tip-title">Define 阶段的产出是 HMW 问题，不是解决方案</div>
+        <div class="tip-desc">「如何能让用户更方便地完成支付」是 HMW 问题；「我们要做一键支付功能」是解决方案。两者看起来相似，但本质不同。HMW 问题保留了方案空间的开放性，是第一颗钻石真正的输出物。如果你的 Define 阶段输出了一份需求文档，说明你跳过了第二颗钻石。</div>
+      </div>
+    </div>
+    <div class="tip-row-item">
+      <div class="tip-number">3</div>
+      <div class="tip-body">
+        <div class="tip-title">Discover 阶段要有真实的用户接触</div>
+        <div class="tip-desc">桌面研究（看行业报告、分析数据）无法替代真实的用户接触。数据告诉你「发生了什么」，用户访谈和观察告诉你「为什么」。双钻模型的第一颗钻石必须建立在一手研究上——哪怕只是 5 次深度用户访谈，也能带来颠覆性的洞察重新校准问题定义。</div>
+      </div>
+    </div>
+    <div class="tip-row-item">
+      <div class="tip-number">4</div>
+      <div class="tip-body">
+        <div class="tip-title">两次发散都要真正「发散」</div>
+        <div class="tip-desc">发散不等于「头脑风暴 10 分钟然后选第一个想法」。真正的发散意味着刻意延迟判断，让方案数量超过舒适区。Develop 阶段尤其容易陷入「锚定效应」——第一个提出的方案往往会主导后续讨论，刻意规定「至少产出 20 个方案才开始筛选」能有效对抗这个偏误。</div>
+      </div>
+    </div>
+    <div class="tip-row-item">
+      <div class="tip-number">5</div>
+      <div class="tip-body">
+        <div class="tip-title">用已有工具喂养第一颗钻石</div>
+        <div class="tip-desc">双钻模型不是孤立存在的，它是一个容器。用户旅程图、亲和图、服务蓝图、同理心地图——这些工具都可以作为 Discover 阶段的产出，输入到 Define 阶段的综合分析中。不必重新发明轮子，关键是让这些工具的洞察流入问题定义，而不是停留在工作坊白板上变成装饰。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从英国设计委员会到全球产品标配流程</h2>
+  <p class="prose">双钻模型于 2004 年由英国设计委员会（British Design Council）正式提出，是对一百多名设计师工作实践的系统观察与提炼。它将「发散→收敛」的思维节奏可视化为两颗相连的菱形，成为迄今为止传播最广的设计流程图示之一。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1960s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">设计方法论运动兴起</div>
+        <div class="tl-detail">英国和美国的设计研究者开始将设计作为一种可研究、可系统化的认知过程，布鲁斯·阿彻（Bruce Archer）等人提出设计方法论，奠定了将设计流程拆解为阶段的学术基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1996</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">英国设计委员会成立创新部门</div>
+        <div class="tl-detail">英国设计委员会开始系统研究企业如何将设计整合进创新流程，委托多项产业研究，追踪优秀设计机构的实际工作模式，积累了日后提炼双钻模型的原始素材。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">双钻模型正式发布</div>
+        <div class="tl-detail">英国设计委员会在《设计流程》研究报告中，基于对 11 家全球企业的跟踪调研，首次以双菱形图示描绘「发现→定义→发展→交付」四阶段流程，「双钻」一词由此诞生。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">被科技公司与咨询机构广泛采纳</div>
+        <div class="tl-detail">随着设计思维浪潮兴起，双钻模型被 IDEO、麦肯锡、Google 等机构纳入培训体系，成为产品设计、用户研究和服务设计从业者的入门必备框架，并陆续被翻译成数十种语言传播。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">框架升级：加入原则与方法库</div>
+        <div class="tl-detail">英国设计委员会发布双钻模型更新版，增加「以人为中心」「视觉化沟通」「协作共创」等设计原则，并配套方法库，使模型从流程图升级为可操作的实践指南。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-design-thinking.html">
+      <span class="rt-e-name">设计思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：更具体的双阶段发散收敛流程</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-hmw.html">
+      <span class="rt-e-name">HMW 问题框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：发散阶段结束时重新定义问题</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-crazy-eights.html">
+      <span class="rt-e-name">Crazy 8s</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：进入第二钻时快速发散创意</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-lean-startup-mvp.html">
+      <span class="rt-e-name">精益创业 MVP</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：收敛后快速构建方案验证假设</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='double-diamond';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>SNAP 决策框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --amber: #c8860a;
+  --amber-light: #fdf3e0;
+  --amber-mid: #f5d080;
+  --teal: #3a1a6b;
+  --teal-light: #ede8f8;
+  --rose: #b83a2e;
+  --rose-light: #fbeae8;
+  --line: #dedad2;
+}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SNAP CARDS ── */
+.snap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 36px;
+}
+.snap-card {
+  padding: 24px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--teal-light);
+  background: var(--teal-light);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.snap-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 56px; font-weight: 300;
+  line-height: 1; color: var(--teal);
+  opacity: 0.3;
+}
+.snap-word {
+  font-size: 15px; font-weight: 600; color: var(--teal);
+}
+.snap-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.snap-desc { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+/* ── 三大决策时刻 ── */
+.moments-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.moment-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.moment-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 8px; border-radius: 3px;
+  display: inline-block; margin-bottom: 12px;
+}
+.moment-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.moment-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.step-item { display: flex; gap: 16px; align-items: flex-start; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+.step-badge {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--teal-light); border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); flex-shrink: 0;
+}
+.step-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.step-content { flex: 1; padding-bottom: 24px; }
+.step-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.step-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header {
+  grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px;
+  color: white; display: flex; align-items: center; justify-content: space-between;
+}
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+.tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s; text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .snap-grid { grid-template-columns: 1fr 1fr; }
+  .moments-row { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#85 &middot; 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>SNAP<em>决策框架</em></h1>
+  <p class="hero-desc">面向现代忙碌买家（或用户）的决策影响框架。SNAP = Simple（简洁）、iNvaluable（不可替代）、Aligned（与目标对齐）、Priority（在决策优先时刻出现）。帮助 PM 在产品设计和沟通中创造「Yes 时刻」。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/snap.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>用户不是不愿意决策，他们只是太忙、太烦、太不信任</h2>
+  <p class="prose">现代产品面临的最大挑战不是功能不够多，而是用户的<strong>注意力极度稀缺</strong>。研究显示，B2B 决策者每天收到数百条信息，消费者在 App Store 的平均停留时间不超过 30 秒。在这种环境下，产品的关键不在于展示你能做什么，而在于用户能否在极短时间内理解「这和我有什么关系」。</p>
+  <p class="prose">Jill Konrath 在 2012 年提出 SNAP 框架时，核心观察是：忙碌的买家有三大「决策过滤器」——他们会在毫秒级别判断一件事是否值得关注（Simple），在秒级别判断这个东西是否对我不可或缺（iNvaluable），再判断它是否与我当前的目标相关（Aligned）。通过这三道关卡后，<strong>还必须在正确的时机出现</strong>（Priority），因为一个好产品在错误的时机推送，同样会被忽视。</p>
+  <p class="prose">对 PM 而言，SNAP 不只是销售工具，它是一种<strong>产品设计哲学</strong>：每一个功能、每一条通知、每一个 onboarding 流程，都应该经过这四个维度的自我审问。如果你的新功能入口复杂难找（不 Simple）、价值点模糊（不 iNvaluable）、与用户当前任务无关（不 Aligned）、在错误的时机弹出（不 Priority），用户就会关掉它——甚至卸载整个产品。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四个维度 + 三个决策时刻</h2>
+  <p class="prose">SNAP 框架由两部分组成：四个决策影响维度，以及用户在使用过程中经历的三个关键决策时刻。理解两者的结合，才能在正确的地方用正确的方式影响用户决策。</p>
+  <div class="snap-grid">
+    <div class="snap-card">
+      <div class="snap-letter">S</div>
+      <div class="snap-word">简洁</div>
+      <div class="snap-en">Simple</div>
+      <div class="snap-desc">减少用户的认知负担和决策摩擦。复杂的流程、模糊的措辞、过多的选项都会触发用户的「放弃反射」。让信息、流程、界面都尽可能简单直接。</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-letter">N</div>
+      <div class="snap-word">不可替代</div>
+      <div class="snap-en">iNvaluable</div>
+      <div class="snap-desc">让用户感受到你的产品对他们的独特价值，而不只是「还不错」。不可替代来自于深度解决某个具体痛点，而不是成为一个面面俱到但样样平庸的工具。</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-letter">A</div>
+      <div class="snap-word">目标对齐</div>
+      <div class="snap-en">Aligned</div>
+      <div class="snap-desc">你的产品价值主张必须与用户当前正在追求的目标紧密相关。用户不会为了「以后可能有用」而行动，他们只会为「现在正在解决的问题」买单。</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-letter">P</div>
+      <div class="snap-word">优先时刻</div>
+      <div class="snap-en">Priority</div>
+      <div class="snap-desc">在用户最有可能说「Yes」的时刻出现。错误的时机等于无效触达。理解用户的决策窗口，在他们主动寻找解决方案时精准出现，而不是在他们忙于其他事情时打扰。</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <p class="prose" style="margin-bottom: 0; font-size: 13px; color: var(--ink3); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase;">用户在使用产品时经历的三个关键决策时刻</p>
+  </div>
+  <div class="moments-row">
+    <div class="moment-card">
+      <div class="moment-num">决策时刻 01</div>
+      <div class="moment-title">「让我进入吗？」</div>
+      <div class="moment-desc">用户第一次接触产品时的「值得关注」判断。此刻 Simple 和 iNvaluable 最重要——在 3 秒内让用户明白这是什么、对他有什么价值。</div>
+    </div>
+    <div class="moment-card">
+      <div class="moment-num">决策时刻 02</div>
+      <div class="moment-title">「要改变吗？」</div>
+      <div class="moment-desc">用户评估是否要切换现有工作方式或习惯。此刻 Aligned 最关键——产品必须与他当前最重要的目标对齐，让改变的收益明显大于切换成本。</div>
+    </div>
+    <div class="moment-card">
+      <div class="moment-num">决策时刻 03</div>
+      <div class="moment-title">「选择你吗？」</div>
+      <div class="moment-desc">用户在多个选项中做最终选择。Priority 在这里发挥作用——在用户最终决策的关键窗口期，你的产品必须在场，并且是最显眼的那一个。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候需要 SNAP 思维？</h2>
+  <p class="prose">SNAP 框架尤其适合在产品与用户「第一次接触」或「关键转化节点」的设计决策中使用。任何涉及用户注意力、认知负担和行动触发的地方，都值得用这四个维度审视。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚪</div>
+      <div class="sc-title">产品 Onboarding 设计</div>
+      <div class="sc-desc">新用户注册后的前三步决定了留存率。用 SNAP 检查每个步骤：是否简洁？是否立刻展示核心价值？是否与用户来此的目的对齐？是否在正确时机出现？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔔</div>
+      <div class="sc-title">推送通知策略</div>
+      <div class="sc-desc">通知是 Priority 维度的核心战场。用 SNAP 评估每条推送：内容是否简洁一句话说清楚？用户是否真的需要它？是否与他现在的状态相关？是否在合适时机发送？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💡</div>
+      <div class="sc-title">新功能发现与引导</div>
+      <div class="sc-desc">一个好功能没人用，往往不是功能本身的问题。用 SNAP 重新设计功能入口：是否容易找到？价值是否一目了然？是否在用户最需要时出现，而不是在他最忙时弹出？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💬</div>
+      <div class="sc-title">产品 PRD 和需求沟通</div>
+      <div class="sc-desc">向工程师、设计师说明一个功能的必要性时，用 SNAP 结构组织你的沟通：这个需求简洁清晰吗？它解决的问题是否不可替代？是否与团队当前目标对齐？现在是做它的最佳时机吗？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📧</div>
+      <div class="sc-title">增长营销文案</div>
+      <div class="sc-desc">邮件、落地页、广告文案都需要通过用户的决策过滤器。用 SNAP 评估每条文案：第一句话够简洁吗？价值主张够不可替代吗？是否在说用户现在最关心的事？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">B2B 产品演示和提案</div>
+      <div class="sc-desc">向企业客户演示产品时，SNAP 帮你组织整个 demo 结构。避免从功能列表开始，而是从「你现在最大的问题」切入，按照对齐 → 价值 → 简单 → 时机的逻辑推进。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Slack：如何把一款聊天工具变成「不可替代」的工作基础设施</h2>
+  <p class="prose">Slack 的成功是 SNAP 框架的绝佳教材。2013 年上线时，市场上已有大量企业即时通讯工具（HipChat、Yammer、甚至邮件），Slack 的挑战是让已经习惯其他沟通方式的用户改变行为。它的增长策略完美地诠释了四个 SNAP 维度如何在产品中协同工作。</p>
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Slack</div>
+        <div class="case-subtitle">工作沟通工具 · 企业 SaaS 增长案例</div>
+      </div>
+      <div class="case-year-badge">2013—2019</div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">⚡</div>
+        <div class="panel-title">Simple + iNvaluable 的执行</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">S</div>
+          <div>Onboarding 流程极简：注册后 30 秒内就能开始第一次团队对话，无需复杂配置</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">S</div>
+          <div>频道结构取代了邮件的 CC 地狱，用更简洁的信息组织方式解决复杂问题</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">N</div>
+          <div>可搜索的完整消息历史——这在邮件链中是噩梦，Slack 把它变成核心竞争力</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">N</div>
+          <div>与 GitHub、Jira、Google Drive 等工具深度集成，成为工作流的枢纽而非一个孤立工具</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎯</div>
+        <div class="panel-title">Aligned + Priority 的执行</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">A</div>
+          <div>最初只针对技术团队推广——这个群体当时最痛苦于邮件延迟，目标高度对齐</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">A</div>
+          <div>定价模型按活跃用户计费，与公司「提升团队协作效率」的核心 KPI 直接对齐</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">P</div>
+          <div>「公司刚组建新团队」是最佳进入时机——Slack 在公司快速扩张期主动接触，切入最佳决策窗口</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">P</div>
+          <div>口碑传播策略：先让一个团队爱上，再靠「邀请同事加入」的自然扩散创造 Priority 时刻</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>用 SNAP 框架审视你的产品关键路径</h2>
+  <p class="prose">将 SNAP 应用于产品设计时，建议从用户最关键的转化路径入手，逐步扩展到整个产品体验。这是一套系统性的审视方法，不是一次性检查，而是持续迭代的思维习惯。</p>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">01</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">准备阶段</div>
+        <div class="step-title">绘制用户的关键决策路径地图</div>
+        <div class="step-time">2-4 小时</div>
+        <div class="step-text">列出用户从第一次接触产品到完成核心行为的每个步骤，标记出三个关键决策时刻：「让我进入吗」「要改变吗」「选择你吗」。每个决策时刻对应一个需要 SNAP 审视的关键节点，<strong>这张地图就是你的分析对象，而不是整个产品</strong>——不要试图同时优化所有东西。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">02</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Simple 审视</div>
+        <div class="step-title">用「陌生人测试」衡量认知负担</div>
+        <div class="step-time">半天</div>
+        <div class="step-text">找 5 个完全不了解你产品的人，让他们在不做任何说明的情况下尝试完成核心任务。记录每个「我不知道该怎么做」和「这是什么意思」的瞬间。每个犹豫点都是一个 Simple 问题。目标是让用户在<strong>零认知成本</strong>的情况下完成关键决策节点，删除所有「可以理解但需要思考」的设计。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">03</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">iNvaluable 审视</div>
+        <div class="step-title">找到你的「不可替代时刻」</div>
+        <div class="step-time">半天</div>
+        <div class="step-text">问自己：<strong>用户在哪个具体场景下，没有你的产品就会真正感到痛苦？</strong> 这个时刻就是你的 iNvaluable 核心。检查你的产品是否在视觉和文案上，把这个时刻放在了最显著的位置。很多产品的问题是把「我们有 100 个功能」放在首位，而不是「你有这个问题吗？我们专门解决它」。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">04</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Aligned 审视</div>
+        <div class="step-title">对齐用户的当下目标而非理想目标</div>
+        <div class="step-time">1-2 天</div>
+        <div class="step-text">访谈 8-10 个目标用户，问他们：<strong>「你现在最重要的三件工作是什么？」</strong>——注意是「现在」，不是「一般来说」。然后审视你的产品价值主张，它与这些答案有多少重叠？如果你在解决他们排名前三之外的问题，无论解决得多好，都不会引发行动。Aligned 要求你跟随用户当前的优先级，而非教育他们「这应该重要」。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">Priority 设计</div>
+        <div class="step-title">找到用户的「决策窗口」并精准触达</div>
+        <div class="step-time">持续优化</div>
+        <div class="step-text">分析用户行为数据，找出他们最可能说「Yes」的场景信号。例如：用户刚完成一个任务（满足感高）、刚遇到一个错误（痛点显现）、刚邀请了新同事（扩展意愿强）。在这些<strong>「决策窗口」</strong>内设计精准的触点——升级提示、功能引导、留存消息。避免在用户进入专注工作状态时打断，选择自然的切换时机。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 -->
+<section>
+  <div class="section-label"><span>06</span> 常见陷阱</div>
+  <h2>为什么 SNAP 分析做了，转化率还是没提升？</h2>
+  <p class="prose">SNAP 框架容易理解但难以真正落地。很多团队完成了分析却没有改变结果，通常是因为陷入了以下几个固定模式。</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🤯</div>
+      <div class="tip-body">
+        <div class="tip-title">把「全面」误解为「简洁」</div>
+        <div class="tip-text">「我们的 Onboarding 已经很简单了，只有 8 步」——8 步对于要做出改变决策的用户来说仍然太多。Simple 不是「比以前少」，而是「减少到用户不会流失的最低限度」。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📣</div>
+      <div class="tip-body">
+        <div class="tip-title">用功能清单代替价值陈述</div>
+        <div class="tip-text">「我们有 AI 智能推荐、多平台同步、实时协作……」用户处理不了这些信息。iNvaluable 要求你说：「你有这个具体问题，我们解决了它。」一个清晰的价值点胜过十个功能列表。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📅</div>
+      <div class="tip-body">
+        <div class="tip-title">对齐公司目标而非用户目标</div>
+        <div class="tip-text">团队往往把自己的产品目标（MAU、付费转化率）当作 Aligned 的参照系，而不是用户的目标。真正的 Aligned 问的是：「用户现在最想完成什么？」而不是「我们现在最需要用户做什么？」</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏰</div>
+      <div class="tip-body">
+        <div class="tip-title">忽略 Priority，只优化内容</div>
+        <div class="tip-text">把一条推送文案改了十次，但发送时间从没变过。Priority 是 SNAP 最被忽视的维度。完美的内容在错误的时机等于零。先测试「什么时候发」，再优化「怎么说」。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔁</div>
+      <div class="tip-body">
+        <div class="tip-title">只做一次 SNAP 审视</div>
+        <div class="tip-text">用户的优先级会变，竞争格局会变，产品本身也在迭代。去年完美对齐用户目标的价值主张，今年可能已经过时。建议每个季度重新审视 Aligned 维度，每次重大功能发布后重跑 Simple 测试。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎭</div>
+      <div class="tip-body">
+        <div class="tip-title">把 SNAP 只用于外部沟通</div>
+        <div class="tip-text">许多 PM 把 SNAP 当作营销和销售工具，而忘了它同样适用于内部沟通。向团队、向高管汇报需求时，同样需要通过他们的 SNAP 过滤器——你的提案够简洁吗？它解决的是当前最重要的优先级吗？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>07</span> 来源与历史</div>
+  <h2>为高速决策时代量身定制的现代销售与产品决策框架</h2>
+  <p class="prose">SNAP决策框架由销售顾问吉尔·科内斯（Jill Konrath）于2012年在《SNAP销售》一书中提出，旨在帮助销售人员与产品经理理解现代忙碌买家的决策心理。四个字母代表的原则——简单、无价值风险、对齐需求、优先排序——与产品决策的核心挑战高度契合，逐渐从销售领域延伸至产品管理实践。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2000年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">信息过载时代重塑决策行为</div>
+        <div class="tl-detail">互联网信息爆炸使企业决策者每天面临数以百计的信息与请求，传统销售与决策方法论假设的"理性深思熟虑"模型开始失效。研究表明，现代决策者的注意力窗口极度碎片化，"极度忙碌的买家"成为销售与产品从业者共同面对的现实挑战。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">吉尔·科内斯出版《SNAP销售》</div>
+        <div class="tl-detail">销售战略顾问吉尔·科内斯出版《SNAP Selling》，将她多年服务于微软、IBM等大客户销售团队的实践提炼为SNAP框架：保持简单（Simple）、具备无可争议的价值（iNvaluable）、与买家需求紧密对齐（Aligned）、提升优先级（Priority）。书中大量案例展示了如何在极度忙碌的决策者面前高效推进决策。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015年前后</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品管理社区发现框架的跨界价值</div>
+        <div class="tl-detail">产品经理开始在博客与社区中讨论SNAP框架对内部产品决策的适用性：如何让利益相关者快速理解产品价值（Simple）、如何证明功能的必要性（iNvaluable）、如何将产品路线图与业务目标对齐（Aligned）、如何获得资源优先级（Priority）。SNAP从销售工具演变为一个描述产品推进阻力的分析框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">远程协作环境强化框架适用性</div>
+        <div class="tl-detail">疫情后远程与异步工作成为常态，产品决策需要在更短暂、更碎片化的沟通窗口中推进，SNAP所倡导的极简沟通与快速对齐原则获得了新的现实意义。越来越多的产品团队将SNAP逻辑融入PRD撰写、评审会议设计与路线图汇报等日常工作场景。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-daci.html">
+      <span class="rt-e-name">DACI 决策框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：DACI更适合多角色复杂决策场景</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-working-backwards.html">
+      <span class="rt-e-name">反向工作法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：决策前用反向工作法明确目标与标准</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-circles.html">
+      <span class="rt-e-name">CIRCLES 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：CIRCLES补充问题结构化分析维度</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='snap';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

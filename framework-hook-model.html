@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Hook 上钩模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── HOOK CYCLE VISUAL ── */
+.hook-wrap { margin-top: 40px; }
+.hook-cycle {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  margin: 0 auto;
+}
+.hook-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--amber-light);
+  border: 2px solid var(--amber-mid);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  z-index: 3;
+}
+.hook-center-text {
+  font-family: 'Fraunces', serif;
+  font-size: 13px; color: var(--amber);
+  line-height: 1.3;
+}
+/* Four nodes: top, right, bottom, left */
+.hook-node {
+  position: absolute;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  border: 1px solid var(--amber-mid);
+  background: var(--amber-light);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 12px;
+  z-index: 2;
+  cursor: default;
+  transition: background 0.2s;
+}
+.hook-node:hover { background: var(--amber-mid); }
+.hn-top    { top: 0;       left: 50%; transform: translateX(-50%); }
+.hn-right  { top: 50%;     right: 0;  transform: translateY(-50%); }
+.hn-bottom { bottom: 0;    left: 50%; transform: translateX(-50%); }
+.hn-left   { top: 50%;     left: 0;   transform: translateY(-50%); }
+.hn-num {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); line-height: 1; margin-bottom: 4px;
+}
+.hn-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em; color: var(--amber);
+  text-transform: uppercase;
+}
+.hn-cn {
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  margin-top: 3px;
+}
+
+/* Curved arrows using CSS */
+.hook-arrows {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+
+/* Detail cards below cycle */
+.hook-details {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 40px;
+}
+.hook-detail-card {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.hdc-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.hdc-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.hdc-title {
+  flex: 1;
+}
+.hdc-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--amber); display: block;
+}
+.hdc-cn {
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  display: block; margin-top: 1px;
+}
+.hdc-body { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+.hdc-sub {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+.chip {
+  font-size: 11px; padding: 3px 8px; border-radius: 3px; line-height: 1.4;
+}
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+
+/* Hook flow diagram: Investment → Trigger feedback */
+.hook-feedback {
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--paper2); border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.hf-step {
+  display: flex; align-items: center; gap: 8px;
+}
+.hf-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; padding: 4px 10px; border-radius: 3px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  background: var(--amber-light); color: var(--amber);
+  white-space: nowrap;
+}
+.hf-arrow { font-size: 16px; color: var(--line); }
+.hf-label { font-size: 12px; color: var(--ink3); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* Instagram user journey */
+.journey-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.journey-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.journey-steps {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+}
+.journey-step {
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.journey-step:last-child { border-right: none; }
+.js-phase {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 8px;
+}
+.js-action {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px; line-height: 1.3;
+}
+.js-detail { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+.js-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper);
+  padding: 2px 0;
+}
+.journey-step:last-child .js-arrow { display: none; }
+
+.journey-result {
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light); border: 1px solid var(--amber-mid);
+  border-radius: 8px;
+  font-size: 13px; color: var(--ink2); line-height: 1.7;
+}
+.journey-result strong { color: var(--amber); font-weight: 600; }
+
+/* Ethics callout */
+.ethics-callout {
+  grid-column: 1 / -1;
+  padding: 20px 24px;
+  background: var(--paper2); border: 1px solid var(--line);
+  border-left: 3px solid var(--ink3);
+  border-radius: 8px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.ec-icon { font-size: 20px; flex-shrink: 0; }
+.ec-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.ec-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tip-item:last-child { border-bottom: none; }
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  flex-shrink: 0; width: 36px; text-align: right;
+  padding-top: 2px;
+}
+.tip-content { flex: 1; }
+.tip-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tip-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .hook-cycle { width: 320px; height: 320px; }
+  .hook-node { width: 96px; height: 96px; }
+  .hook-center { width: 70px; height: 70px; }
+  .hook-details { grid-template-columns: 1fr; }
+  .journey-steps { grid-template-columns: 1fr 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#59 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Hook<br><em>上钩模型</em></h1>
+  <p class="hero-desc">Nir Eyal 在《上钩》中提出的四步循环模型：触发→行动→奖励→投入，帮助产品设计出让用户自发养成使用习惯的内在机制，不依赖昂贵的外部营销。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/hook-model.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: PROBLEM -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>大多数产品依赖外部营销才能让用户回来</h2>
+  <p class="prose">付费广告、推送通知、邮件召回——这些都是外部触发，成本高昂且效果递减。Hook 模型的目标是建立内部触发：用户在感到无聊、焦虑或孤独时，自然而然地想到打开你的产品。</p>
+  <p class="prose">四步循环，当重复足够多次，用户的行为会从「被外部触发」演变为「自我触发」——习惯就此形成。习惯一旦建立，产品就拥有了最强的护城河：用户离不开它。</p>
+</section>
+
+<!-- SECTION 02: FRAMEWORK STRUCTURE -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四步循环，每次完成都强化下一次</h2>
+  <p class="prose">Hook 模型的关键不是任何单一步骤，而是循环本身——每次完整走完四步，下一次循环的触发质量就会提升，行动摩擦降低，渴望增强。投入（Investment）阶段是连接两次循环的关键纽带。</p>
+
+  <div class="hook-wrap">
+    <!-- Cycle diagram: four nodes in circle -->
+    <div class="hook-cycle">
+      <!-- Top: Trigger -->
+      <div class="hook-node hn-top">
+        <div class="hn-num">1</div>
+        <div class="hn-en">Trigger</div>
+        <div class="hn-cn">触发</div>
+      </div>
+      <!-- Right: Action -->
+      <div class="hook-node hn-right">
+        <div class="hn-num">2</div>
+        <div class="hn-en">Action</div>
+        <div class="hn-cn">行动</div>
+      </div>
+      <!-- Bottom: Reward -->
+      <div class="hook-node hn-bottom">
+        <div class="hn-num">3</div>
+        <div class="hn-en">Reward</div>
+        <div class="hn-cn">奖励</div>
+      </div>
+      <!-- Left: Investment -->
+      <div class="hook-node hn-left">
+        <div class="hn-num">4</div>
+        <div class="hn-en">Investment</div>
+        <div class="hn-cn">投入</div>
+      </div>
+      <!-- Center -->
+      <div class="hook-center">
+        <div class="hook-center-text">习惯<br>循环</div>
+      </div>
+      <!-- SVG arrows -->
+      <svg class="hook-arrows" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Trigger → Action (top-right arc) -->
+        <path d="M 310 100 Q 420 170 370 310" stroke="var(--amber-mid)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+        <!-- Action → Reward (right-bottom arc) -->
+        <path d="M 370 310 Q 370 420 240 440" stroke="var(--amber-mid)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+        <!-- Reward → Investment (bottom-left arc) -->
+        <path d="M 240 440 Q 110 420 110 310" stroke="var(--amber-mid)" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+        <!-- Investment → Trigger (left-top arc, feedback loop) -->
+        <path d="M 110 170 Q 110 60 240 40" stroke="var(--amber)" stroke-width="2" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow2)"/>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="var(--amber-mid)"/>
+          </marker>
+          <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="var(--amber)"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Four detail cards -->
+    <div class="hook-details">
+      <div class="hook-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-num">1</div>
+          <div class="hdc-title">
+            <span class="hdc-en">Trigger</span>
+            <span class="hdc-cn">触发 — 启动行为的开关</span>
+          </div>
+        </div>
+        <div class="hdc-body">触发分为两类。外部触发来自外界（推送通知、广告、朋友推荐）；内部触发来自用户自身的情绪状态——无聊、焦虑、孤独。Hook 模型的终极目标是让外部触发逐渐转变为内部触发。</div>
+        <div class="hdc-sub">
+          <span class="chip chip-amber">外部：通知/邮件/广告</span>
+          <span class="chip chip-amber">内部：无聊/焦虑/孤独</span>
+          <span class="chip chip-amber">目标：外→内转化</span>
+        </div>
+      </div>
+
+      <div class="hook-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-num">2</div>
+          <div class="hdc-title">
+            <span class="hdc-en">Action</span>
+            <span class="hdc-cn">行动 — 触发后最简单的目标行为</span>
+          </div>
+        </div>
+        <div class="hdc-body">B.J. Fogg 的行为模型：B = MAT（动机 × 能力 × 触发）。行动发生的前提是摩擦足够低。Instagram 的「滑动」、Twitter 的「刷新」——动作越简单，完成率越高。降低行动摩擦是设计关键。</div>
+        <div class="hdc-sub">
+          <span class="chip chip-amber">B = M × A × T</span>
+          <span class="chip chip-amber">降低摩擦</span>
+          <span class="chip chip-amber">最小必要步骤</span>
+        </div>
+      </div>
+
+      <div class="hook-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-num">3</div>
+          <div class="hdc-title">
+            <span class="hdc-en">Variable Reward</span>
+            <span class="hdc-cn">奖励 — 「可变」是关键</span>
+          </div>
+        </div>
+        <div class="hdc-body">固定奖励不会创造渴望，不可预测性才会。奖励分三类：社会奖励（被点赞/被认可）、猎物奖励（发现好内容/信息）、自我奖励（完成任务的成就感）。老虎机之所以令人上瘾，正因为奖励是随机的。</div>
+        <div class="hdc-sub">
+          <span class="chip chip-amber">社会奖励：被认可</span>
+          <span class="chip chip-amber">猎物奖励：发现信息</span>
+          <span class="chip chip-amber">自我奖励：成就感</span>
+        </div>
+      </div>
+
+      <div class="hook-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-num">4</div>
+          <div class="hdc-title">
+            <span class="hdc-en">Investment</span>
+            <span class="hdc-cn">投入 — 提升下次循环质量</span>
+          </div>
+        </div>
+        <div class="hdc-body">投入不是即时奖励，而是用户为未来收益存入「价值」——他们的数据、社交关系、内容、偏好、历史记录。投入越多，下次触发质量越高，且创造转换成本。这是 Hook 循环自我强化的核心机制。</div>
+        <div class="hdc-sub">
+          <span class="chip chip-amber">数据与内容</span>
+          <span class="chip chip-amber">社交关系图谱</span>
+          <span class="chip chip-amber">转换成本</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback loop note -->
+    <div class="hook-feedback">
+      <div class="hf-step">
+        <div class="hf-badge">Investment</div>
+      </div>
+      <div class="hf-arrow">→</div>
+      <div class="hf-label">用户数据、关系、内容积累</div>
+      <div class="hf-arrow">→</div>
+      <div class="hf-step">
+        <div class="hf-badge">更强的触发</div>
+      </div>
+      <div class="hf-arrow">→</div>
+      <div class="hf-label">下次循环效果更强，习惯加深</div>
+      <div class="hf-arrow">→</div>
+      <div class="hf-step">
+        <div class="hf-badge">内部触发形成</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: WHEN TO USE -->
+<section>
+  <div class="section-label"><span>03</span> 何时使用</div>
+  <h2>六个典型使用场景</h2>
+  <p class="prose">Hook 模型最适合设计高频使用的产品。如果你的产品天然是低频的（每年用一次的税务软件），强行套用 Hook 会适得其反。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📱</div>
+      <div class="sc-title">社交媒体和内容平台的参与度设计</div>
+      <div class="sc-desc">Instagram、TikTok、微博的无限滚动、通知系统、点赞机制，都是 Hook 循环的经典实现。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📚</div>
+      <div class="sc-title">教育类 App 的每日学习习惯培养</div>
+      <div class="sc-desc">Duolingo 的连续学习天数、徽章体系、每日提醒，就是在用 Hook 模型把学习从任务变成习惯。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🛠</div>
+      <div class="sc-title">工具类产品的高频使用路径设计</div>
+      <div class="sc-desc">Notion、Obsidian 等工具通过积累笔记和关系（投入），让用户越用越难离开，形成习惯。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎮</div>
+      <div class="sc-title">游戏化机制的产品应用</div>
+      <div class="sc-desc">可变奖励和投入机制是游戏设计的核心。在非游戏产品中引入这些机制时，Hook 模型提供了理论框架。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💬</div>
+      <div class="sc-title">消息类应用的触发与回复习惯</div>
+      <div class="sc-desc">微信、WhatsApp 的「已读回执」、已读未回的社交焦虑，是典型的内部触发设计。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">个人效率工具的工作流集成</div>
+      <div class="sc-desc">当工具成为工作流的一部分（投入），每次开始工作就会自然触发使用它，内部触发形成。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Instagram 的 Hook 循环<br>如何把一个摄影 App 变成日常习惯</h2>
+  <p class="prose">Instagram 是 Hook 模型的教科书级实现。从 2010 年上线到 2018 年平均日使用时长达 53 分钟，这增长完全由习惯循环驱动，而非广告营销预算。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Instagram</div>
+        <div class="case-subtitle">图片社交平台 · Hook 循环分析</div>
+      </div>
+      <div class="case-year-badge">2010–2018</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔔</div>
+        <div class="panel-title">触发 Trigger</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">外</div><span><strong>外部触发：</strong>朋友邀请、新粉丝通知、「你有新的点赞」——每一条通知都是一次外部触发</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">内</div><span><strong>内部触发：</strong>使用一段时间后，感到无聊或好奇时，大脑会自动想「去 ins 看看」——习惯形成标志</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">👆</div>
+        <div class="panel-title">行动 Action</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">A</div><span>打开应用后立即进入无限滚动——零摩擦，无需任何决策</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">A</div><span>「下拉刷新」的手势刻意模拟老虎机的拉杆动作——期待感在手势中积累</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">A</div><span>单手操作、双击点赞——把每个行动压缩到最小摩擦</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎲</div>
+        <div class="panel-title">可变奖励 Variable Reward</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">R</div><span><strong>猎物奖励：</strong>下一张照片可能是震撼的旅行风景，也可能是平淡无奇——不确定性创造渴望</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">R</div><span><strong>社会奖励：</strong>你不知道发完照片后会收到多少点赞——社会认可的不可预测性是最强的可变奖励</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">💎</div>
+        <div class="panel-title">投入 Investment</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">I</div><span>你发布的每一张照片、每一个关注、每一条评论——都是存入 Instagram 的「资产」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">I</div><span>你的粉丝群、你的记忆档案、你的社交图谱——切换到其他平台意味着全部丢失</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">I</div><span>投入同时优化了下次触发的质量：发帖→获得点赞通知（新的外部触发）→下次更快回到 App</span></div>
+      </div>
+    </div>
+
+    <!-- User journey -->
+    <div class="journey-full">
+      <div class="journey-title">具体用户旅程：新用户的第一个 Hook 循环如何形成习惯</div>
+      <div class="journey-steps">
+        <div class="journey-step">
+          <div class="js-phase">触发</div>
+          <div class="js-action">看到朋友分享的照片</div>
+          <div class="js-detail">朋友的 Instagram 链接出现在 WhatsApp 或微信里——这是第一次外部触发</div>
+          <div class="js-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="js-phase">行动</div>
+          <div class="js-action">下载 App，注册账号</div>
+          <div class="js-detail">触发足够强，摩擦够低——应用商店 30 秒完成</div>
+          <div class="js-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="js-phase">可变奖励</div>
+          <div class="js-action">刷到惊喜内容</div>
+          <div class="js-detail">随机发现了震撼的旅行照片、熟人的生活——可变奖励立即生效</div>
+          <div class="js-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="js-phase">投入</div>
+          <div class="js-action">发出第一张照片</div>
+          <div class="js-detail">用户开始存入价值。第一条点赞通知到达——外部触发质量立即提升</div>
+          <div class="js-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="js-phase">循环加深</div>
+          <div class="js-action">内部触发形成</div>
+          <div class="js-detail">数周后，无聊时大脑自动想到打开 Instagram——习惯建立完成</div>
+        </div>
+      </div>
+      <div class="journey-result">
+        <strong>结果：</strong>Instagram 用 2 个月达到 100 万用户，2018 年全球用户日均使用时长达 <strong>53 分钟</strong>——完全由习惯循环驱动，而非广告预算。这是 Hook 模型规模化成功的最强证明。
+      </div>
+    </div>
+
+    <!-- Ethics callout -->
+    <div class="ethics-callout">
+      <div class="ec-icon">⚖️</div>
+      <div class="ec-text">
+        <strong>责任提醒：</strong>习惯设计是强大的工具，也是有争议的。Nir Eyal 本人在后续著作《不被打扰（Indistractable）》中探讨了如何对抗有害的上钩循环。产品设计者应思考：你的产品创造的习惯，对用户的生活是增益还是伤害？习惯形成的能力，不等于有义务不顾后果地使用它。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: TIPS -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>五个让 Hook 模型真正有效的原则</h2>
+  <p class="prose">Hook 模型的误用和滥用一样常见。这五个原则帮你用对它。</p>
+
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-content">
+        <div class="tip-title">先确认你的产品值得成为习惯</div>
+        <div class="tip-desc">低频需求不适合 Hook 模型——没人需要每天用报税软件。在投入 Hook 设计之前，先确认你的产品有高频使用的真实需求支撑。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-content">
+        <div class="tip-title">内部触发从用户的情绪状态出发</div>
+        <div class="tip-desc">研究用户在使用你的产品时处于什么情绪状态——是无聊、焦虑、孤独，还是好奇？内部触发来自负面情绪的解除，而非正面动机的驱动。找到那个情绪，产品才能成为它的「解药」。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-content">
+        <div class="tip-title">奖励必须有变化——固定奖励不会创造渴望</div>
+        <div class="tip-desc">如果用户知道打开 App 会看到什么，就不会有期待感。引入随机性：算法推荐、动态内容、不可预测的社交反馈——这是可变奖励的核心。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-content">
+        <div class="tip-title">投入阶段是最被忽视的设计环节</div>
+        <div class="tip-desc">让用户「存」一些东西在你的产品里——数据、偏好、内容、关系。投入不仅创造转换成本，更重要的是它加载了下一次触发的弹药。没有投入的产品，每次回访都从零开始。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-content">
+        <div class="tip-title">测量习惯形成：追踪 D7 留存和使用频率分布</div>
+        <div class="tip-desc">习惯形成的信号不是 D1 留存，而是 D7 和 D30 留存。同时观察使用频率分布——如果用户从「偶尔使用」转变为「每天主动打开」，Hook 循环在生效。「不使用时的不适感」是最强的习惯信号。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>尼尔·艾亚尔用四步拆解用户上瘾机制</h2>
+  <p class="prose">Hook 上钩模型（Hook Model）由尼尔·艾亚尔（Nir Eyal）在斯坦福商学院和 IDEO 的研究基础上提炼，并于 2014 年在《上钩》（Hooked: How to Build Habit-Forming Products）一书中系统阐述。模型将习惯养成产品的核心机制拆解为触发→行动→奖励→投入的四步循环，为产品设计师提供了构建用户粘性的可操作蓝图，也引发了关于技术伦理的深刻讨论。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2000s 中期</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">行为经济学与产品设计的融合</div>
+        <div class="tl-detail">达尼尔·卡尼曼（Daniel Kahneman）、理查德·塞勒（Richard Thaler）等行为经济学家的研究日益影响产品设计实践，「助推」（Nudge）、「默认选项」等概念开始进入产品团队的设计语言，为 Hook 模型的诞生提供了学术土壤。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2008</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">艾亚尔开始研究习惯养成产品</div>
+        <div class="tl-detail">尼尔·艾亚尔在斯坦福商学院攻读期间，开始系统研究 Facebook、Twitter、Pinterest 等当时快速崛起的社交产品为何能让用户养成日常使用习惯，将 B.F. 斯金纳的行为强化理论与产品设计机制相结合。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《上钩》博客文章与早期版本流传</div>
+        <div class="tl-detail">艾亚尔在个人博客 NirAndFar.com 发布 Hook 模型系列文章，引发硅谷产品圈强烈反响。他随后自出版了一本小册子，在 Product Hunt 等社区广泛传播，成为增长黑客运动中讨论最热烈的框架之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《上钩》正式出版</div>
+        <div class="tl-detail">由 Ryan Hoover 作序的正式版《Hooked》由 Portfolio/Penguin 出版，成为产品经理书单常驻作品，被翻译成二十余种语言。书中触发→行动→可变奖励→投入的四步循环被数以千计的产品团队应用于用户留存和习惯养成设计。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《无法分神》出版，回应伦理争议</div>
+        <div class="tl-detail">面对外界对 Hook 模型助长技术上瘾的批评，艾亚尔出版《Indistractable》（无法分神），将视角转向用户侧的注意力管理，提出产品设计者的伦理责任边界，引发关于「上钩模型是武器还是工具」的广泛讨论。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-fogg-behavior-model.html">
+      <span class="rt-e-name">Fogg 行为模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用行为动机模型解释触发与习惯形成</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-growth-flywheel.html">
+      <span class="rt-e-name">增长飞轮</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将用户习惯转化为可持续增长飞轮</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-aarrr.html">
+      <span class="rt-e-name">AARRR 海盗指标</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：追踪习惯养成对留存与营收的影响</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-storybrand.html">
+      <span class="rt-e-name">StoryBrand 故事品牌</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用故事框架强化触发与奖励的感知价值</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='hook-model';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

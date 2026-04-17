@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>RICE 优先级模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── RICE FORMULA ── */
+.formula-wrap { margin-top: 40px; }
+.formula-display {
+  display: flex; align-items: center; gap: 0;
+  background: var(--ink);
+  border-radius: 12px; padding: 32px 40px;
+  margin-bottom: 32px; overflow-x: auto;
+}
+.formula-frac {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0;
+}
+.formula-top {
+  display: flex; align-items: center; gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+.formula-bottom {
+  padding-top: 12px;
+}
+.formula-var {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: white; line-height: 1;
+}
+.formula-var.r { color: var(--amber-mid); }
+.formula-var.i { color: #a8d5c7; }
+.formula-var.c { color: #f8c8c4; }
+.formula-var.e { color: var(--paper3); }
+.formula-op {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; color: rgba(255,255,255,0.4);
+  margin: 0 4px;
+}
+.formula-eq {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; color: rgba(255,255,255,0.4);
+  margin: 0 20px;
+}
+.formula-result {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: white;
+  white-space: nowrap;
+}
+
+/* Factor cards */
+.factor-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.factor-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.factor-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 40px; font-weight: 300;
+  line-height: 1; margin-bottom: 8px;
+}
+.factor-letter.r { color: var(--amber); }
+.factor-letter.i { color: var(--teal); }
+.factor-letter.c { color: var(--rose); }
+.factor-letter.e { color: var(--ink3); }
+.factor-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.factor-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; margin-bottom: 10px; }
+.factor-example {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink2);
+  background: var(--paper2);
+  padding: 6px 10px; border-radius: 4px;
+  line-height: 1.5;
+}
+
+/* RICE scoring table */
+.rice-table-wrap { margin-top: 32px; overflow-x: auto; }
+.rice-table {
+  width: 100%; border-collapse: collapse; min-width: 600px;
+}
+.rice-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); text-align: left;
+  padding: 10px 14px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--line);
+}
+.rice-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--ink2);
+}
+.rice-table tr:last-child td { border-bottom: none; }
+.rice-table tr:hover td { background: var(--paper2); }
+.rice-score {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 400;
+  color: var(--ink3);
+}
+.rice-score.winner {
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--amber-mid);
+}
+.rice-score.loser {
+  color: var(--ink3);
+  background: var(--paper3);
+  padding: 4px 10px; border-radius: 4px;
+}
+.feature-name { font-weight: 600; color: var(--ink); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+.case-table-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+  overflow-x: auto;
+}
+.ctf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.intercom-table {
+  width: 100%; border-collapse: collapse; min-width: 620px;
+}
+.intercom-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); text-align: center;
+  padding: 10px 12px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--line);
+}
+.intercom-table th:first-child { text-align: left; }
+.intercom-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--ink2);
+  text-align: center;
+}
+.intercom-table td:first-child { text-align: left; }
+.intercom-table tr:last-child td { border-bottom: none; }
+.intercom-table tr.winner-row td { background: var(--amber-light); }
+.calc-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--ink3);
+}
+.score-cell {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+}
+.score-cell.high { color: var(--amber); font-weight: 400; }
+.score-cell.low { color: var(--ink3); }
+.insight-box {
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px; border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.insight-icon { font-size: 20px; flex-shrink: 0; }
+.insight-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.insight-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber-mid); line-height: 1;
+  flex-shrink: 0; width: 32px;
+}
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tip-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .factor-grid { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .formula-display { padding: 20px 24px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#44 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>RICE <em>优先级模型</em></h1>
+  <p class="hero-desc">Intercom 提出的量化优先级框架，用触达量（Reach）× 影响力（Impact）× 信心（Confidence）÷ 工作量（Effort）计算优先级分数，让功能排序有据可查，告别拍脑袋决策。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/rice.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: PROBLEM -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>优先级讨论常常变成<br>「谁嗓门大谁赢」</h2>
+  <p class="prose">功能排序的争论往往沦为立场博弈：业务方说「这个对客户最重要」，工程负责人说「那个技术债不还要爆」，PM 夹在中间不知道听谁的。问题不在于缺少信息，而在于没有一个大家共同认可的评估框架。</p>
+  <p class="prose">RICE 用四个维度把模糊的「感觉」转化为可以讨论和挑战的数字。当有人要推一个功能，他需要具体说明：这个季度有多少用户会用到它？对我们核心指标的影响有多强？我们的估算有多可靠？需要花多少人力？把争论从「我觉得」转向「我的数据是」，优先级对话才能真正发生。</p>
+</section>
+
+<!-- SECTION 02: STRUCTURE -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>一个公式，四个维度</h2>
+  <p class="prose">RICE 分数由四个因子计算得出。每个因子的定义对齐是使用 RICE 的第一步——在团队内部统一定义比精确计算更重要。</p>
+
+  <div class="formula-wrap">
+    <!-- Formula Display -->
+    <div class="formula-display">
+      <div class="formula-frac">
+        <div class="formula-top">
+          <span class="formula-var r">R</span>
+          <span class="formula-op">×</span>
+          <span class="formula-var i">I</span>
+          <span class="formula-op">×</span>
+          <span class="formula-var c">C</span>
+        </div>
+        <div class="formula-bottom">
+          <span class="formula-var e">E</span>
+        </div>
+      </div>
+      <div class="formula-eq">=</div>
+      <div class="formula-result">RICE Score</div>
+    </div>
+
+    <!-- Factor Cards -->
+    <div class="factor-grid">
+      <div class="factor-card">
+        <div class="factor-letter r">R</div>
+        <div class="factor-name">Reach · 触达量</div>
+        <div class="factor-desc">每个周期内有多少用户会受到这个功能的影响。使用绝对数量，而非百分比。</div>
+        <div class="factor-example">例：每季度 2,000 个用户会经过这个流程</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-letter i">I</div>
+        <div class="factor-name">Impact · 影响力</div>
+        <div class="factor-desc">对核心指标的影响程度。使用固定量表而非自由输入，减少主观膨胀。</div>
+        <div class="factor-example">0.25 最小 / 0.5 低 / 1 中 / 2 高 / 3 极高</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-letter c">C</div>
+        <div class="factor-name">Confidence · 信心值</div>
+        <div class="factor-desc">你对 Reach 和 Impact 估算的确定程度。信心低说明需要先做验证实验。</div>
+        <div class="factor-example">100% 有数据 / 80% 合理推断 / 50% 猜测</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-letter e">E</div>
+        <div class="factor-name">Effort · 工作量</div>
+        <div class="factor-desc">完成该项目所需的总人月数（设计 + 工程 + 测试）。分母越大分数越低。</div>
+        <div class="factor-example">例：0.5 人月 / 1 人月 / 3 人月</div>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="rice-table-wrap">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">假设对比示例</div>
+      <table class="rice-table">
+        <thead>
+          <tr>
+            <th>功能</th>
+            <th>Reach</th>
+            <th>Impact</th>
+            <th>Confidence</th>
+            <th>Effort</th>
+            <th>RICE 分数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="feature-name">全局搜索优化</span></td>
+            <td>5,000</td>
+            <td>2</td>
+            <td>80%</td>
+            <td>1</td>
+            <td><span class="rice-score winner">8,000</span></td>
+          </tr>
+          <tr>
+            <td><span class="feature-name">批量导出功能</span></td>
+            <td>300</td>
+            <td>3</td>
+            <td>50%</td>
+            <td>2</td>
+            <td><span class="rice-score loser">225</span></td>
+          </tr>
+          <tr>
+            <td><span class="feature-name">移动端推送通知</span></td>
+            <td>4,000</td>
+            <td>2</td>
+            <td>80%</td>
+            <td>2</td>
+            <td><span class="rice-score winner">3,200</span></td>
+          </tr>
+          <tr>
+            <td><span class="feature-name">AI 智能建议</span></td>
+            <td>2,000</td>
+            <td>3</td>
+            <td>50%</td>
+            <td>6</td>
+            <td><span class="rice-score loser">500</span></td>
+          </tr>
+          <tr>
+            <td><span class="feature-name">入职引导流程</span></td>
+            <td>1,500</td>
+            <td>2</td>
+            <td>80%</td>
+            <td>0.5</td>
+            <td><span class="rice-score winner">4,800</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: SCENARIOS -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">RICE 最适合在「功能列表已经存在但排序有争议」的场景中登场，为定量对话提供结构化框架。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">季度规划时的功能优先级排序</div>
+      <div class="sc-desc">将候选功能全部评分，按 RICE 分数排列，再讨论异常值——高分不做和低分坚持做的都值得审视。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">多产品线的资源分配决策</div>
+      <div class="sc-desc">当工程资源需要在多条产品线间分配时，统一的 RICE 分数让跨线比较有共同语言。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚖️</div>
+      <div class="sc-title">当团队对优先级有强烈分歧时</div>
+      <div class="sc-desc">把分歧转化为「对哪个因子的估算不同」——这比「我觉得这个更重要」更容易收敛。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💬</div>
+      <div class="sc-title">PM 向工程团队解释排序逻辑</div>
+      <div class="sc-desc">RICE 分数让 PM 的决策透明可追溯，工程师理解排序背后的数据后更容易形成认同。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">评估是否值得投入技术债偿还</div>
+      <div class="sc-desc">技术债的 Reach 和 Impact 可以用「解决后释放多少工程效率」来量化，让它参与同等竞争。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">新功能 vs. 体验优化的取舍</div>
+      <div class="sc-desc">体验优化往往 Reach 高但 Impact 打分低，RICE 让这种取舍有明确的权衡可见度。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Intercom 团队如何用 RICE<br>终结优先级内耗</h2>
+  <p class="prose">2015 年，Intercom 产品团队公开记录了他们引入 RICE 的过程。当时团队 backlog 已经积累了数十个功能请求，每个 stakeholder 都坚持自己的优先级判断，季度规划会议常常以「谁级别高听谁的」收场。RICE 的引入不是为了得到一个「正确答案」，而是为了让争论聚焦在可以检验的数字上。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Intercom</div>
+        <div class="case-subtitle">产品团队优先级重构 · RICE 首次应用</div>
+      </div>
+      <div class="case-year-badge">2015</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎯</div>
+        <div class="panel-title">为什么引入 RICE</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">1</div><span>Backlog 过长，每季度规划耗时超过 3 周</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">2</div><span>销售团队推来自大客户的需求，优先级远高于普通用户</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">3</div><span>工程团队对产品决策缺乏透明度，执行认同度低</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">4</div><span>缺乏跨功能比较的共同语言，新功能与修复、优化无法对比</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📈</div>
+        <div class="panel-title">RICE 的实际效果</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>季度规划会议从 3 周压缩至 4 天</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>「高压需求」（大客户推动）得分普遍偏低，用数据替代了权力关系</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>发现 Reach 估算差异最大——同一个功能，PM 和销售的估算可能相差 10 倍</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>Confidence 低于 50% 的功能被改造为快速实验，避免直接大规模投入</span></div>
+      </div>
+    </div>
+
+    <!-- Intercom Calculation Table -->
+    <div class="case-table-full">
+      <div class="ctf-title">Intercom 实际案例 · 三个功能的 RICE 对比计算</div>
+      <table class="intercom-table">
+        <thead>
+          <tr>
+            <th>功能</th>
+            <th>R · 触达/季度</th>
+            <th>I · 影响</th>
+            <th>C · 信心</th>
+            <th>E · 工作量</th>
+            <th>计算过程</th>
+            <th>RICE 分数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="winner-row">
+            <td><span class="feature-name">移动端推送通知</span></td>
+            <td>2,000</td>
+            <td>2</td>
+            <td>80%</td>
+            <td>2 人月</td>
+            <td><span class="calc-step">2000×2×0.8÷2</span></td>
+            <td><span class="score-cell high">1,600</span></td>
+          </tr>
+          <tr>
+            <td><span class="feature-name">高级筛选功能</span></td>
+            <td>150</td>
+            <td>3</td>
+            <td>50%</td>
+            <td>1 人月</td>
+            <td><span class="calc-step">150×3×0.5÷1</span></td>
+            <td><span class="score-cell low">225</span></td>
+          </tr>
+          <tr class="winner-row">
+            <td><span class="feature-name">新用户引导向导</span></td>
+            <td>500</td>
+            <td>2</td>
+            <td>80%</td>
+            <td>0.5 人月</td>
+            <td><span class="calc-step">500×2×0.8÷0.5</span></td>
+            <td><span class="score-cell high">1,600</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="insight-box">
+        <div class="insight-icon">💡</div>
+        <div class="insight-text">核心洞察：<strong>移动端推送通知和新用户引导向导同分（1,600），都在 Q1 上线</strong>。高级筛选虽然有强烈的 stakeholder 压力，得分仅 225，被推迟至后续季度。Intercom 团队发现 RICE 最大的价值不是得出最终答案，而是<strong>强迫每个人为自己的 Reach 数字辩护</strong>——当有人说「这个功能很多人用」，他们必须给出具体数字。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: TIPS -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>让 RICE 真正有效的五条原则</h2>
+  <p class="prose">RICE 分数是对话工具，不是自动决策机器。以下五条原则帮助团队避免常见的滥用陷阱。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-body">
+        <div class="tip-title">先对齐「Reach」的定义单位</div>
+        <div class="tip-desc">Reach 是每周？每月？每季度？是独立用户数还是操作次数？在团队内部统一单位之前，不同功能的 RICE 分数没有可比性。建议选择与产品核心指标周期一致的时间窗口。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-body">
+        <div class="tip-title">Impact 的分数要和具体指标挂钩</div>
+        <div class="tip-desc">「影响力 = 3（极高）」必须对应一个可验证的指标变化，例如「预期将激活率提升 15%」，而不是「感觉用户会很喜欢」。脱离具体指标的 Impact 打分只是把主观感受转化成了数字。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-body">
+        <div class="tip-title">Confidence 低于 50% 时，先做小实验</div>
+        <div class="tip-desc">信心度反映的是你对 Reach 和 Impact 估算的把握程度。当 Confidence 低于 50%，说明假设本身未经验证，应先设计快速实验（如 A/B 测试或用户访谈）来提升信心，而不是直接投入大功能开发。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-body">
+        <div class="tip-title">Effort 用相对单位，不要用绝对天数</div>
+        <div class="tip-desc">用人周或人月（设计 + 工程 + 测试加总）而非「5 天开发」。绝对天数容易低估测试、沟通和返工成本。相对估算（0.5 / 1 / 2 / 5 人月）比精确估算更能反映真实规模差异。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-body">
+        <div class="tip-title">RICE 分数是对话起点，不是终点</div>
+        <div class="tip-desc">异常高的分数（是否低估了 Effort？）和异常低的分数（是否有团队共识之外的战略价值？）都值得专门讨论。RICE 的目标是让争论变得更精准，而不是消灭判断。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>一个Intercom产品经理的优先级困惑催生的行业标准</h2>
+  <p class="prose">RICE模型由Intercom产品经理肖恩·麦克布莱德（Sean McBride）于2015年创建，是对传统"影响力×信心"优先级公式的重要改进。通过引入"覆盖人数"与"工作量"两个维度，RICE将主观的产品直觉转化为可量化比较的优先级分数，迅速成为科技公司产品团队的标配工具。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2000年代初</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品优先级决策依赖主观判断</div>
+        <div class="tl-detail">互联网产品进入高速扩张期，产品经理面临的需求数量远超团队承接能力，但彼时主流的优先级方法仍以"HiPPO效应"（最高薪酬者的意见）或简单的高中低分类为主。量化优先级工具的缺失导致资源争抢与决策效率低下成为普遍痛点。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013至2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">ICE模型作为早期量化工具兴起</div>
+        <div class="tl-detail">在RICE出现之前，ICE（影响力×信心×容易度）评分模型在部分产品圈子中流行。然而ICE模型缺少对"受影响用户规模"的度量，导致一个影响一万名用户的功能与影响一百名用户的功能可能获得相同分数，决策失真问题较为突出。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">肖恩·麦克布莱德在Intercom博客发布RICE框架</div>
+        <div class="tl-detail">肖恩·麦克布莱德在Intercom官方博客发表文章，系统阐述了RICE评分方法：Reach（覆盖人数）× Impact（影响程度）× Confidence（信心指数）÷ Effort（工作量）。文章详细解释了每个维度的评估标准，并提供了Intercom内部的实际使用案例，使读者能够直接上手应用。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016至2018</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">框架在硅谷产品社区快速扩散</div>
+        <div class="tl-detail">RICE框架通过产品经理社区、Product Hunt、Medium等渠道迅速传播，被Asana、Dropbox等众多科技公司的产品团队采用。多家知名产品工具（如ProductPlan、Aha!）将RICE评分内置为标准功能，进一步巩固了其行业工具地位。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">成为产品优先级教育的标准案例</div>
+        <div class="tl-detail">RICE被纳入主流产品管理课程与认证体系，成为产品经理求职面试中频繁被提及的工具。学界与实践者持续在RICE基础上探索改进方案，围绕权重设置、指标量化等问题的讨论推动了整个优先级方法论领域的进步。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-ice.html">
+      <span class="rt-e-name">ICE 评分模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：更轻量快速，适合早期粗粒度评分</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-moscow.html">
+      <span class="rt-e-name">MoSCoW 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：定量评分后用分类法沟通决策结果</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-impact-effort-matrix.html">
+      <span class="rt-e-name">Impact Effort 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">可视化补充：将评分结果投射到矩阵直观呈现</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-priority-quadrant.html">
+      <span class="rt-e-name">需求优先级四象限</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：简化版四象限适合快速分类讨论</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-kano-model.html">
+      <span class="rt-e-name">Kano 模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：先识别需求类型再做RICE量化评分</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='rice';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

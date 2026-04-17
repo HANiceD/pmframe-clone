@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>价值主张画布 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── VPC VISUAL ── */
+.vpc-wrap {
+  margin-top: 40px;
+  position: relative;
+}
+.vpc-diagram {
+  display: flex; align-items: center; gap: 0;
+  max-width: 840px;
+}
+.vpc-circle-side {
+  flex: 1;
+  position: relative;
+}
+.circle-outer {
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.circle-label {
+  font-family: 'Fraunces', serif;
+  font-size: 15px; font-weight: 400;
+  color: var(--ink2);
+  text-align: center;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+/* Customer segments circle sectors */
+.customer-sector {
+  position: absolute;
+  width: 130px; text-align: center;
+}
+.cs-1 { top: 16px; left: 50%; transform: translateX(-50%); }
+.cs-2 { bottom: 28px; left: 8px; }
+.cs-3 { bottom: 28px; right: 8px; }
+.cs-tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 4px 10px; border-radius: 4px;
+  margin-bottom: 4px;
+}
+.cs-items { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+
+/* Value map square */
+.vpc-square-side {
+  flex: 1;
+  position: relative;
+}
+.square-outer {
+  width: 320px; height: 320px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+}
+.sq-quadrant {
+  padding: 16px;
+  border: 0.5px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.sq-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sq-items { font-size: 11px; color: var(--ink2); line-height: 1.55; }
+.sq-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: var(--amber-light);
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3;
+}
+.sq-center-text {
+  font-family: 'Fraunces', serif;
+  font-size: 10px; color: var(--amber);
+  text-align: center; line-height: 1.3;
+}
+.vpc-connector {
+  width: 48px; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+}
+.conn-line {
+  width: 2px; height: 60px;
+  background: linear-gradient(to bottom, var(--amber-mid), transparent);
+}
+.conn-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--amber);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.conn-line2 {
+  width: 2px; height: 60px;
+  background: linear-gradient(to top, var(--amber-mid), transparent);
+}
+
+/* match indicator */
+.match-bar { margin-top: 32px; max-width: 840px; }
+.match-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink3); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.match-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 10px;
+}
+.match-name { font-size: 13px; color: var(--ink2); width: 140px; flex-shrink: 0; }
+.match-track {
+  flex: 1; height: 6px;
+  background: var(--paper3); border-radius: 3px; overflow: hidden;
+}
+.match-fill {
+  height: 100%; border-radius: 3px;
+  background: var(--amber);
+  animation: fillBar 1s ease forwards;
+  width: 0;
+}
+@keyframes fillBar { to { width: var(--w); } }
+.match-pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink3); width: 36px; text-align: right; }
+
+/* ── HISTORY ── */
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 80px; top: 0; bottom: 0;
+  width: 1px; background: var(--line);
+}
+.tl-item {
+  display: flex; gap: 32px; margin-bottom: 36px;
+  position: relative;
+}
+.tl-year {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); width: 80px; flex-shrink: 0;
+  text-align: right; padding-top: 2px;
+}
+.tl-dot {
+  position: absolute; left: 74px;
+  top: 10px; width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--amber-mid);
+  z-index: 2;
+}
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Full case VPC */
+.case-vpc-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.cvf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cvf-grid {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 0; align-items: center;
+}
+.cvf-half { display: flex; flex-direction: column; gap: 0; }
+.cvf-section {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+}
+.cvf-section:first-child { border-radius: 8px 8px 0 0; }
+.cvf-section:last-child { border-radius: 0 0 8px 8px; border-top: none; }
+.cvf-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cvf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 4px; line-height: 1.4;
+}
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.cvf-arrow {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; font-size: 18px; color: var(--amber-mid);
+}
+.cvf-match-row {
+  grid-column: 1 / -1;
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px; border: 1px solid var(--amber-mid);
+  display: flex; align-items: center; gap: 16px;
+}
+.cmr-icon { font-size: 20px; }
+.cmr-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.cmr-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── STEPS ── */
+.steps-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 0; margin-top: 32px; }
+.step-item {
+  padding: 20px 16px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.step-item:last-child { border-right: none; }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px; color: var(--line);
+  z-index: 2; background: var(--paper);
+  padding: 2px 0;
+}
+.step-item:last-child .step-arrow { display: none; }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card {
+  padding: 20px;
+  border-radius: 8px; border: 1px solid var(--line);
+}
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 12px; font-weight: 500;
+}
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .vpc-diagram { flex-direction: column; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cvf-grid { grid-template-columns: 1fr; }
+  .cvf-arrow { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">创意生成 · #25</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>价值主张<br><em>画布</em></h1>
+  <p class="hero-desc">一张工具，两个侧面。左边是你能提供的，右边是用户真正需要的。当两侧精准咬合，产品才真正有价值。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">提出者</span><span class="m-value">Alexander Osterwalder · Yves Pigneur</span>    </div>
+    <div class="m-item"><span class="m-label">首次发布</span><span class="m-value">2014 年 · 《Value Proposition Design》</span></div>
+    <div class="m-item"><span class="m-label">适合阶段</span><span class="m-value">概念验证期 · 产品定义期 · 迭代优化期</span></div>
+    <div class="m-item"><span class="m-label">使用时长</span><span class="m-value">工作坊 2–4 小时 · 个人梳理 30–60 分钟</span>
+  </div>
+  
+      <a class="skill-btn-meta" href="skills/value-proposition-canvas.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">价值主张画布不是一次性工具，它在产品生命周期的多个关键节点都能发挥作用——无论是第一次定义产品方向，还是发现增长停滞时重新审视客户价值匹配度。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🌱</div>
+      <div class="sc-title">新产品立项前</div>
+      <div class="sc-desc">在写一行代码之前，先用画布检验产品假设是否与真实用户需求匹配。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">用户留存下降时</div>
+      <div class="sc-desc">当数据显示用户流失，重新填写画布往往能揭示价值传递的断裂点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">进入新细分市场</div>
+      <div class="sc-desc">同一个产品面向不同客户群时，需要为每个细分单独构建一张画布。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">重新定位竞争策略</div>
+      <div class="sc-desc">对比竞品的画布填写结果，找到对手没有满足的「收益空白区」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💬</div>
+      <div class="sc-title">对齐跨职能团队</div>
+      <div class="sc-desc">让产品、市场、销售用同一张图建立共同语言，避免各说各话。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📣</div>
+      <div class="sc-title">优化营销传播</div>
+      <div class="sc-desc">画布右侧的「用户任务」是最好的文案素材——用户自己的语言最有说服力。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK VIZ -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>两个侧面，一次匹配</h2>
+  <p class="prose">画布由两部分组成：右侧的<strong>客户档案</strong>（圆形）描述你的目标用户；左侧的<strong>价值地图</strong>（方形）描述你的产品。核心目标是让两侧达成「契合（Fit）」。</p>
+
+  <div class="vpc-wrap">
+    <div class="vpc-diagram">
+
+      <!-- VALUE MAP SQUARE -->
+      <div class="vpc-square-side">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;">价值地图 Value Map</div>
+        <div class="square-outer">
+          <!-- top-left: products & services -->
+          <div class="sq-quadrant" style="background:rgba(var(--amber-light-rgb),0.55);">
+            <div class="sq-label" style="color:var(--amber);">产品与服务</div>
+            <div class="sq-items">列出你提供的所有功能、产品和服务。</div>
+          </div>
+          <!-- top-right: gain creators -->
+          <div class="sq-quadrant" style="background:rgba(var(--teal-light-rgb),0.82);">
+            <div class="sq-label" style="color:var(--teal);">收益制造器</div>
+            <div class="sq-items">描述产品如何创造用户期望的收益。</div>
+          </div>
+          <!-- bottom-left: pain relievers -->
+          <div class="sq-quadrant" style="background:rgba(var(--rose-light-rgb),0.82); border-top: none;">
+            <div class="sq-label" style="color:var(--rose);">痛点解药</div>
+            <div class="sq-items">说明产品如何消除用户的烦恼和阻力。</div>
+          </div>
+          <!-- bottom-right: empty for balance -->
+          <div class="sq-quadrant" style="border-top:none;background:var(--paper2);">
+            <div class="sq-label" style="color:var(--ink3);">核心聚焦点</div>
+            <div class="sq-items" style="color:var(--ink3);">优先处理最重要的任务、痛点和收益。</div>
+          </div>
+          <!-- center circle -->
+          <div class="sq-center">
+            <div class="sq-center-text">契合<br>Fit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR -->
+      <div class="vpc-connector">
+        <div class="conn-line"></div>
+        <div class="conn-label">匹配</div>
+        <div class="conn-line2"></div>
+      </div>
+
+      <!-- CUSTOMER PROFILE CIRCLE -->
+      <div class="vpc-circle-side">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;">客户档案 Customer Profile</div>
+        <div class="circle-outer">
+          <!-- Top: Customer Jobs -->
+          <div class="customer-sector cs-1">
+            <div class="cs-tag">用户任务</div>
+            <div class="cs-items">用户在生活/工作中<br>需要完成的任务</div>
+          </div>
+          <!-- Bottom left: Pains -->
+          <div class="customer-sector cs-2">
+            <div class="cs-tag" style="background:var(--rose-light);color:var(--rose);">痛点</div>
+            <div class="cs-items">阻碍任务完成的<br>烦恼与风险</div>
+          </div>
+          <!-- Bottom right: Gains -->
+          <div class="customer-sector cs-3">
+            <div class="cs-tag" style="background:var(--amber-light);color:var(--amber);">收益期望</div>
+            <div class="cs-items">用户期望获得的<br>结果与好处</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /vpc-diagram -->
+
+    <!-- MATCH BARS -->
+    <div class="match-bar">
+      <div class="match-title">契合度检验指标</div>
+      <div class="match-row">
+        <div class="match-name">问题-解决方案契合</div>
+        <div class="match-track"><div class="match-fill" style="--w:90%;background:var(--teal);"></div></div>
+        <div class="match-pct">90%</div>
+      </div>
+      <div class="match-row">
+        <div class="match-name">产品-市场契合</div>
+        <div class="match-track"><div class="match-fill" style="--w:72%;background:var(--amber);animation-delay:0.2s"></div></div>
+        <div class="match-pct">72%</div>
+      </div>
+      <div class="match-row">
+        <div class="match-name">收益-痛点覆盖率</div>
+        <div class="match-track"><div class="match-fill" style="--w:58%;background:var(--rose);animation-delay:0.4s"></div></div>
+        <div class="match-pct">58%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>03</span> 来源与历史</div>
+  <h2>从商业画布到独立工具</h2>
+  <p class="prose">价值主张画布脱胎于 Alexander Osterwalder 的商业模式画布，是其中「价值主张」与「客户细分」两个模块的放大镜版本，历经十余年学术研究与实践打磨。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Osterwalder 博士论文</div>
+        <div class="tl-detail">在洛桑大学，Alexander Osterwalder 在导师 Yves Pigneur 指导下完成关于商业模式本体论的博士研究，奠定了画布系列工具的理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《商业模式新生代》出版</div>
+        <div class="tl-detail">Business Model Canvas 正式以书籍形式发布，其中包含价值主张模块的雏形，迅速成为创业社区最广泛使用的战略工具之一，销量超 100 万册。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Strategyzer 工作坊验证</div>
+        <div class="tl-detail">Osterwalder 团队在全球数百家企业工作坊中测试独立的价值主张工具原型，收集反馈并迭代，发现「用户任务/痛点/收益」三角模型具有极高的普适性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《Value Proposition Design》正式出版</div>
+        <div class="tl-detail">价值主张画布作为独立框架与完整方法论发布。书中包含大量真实企业案例，并首次明确提出「契合（Fit）」概念，定义了问题-解决方案契合与产品-市场契合两个里程碑。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020+</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字化与 AI 时代的演进</div>
+        <div class="tl-detail">Strategyzer 推出在线协作版本，画布被广泛集成到产品管理工具中（如 Miro、Notion 模板）。在 AI 产品设计领域，「用户任务」模块被扩展加入用户对 AI 辅助的预期与顾虑维度。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Spotify 如何用画布定义<br>早期产品方向</h2>
+  <p class="prose">2008 年 Spotify 正式上线前，团队面对的核心挑战是：音乐流媒体已有先行者（Napster、iTunes），如何找到真正没被满足的用户需求？价值主张画布帮助他们从「我们有什么技术」转向「用户真正在完成什么任务」。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Spotify</div>
+        <div class="case-subtitle">音乐流媒体 · 2008 年产品定义阶段</div>
+      </div>
+      <div class="case-year-badge">2006–2008</div>
+    </div>
+
+    <!-- Customer Jobs -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🎯</div>
+        <div class="panel-title">用户任务（Customer Jobs）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">J</div><span>随时随地听到任何想听的歌曲（功能性任务）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">J</div><span>向朋友分享自己正在听什么（社交任务）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">J</div><span>发现与自己口味匹配的新音乐（探索任务）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">J</div><span>在不同场景下有合适的背景音乐（情境任务）</span></div>
+      </div>
+    </div>
+
+    <!-- Pains -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">😣</div>
+        <div class="panel-title">痛点（Pains）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">P</div><span>购买单曲/专辑费用高，想听新歌成本大</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">P</div><span>下载等待时间长，即时性差</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">P</div><span>盗版有法律风险，正版体验差强人意</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">P</div><span>跨设备同步麻烦，换电脑就丢失歌单</span></div>
+      </div>
+    </div>
+
+    <!-- Gains -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">✨</div>
+        <div class="panel-title">收益期望（Gains）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">G</div><span>零等待、即点即播的极速体验</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">G</div><span>能够探索海量曲库，且有个性化推荐</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">G</div><span>合法使用，无心理负担</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">G</div><span>免费版本可用，不强迫消费</span></div>
+      </div>
+    </div>
+
+    <!-- Full VPC Match -->
+    <div class="case-vpc-full">
+      <div class="cvf-title">价值地图 ↔ 客户档案 · 契合分析</div>
+      <div class="cvf-grid">
+        <!-- Left: Value Map -->
+        <div class="cvf-half">
+          <div class="cvf-section">
+            <div class="cvf-section-label" style="color:var(--amber);">产品与服务</div>
+            <div class="cvf-chips">
+              <span class="chip chip-amber">免费流媒体</span>
+              <span class="chip chip-amber">P2P 加速技术</span>
+              <span class="chip chip-amber">海量曲库授权</span>
+              <span class="chip chip-amber">跨平台客户端</span>
+            </div>
+          </div>
+          <div class="cvf-section">
+            <div class="cvf-section-label" style="color:var(--teal);">收益制造器</div>
+            <div class="cvf-chips">
+              <span class="chip chip-teal">即点即播（0 等待）</span>
+              <span class="chip chip-teal">个性化推荐算法</span>
+              <span class="chip chip-teal">社交分享歌单</span>
+            </div>
+          </div>
+          <div class="cvf-section">
+            <div class="cvf-section-label" style="color:var(--rose);">痛点解药</div>
+            <div class="cvf-chips">
+              <span class="chip chip-rose">免费版消灭购买门槛</span>
+              <span class="chip chip-rose">合法授权消除罪恶感</span>
+              <span class="chip chip-rose">云端歌单跨设备同步</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="cvf-arrow">
+          <span>⟺</span>
+        </div>
+
+        <!-- Right: Customer Profile -->
+        <div class="cvf-half">
+          <div class="cvf-section">
+            <div class="cvf-section-label" style="color:var(--teal);">用户任务</div>
+            <div class="cvf-chips">
+              <span class="chip chip-teal">随时听任意歌曲</span>
+              <span class="chip chip-teal">社交分享</span>
+              <span class="chip chip-teal">发现新音乐</span>
+              <span class="chip chip-teal">场景配乐</span>
+            </div>
+          </div>
+          <div class="cvf-section">
+            <div class="cvf-section-label" style="color:var(--rose);">痛点</div>
+            <div class="cvf-chips">
+              <span class="chip chip-rose">购买成本高</span>
+              <span class="chip chip-rose">下载等待</span>
+              <span class="chip chip-rose">盗版风险</span>
+              <span class="chip chip-rose">多设备不同步</span>
+            </div>
+          </div>
+          <div class="cvf-section">
+            <div class="cvf-section-label" style="color:var(--amber);">收益期望</div>
+            <div class="cvf-chips">
+              <span class="chip chip-amber">零等待播放</span>
+              <span class="chip chip-amber">个性化推荐</span>
+              <span class="chip chip-amber">合法无负担</span>
+              <span class="chip chip-amber">免费可用</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Match conclusion -->
+        <div class="cvf-match-row">
+          <div class="cmr-icon">🎯</div>
+          <div class="cmr-text">Spotify 的核心洞察：用户不是想要「拥有」音乐，而是想要<strong>随时能听到</strong>。这一任务重新定义让「流媒体 + 免费入口」成为比下载更强的价值主张，彻底改写了音乐行业竞争格局。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>六步填满一张画布</h2>
+  <p class="prose">始终从右侧客户档案开始，充分理解用户之后再填写左侧价值地图。顺序错误是最常见的失误。</p>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">选定客户细分</div>
+      <div class="step-desc">每张画布只针对一类客户。不要试图同时描述多类用户。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">列出用户任务</div>
+      <div class="step-desc">用户在生活/工作中需要完成什么？从功能、社交、情感三类着手。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">识别痛点</div>
+      <div class="step-desc">任务完成过程中什么让用户沮丧、烦恼或感到有风险？</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">描述收益期望</div>
+      <div class="step-desc">用户期望什么结果？什么样的体验会让他们惊喜？</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-title">填写价值地图</div>
+      <div class="step-desc">列出产品功能，对应填写痛点解药与收益制造器。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">06</div>
+      <div class="step-title">寻找契合点</div>
+      <div class="step-desc">标注哪些功能真正解决了最重要的痛点/任务。无法匹配的需重新设计。</div>
+    </div>
+  </div>
+
+  <!-- DO / DON'T -->
+  <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">✓ 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>先做用户研究，用真实数据填写右侧客户档案</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>为每个重要的客户细分单独建立一张画布</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>把最重要的任务/痛点标注出来，聚焦优先级</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>定期重访画布，随用户变化更新</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">✗ 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>从左侧价值地图开始填（先产品后用户的思维陷阱）</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>把多个不同客户群混在同一张画布里</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>用内部视角猜测用户任务，而非真实访谈</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>填完一次就放进文件夹再也不看</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-lean-canvas.html">
+      <span class="rt-e-name">精益画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将价值主张纳入完整商业模型</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-business-model-canvas.html">
+      <span class="rt-e-name">商业模式画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：扩展至全局商业模式设计</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-jtbd.html">
+      <span class="rt-e-name">JTBD（任务驱动）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：以任务驱动深化客户工作理解</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-persona.html">
+      <span class="rt-e-name">用户画像（Persona）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：细化用户画像以丰富客户侧分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-kano-model.html">
+      <span class="rt-e-name">Kano 模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：量化评估各价值点的用户满意度</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='value-proposition-canvas';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

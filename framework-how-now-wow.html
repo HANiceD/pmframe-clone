@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>How Now Wow 矩阵 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── 2×2 MATRIX ── */
+.matrix-wrap { margin-top: 40px; }
+.matrix-axes {
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 680px;
+}
+.axis-label-top {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 8px;
+  display: flex; justify-content: space-between;
+  padding: 0 90px;
+}
+.matrix-body {
+  display: flex; gap: 0;
+}
+.axis-label-left {
+  display: flex; flex-direction: column; justify-content: space-between;
+  width: 80px; flex-shrink: 0;
+  padding: 0 8px 0 0;
+  align-items: flex-end;
+}
+.axis-text-vert {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  writing-mode: unset;
+}
+.matrix-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+}
+.matrix-cell {
+  padding: 20px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--paper);
+}
+.cell-wow {
+  background: #fdf0d0;
+  border-bottom-right-radius: 8px;
+}
+.cell-how {
+  background: var(--teal-light);
+  border-bottom-left-radius: 8px;
+}
+.cell-now {
+  background: var(--paper2);
+  border-top-right-radius: 8px;
+}
+.cell-dead {
+  background: var(--paper3);
+  border-top-left-radius: 8px;
+  opacity: 0.75;
+}
+.cell-label {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.label-wow { color: var(--amber); }
+.label-how { color: var(--teal); }
+.label-now { color: var(--ink2); }
+.label-dead { color: var(--ink3); }
+.cell-desc {
+  font-size: 12px; color: var(--ink2); line-height: 1.5;
+  margin-bottom: 4px;
+}
+.cell-ideas { display: flex; flex-direction: column; gap: 5px; }
+.idea-chip {
+  font-size: 11px; padding: 4px 8px; border-radius: 4px;
+  line-height: 1.4;
+}
+.chip-wow { background: var(--amber-mid); color: #5a3a00; }
+.chip-how { background: #b8dfd8; color: var(--teal); }
+.chip-now { background: var(--paper3); color: var(--ink3); }
+.chip-dead { background: #d8d5ce; color: var(--ink3); text-decoration: line-through; }
+
+.axis-bottom {
+  display: flex; justify-content: space-between;
+  padding: 8px 0 0 80px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.matrix-center-label {
+  grid-column: 1/-1; margin-top: 20px;
+  display: flex; gap: 32px; flex-wrap: wrap;
+  padding: 0 4px;
+}
+.matrix-legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink2);
+}
+.ml-dot {
+  width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
+}
+.ml-wow { background: var(--amber-mid); }
+.ml-how { background: #b8dfd8; }
+.ml-now { background: var(--paper3); border: 1px solid var(--line); }
+.ml-dead { background: #d8d5ce; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+.wow-highlight {
+  grid-column: 1 / -1;
+  padding: 24px 28px;
+  background: #fdf0d0;
+  border: 1px solid var(--amber-mid);
+  border-radius: 10px;
+}
+.wow-highlight-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 10px;
+}
+.wow-highlight-text {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); line-height: 1.5;
+  margin-bottom: 10px;
+}
+.wow-highlight-sub { font-size: 14px; color: #7a5010; line-height: 1.7; }
+
+/* ── STEP FLOW ── */
+.step-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 0; position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 64px; flex-shrink: 0;
+}
+.step-num-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  color: white; flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 24px;
+  background: linear-gradient(to bottom, var(--amber), var(--amber-light));
+  margin: 0;
+}
+.step-card:last-child .step-connector { display: none; }
+.step-body {
+  flex: 1;
+  padding: 0 0 32px 20px;
+  margin-top: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.step-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 3px 8px; border-radius: 3px;
+}
+.step-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.step-meta-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  background: var(--paper2);
+  padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 4px;
+}
+.step-desc { font-size: 14px; color: var(--ink2); line-height: 1.7; margin-bottom: 10px; }
+.step-tip {
+  padding: 10px 14px;
+  background: var(--amber-light);
+  border-radius: 6px;
+  border-left: 3px solid var(--amber);
+  font-size: 13px; color: #7a5010;
+  line-height: 1.6;
+}
+.step-tip strong { font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#27 · 创意生成</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>How Now <em>Wow</em></h1>
+  <p class="hero-desc">头脑风暴结束后，100 张便利贴摆在桌上，然后呢？How Now Wow 矩阵用两个维度——创意度与可行性——把混乱的创意快速分类，让团队在 30 分钟内找到真正值得推进的突破口。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/how-now-wow.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>头脑风暴产出了很多创意，但接下来该选哪个？</h2>
+  <p class="prose">头脑风暴的价值在于数量和多样性，但这恰恰制造了一个新问题：当白板上贴满便利贴，团队往往不知道如何客观地比较创意的价值。最常见的错误有两种：一是默认优先执行最容易实现的想法（即使它们平淡无奇），二是被最有声量的人推销的想法所主导（而非真正最好的想法）。</p>
+  <p class="prose">How Now Wow 引入了两个正交的评估维度：<strong>创意度</strong>（从常规到原创）和<strong>可行性</strong>（从难实现到易实现）。将每个创意投影到这个平面上，立刻就能看清哪些是「既有创意又容易做」的 WOW，哪些是「容易做但没什么新意」的 NOW，哪些是「很有创意但暂时无法实现」的 HOW——而那些两个维度都低的，直接放弃。</p>
+  <p class="prose">这个工具的核心价值不只是分类，而是<strong>让优先级决策从主观讨论变为可视化对比</strong>，降低「谁嗓门大谁赢」的风险，让创意本身说话。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>2×2 矩阵：用两个维度看清创意格局</h2>
+  <p class="prose">以下矩阵展示了「改善 App 新用户引导体验」这个主题的头脑风暴后，8 个创意如何分布在四个象限中。</p>
+
+  <div class="matrix-wrap">
+    <div class="axis-label-top">
+      <span>← 常规（低创意度）</span>
+      <span>原创（高创意度）→</span>
+    </div>
+
+    <div class="matrix-body">
+      <div class="axis-label-left">
+        <div class="axis-text-vert" style="color: var(--ink3);">难实现↓</div>
+        <div class="axis-text-vert" style="color: var(--ink2);">易实现↑</div>
+      </div>
+      <div class="matrix-grid">
+
+        <!-- 左上: NOW (易 + 常规) -->
+        <div class="matrix-cell cell-now">
+          <div class="cell-label label-now">NOW</div>
+          <div class="cell-desc">低创意度 × 高可行性<br>简单改进，马上能做的快赢</div>
+          <div class="cell-ideas">
+            <div class="idea-chip chip-now">简化注册表单字段</div>
+            <div class="idea-chip chip-now">优化加载速度</div>
+            <div class="idea-chip chip-now">改写欢迎邮件文案</div>
+          </div>
+        </div>
+
+        <!-- 右上: WOW (易 + 原创) -->
+        <div class="matrix-cell cell-wow">
+          <div class="cell-label label-wow">WOW ★</div>
+          <div class="cell-desc">高创意度 × 高可行性<br>创新且可落地，优先推进</div>
+          <div class="cell-ideas">
+            <div class="idea-chip chip-wow">用户第一次完成关键操作时触发专属庆祝动画</div>
+            <div class="idea-chip chip-wow">根据职位角色自动定制引导路径</div>
+          </div>
+        </div>
+
+        <!-- 左下: Dead Zone (难 + 常规) -->
+        <div class="matrix-cell cell-dead">
+          <div class="cell-label label-dead">放弃区</div>
+          <div class="cell-desc">低创意度 × 低可行性<br>既无新意又难实现，不值得投入</div>
+          <div class="cell-ideas">
+            <div class="idea-chip chip-dead">重做整个引导视频库</div>
+          </div>
+        </div>
+
+        <!-- 右下: HOW (难 + 原创) -->
+        <div class="matrix-cell cell-how">
+          <div class="cell-label label-how">HOW</div>
+          <div class="cell-desc">高创意度 × 低可行性<br>未来方向，现在存档备用</div>
+          <div class="cell-ideas">
+            <div class="idea-chip chip-how">AI 实时感知用户困惑点并介入</div>
+            <div class="idea-chip chip-how">「结伴注册」——和朋友一起完成引导获得奖励</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="axis-bottom">
+      <span>← 低可行性</span>
+      <span>高可行性 →</span>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+      <div class="matrix-legend-item"><div class="ml-dot ml-wow"></div>WOW — 重点推进</div>
+      <div class="matrix-legend-item"><div class="ml-dot ml-now"></div>NOW — 快速实验</div>
+      <div class="matrix-legend-item"><div class="ml-dot ml-how"></div>HOW — 存档下季度</div>
+      <div class="matrix-legend-item"><div class="ml-dot ml-dead"></div>放弃区 — 不投入</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">How Now Wow 是头脑风暴的「收尾工具」，专门设计用于管理创意过剩时的决策压力。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🧠</div>
+      <div class="sc-title">头脑风暴工作坊结束后</div>
+      <div class="sc-desc">任何产生了大量原始创意的工作坊，都需要一个快速、公平的分类工具——这正是 How Now Wow 的标准使用场景。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">季度功能优先级讨论</div>
+      <div class="sc-desc">把积压的功能想法摊开，用这个矩阵快速看清哪些是真正的创新机会，哪些只是维护性工作，避免每次都在「紧急任务」中埋没好创意。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">Design Sprint 第一天的创意筛选</div>
+      <div class="sc-desc">在 Crazy 8s 或 Sketching 产出大量草图后，How Now Wow 帮助团队快速聚焦到最值得原型化的方向。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">产品路线图讨论前的整理</div>
+      <div class="sc-desc">把所有提案先做一轮 How Now Wow 分类，路线图讨论就有了共同语言：「这个是 NOW，快速做；那个是 HOW，放到明年。」</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">多方利益相关者的优先级对齐</div>
+      <div class="sc-desc">当业务、设计、工程各有不同诉求时，让所有人独立打分再汇总，用结果中的分歧触发有价值的对话，而不是让最强势的人主导。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">创意评审的替代机制</div>
+      <div class="sc-desc">比正式评审会快得多——15 分钟内完成初筛，让真正值得深度讨论的创意浮出水面，其他的归档或放弃。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>IDEO × Kaiser Permanente<br>患者体验重设计 (2003)</h2>
+  <p class="prose">2003 年，IDEO 受 Kaiser Permanente 委托重新设计患者的就诊体验。经过多轮观察和访谈，团队产生了 100 多个改进想法。面对如此大量的创意，他们需要一种快速而系统的方式来区分优先级。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">IDEO × Kaiser Permanente</div>
+        <div class="case-subtitle">患者体验重设计 · 2003 年</div>
+      </div>
+      <div class="case-year-badge">2003</div>
+    </div>
+
+    <div class="wow-highlight">
+      <div class="wow-highlight-title">那个改变行业的 WOW 创意</div>
+      <div class="wow-highlight-text">「患者在离开诊室前收到一份打印好的『就诊总结』」</div>
+      <div class="wow-highlight-sub">当时极具原创性（在移动互联网之前，患者离诊室时几乎什么书面记录都得不到），但技术可行性很高——诊室里已经有打印机。这个创意完美落在 WOW 象限。</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">★</div>
+        <div class="panel-title">WOW 创意：诊后总结单</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>患者离开前拿到：今天诊断了什么、开了哪些药、下次随访时间</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>原创性高：当时没有任何医疗机构系统性地这样做</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>可行性高：不需要新技术，只需流程和打印机</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这个 After Visit Summary 现在是美国医疗行业的法规要求</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">NOW 创意：先做的快赢</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>改善候诊区标识系统，减少患者迷路</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>简化入院登记流程，减少重复填写信息</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>在 WOW 项目开发期间先落地，改善短期用户满意度</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">100+</div>
+        <div class="metric-label">头脑风暴原始创意数量</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1</div>
+        <div class="metric-label">改变行业标准的 WOW 创意</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">全美</div>
+        <div class="metric-label">After Visit Summary 现为医疗行业法规要求</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用步骤 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何主持一次 How Now Wow 分类工作坊</h2>
+  <p class="prose">这个工具通常在头脑风暴之后立即进行，总时长 30–45 分钟。节奏感很重要——不要让讨论拖太久，快速打分、快速上图是关键。</p>
+
+  <div class="step-flow">
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">完成头脑风暴，带着原始创意进入</div>
+          <div class="step-duration">前序环节</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：全体参与者</div>
+          <div class="step-meta-tag">材料：便利贴、白板</div>
+        </div>
+        <div class="step-desc">How Now Wow 必须在头脑风暴发散充分之后进行。每个创意写在独立的便利贴上，一贴一想法。确认所有人理解每个创意的含义——如果某个想法表述模糊，现在花 30 秒澄清，不要带着歧义进入打分环节。</div>
+        <div class="step-tip"><strong>提示：</strong>发散阶段不评价——等到 How Now Wow 再做判断。如果有人在发散阶段就说「这个不现实」，请立刻叫停，告诉他们「我们等一下用矩阵来评判，现在先把想法说出来。」</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">独立打分，避免锚定效应</div>
+          <div class="step-duration">10 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：每人独立完成</div>
+          <div class="step-meta-tag">方式：静默打分</div>
+        </div>
+        <div class="step-desc">每位参与者拿到评分表，对每个创意独立打分：创意度（1–5 分）+ 可行性（1–5 分）。静默完成，不交流，不讨论。这一步的目的是获取未受他人影响的原始判断。结束后统计每个创意的平均分，作为上图的坐标。</div>
+        <div class="step-tip"><strong>提示：</strong>如果人数超过 8 人，可以先将创意分组，每人负责评分一个子集，最后汇总。超过 20 个创意时建议先做一轮初筛（每人 3 票投给最值得评估的），再进入详细打分。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">集体上图，讨论分歧</div>
+          <div class="step-duration">15 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：全体</div>
+          <div class="step-meta-tag">工具：白板或 Miro</div>
+        </div>
+        <div class="step-desc">根据平均分，将每个便利贴贴到矩阵对应位置。重点讨论分歧最大的创意——不是为了争论谁对，而是理解「为什么有人觉得它很有创意，而另一些人觉得很普通」。这种分歧往往揭示了对用户、技术或市场的不同假设，本身就是有价值的信息。</div>
+        <div class="step-tip"><strong>提示：</strong>如果有创意的位置在象限边界上，不要花太多时间纠结它属于哪个象限——更重要的是确认 WOW 区域里的创意，那才是行动的焦点。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">选出 WOW 创意，分配行动</div>
+          <div class="step-duration">10 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：产品负责人主持</div>
+        </div>
+        <div class="step-desc">圈出所有 WOW 象限的创意，从中选出 top 3 优先推进。对 NOW 象限的创意，指定快速实验：谁负责、一周内可以测试什么？对 HOW 象限的创意，存档到「未来创意库」并注明当前的可行性障碍，以便季度回顾时重新评估。放弃区的创意直接标记丢弃，不要留着占用心智资源。</div>
+        <div class="step-tip"><strong>提示：</strong>会议结束前，WOW 创意必须有明确的 DRI（直接负责人）和下一步时间节点。没有 owner 的 WOW 创意会在下次会议前消失得无影无踪。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从创意工坊到创新团队的标配筛选工具</h2>
+  <p class="prose">How Now Wow矩阵起源于游戏化促进（Gamestorming）运动，由Dave Gray、Sunni Brown与James Macanufo在2010年出版的《Gamestorming》一书中系统化整理。它将创意按"原创性"与"可行性"两个维度分类，帮助团队在头脑风暴后迅速区分突破性想法与可落地方案，成为设计思维工作坊中最受欢迎的创意评估工具之一。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">创意评估方法的早期探索</div>
+        <div class="tl-detail">随着企业创新管理意识兴起，各类创意筛选矩阵开始出现在咨询与培训领域。早期工具多依赖线性评分，缺乏直观的可视化框架。这一阶段为后续图形化创意工具奠定了实践基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Gamestorming运动兴起</div>
+        <div class="tl-detail">Dave Gray等人开始系统收集并设计以游戏机制驱动协作的工作坊工具。这一运动强调通过视觉化与互动参与打破传统会议的局限，How Now Wow矩阵作为其中一个创意分类工具逐渐成形。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《Gamestorming》出版，工具正式定型</div>
+        <div class="tl-detail">Dave Gray、Sunni Brown与James Macanufo合著的《Gamestorming》由O'Reilly出版，书中收录了How Now Wow矩阵并给出了标准化的使用流程。该书迅速成为创新工作坊领域的经典参考，矩阵也随之在全球创新从业者中广泛传播。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">设计思维浪潮推动工具普及</div>
+        <div class="tl-detail">随着IDEO、斯坦福d.school等机构将设计思维推向主流，How Now Wow矩阵被大量纳入创新培训课程。它的三色分类——How（突破性但难落地）、Now（可立即执行）、Wow（既原创又可行）——成为创意筛选的直观共识语言。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字化工作坊场景中的广泛应用</div>
+        <div class="tl-detail">Miro、MURAL等在线协作平台将How Now Wow矩阵内置为模板，使其从线下工作坊延伸到远程团队。产品经理开始将其与用户故事地图、机会评分等方法结合，用于产品创意的快速分级决策。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-crazy-eights.html">
+      <span class="rt-e-name">Crazy 8s</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游发散：将Wow创意快速扩展为多个方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-impact-effort-matrix.html">
+      <span class="rt-e-name">Impact Effort 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：更细致地评估创意的投入产出比</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用SCAMPER激发更多候选创意</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-six-thinking-hats.html">
+      <span class="rt-e-name">六顶思考帽</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：多角度评审各象限创意的可行性</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='how-now-wow';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

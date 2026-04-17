@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>GTM 上市策略 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── GTM CANVAS ── */
+.gtm-canvas {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 720px;
+}
+.gtm-component {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  overflow: hidden;
+}
+.gtm-component:first-child { border-radius: 8px 8px 0 0; }
+.gtm-component:last-child { border-bottom: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+.gtm-num {
+  padding: 20px;
+  background: var(--amber-light);
+  border-right: 1px solid var(--amber-mid);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.gtm-num-label {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.gtm-num-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--amber);
+  margin-top: 6px;
+}
+.gtm-cn { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+.gtm-body {
+  padding: 20px 24px;
+  background: var(--paper);
+}
+.gtm-body-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.gtm-body-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+/* PLG vs SLG comparison */
+.gtm-compare {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 720px;
+}
+.gtm-compare-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gtm-compare-header {
+  padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.plg-header { background: var(--amber-light); border-bottom: 1px solid var(--amber-mid); }
+.slg-header { background: var(--paper2); border-bottom: 1px solid var(--line); }
+.gtm-compare-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.plg-header .gtm-compare-name { color: var(--amber); }
+.slg-header .gtm-compare-name { color: var(--ink3); }
+.gtm-compare-example {
+  font-size: 12px;
+}
+.plg-header .gtm-compare-example { color: var(--amber); }
+.slg-header .gtm-compare-example { color: var(--ink3); }
+.gtm-compare-steps {
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 0;
+}
+.gtm-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gtm-step:last-child { border-bottom: none; }
+.gtm-step-arrow {
+  font-size: 14px; color: var(--line); flex-shrink: 0;
+  margin-top: 1px;
+}
+.plg-arrow { color: var(--amber-mid); }
+.gtm-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.gtm-step-text strong { color: var(--ink); }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* gtm funnel */
+.slack-funnel {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.funnel-title {
+  padding: 16px 24px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: var(--ink);
+}
+.funnel-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.funnel-step {
+  padding: 20px 18px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.funnel-step:last-child { border-right: none; }
+.funnel-step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 26px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 6px;
+}
+.funnel-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 6px;
+}
+.funnel-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.funnel-step-text strong { color: var(--ink); }
+.funnel-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper); padding: 2px 0;
+}
+.funnel-step:last-child .funnel-arrow { display: none; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .gtm-canvas { max-width: 100%; }
+  .gtm-compare { grid-template-columns: 1fr; }
+  .gtm-component { grid-template-columns: 140px 1fr; }
+  .funnel-steps { grid-template-columns: 1fr 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#64 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>GTM <em>上市策略</em></h1>
+  <p class="hero-desc">Go-to-Market 策略是你向客户推出产品、进入市场的完整作战计划。它回答五个核心问题：卖给谁、为什么选你、怎么定价、如何触达、用什么方式获客。策略选错，好产品也会死在发布日。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/gtm.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>好产品也会死在发布日</h2>
+  <p class="prose">产品经理最常见的一个盲点是：把产品做好之后，以为用户会自动找上来。现实是，产品质量只是成功的前提，而不是充分条件。</p>
+  <p class="prose">Google Wave（2009）技术卓越，GTM 失败——没有明确的 ICP，没有具体的使用场景，向所有人推销意味着向没有人推销。Quibi（2020）融资 17.5 亿美元，6 个月后关闭——优质内容配上了错误的渠道和定价策略。</p>
+  <p class="prose">GTM 框架迫使团队在发布前回答最难的问题：<strong>谁是你的前 100 个客户？他们在哪里？为什么是现在选择你？如何让他们告诉 101 个人？</strong></p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>GTM 五要素画布</h2>
+  <p class="prose">一个完整的 GTM 策略由五个相互关联的模块组成。每个模块的决策都会影响其他模块——它们是一个系统，不是一个清单。</p>
+
+  <div class="gtm-canvas">
+    <div class="gtm-component">
+      <div class="gtm-num">
+        <div class="gtm-num-label">01</div>
+        <div class="gtm-num-title">Target Market</div>
+        <div class="gtm-cn">目标市场</div>
+      </div>
+      <div class="gtm-body">
+        <div class="gtm-body-title">谁是你的理想客户（ICP）？</div>
+        <div class="gtm-body-text">定义 Ideal Customer Profile：公司规模、行业、角色、痛点、技术栈、预算规模。越具体越好。「所有需要项目管理的团队」是一个市场，不是 ICP。「20-100 人的软件公司，使用 GitHub，Jira 用起来太重」才是 ICP。</div>
+      </div>
+    </div>
+    <div class="gtm-component">
+      <div class="gtm-num">
+        <div class="gtm-num-label">02</div>
+        <div class="gtm-num-title">Value Proposition</div>
+        <div class="gtm-cn">价值主张</div>
+      </div>
+      <div class="gtm-body">
+        <div class="gtm-body-title">为什么应该选你，而不是竞品或现状？</div>
+        <div class="gtm-body-text">不是功能列表，而是客户结果。好的价值主张格式：「我们帮助 [ICP]，实现 [具体结果]，不像 [替代方案] 那样 [痛点]。」Slack 的价值主张：「It's like email, but you're actually excited to open it.」</div>
+      </div>
+    </div>
+    <div class="gtm-component">
+      <div class="gtm-num">
+        <div class="gtm-num-label">03</div>
+        <div class="gtm-num-title">Pricing & Packaging</div>
+        <div class="gtm-cn">定价与套餐</div>
+      </div>
+      <div class="gtm-body">
+        <div class="gtm-body-title">如何定价？按什么指标收费？</div>
+        <div class="gtm-body-text">定价模型选择：Freemium（免费增值）、按席位（per seat）、按用量（usage-based）、按成果（outcome-based）。关键：收费指标应与客户价值正相关。Twilio 按 API 调用次数收费——你的业务越好，你付的越多，这是公平的。</div>
+      </div>
+    </div>
+    <div class="gtm-component">
+      <div class="gtm-num">
+        <div class="gtm-num-label">04</div>
+        <div class="gtm-num-title">Distribution Channels</div>
+        <div class="gtm-cn">分发渠道</div>
+      </div>
+      <div class="gtm-body">
+        <div class="gtm-body-title">客户在哪里？如何触达他们？</div>
+        <div class="gtm-body-text">直销（官网注册）、inside sales（电话 + 邮件）、field sales（企业上门）、渠道伙伴、应用市场（App Store、Salesforce AppExchange）。渠道选择必须匹配 ICP 的购买行为，不能只看自己擅长什么。</div>
+      </div>
+    </div>
+    <div class="gtm-component">
+      <div class="gtm-num">
+        <div class="gtm-num-label">05</div>
+        <div class="gtm-num-title">Customer Acquisition</div>
+        <div class="gtm-cn">获客策略</div>
+      </div>
+      <div class="gtm-body">
+        <div class="gtm-body-title">PLG、SLG，还是混合模式？</div>
+        <div class="gtm-body-text">PLG（Product-Led Growth）：产品本身是获客和留存的引擎，用户自主发现价值，典型如 Slack、Figma、Notion。SLG（Sales-Led Growth）：销售团队主导，适合决策链长、合同大的企业软件，典型如 Salesforce、Workday。大多数成熟公司最终走向 PLG + SLG 混合。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLG vs SLG comparison -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-top:40px;margin-bottom:16px;">两种 GTM 模式对比</div>
+  <div class="gtm-compare">
+    <div class="gtm-compare-card">
+      <div class="gtm-compare-header plg-header">
+        <div class="gtm-compare-name">PLG · 产品主导增长</div>
+        <div class="gtm-compare-example">Slack 的路径</div>
+      </div>
+      <div class="gtm-compare-steps">
+        <div class="gtm-step">
+          <div class="gtm-step-arrow plg-arrow">→</div>
+          <div class="gtm-step-text"><strong>免费层</strong>：零摩擦进入，无需信用卡，个人或小团队免费</div>
+        </div>
+        <div class="gtm-step">
+          <div class="gtm-step-arrow plg-arrow">→</div>
+          <div class="gtm-step-text"><strong>病毒式团队传播</strong>：一个人用了，邀请同事，团队整体迁移</div>
+        </div>
+        <div class="gtm-step">
+          <div class="gtm-step-arrow plg-arrow">→</div>
+          <div class="gtm-step-text"><strong>Land and Expand</strong>：从一个小团队渗透整个公司</div>
+        </div>
+        <div class="gtm-step">
+          <div class="gtm-step-arrow plg-arrow">→</div>
+          <div class="gtm-step-text"><strong>企业化升级</strong>：公司 IT 部门「发现」已有大量员工在用，主动采购</div>
+        </div>
+      </div>
+    </div>
+    <div class="gtm-compare-card">
+      <div class="gtm-compare-header slg-header">
+        <div class="gtm-compare-name">SLG · 销售主导增长</div>
+        <div class="gtm-compare-example">Salesforce 的路径</div>
+      </div>
+      <div class="gtm-compare-steps">
+        <div class="gtm-step">
+          <div class="gtm-step-arrow">→</div>
+          <div class="gtm-step-text"><strong>企业销售</strong>：AE 主动开发目标客户，Top-down 进入</div>
+        </div>
+        <div class="gtm-step">
+          <div class="gtm-step-arrow">→</div>
+          <div class="gtm-step-text"><strong>专属 AE</strong>：每个大客户配专属客户经理，全程陪跑</div>
+        </div>
+        <div class="gtm-step">
+          <div class="gtm-step-arrow">→</div>
+          <div class="gtm-step-text"><strong>自上而下实施</strong>：高管决策，全公司强制推行</div>
+        </div>
+        <div class="gtm-step">
+          <div class="gtm-step-arrow">→</div>
+          <div class="gtm-step-text"><strong>续约与扩展</strong>：CSM 负责续约，成功案例驱动新客户开发</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">任何产品的重大里程碑都需要 GTM 策略——不是「我们发布了什么」的计划，而是「谁会买、为什么、怎么买」的作战计划。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">新产品发布</div>
+      <div class="sc-desc">在 Launch Day 之前，GTM 策略应该已经完成——包括第一批目标用户、Messaging、渠道和成功指标。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌍</div>
+      <div class="sc-title">新市场进入</div>
+      <div class="sc-desc">进入新地区或新行业时，原有的 GTM 不能直接复制。需要重新定义 ICP、渠道和价值主张。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">✨</div>
+      <div class="sc-title">重大功能上线</div>
+      <div class="sc-desc">不只是发版本号，而是一次获客机会。谁会最先受益？如何让他们知道？怎样让他们分享？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">PLG 转 SLG</div>
+      <div class="sc-desc">当产品增长进入企业化阶段，需要重新设计 GTM：何时建销售团队？谁是第一个 AE 的目标客户？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价模式重构</div>
+      <div class="sc-desc">从免费到付费、从按席位到按用量的定价迁移，都需要完整的 GTM 策略配合，否则极易流失现有用户。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">融资与 Board 汇报</div>
+      <div class="sc-desc">投资人评估的不只是产品，而是「你知道如何卖出去」。一份清晰的 GTM 是拿到 Series A 的关键信号。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Slack 的 GTM 策略<br>（2013–2015）</h2>
+  <p class="prose">2013 年，即时通讯工具市场已经很拥挤：HipChat、Yammer、IRC，还有所有人都在用的邮件。Stewart Butterfield 的 GTM 策略不是「做一个更好的 HipChat」，而是找到一个完全不同的入市路径。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Slack</div>
+        <div class="case-subtitle">教科书级 PLG GTM · 2013–2015</div>
+      </div>
+      <div class="case-year-badge">2013–2015</div>
+    </div>
+
+    <!-- Slack funnel -->
+    <div class="slack-funnel">
+      <div class="funnel-title">Slack 的 GTM 漏斗：从开发者到公司全员</div>
+      <div class="funnel-steps">
+        <div class="funnel-step">
+          <div class="funnel-step-num">01</div>
+          <div class="funnel-step-label">Target</div>
+          <div class="funnel-step-text">瞄准<strong>小型科技团队</strong>，HipChat / IRC 的早期使用者——高影响力的技术意见领袖</div>
+          <div class="funnel-arrow">›</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-num">02</div>
+          <div class="funnel-step-label">Hook</div>
+          <div class="funnel-step-text">免费进入，<strong>无需审批</strong>，一个工程师就能让整个团队开始用——绕过 IT 决策链</div>
+          <div class="funnel-arrow">›</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-num">03</div>
+          <div class="funnel-step-label">Expand</div>
+          <div class="funnel-step-text">团队内病毒传播 → 公司内跨团队扩散 → 公司对公司的口碑传播，<strong>自然渗透</strong></div>
+          <div class="funnel-arrow">›</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-num">04</div>
+          <div class="funnel-step-label">Revenue</div>
+          <div class="funnel-step-text">企业主动联系采购，而非被销售推动——<strong>被「拉」入采购流程</strong>，而非被「推」</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎯</div>
+        <div class="panel-title">GTM 五要素拆解</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">01</div><span><strong>ICP：</strong>使用 GitHub/IRC 的小型技术团队，对 HipChat 感到失望</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">02</div><span><strong>价值主张：</strong>「就像邮件，但你真的会期待打开它」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">03</div><span><strong>定价：</strong>Freemium（小团队永久免费，付费解锁搜索 + 集成）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">04</div><span><strong>渠道：</strong>直接注册，早期无销售团队</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">05</div><span><strong>获客：</strong>公司内口碑传播，公司间交叉感染</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">GTM 核心赌注</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>先攻开发者和技术人员（高影响力群体），让他们把 Slack 带进每家公司</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>让公司主动「拉」Slack 进采购流程，而非 Slack 销售「推」进去</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>前 70% 的 ARR 来自近零 CAC 的自然增长</span></div>
+      </div>
+    </div>
+
+    <!-- metrics -->
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">$7M</div>
+        <div class="metric-label">上线 12 个月内达到的 ARR</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">≈$0</div>
+        <div class="metric-label">前 70% 收入的获客成本</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">0人</div>
+        <div class="metric-label">早期销售团队规模</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>GTM 策略最容易踩的五个坑</h2>
+  <p class="prose">GTM 失败很少是因为产品不好，更多是因为策略错误。这五个错误是最常见的、也是最致命的。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>没有 ICP，向所有人卖等于向没人卖。</strong>「我们的目标客户是所有需要提升效率的企业」不是一个 ICP。好的 ICP 应该具体到：你能列出前 50 个目标公司的名字。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>抄竞品 GTM，而不是根据自己产品的优势设计。</strong>Salesforce 的 SLG 模式适合 Salesforce，但不一定适合你的 PLG 产品。GTM 策略必须和你的产品特性、增长机制匹配。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>先打最大市场，而不是先打最早期采用者。</strong>早期市场（Early Adopters）和主流市场（Early Majority）之间有一条鸿沟（Geoffrey Moore 的 Crossing the Chasm）。跳过早期采用者直接打主流市场，几乎必败。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>过度投资获客，忽视客户成功。</strong>获客成本（CAC）是显性的，客户流失成本是隐性的。LTV / CAC 比率低于 3 的业务无法持续。在建销售团队之前，先建客户成功团队。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>发布前没有定义 GTM 成功指标。</strong>「让更多人知道我们」不是指标。好的 GTM 成功指标：前 90 天激活率、前 30 天 NRR、ICP 内的 Logo 增长数。没有指标就没有学习，没有学习就无法迭代。</div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从商学院理论到产品上市的操作手册</h2>
+  <p class="prose">GTM（Go-to-Market，上市策略）并非某一个人的发明，而是市场营销、销售管理和产品战略数十年实践的集成产物。它的核心问题始终如一：一个产品在推向市场时，应该卖给谁、通过什么渠道、用什么信息、以什么价格？随着科技产品的产品—市场契合（PMF）概念兴起，GTM 从销售驱动演变为由产品增长、用户成功和社区驱动的多维度战略体系。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1960s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">麦卡锡提出 4P 营销组合</div>
+        <div class="tl-detail">密歇根州立大学教授杰罗姆·麦卡锡（Jerome McCarthy）在《基础营销》中提出产品、价格、渠道、促销的 4P 框架，首次将上市策略的关键变量系统化，奠定了现代 GTM 规划的理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1991</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">杰弗里·摩尔《跨越鸿沟》重塑科技产品上市思维</div>
+        <div class="tl-detail">杰弗里·摩尔（Geoffrey Moore）出版《跨越鸿沟》，揭示高科技产品在早期采用者和主流市场之间存在巨大断层，提出「保龄球道」细分市场聚焦策略，彻底改变了科技公司制定 GTM 策略的方式。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">SaaS 模式催生产品主导增长 GTM</div>
+        <div class="tl-detail">Salesforce 等 SaaS 公司的成功验证了免费试用、病毒传播和自助服务上手的新型 GTM 模式。产品本身成为获客和留存的主要渠道，「产品主导增长」（PLG）概念开始萌芽，将 GTM 从销售主导转向产品主导。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">PLG 概念正式提出</div>
+        <div class="tl-detail">OpenView Venture Partners 分析师布雷克·巴特利特（Blake Bartlett）正式提出「产品主导增长」（Product-Led Growth）概念，以 Slack、Dropbox、Zoom 为案例，系统阐述以产品体验驱动用户获取、转化和扩张的 GTM 战略，颠覆了传统企业软件的销售模式。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《产品主导增长》出版，GTM 进入新范式</div>
+        <div class="tl-detail">Wes Bush 出版《Product-Led Growth》，将 PLG GTM 策略系统化为可操作的行动框架。与此同时，「社区主导增长」（Community-Led Growth）和「开发者主导增长」等新型 GTM 变体相继涌现，GTM 策略体系持续演进。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-stp.html">
+      <span class="rt-e-name">STP 市场定位</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：市场细分与定位是制定上市策略的前提</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-storybrand.html">
+      <span class="rt-e-name">StoryBrand 故事品牌</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用故事框架打磨上市传播的核心叙事</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-elevator-pitch.html">
+      <span class="rt-e-name">电梯演讲模板</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将上市策略提炼为简洁有力的推介话术</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-competitive-positioning-map.html">
+      <span class="rt-e-name">竞争定位地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：竞争定位明确差异化优势以指导上市策略</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-value-proposition-canvas.html">
+      <span class="rt-e-name">价值主张画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：价值主张画布确保上市策略以客户为中心</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='gtm';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

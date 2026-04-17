@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>StoryBrand 故事品牌 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── SB7 STORY ARC ── */
+.story-arc { margin-top: 40px; }
+.arc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 20px;
+}
+
+/* Horizontal flow */
+.arc-flow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.arc-node {
+  padding: 20px 14px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.arc-node:last-child { border-right: none; }
+.arc-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.arc-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 6px;
+}
+.arc-name {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px; line-height: 1.3;
+}
+.arc-desc { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+.arc-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper2); padding: 2px 0;
+}
+.arc-node:last-child .arc-arrow { display: none; }
+
+/* Highlight nodes */
+.arc-char { background: var(--amber-light); }
+.arc-char .arc-num { color: var(--amber-mid); }
+.arc-guide { background: var(--teal-light); }
+.arc-guide .arc-num { color: var(--teal-mid); }
+.arc-success { background: var(--teal-light); }
+.arc-success .arc-num { color: var(--teal-mid); }
+.arc-fail { background: var(--rose-light); }
+.arc-fail .arc-num { color: var(--rose-mid); }
+
+/* Worked example */
+.worked-example {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 760px;
+}
+.we-header {
+  background: var(--paper2);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.we-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.we-product {
+  font-size: 13px; color: var(--amber); font-weight: 600;
+}
+.we-rows { display: flex; flex-direction: column; }
+.we-row {
+  display: grid; grid-template-columns: 140px 1fr;
+  border-bottom: 1px solid var(--line);
+  min-height: 44px;
+}
+.we-row:last-child { border-bottom: none; }
+.we-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+  padding: 12px 16px;
+  background: var(--paper2);
+  border-right: 1px solid var(--line);
+  display: flex; align-items: flex-start;
+  line-height: 1.4;
+}
+.we-value {
+  font-size: 13px; color: var(--ink2);
+  padding: 12px 16px;
+  line-height: 1.6;
+}
+.we-value strong { color: var(--amber); }
+
+/* ── CASE ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Before/After comparison */
+.before-after {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ba-col { padding: 24px; }
+.ba-col:first-child { border-right: 1px solid var(--line); background: var(--rose-light); }
+.ba-col:last-child { background: var(--teal-light); }
+.ba-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.ba-col:first-child .ba-label { color: var(--rose); }
+.ba-col:last-child .ba-label { color: var(--teal); }
+.ba-text {
+  font-size: 14px; line-height: 1.65;
+  font-style: italic;
+}
+.ba-col:first-child .ba-text { color: var(--rose); }
+.ba-col:last-child .ba-text { color: var(--teal); }
+.ba-note { font-size: 12px; margin-top: 10px; line-height: 1.5; }
+.ba-col:first-child .ba-note { color: var(--rose); opacity: 0.8; }
+.ba-col:last-child .ba-note { color: var(--teal); opacity: 0.8; }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── STEPS ── */
+.steps-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 0;
+  position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 64px; flex-shrink: 0;
+}
+.step-num-badge {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--amber-light);
+  border: 2px solid var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber);
+  flex-shrink: 0;
+  z-index: 2;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--amber-mid), var(--line));
+  margin: 4px 0;
+}
+.step-card:last-child .step-connector { display: none; }
+.step-body {
+  flex: 1;
+  padding: 0 0 40px 20px;
+}
+.step-header {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 12px; padding-top: 8px;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  background: var(--paper2);
+  padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.step-content {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 14px;
+}
+.step-who {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--ink3);
+  margin-bottom: 12px;
+}
+.step-who-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .arc-flow { grid-template-columns: 1fr 1fr; }
+  .we-row { grid-template-columns: 100px 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .before-after { grid-template-columns: 1fr; }
+  .ba-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#66 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>StoryBrand<br><em>故事品牌</em></h1>
+  <p class="hero-desc">大多数公司的网站在讲自己的故事——「我们有最先进的技术……」。但客户不在乎你，他们才是自己故事的主角。StoryBrand 的 SB7 框架让你成为向导（Yoda），而不是英雄（Luke），从根本上重构品牌沟通的逻辑。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/storybrand.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>你的网站在说「我们」，客户想听「你们」</h2>
+  <p class="prose">打开任意一家 SaaS 公司的主页，你大概率会看到这样的文案：「业界领先的 XX 平台，采用最新 AI 技术，帮助企业实现数字化转型……」。这段话犯了 StoryBrand 所说的最致命错误：<strong>公司把自己放在了故事的中心。</strong></p>
+  <p class="prose">问题在于，人类大脑在接收信息时只关心一件事：「这和我有什么关系？」当一个网站在讲「我们有多厉害」而不是「你的问题是什么 / 我们怎么帮你解决」，访客的大脑会在 5 秒内做出判断：「这里没有我要的答案」，然后离开。</p>
+  <p class="prose">Donald Miller 在《Building a StoryBrand》中观察到，所有成功的故事（从《星球大战》到《饥饿游戏》）都遵循同一个结构：<strong>主角想要某样东西，遇到了阻碍，遇见了向导，得到了计划，采取了行动，避免了失败，最终赢得了成功。</strong>把你的品牌叙事嵌入这个结构，用户会立刻理解「这个产品是为我准备的」。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>SB7 叙事弧与 BrandScript</h2>
+  <p class="prose">StoryBrand 的核心工具是 BrandScript——一张把你的品牌叙事填入 7 个格子的工作表。这 7 个要素共同构成一个完整的故事弧，让你的营销材料天然地「说人话」。</p>
+
+  <div class="story-arc">
+    <div class="arc-title">SB7 故事弧 — 7 个核心要素</div>
+    <div class="arc-flow">
+      <div class="arc-node arc-char">
+        <div class="arc-num">1</div>
+        <div class="arc-role">A Character</div>
+        <div class="arc-name">客户 = 主角</div>
+        <div class="arc-desc">他们想要什么？渴望的具体结果。</div>
+        <div class="arc-arrow">›</div>
+      </div>
+      <div class="arc-node">
+        <div class="arc-num">2</div>
+        <div class="arc-role">Has a Problem</div>
+        <div class="arc-name">三层问题</div>
+        <div class="arc-desc">外部问题 + 内心恐惧 + 更大意义</div>
+        <div class="arc-arrow">›</div>
+      </div>
+      <div class="arc-node arc-guide">
+        <div class="arc-num">3</div>
+        <div class="arc-role">Meets a Guide</div>
+        <div class="arc-name">你 = 向导</div>
+        <div class="arc-desc">同理心 + 权威性，不是英雄</div>
+        <div class="arc-arrow">›</div>
+      </div>
+      <div class="arc-node">
+        <div class="arc-num">4</div>
+        <div class="arc-role">Who Gives a Plan</div>
+        <div class="arc-name">清晰路径</div>
+        <div class="arc-desc">3–4 步，让合作看起来简单</div>
+        <div class="arc-arrow">›</div>
+      </div>
+      <div class="arc-node">
+        <div class="arc-num">5</div>
+        <div class="arc-role">Calls to Action</div>
+        <div class="arc-name">双重 CTA</div>
+        <div class="arc-desc">直接 CTA + 过渡 CTA</div>
+        <div class="arc-arrow">›</div>
+      </div>
+      <div class="arc-node arc-fail">
+        <div class="arc-num">6</div>
+        <div class="arc-role">Avoid Failure</div>
+        <div class="arc-name">失败场景</div>
+        <div class="arc-desc">如果不行动，会失去什么？</div>
+        <div class="arc-arrow">›</div>
+      </div>
+      <div class="arc-node arc-success">
+        <div class="arc-num">7</div>
+        <div class="arc-role">End in Success</div>
+        <div class="arc-name">成功场景</div>
+        <div class="arc-desc">行动之后，生活变成什么样？</div>
+      </div>
+    </div>
+
+    <!-- Worked example -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;">BrandScript 完整示例 — 项目管理 SaaS 工具</div>
+    <div class="worked-example">
+      <div class="we-header">
+        <div class="we-title">StoryBrand BrandScript</div>
+        <div class="we-product">项目管理 SaaS · 示例填写</div>
+      </div>
+      <div class="we-rows">
+        <div class="we-row">
+          <div class="we-label">主角渴望</div>
+          <div class="we-value">带领团队按时、不混乱地交付项目的忙碌团队负责人</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">外部问题</div>
+          <div class="we-value">截止日期一再延误，任务在 Slack 消息里丢失，没人知道谁负责什么</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">内心恐惧</div>
+          <div class="we-value">「我是不是一个不称职的 leader？我的团队看我还是一团乱。」</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">哲学意义</div>
+          <div class="we-value">优秀的团队值得拥有让他们专注的工具，而不是被工具消耗精力</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">向导身份</div>
+          <div class="we-value"><strong>同理心：</strong>「我们知道团队协作有多难，尤其是在远程环境下。」<br><strong>权威性：</strong>「已帮助 10,000+ 个团队按时交付项目，包括 Shopify、Notion、Linear。」</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">清晰路径</div>
+          <div class="we-value">1. 免费开始，5 分钟建立项目 → 2. 邀请团队成员 → 3. 今天就交付你的第一个项目</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">直接 CTA</div>
+          <div class="we-value"><strong>立即免费开始</strong>（主按钮）</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">过渡 CTA</div>
+          <div class="we-value">观看 3 分钟产品演示（次级链接）</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">失败场景</div>
+          <div class="we-value">继续用混乱的 Slack 线程管理项目，团队士气下滑，关键项目再次延期，你的信用在老板那里被消耗</div>
+        </div>
+        <div class="we-row">
+          <div class="we-label">成功场景</div>
+          <div class="we-value">每个人都清楚自己该做什么，截止日期被遵守，你有时间做真正重要的战略工作，而不是追问「这个完成了吗？」</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">StoryBrand 不只是一个文案工具，它是一种让所有营销沟通保持一致性的叙事操作系统。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🌐</div>
+      <div class="sc-title">产品官网重写</div>
+      <div class="sc-desc">网站首屏 hero section 的文案是最高频被误用的地方——「关于我们」变「关于你」，转化率立竿见影。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📧</div>
+      <div class="sc-title">邮件营销序列</div>
+      <div class="sc-desc">SB7 的 7 个要素天然适合 7 封邮件序列：每封邮件对应一个叙事节点，把用户带入故事。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎤</div>
+      <div class="sc-title">销售 Pitch Deck</div>
+      <div class="sc-desc">投资人和企业买家也是人，他们也被故事吸引。用 SB7 结构重组你的销售演示，把产品特性转化为客户故事。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">品牌重塑与定位调整</div>
+      <div class="sc-desc">当产品扩展了但品牌叙事还停留在最初版本，BrandScript 帮你找到新的叙事主线，对齐所有对外传播。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📱</div>
+      <div class="sc-title">App Store 产品描述与截图文案</div>
+      <div class="sc-desc">用户在 App Store 最多给你 3 秒钟。SB7 迫使你把「你的功能」变成「他们的结果」，大幅提升下载转化。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📣</div>
+      <div class="sc-title">社交媒体内容策略</div>
+      <div class="sc-desc">每一条内容都应该让用户看见自己——而不是看见你。用 SB7 建立内容选题框架，确保每条内容都在服务主角（客户）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Pantene × P&G<br>「Strong is Beautiful」品牌转型</h2>
+  <p class="prose">宝洁旗下的 Pantene 是一个典型的「产品功能驱动」品牌——多年来的核心文案聚焦在成分和技术上：「ProV 复合配方」「卓越修护力」「99% 有效防断」。这些文案都在说产品，没有说客户。</p>
+  <p class="prose">Donald Miller 在《Building a StoryBrand》中以 Pantene 作为典型案例：应用 SB7 框架重构品牌叙事后，主角从「Pantene 的 ProV 技术」变成了「想要在职场上被认真对待的女性」，向导从「先进洗发水」变成了「理解强大女性的品牌」。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Pantene (P&G)</div>
+        <div class="case-subtitle">StoryBrand 品牌叙事重构 · 「Strong is Beautiful」战役</div>
+      </div>
+      <div class="case-year-badge">SB7 应用</div>
+    </div>
+
+    <!-- Before/After -->
+    <div class="before-after">
+      <div class="ba-col">
+        <div class="ba-label">重构前 — 产品作为主角</div>
+        <div class="ba-text">「Superior Damage Repair Formula with Pro-V Complex. Repairs up to 10 years of damage.」</div>
+        <div class="ba-note">焦点：产品成分和技术参数。客户在哪里？他们不在这段话里。</div>
+      </div>
+      <div class="ba-col">
+        <div class="ba-label">重构后 — 客户作为主角</div>
+        <div class="ba-text">「Strong hair for strong women. We understand what it means to be taken seriously.」</div>
+        <div class="ba-note">焦点：客户的内心渴望（被认真对待）。产品退到「向导」的位置上。</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">✦</div>
+        <div class="panel-title">SB7 解构：Pantene 的 BrandScript</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">1</div><span><strong>主角：</strong>想要在职场上展现自信的职业女性</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">2</div><span><strong>外部问题：</strong>发质受损、暗淡无光；<strong>内心恐惧：</strong>「人们会认真对待我吗？」；<strong>哲学意义：</strong>强大的女性值得强大的头发</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">3</div><span><strong>向导：</strong>Pantene（「我们理解强大头发对强大女性意味着什么」）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">5</div><span><strong>CTA：</strong>「Find your formula」（直接）/ 「Take our hair quiz」（过渡）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">7</div><span><strong>成功：</strong>女性自信地走进会议室做演示</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">→</div>
+        <div class="panel-title">Basecamp 官网重写（2018）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✕</div><span><strong>重写前：</strong>「Basecamp 3 — All-in-one toolkit: Chats, todos, files, schedules, and more.」（功能列表）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span><strong>重写后：</strong>「Basecamp puts everything you need to get work done in one place. Stress-free project management for teams that want clarity.」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>关键变化：「all-in-one toolkit」（产品描述）→「stress-free for teams that want clarity」（客户渴望）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Basecamp 在其 Signal v. Noise 博客公开记录了此次文案重写的思考过程和转化率提升</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">+44%</div>
+        <div class="metric-label">Pantene 销售增长（叙事重构后，产品配方未变）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">0</div>
+        <div class="metric-label">产品配方改变（仅改变了「谁是故事主角」）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">SvN</div>
+        <div class="metric-label">Basecamp Signal v. Noise 博客公开记录了重写过程与结果</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">!</div>
+        <div class="panel-title">最常见的误区</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>用「我们」开头的每一句文案，都是在把自己放在英雄的位置上</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>列功能（「支持 100+ 集成」）而不是说结果（「无需切换工具」）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">!</div><span>只有直接 CTA（「立即购买」）而没有过渡 CTA，流失了还没准备好的访客</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">产品经理的关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>功能不卖产品，结果卖产品——把每个功能翻译成「用户的生活因此变成什么样」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>内心问题（恐惧、自我怀疑）通常是用户真正付费的原因，而不是外部问题</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>你的权威不需要吹嘘——「已帮助 X 家企业解决 Y 问题」比「业界领先」更有说服力</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何创建你的 BrandScript</h2>
+  <p class="prose">这是一个 4–6 小时的工作坊流程，适合产品、市场和增长团队共同参与。完成后，所有人对外的沟通都应该以这份 BrandScript 为准。</p>
+
+  <div class="steps-flow">
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">定义主角与渴望</div>
+          <div class="step-time">45 分钟</div>
+        </div>
+        <div class="step-content">
+          用一句话描述你的客户主角：他是谁，他的身份标签是什么。然后写下他在外部层面<strong>具体渴望得到什么</strong>——不是「成功」这样的模糊词汇，而是「在 Q3 结束前让团队的项目延期率从 40% 降到 10%」这样的具体结果。<br><br>
+          重要约束：一个 BrandScript 只有一个主角。如果你说「我们服务所有人」，你的故事就没有主角，也就不会吸引任何人。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 市场负责人 · 用研团队</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>如果你有多个目标客户群，为每个群体分别做一份 BrandScript，然后选择最重要的那个作为主网站的主叙事，其他的用于专属落地页。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">挖掘三层问题</div>
+          <div class="step-time">60 分钟</div>
+        </div>
+        <div class="step-content">
+          三层问题是 SB7 中最有深度的部分：<br><br>
+          <strong>外部问题（表面）：</strong>你的产品解决的实际、可见的问题是什么？<br>
+          <strong>内心问题（情感）：</strong>这个外部问题让客户产生什么样的感受和自我怀疑？<br>
+          <strong>哲学问题（意义）：</strong>为什么这个问题不该存在于世界上？有什么更大的是非对错？<br><br>
+          关键洞察：客户购买产品，表面上是为了解决外部问题，但真正驱动付费行为的往往是内心问题。Pantene 卖的不是洗发水，而是「被认真对待的自信」。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 客户成功团队（他们最了解客户内心的声音）</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>从客户访谈录音里找内心问题——当客户说「我不想让我的老板觉得……」「我担心……」「我希望团队不会认为我……」，这些就是内心问题的原始素材。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">建立向导身份</div>
+          <div class="step-time">30 分钟</div>
+        </div>
+        <div class="step-content">
+          写两段话：一段表达<strong>同理心</strong>（「我们知道 X 有多难……」），一段展现<strong>权威性</strong>（具体的成果、数字、社会证明）。这两者缺一不可：只有同理心是「我也很惨」；只有权威是「我很厉害但不理解你」；两者结合才是值得信任的向导。<br><br>
+          Yoda 之所以是好向导，是因为他既理解 Luke 的痛苦（「沉重你觉得，是吗」），也有无可置疑的实力（800 年的原力修行）。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 创始人 · 市场团队</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>权威性不一定要是数字——如果你是新产品，「我们的团队有 10 年 XX 行业经验」或「我们曾经是你的客户，亲身体验过这个问题」也是有力的权威声明。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">简化计划与双重 CTA</div>
+          <div class="step-time">45 分钟</div>
+        </div>
+        <div class="step-content">
+          写一个 3 步计划，让「与你合作」这件事看起来简单、清晰、无风险。这三步要足够简单，让用户一眼就能理解全程——不是你的内部流程，而是用户视角的行动路径。<br><br>
+          然后写两个 CTA：<strong>直接 CTA</strong>（「立即购买 / 开始免费试用」——用于已准备好的用户）和<strong>过渡 CTA</strong>（「下载指南 / 观看演示」——用于需要更多信息的用户）。把两个 CTA 都放在每个页面上，因为你不知道访客现在处于哪个决策阶段。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 市场团队 · 增长团队</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>「3 步计划」不是你的 onboarding 流程，而是一个关于「和你合作是什么感觉」的故事。步骤 1 通常是「开始」，步骤 2 是「使用」，步骤 3 是「结果」——把终点（成功场景）嵌进计划里。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">写成功 / 失败场景</div>
+          <div class="step-time">30 分钟</div>
+        </div>
+        <div class="step-content">
+          明确写出两个场景：<br><br>
+          <strong>失败场景：</strong>如果客户不采取行动，他们会失去什么？要具体——不是「错过机会」，而是「你的竞争对手会用这个工具更快迭代，而你的团队还在用 Excel 追踪 bug」。<br><br>
+          <strong>成功场景：</strong>使用你的产品之后，客户的生活/工作变成什么样？要描绘一个画面，而不是一个功能列表。把这两个场景用在 hero section、邮件开头和销售演示的第一页。<br><br>
+          心理学依据：「损失厌恶」让失败场景比成功愿景更能驱动行动，但两者都需要——失败场景激活紧迫感，成功场景提供方向感。
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者</span>
+          <span>产品经理 · 市场负责人 · 销售团队</span>
+        </div>
+        <div class="step-tip"><strong>实战贴士：</strong>BrandScript 完成后，立刻用它来审查你现有的官网首页。数一数有多少句话以「我们」开头——那就是需要重写的句子数量。把每一个「我们」改成「你」，看看文案感觉是不是立刻不同了。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>好莱坞英雄叙事结构如何革新品牌营销传播</h2>
+  <p class="prose">StoryBrand框架由美国作家唐纳德·米勒（Donald Miller）于2017年在同名著作中提出，将约瑟夫·坎贝尔（Joseph Campbell）的"英雄之旅"叙事结构系统化为品牌传播工具。核心洞察是：品牌应让"客户"成为故事中的英雄，而"品牌"则扮演引路人角色，从而彻底改变企业讲述自己的方式。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1949</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">坎贝尔提出英雄之旅原型</div>
+        <div class="tl-detail">神话学者约瑟夫·坎贝尔在《千面英雄》中系统归纳了人类故事的普遍叙事结构——英雄之旅（The Hero's Journey）：英雄接受召唤、历经磨难、遇见导师、最终成长转变。这一结构被乔治·卢卡斯等电影人奉为《星球大战》等系列作品的创作蓝本，也成为后来StoryBrand框架的叙事基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1970至80年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">好莱坞故事结构理论走向系统化</div>
+        <div class="tl-detail">编剧理论家悉德·菲尔德（Syd Field）等人将好莱坞商业叙事结构提炼为可教授的剧本写作方法，三幕剧结构、角色弧线等概念在编剧教育中广泛普及。这一时期的叙事结构研究为营销人员后来将电影叙事逻辑迁移至品牌传播领域奠定了方法论储备。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2009至2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">唐纳德·米勒发展品牌叙事理论</div>
+        <div class="tl-detail">唐纳德·米勒在其早期著作与巡回演讲中开始探索将英雄之旅应用于企业品牌传播的可能性。他观察到大多数企业的营销传播犯了同一错误：将自己塑造为故事中的英雄，而非客户问题的解决者。这一洞察成为后来StoryBrand体系的核心批判起点。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2017</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《故事品牌》出版，框架正式确立</div>
+        <div class="tl-detail">唐纳德·米勒出版《Building a StoryBrand》，提出完整的SB7框架：人物（Character）、问题（Problem）、向导（Guide）、计划（Plan）、行动（Action）、回避失败（Avoid Failure）、成功（Success）。书中大量真实案例证明了将客户置于英雄位置的叙事转变能显著提升品牌传播效果，出版后迅速登上《纽约时报》畅销书榜。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2018至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">成为产品营销与增长领域的标准工具</div>
+        <div class="tl-detail">StoryBrand框架被SaaS公司、初创企业与传统品牌广泛采用，用于重构官网文案、产品发布叙事与内容营销策略。米勒创建的"认证StoryBrand向导"（Certified StoryBrand Guide）咨询认证体系在全球吸引了数千名营销顾问加入，形成了围绕这一框架的完整商业生态。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-story-spine.html">
+      <span class="rt-e-name">故事骨架法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">叙事简化：将品牌故事压缩为骨架结构</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-elevator-pitch.html">
+      <span class="rt-e-name">电梯演讲模板</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将品牌叙事浓缩为30秒介绍</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-gtm.html">
+      <span class="rt-e-name">GTM 上市策略</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：以品牌故事驱动上市沟通策略</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-stp.html">
+      <span class="rt-e-name">STP 市场定位</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：定位目标受众后再构建品牌叙事</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='storybrand';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

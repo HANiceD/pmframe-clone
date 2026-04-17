@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>服务蓝图 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184e30;
+  --amber-rgb: 24, 78, 48;
+  --amber-light: #eff8f3;
+  --amber-light-rgb: 239, 248, 243;
+  --amber-mid: #64937a;
+  --amber-mid-rgb: 100, 147, 122;
+  --amber-ink: #163e25;
+  --amber-ink-rgb: 22, 62, 37;
+  --teal: #1a5c38;
+  --teal-rgb: 26, 92, 56;
+  --teal-light: #e8f5ee;
+  --teal-light-rgb: 232, 245, 238;
+  --teal-mid: #8bb09c;
+  --teal-mid-rgb: 139, 176, 156;
+  --rose: #17472b;
+  --rose-rgb: 23, 71, 43;
+  --rose-light: #ecf7f1;
+  --rose-light-rgb: 236, 247, 241;
+  --rose-mid: #81a893;
+  --rose-mid-rgb: 129, 168, 147;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── HISTORY ── */
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 80px; top: 0; bottom: 0;
+  width: 1px; background: var(--line);
+}
+.tl-item {
+  display: flex; gap: 32px; margin-bottom: 36px;
+  position: relative;
+}
+.tl-year {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); width: 80px; flex-shrink: 0;
+  text-align: right; padding-top: 2px;
+}
+.tl-dot {
+  position: absolute; left: 74px;
+  top: 10px; width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--amber-mid);
+  z-index: 2;
+}
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.case-vpc-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.cvf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cvf-grid {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 0; align-items: center;
+}
+.cvf-half { display: flex; flex-direction: column; gap: 0; }
+.cvf-section {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+}
+.cvf-section:first-child { border-radius: 8px 8px 0 0; }
+.cvf-section:last-child { border-radius: 0 0 8px 8px; border-top: none; }
+.cvf-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cvf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 4px; line-height: 1.4;
+}
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.cvf-arrow {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; font-size: 18px; color: var(--amber-mid);
+}
+.cvf-match-row {
+  grid-column: 1 / -1;
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px; border: 1px solid var(--amber-mid);
+  display: flex; align-items: center; gap: 16px;
+}
+.cmr-icon { font-size: 20px; }
+.cmr-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.cmr-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── STEPS ── */
+.steps-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 32px; }
+.step-item {
+  padding: 20px 16px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.step-item:last-child { border-right: none; }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px; color: var(--line);
+  z-index: 2; background: var(--paper);
+  padding: 2px 0;
+}
+.step-item:last-child .step-arrow { display: none; }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card {
+  padding: 20px;
+  border-radius: 8px; border: 1px solid var(--line);
+}
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 12px; font-weight: 500;
+}
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cvf-grid { grid-template-columns: 1fr; }
+  .cvf-arrow { display: none; }
+  .sb-table { font-size: 11px; }
+}
+
+/* ── SERVICE BLUEPRINT CASE STUDY ── */
+.bp-table-wrap { overflow-x: auto; margin-top: 32px; }
+.bp-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 760px; }
+.bp-table th { background: var(--ink); color: white; padding: 12px 14px; text-align: left; font-family: 'Fraunces', serif; font-weight: 300; font-size: 14px; border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; }
+.bp-table th:first-child { background: var(--paper2); color: var(--ink3); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.bp-table td { padding: 12px 14px; border: 1px solid var(--line); vertical-align: top; line-height: 1.55; }
+.bp-row-user { background: var(--paper); }
+.bp-row-front { background: var(--teal-light); }
+.bp-row-back { background: var(--paper2); }
+.bp-row-system { background: var(--amber-light); }
+.bp-row-pain { background: var(--rose-light); }
+.bp-row-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); background: var(--paper2); font-weight: 600; white-space: nowrap; }
+.bp-row-front .bp-row-label { color: var(--teal); background: none; }
+.bp-row-pain td { color: var(--rose); font-size: 11px; }
+.bp-line { display: flex; align-items: center; gap: 12px; margin: 6px 0; font-size: 11px; color: var(--ink3); font-style: italic; }
+.bp-line::before { content: '— '; }
+.bp-result { margin-top: 24px; padding: 20px 24px; background: var(--teal-light); border: 1px solid var(--teal-mid); border-radius: 10px; }
+.bp-result-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+.bp-result-list { display: flex; flex-direction: column; gap: 8px; }
+.bp-result-item { display: flex; gap: 10px; font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.bp-result-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); flex-shrink: 0; }
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">用户洞察 · #07</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>服务<br><em>蓝图</em></h1>
+  <p class="hero-desc">服务不只是前台。每一个用户看得见的瞬间，背后都有看不见的机器在运转。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">提出者</span><span class="m-value">G. Lynn Shostack</span>    </div>
+    <div class="m-item"><span class="m-label">来源</span><span class="m-value">1984年 HBR 文章《Designing Services That Deliver》</span></div>
+    <div class="m-item"><span class="m-label">适合阶段</span><span class="m-value">服务设计期 · 流程优化期</span></div>
+    <div class="m-item"><span class="m-label">使用时长</span><span class="m-value">跨部门工作坊 1–2 天 · 绘制 + 审查 3–5 天</span>
+  </div>
+  
+      <a class="skill-btn-meta" href="skills/service-blueprint.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">服务蓝图最适合那些用户旅程横跨多个触点、涉及前后台协作的场景。它能让隐性的服务流程变得可见，从而发现断点、冗余与优化机会。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">新服务设计</div>
+      <div class="sc-desc">在新服务上线前，用蓝图规划前台体验与后台支撑，避免上线后出现协调盲区。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">客户投诉根因分析</div>
+      <div class="sc-desc">当用户反馈体验差，蓝图帮助追溯问题是出在接触点、后台流程还是支持系统。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📱</div>
+      <div class="sc-title">线上线下整合</div>
+      <div class="sc-desc">O2O 场景中，蓝图明确数字触点与实体触点如何无缝衔接，防止体验断层。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">服务交付效率优化</div>
+      <div class="sc-desc">识别后台流程中的瓶颈、重复操作和等待时间，针对性地优化交付效率。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">外包流程梳理</div>
+      <div class="sc-desc">明确哪些环节由第三方承接，界定服务边界与责任归属，降低外包风险。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">数字化转型规划</div>
+      <div class="sc-desc">将现有服务蓝图中的人工流程标注出来，评估哪些环节适合自动化或数字化替代。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK VIZ -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>五层泳道，拆解服务的完整系统</h2>
+  <p class="prose">服务蓝图以「可见线」为界，将服务分为用户可见的前台层与用户看不见的后台层。五条泳道从上到下依次展示用户行为、前台接触、后台支撑和支持系统，形成完整的服务地图。</p>
+
+  <style>
+  .sb-wrap { margin-top: 40px; overflow-x: auto; }
+  .sb-table {
+    width: 100%; min-width: 680px;
+    border-collapse: collapse;
+    font-size: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .sb-table th {
+    padding: 10px 12px;
+    background: var(--ink);
+    color: rgba(255,255,255,0.85);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    font-weight: 500;
+  }
+  .sb-table th:first-child { text-align: left; width: 110px; }
+  .sb-table td {
+    padding: 12px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    text-align: center;
+  }
+  .sb-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.06em;
+    font-weight: 500; text-align: left;
+    padding-left: 14px;
+  }
+  .sb-row-user td { background: var(--teal-light); }
+  .sb-row-user td:first-child { color: var(--teal); }
+  .sb-row-front td { background: var(--paper); }
+  .sb-row-front td:first-child { color: var(--ink2); }
+  .sb-row-back td { background: var(--amber-light); }
+  .sb-row-back td:first-child { color: var(--amber); }
+  .sb-row-sys td { background: var(--paper2); }
+  .sb-row-sys td:first-child { color: var(--ink3); }
+  /* Divider rows */
+  .sb-divider td {
+    background: var(--paper3);
+    border-top: 2px dashed var(--ink3);
+    border-bottom: 2px dashed var(--ink3);
+    padding: 4px 12px;
+    text-align: left;
+  }
+  .sb-divider-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink3);
+  }
+  .sb-chip {
+    display: inline-block;
+    font-size: 11px; padding: 3px 8px; border-radius: 3px;
+    margin: 2px;
+    line-height: 1.4;
+  }
+  .chip-u { background: var(--teal-light); color: var(--teal); }
+  .chip-f { background: var(--paper3); color: var(--ink2); }
+  .chip-b { background: var(--amber-light); color: var(--amber); }
+  .chip-s { background: var(--rose-light); color: var(--rose); }
+  </style>
+
+  <div class="sb-wrap">
+    <table class="sb-table">
+      <thead>
+        <tr>
+          <th>服务泳道</th>
+          <th>预约</th>
+          <th>到达</th>
+          <th>点单</th>
+          <th>等待取单</th>
+          <th>离开</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- User actions -->
+        <tr class="sb-row-user">
+          <td>用户行为</td>
+          <td><span class="sb-chip chip-u">手机 App 下单</span></td>
+          <td><span class="sb-chip chip-u">到店取号</span></td>
+          <td><span class="sb-chip chip-u">确认订单</span></td>
+          <td><span class="sb-chip chip-u">等叫号</span></td>
+          <td><span class="sb-chip chip-u">拿咖啡离开</span></td>
+        </tr>
+        <!-- Frontstage -->
+        <tr class="sb-row-front">
+          <td>前台接触</td>
+          <td><span class="sb-chip chip-f">App 界面</span><span class="sb-chip chip-f">菜单展示</span></td>
+          <td><span class="sb-chip chip-f">取号屏幕</span><span class="sb-chip chip-f">店员问候</span></td>
+          <td><span class="sb-chip chip-f">收银台</span><span class="sb-chip chip-f">支付确认</span></td>
+          <td><span class="sb-chip chip-f">叫号显示屏</span></td>
+          <td><span class="sb-chip chip-f">产品交付</span><span class="sb-chip chip-f">道别</span></td>
+        </tr>
+        <!-- Visibility line -->
+        <tr class="sb-divider">
+          <td colspan="6">
+            <span class="sb-divider-label">── 可见线（Line of Visibility）─────────────────────────────────────────</span>
+          </td>
+        </tr>
+        <!-- Backstage -->
+        <tr class="sb-row-back">
+          <td>后台支撑</td>
+          <td><span class="sb-chip chip-b">订单系统接收</span></td>
+          <td><span class="sb-chip chip-b">排队算法</span></td>
+          <td><span class="sb-chip chip-b">备料指令</span><span class="sb-chip chip-b">制作分配</span></td>
+          <td><span class="sb-chip chip-b">咖啡师制作</span><span class="sb-chip chip-b">质检</span></td>
+          <td><span class="sb-chip chip-b">库存更新</span></td>
+        </tr>
+        <!-- Internal line -->
+        <tr class="sb-divider">
+          <td colspan="6">
+            <span class="sb-divider-label">── 内部互动线（Line of Internal Interaction）───────────────────────────</span>
+          </td>
+        </tr>
+        <!-- Support systems -->
+        <tr class="sb-row-sys">
+          <td>支持系统</td>
+          <td><span class="sb-chip chip-s">支付平台</span><span class="sb-chip chip-s">POS 系统</span></td>
+          <td><span class="sb-chip chip-s">会员数据库</span></td>
+          <td><span class="sb-chip chip-s">ERP 库存</span></td>
+          <td><span class="sb-chip chip-s">设备维护</span><span class="sb-chip chip-s">供应链</span></td>
+          <td><span class="sb-chip chip-s">数据分析</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>03</span> 来源与历史</div>
+  <h2>从金融服务到服务设计的通用语言</h2>
+  <p class="prose">服务蓝图由银行家出身的 G. Lynn Shostack 发明，她意识到服务业缺少像工程图纸一样精确描述服务流程的工具，于是借鉴工业流程图，创造了这一至今仍在广泛使用的方法。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1982</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Shostack 提出服务设计可视化理念</div>
+        <div class="tl-detail">时任花旗银行副总裁的 G. Lynn Shostack 发现服务业长期缺乏系统化设计工具，开始研究如何将服务流程像工程图纸一样可视化，提出「服务蓝图」概念原型。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1984</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">HBR 论文《Designing Services That Deliver》发表</div>
+        <div class="tl-detail">Shostack 在《哈佛商业评论》发表服务蓝图完整方法论，引发广泛关注。论文中以鞋子擦鞋服务为例，展示如何用蓝图拆解服务流程，揭示失败点与等待时间。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1992</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Bitner 等人完善方法论</div>
+        <div class="tl-detail">Mary Jo Bitner、Amy Ostrom 等学者系统完善了服务蓝图框架，增加了「可见线」与「内部互动线」的概念，使蓝图能够更精确地区分前台与后台，成为今天通用的标准形式。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IDEO 将其纳入服务设计工具箱</div>
+        <div class="tl-detail">设计咨询公司 IDEO 在服务创新实践中大量采用服务蓝图，并与用户旅程图结合使用，推动该工具从学术界走向设计实践社区，成为 HCD（以人为中心的设计）方法论的重要组件。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2018</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字化服务蓝图工具涌现</div>
+        <div class="tl-detail">Miro、Lucidchart、Smaply 等协作工具推出专属服务蓝图模板，支持远程团队实时共绘。数字化服务设计时代，蓝图开始加入 API 调用、数据流等技术层，适应互联网产品需求。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Marriott Hotels — 数字入住体验重设计</h2>
+  <p class="prose">Marriott 推出手机钥匙（Mobile Key）功能后发现，尽管 App 下载量高，但实际使用率不足 30%。团队绘制了完整的服务蓝图，发现问题根本不在 App，而在后台系统与前台流程的多个断点。</p>
+
+  <div class="case-header" style="margin-top:40px; border-radius:10px; display:flex; align-items:center; justify-content:space-between; padding:28px; background:var(--ink); color:white;">
+    <div>
+      <div class="case-company">Marriott Hotels</div>
+      <div class="case-subtitle">国际酒店集团 · Mobile Key 数字入住体验</div>
+    </div>
+    <div class="case-year-badge">2019</div>
+  </div>
+
+  <div class="bp-table-wrap">
+    <table class="bp-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>预订房间</th>
+          <th>抵达酒店</th>
+          <th>办理入住</th>
+          <th>入住期间</th>
+          <th>退房离开</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="bp-row-user">
+          <td class="bp-row-label">用户行为</td>
+          <td>在 App 或网站选房下单</td>
+          <td>停车场走向大堂，掏出手机准备直接上楼</td>
+          <td>绕过前台直接乘电梯上楼（使用手机钥匙）</td>
+          <td>用手机开门、控制房间设施</td>
+          <td>App 上一键退房</td>
+        </tr>
+        <tr class="bp-row-front">
+          <td class="bp-row-label">前台接触点</td>
+          <td>预订确认邮件 + App 推送</td>
+          <td>大堂指示牌、前台接待员</td>
+          <td>无交互</td>
+          <td>房间内智能控制面板</td>
+          <td>退房确认推送</td>
+        </tr>
+        <tr class="bp-row-back">
+          <td class="bp-row-label">后台支撑</td>
+          <td>PMS 系统分配房间，生成数字钥匙令牌</td>
+          <td>门卫系统接收 App 信号</td>
+          <td>房间清洁状态需实时同步到 App</td>
+          <td>物联网设备状态监控</td>
+          <td>生成账单、关闭钥匙权限、触发客房清洁任务</td>
+        </tr>
+        <tr class="bp-row-system">
+          <td class="bp-row-label">支持系统</td>
+          <td>PMS + 身份验证 API</td>
+          <td>BLE 蓝牙门禁系统</td>
+          <td>客房管理系统 (HMS) + App 后端</td>
+          <td>IoT 平台 + 客服系统</td>
+          <td>PMS + billing 系统</td>
+        </tr>
+        <tr class="bp-row-pain">
+          <td class="bp-row-label" style="color:var(--rose);">痛点识别</td>
+          <td>数字钥匙提前 24h 才激活，但用户预订后立即期望有钥匙</td>
+          <td>信号不稳定，30% 用户在大堂门口刷卡失败，被迫去前台排队</td>
+          <td>客房未打扫完毕但钥匙已激活，用户到了房间才发现需要等</td>
+          <td>手机没电时完全无法进房，且无备用方案提示</td>
+          <td>退房后账单有时延迟 1 小时才到，用户以为出了问题</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bp-result">
+    <div class="bp-result-label">关键设计改进 — 蓝图绘制后发现 3 个关键断点</div>
+    <div class="bp-result-list">
+      <div class="bp-result-item">
+        <span class="bp-result-num">①</span>
+        <span>数字钥匙激活时机（预订→到达之间的 24h 空白）→ 改为「接近酒店 2km 自动激活」</span>
+      </div>
+      <div class="bp-result-item">
+        <span class="bp-result-num">②</span>
+        <span>蓝牙信号覆盖盲区 → 在大堂入口增设 4 个 BLE 信号放大器</span>
+      </div>
+      <div class="bp-result-item">
+        <span class="bp-result-num">③</span>
+        <span>客房状态未实时同步 → 与 HMS 系统做双向 API 集成，钥匙仅在客房确认就绪后激活</span>
+      </div>
+      <div class="bp-result-item" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--teal-mid); font-weight:500; color:var(--teal);">
+        <span class="bp-result-num" style="color:var(--teal);">结果</span>
+        <span>手机钥匙使用率从 28% 提升至 61%，前台等候时间减少 43%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>五步绘制一张服务蓝图</h2>
+  <p class="prose">服务蓝图绘制应由跨职能团队共同参与——前台、后台、技术、运营缺一不可。单一视角绘制的蓝图往往遗漏关键支撑环节。</p>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">映射用户行为层</div>
+      <div class="step-desc">从用户旅程图出发，将用户的每个行为动作按时间顺序排列在最顶层，这是蓝图的骨架。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">绘制前台接触点</div>
+      <div class="step-desc">在每个用户行为下方，列出用户能直接看到或感知到的服务元素：界面、人员、物理环境。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">梳理后台支撑流程</div>
+      <div class="step-desc">划出可见线，在线下方列出支撑前台行为所需的后台操作：审批、备货、制作、物流等。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">标注支持系统</div>
+      <div class="step-desc">画出内部互动线，在最底层列出支撑后台运作的系统与工具：ERP、数据库、第三方 API。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-title">识别薄弱环节</div>
+      <div class="step-desc">标注失败点（X）、等待时间（⏱）和协调断点（⚡），为每个问题点制定改进行动。</div>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">✓ 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>邀请前台与后台人员共同参与绘制，视角缺一不可</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>用不同颜色标注失败点、等待时间和情感高/低点</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>先绘制现状蓝图（As-is），再绘制目标蓝图（To-be）</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>定期更新蓝图，新功能上线后同步反映在服务蓝图中</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">✗ 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要只由产品团队单独绘制，后台流程必须由执行者确认</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要把蓝图绘制得过于理想，必须反映现实中实际发生的流程</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要忽视「支持系统」层，很多失败点源于系统间的数据断层</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要试图一次覆盖所有服务路径，先聚焦最常见的主流程</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-user-journey-map.html">
+      <span class="rt-e-name">用户旅程地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：提炼前台用户视角的体验关键点</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-empathy-map.html">
+      <span class="rt-e-name">同理心地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：补充服务触点背后的用户情感细节</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-contextual-inquiry.html">
+      <span class="rt-e-name">情境调查法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：实地观察验证蓝图中的服务假设</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-affinity-diagram.html">
+      <span class="rt-e-name">亲和图（KJ 法）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：归类服务断点和痛点找改进方向</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='service-blueprint';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

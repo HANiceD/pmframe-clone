@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>任务驱动 JTBD · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184e30;
+  --amber-rgb: 24, 78, 48;
+  --amber-light: #eff8f3;
+  --amber-light-rgb: 239, 248, 243;
+  --amber-mid: #64937a;
+  --amber-mid-rgb: 100, 147, 122;
+  --amber-ink: #163e25;
+  --amber-ink-rgb: 22, 62, 37;
+  --teal: #1a5c38;
+  --teal-rgb: 26, 92, 56;
+  --teal-light: #e8f5ee;
+  --teal-light-rgb: 232, 245, 238;
+  --teal-mid: #8bb09c;
+  --teal-mid-rgb: 139, 176, 156;
+  --rose: #17472b;
+  --rose-rgb: 23, 71, 43;
+  --rose-light: #ecf7f1;
+  --rose-light-rgb: 236, 247, 241;
+  --rose-mid: #81a893;
+  --rose-mid-rgb: 129, 168, 147;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 56px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 24px;
+}
+h1 em { font-style: italic; color: var(--amber); }
+.hero-desc { font-size: 17px; color: var(--ink2); line-height: 1.75; max-width: 480px; }
+
+.meta-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+}
+.meta-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
+.meta-value { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px; }
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── JTBD VISUAL ── */
+.jtbd-wrap { margin-top: 40px; max-width: 860px; }
+
+/* Hub & Spoke diagram */
+.jtbd-hub {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+.jtbd-center-box {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px; height: 90px;
+  background: var(--amber-light);
+  border: 2px solid var(--amber-mid);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 12px;
+  z-index: 5;
+}
+.jtbd-center-text {
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 400;
+  color: var(--amber);
+  line-height: 1.3;
+}
+.jtbd-satellite {
+  position: absolute;
+  width: 130px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+  text-align: center;
+  z-index: 4;
+}
+.jtbd-sat-label {
+  font-size: 11px; font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.jtbd-sat-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--ink3);
+  letter-spacing: 0.06em;
+}
+
+/* Positions: top, top-right, bottom-right, bottom, top-left */
+.jtbd-sat-top { top: 10px; left: 50%; transform: translateX(-50%); }
+.jtbd-sat-tr { top: 50px; right: 20px; }
+.jtbd-sat-br { bottom: 50px; right: 20px; }
+.jtbd-sat-b { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.jtbd-sat-tl { top: 50px; left: 20px; }
+
+/* SVG connector lines */
+.jtbd-connector-svg {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Comparison table */
+.jtbd-compare {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.jtbd-compare-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: var(--ink);
+}
+.jtbd-col-label {
+  padding: 12px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.jtbd-col-label:last-child { border-right: none; }
+.jtbd-col-label.dim { color: rgba(255,255,255,0.4); }
+.jtbd-col-label.trad { color: rgba(255,255,255,0.6); }
+.jtbd-col-label.jtbd { color: var(--amber-mid); }
+.jtbd-compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.jtbd-compare-row:first-child { border-top: none; }
+.jtbd-compare-cell {
+  padding: 14px 16px;
+  font-size: 13px;
+  border-right: 1px solid var(--line);
+  line-height: 1.5;
+}
+.jtbd-compare-cell:last-child { border-right: none; }
+.jtbd-compare-cell.dim { color: var(--ink3); font-size: 12px; background: var(--paper2); }
+.jtbd-compare-cell.trad { color: var(--ink2); }
+.jtbd-compare-cell.jtbd-val { color: var(--amber); font-weight: 500; background: var(--amber-light); }
+
+/* ── HISTORY/CASE/STEPS ── */
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 80px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+.tl-year { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: var(--amber); width: 80px; flex-shrink: 0; text-align: right; padding-top: 2px; }
+.tl-dot { position: absolute; left: 74px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--amber-mid); z-index: 2; }
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header { grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px; color: white; display: flex; align-items: center; justify-content: space-between; }
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.case-vpc-full { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 10px; padding: 28px; background: var(--paper); }
+.cvf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cvf-grid { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 0; align-items: center; }
+.cvf-half { display: flex; flex-direction: column; gap: 0; }
+.cvf-section { padding: 16px 20px; border: 1px solid var(--line); }
+.cvf-section:first-child { border-radius: 8px 8px 0 0; }
+.cvf-section:last-child { border-radius: 0 0 8px 8px; border-top: none; }
+.cvf-section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.cvf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 4px; line-height: 1.4; }
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.cvf-arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 18px; color: var(--amber-mid); }
+.cvf-match-row { grid-column: 1 / -1; margin-top: 20px; padding: 16px 20px; background: var(--amber-light); border-radius: 8px; border: 1px solid var(--amber-mid); display: flex; align-items: center; gap: 16px; }
+.cmr-icon { font-size: 20px; }
+.cmr-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.cmr-text strong { color: var(--amber); font-weight: 600; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 32px; }
+.step-item { padding: 20px 16px; border-right: 1px solid var(--line); position: relative; }
+.step-item:last-child { border-right: none; }
+.step-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; color: var(--paper3); line-height: 1; margin-bottom: 8px; }
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--line); z-index: 2; background: var(--paper); padding: 2px 0; }
+.step-item:last-child .step-arrow { display: none; }
+
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .jtbd-hub { height: auto; position: static; flex-direction: column; gap: 12px; }
+  .jtbd-center-box, .jtbd-satellite { position: static; transform: none; width: 100%; }
+  .jtbd-connector-svg { display: none; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cvf-grid { grid-template-columns: 1fr; }
+  .cvf-arrow { display: none; }
+  .jtbd-compare-header, .jtbd-compare-row { grid-template-columns: 1fr; }
+  .jtbd-forces { grid-template-columns: 1fr; }
+}
+
+.jtbd-job-box { margin-top: 32px; padding: 24px 28px; border: 2px solid var(--amber-mid); border-radius: 10px; background: var(--amber-light); max-width: 680px; }
+.jtbd-job-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
+.jtbd-job-statement { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; line-height: 1.6; color: var(--ink); }
+.jtbd-job-statement em { color: var(--amber); font-style: italic; }
+.jtbd-forces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.jtbd-force { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.jtbd-force-push { background: var(--teal-light); border-color: var(--teal-mid); }
+.jtbd-force-pull { background: var(--amber-light); border-color: var(--amber-mid); }
+.jtbd-force-anxiety { background: var(--rose-light); border-color: var(--rose-mid); }
+.jtbd-force-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
+.jtbd-force-push .jtbd-force-label { color: var(--teal); }
+.jtbd-force-pull .jtbd-force-label { color: var(--amber); }
+.jtbd-force-anxiety .jtbd-force-label { color: var(--rose); }
+.jtbd-force-item { font-size: 13px; color: var(--ink2); line-height: 1.6; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.jtbd-force-item:last-child { border-bottom: none; }
+.jtbd-compete { margin-top: 24px; }
+.jtbd-compete-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 14px; }
+.jtbd-compete-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.jtbd-compete-name { font-size: 13px; color: var(--ink2); width: 160px; flex-shrink: 0; }
+.jtbd-compete-bar { flex: 1; height: 8px; background: var(--paper3); border-radius: 4px; overflow: hidden; }
+.jtbd-compete-fill { height: 100%; border-radius: 4px; }
+.jtbd-compete-pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink3); width: 36px; text-align: right; }
+.jtbd-insight { margin-top: 24px; padding: 24px 28px; background: var(--ink); border-radius: 10px; }
+.jtbd-insight-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+.jtbd-insight-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.75; }
+.jtbd-insight-text strong { color: var(--amber-mid); }
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">用户洞察 · #04</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>任务<br><em>驱动</em></h1>
+  <p class="hero-desc">用户不是在买你的产品，而是在雇佣它完成一件事。找到那件事，才找到了真正的竞争对手。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">提出者</span><span class="m-value">Clayton Christensen · Bob Moesta</span>    </div>
+    <div class="m-item"><span class="m-label">来源</span><span class="m-value">1990 年代哈佛研究 · 2016《Competing Against Luck》</span></div>
+    <div class="m-item"><span class="m-label">适合阶段</span><span class="m-value">产品定义期 · 转型期 · 竞品分析</span></div>
+    <div class="m-item"><span class="m-label">使用时长</span><span class="m-value">深度访谈 1–2 周 · 分析 1–2 天</span>
+  </div>
+  
+      <a class="skill-btn-meta" href="skills/jtbd.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">JTBD 最适合需要重新审视「谁是我们的竞争对手」和「为什么用户选择我们」的场景。当按用户属性细分无法解释增长或流失时，改用「任务」视角往往能带来意想不到的洞察。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">发现非预期竞争对手</div>
+      <div class="sc-desc">用任务视角重新定义竞争格局，发现「不做」或「用其他方式做」才是真正的对手。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">停滞增长分析</div>
+      <div class="sc-desc">当 DAU 和收入停滞不前，JTBD 访谈能揭示用户「雇佣」你的产品完成的真实任务是否已改变。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌏</div>
+      <div class="sc-title">新市场进入</div>
+      <div class="sc-desc">进入新地区或新客户群前，识别当地用户正在用什么方式完成同样的任务，找到切入点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价策略</div>
+      <div class="sc-desc">理解用户把你的产品和什么放在一起对比，才能制定出用户愿意接受的价格锚点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚖️</div>
+      <div class="sc-title">功能取舍判断</div>
+      <div class="sc-desc">当 Roadmap 争议激烈时，回到「哪些功能服务于核心任务」这一问题，帮助做出取舍。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">✍️</div>
+      <div class="sc-title">营销文案优化</div>
+      <div class="sc-desc">用任务语言而非产品特性语言写文案，让用户立刻感受到「这个产品是为我准备的」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK VIZ -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>一个核心任务，五个维度</h2>
+  <p class="prose">JTBD 框架的核心是识别用户要完成的「Job」——围绕这个核心任务，延伸出功能性、情感性、社交性三类任务维度，以及制约完成任务的阻力因素和衡量任务完成的成功指标。</p>
+
+  <div class="jtbd-wrap">
+    <!-- Hub and Spoke -->
+    <div class="jtbd-hub">
+      <!-- SVG connector lines -->
+      <svg class="jtbd-connector-svg" viewBox="0 0 860 320" preserveAspectRatio="none">
+        <!-- Center box at 430,160 (90x45 half) -->
+        <!-- Top satellite: 430, 55 center approx -->
+        <line x1="430" y1="115" x2="430" y2="85" stroke="#dedad2" stroke-width="1.5"/>
+        <!-- Top-right: ~680, 100 center -->
+        <line x1="510" y1="145" x2="640" y2="115" stroke="#dedad2" stroke-width="1.5"/>
+        <!-- Bottom-right: ~680, 235 center -->
+        <line x1="510" y1="180" x2="640" y2="215" stroke="#dedad2" stroke-width="1.5"/>
+        <!-- Bottom: 430, 270 center -->
+        <line x1="430" y1="205" x2="430" y2="250" stroke="#dedad2" stroke-width="1.5"/>
+        <!-- Top-left: ~180, 100 center -->
+        <line x1="350" y1="145" x2="220" y2="115" stroke="#dedad2" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Center -->
+      <div class="jtbd-center-box">
+        <div class="jtbd-center-text">用户要完成的<br>Job</div>
+      </div>
+
+      <!-- Top -->
+      <div class="jtbd-satellite jtbd-sat-top" style="border-color: var(--teal-light); background: var(--teal-light);">
+        <div class="jtbd-sat-label" style="color: var(--teal);">功能性任务</div>
+        <div class="jtbd-sat-en">Functional</div>
+      </div>
+
+      <!-- Top-right -->
+      <div class="jtbd-satellite jtbd-sat-tr" style="border-color: var(--amber-mid); background: var(--amber-light);">
+        <div class="jtbd-sat-label" style="color: var(--amber);">情感性任务</div>
+        <div class="jtbd-sat-en">Emotional</div>
+      </div>
+
+      <!-- Bottom-right -->
+      <div class="jtbd-satellite jtbd-sat-br" style="border-color: var(--rose-mid); background: var(--rose-light);">
+        <div class="jtbd-sat-label" style="color: var(--rose);">阻力因素</div>
+        <div class="jtbd-sat-en">Constraints</div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="jtbd-satellite jtbd-sat-b" style="border-color: var(--line); background: var(--paper2);">
+        <div class="jtbd-sat-label" style="color: var(--ink2);">成功指标</div>
+        <div class="jtbd-sat-en">Success Metrics</div>
+      </div>
+
+      <!-- Top-left -->
+      <div class="jtbd-satellite jtbd-sat-tl" style="border-color: #c0d8e8; background: #eaf3fb;">
+        <div class="jtbd-sat-label" style="color: #1a6090;">社交性任务</div>
+        <div class="jtbd-sat-en">Social</div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="jtbd-compare">
+      <div class="jtbd-compare-header">
+        <div class="jtbd-col-label dim">对比维度</div>
+        <div class="jtbd-col-label trad">传统视角</div>
+        <div class="jtbd-col-label jtbd">JTBD 视角</div>
+      </div>
+      <div class="jtbd-compare-row">
+        <div class="jtbd-compare-cell dim">产品描述</div>
+        <div class="jtbd-compare-cell trad">功能特性清单（更快、更便宜）</div>
+        <div class="jtbd-compare-cell jtbd-val">用户能完成什么任务，情境是什么</div>
+      </div>
+      <div class="jtbd-compare-row">
+        <div class="jtbd-compare-cell dim">竞争对手定义</div>
+        <div class="jtbd-compare-cell trad">同品类产品（同类 App）</div>
+        <div class="jtbd-compare-cell jtbd-val">所有能完成同一任务的方式（含「不做」）</div>
+      </div>
+      <div class="jtbd-compare-row">
+        <div class="jtbd-compare-cell dim">用户细分方式</div>
+        <div class="jtbd-compare-cell trad">人口属性（年龄、性别、地域）</div>
+        <div class="jtbd-compare-cell jtbd-val">任务场景与情境（什么时候、为什么雇佣）</div>
+      </div>
+      <div class="jtbd-compare-row">
+        <div class="jtbd-compare-cell dim">创新方向</div>
+        <div class="jtbd-compare-cell trad">改进现有功能，基于竞品对比</div>
+        <div class="jtbd-compare-cell jtbd-val">帮助用户更好地完成任务，发现未被满足的任务</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>03</span> 来源与历史</div>
+  <h2>从哈佛研究到硅谷主流方法论</h2>
+  <p class="prose">JTBD 理论诞生于 Clayton Christensen 的创新研究，经过 Bob Moesta 的实践完善，最终通过《Competing Against Luck》走向全球产品界。奶昔研究是其最广为人知的经典案例。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Christensen 哈佛研究萌芽</div>
+        <div class="tl-detail">Clayton Christensen 在哈佛商学院研究颠覆式创新时，逐渐发现传统产品-市场细分无法解释创新为何成功或失败，开始探索「用户任务」作为分析框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2003</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《创新者的解答》深化理论</div>
+        <div class="tl-detail">Christensen 与 Michael Raynor 合著出版，书中进一步发展了「雇佣产品完成任务」的概念，首次系统提出 Jobs-to-be-Done 的分析框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2007</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Bob Moesta 奶昔研究经典案例</div>
+        <div class="tl-detail">Bob Moesta 与 Christensen 合作研究麦当劳奶昔销量问题。通过 JTBD 访谈发现：消费者在早晨「雇佣」奶昔完成的任务是「在无聊的通勤中有件事情可以做」，而非「满足甜食需求」。这一案例成为 JTBD 最广泛引用的示范。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《Competing Against Luck》出版</div>
+        <div class="tl-detail">Christensen 等人正式出版 JTBD 理论专著，系统阐述理论框架与实践方法，迅速成为产品经理和创业者必读书目，JTBD 正式进入主流产品方法论体系。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">成为硅谷产品方法论主流</div>
+        <div class="tl-detail">JTBD 被 Intercom、Basecamp、Amplitude 等顶级产品公司广泛采用，成为产品面试、PRD 写作、用户研究的标准框架之一。Bob Moesta 创立 The ReWired Group 专注 JTBD 咨询实践。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Intercom 重新定义「客服软件」的竞争边界</h2>
+  <p class="prose">Intercom 早期被定位为「实时聊天软件」，增长陷入瓶颈。联合创始人 Des Traynor 运用 JTBD 框架，重新审视用户「雇佣」Intercom 完成的真正任务，发现了一个颠覆性洞察：真正的竞争对手不是 Zendesk，而是用户自己写的 Python 脚本。</p>
+
+  <div class="case-header" style="margin-top: 40px;">
+    <div>
+      <div class="case-company">Intercom</div>
+      <div class="case-subtitle">客户沟通平台 · JTBD 框架驱动的竞争重定位</div>
+    </div>
+    <div class="case-year-badge">2016</div>
+  </div>
+
+  <div class="jtbd-job-box">
+    <div class="jtbd-job-label">核心任务陈述 · Job Statement</div>
+    <div class="jtbd-job-statement">
+      当 <em>我们的用户增长到需要管理客户关系时</em>，<br>
+      我想要 <em>在正确的时机向正确的用户发送精准消息</em>，<br>
+      这样我就能 <em>减少客户流失，提升用户价值</em>
+    </div>
+  </div>
+
+  <div class="jtbd-forces">
+    <div class="jtbd-force jtbd-force-push">
+      <div class="jtbd-force-label">推力 Push — 驱动用户寻找解决方案</div>
+      <div class="jtbd-force-item">手动发邮件效率极低，无法个性化</div>
+      <div class="jtbd-force-item">用户行为数据散落在各处无法利用</div>
+      <div class="jtbd-force-item">工程师要为每个通知需求单独写脚本</div>
+    </div>
+    <div class="jtbd-force jtbd-force-pull">
+      <div class="jtbd-force-label">拉力 Pull — 新解决方案的吸引力</div>
+      <div class="jtbd-force-item">基于用户行为触发自动消息</div>
+      <div class="jtbd-force-item">无需工程师介入，产品/运营可自助</div>
+      <div class="jtbd-force-item">数据与消息在同一平台，闭环分析</div>
+    </div>
+    <div class="jtbd-force jtbd-force-anxiety">
+      <div class="jtbd-force-label">阻力 Anxiety — 切换顾虑</div>
+      <div class="jtbd-force-item">迁移现有客服历史记录</div>
+      <div class="jtbd-force-item">团队学习新工具的成本</div>
+      <div class="jtbd-force-item">担心自动消息变成「骚扰」</div>
+    </div>
+  </div>
+
+  <div class="jtbd-compete">
+    <div class="jtbd-compete-title">用户「雇佣」的替代方案分布 · Competing Solutions Map</div>
+    <div class="jtbd-compete-row">
+      <div class="jtbd-compete-name">自写 Python 脚本</div>
+      <div class="jtbd-compete-bar"><div class="jtbd-compete-fill" style="width:45%;background:var(--rose);"></div></div>
+      <div class="jtbd-compete-pct">45%</div>
+    </div>
+    <div class="jtbd-compete-row">
+      <div class="jtbd-compete-name">Mailchimp 批量邮件</div>
+      <div class="jtbd-compete-bar"><div class="jtbd-compete-fill" style="width:28%;background:var(--amber);"></div></div>
+      <div class="jtbd-compete-pct">28%</div>
+    </div>
+    <div class="jtbd-compete-row">
+      <div class="jtbd-compete-name">Zendesk 手动客服</div>
+      <div class="jtbd-compete-bar"><div class="jtbd-compete-fill" style="width:18%;background:var(--paper3);"></div></div>
+      <div class="jtbd-compete-pct">18%</div>
+    </div>
+    <div class="jtbd-compete-row">
+      <div class="jtbd-compete-name">无解决方案</div>
+      <div class="jtbd-compete-bar"><div class="jtbd-compete-fill" style="width:9%;background:var(--paper2);"></div></div>
+      <div class="jtbd-compete-pct">9%</div>
+    </div>
+  </div>
+
+  <div class="jtbd-insight">
+    <div class="jtbd-insight-label">关键洞察 · Key Insight</div>
+    <div class="jtbd-insight-text">Intercom 发现自己最强劲的竞争对手是<strong>用户自己写的代码</strong>——这意味着用户愿意付出极高成本完成这个任务，也意味着真正的 <strong>WTP（支付意愿）远高于市场定价</strong>。重新定位后，Intercom 将定价提高 3 倍，增长反而加速。</div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>五步识别真实任务</h2>
+  <p class="prose">JTBD 研究的核心是访谈，而且是特殊的「切换访谈」——重点询问用户最近一次开始用或停止用某个产品时发生了什么，从行为变化的情境中发现真实任务。</p>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">识别用户情境</div>
+      <div class="step-desc">问「在什么情况下你开始使用/停止使用我们的产品？」找到促发行为改变的情境触发点。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">发现驱动动机</div>
+      <div class="step-desc">追问「是什么让你在那个时候决定做改变？」找到推动（Push）和拉动（Pull）力量。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">明确期望结果</div>
+      <div class="step-desc">询问用户「你期望通过这个产品达到什么？」区分功能性、情感性和社交性三类任务目标。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">找出阻碍因素</div>
+      <div class="step-desc">问「是什么让你犹豫或曾经阻止你？」识别阻力（Anxiety）和习惯（Habit）这两种反力。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-title">定义成功标准</div>
+      <div class="step-desc">询问「你怎么知道这个任务完成得好？」建立用户视角的成功指标，指导产品功能设计。</div>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">✓ 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>聚焦用户的行为转变时刻，用「切换访谈」挖掘真实动机</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>区分功能性、情感性、社交性三类任务，不要只看功能层</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>用任务语言重新描述产品定位和竞争格局</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>和团队共同做「任务画布」，让洞察变成共同语言</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">✗ 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>把 JTBD 简单理解为「用户需求分析」，忽视情境和动机</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>只访谈现有用户，错过流失用户和从未使用者的洞察</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>用问卷替代深度访谈，任务驱动需要叙事性对话</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>以功能特性描述 Job 而非以结果和情境描述 Job</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-user-interview-five-questions.html">
+      <span class="rt-e-name">用户访谈五问法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：通过访谈验证和细化任务驱动假设</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-empathy-map.html">
+      <span class="rt-e-name">同理心地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：补充任务背后的情感与社会动机</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pov-statement.html">
+      <span class="rt-e-name">POV 陈述</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将任务洞察转化为清晰设计视角</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-jtbd-growth-matrix.html">
+      <span class="rt-e-name">JTBD 增长矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将任务分析延伸至市场增长机会</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-kano-model.html">
+      <span class="rt-e-name">Kano 模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：对任务驱动需求进行满意度分层</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='jtbd';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

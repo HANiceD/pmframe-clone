@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>SCAMPER · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── SCAMPER CARDS ── */
+.scamper-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 40px;
+}
+.scamper-card {
+  display: flex; flex-direction: column;
+  padding: 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.scamper-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--amber-mid);
+}
+.scamper-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  color: var(--amber);
+  line-height: 1; margin-bottom: 6px;
+}
+.scamper-en {
+  font-size: 11px; font-weight: 600;
+  color: var(--ink); margin-bottom: 2px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.scamper-cn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 12px;
+}
+.scamper-def {
+  font-size: 11px; color: var(--ink2);
+  line-height: 1.5; flex: 1;
+  margin-bottom: 10px;
+}
+.scamper-eg {
+  font-size: 10px; color: var(--amber);
+  background: var(--amber-light);
+  padding: 5px 8px; border-radius: 4px;
+  line-height: 1.4;
+}
+
+/* ── UBER SCAMPER TABLE ── */
+.uber-table { margin-top: 40px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.uber-table-head {
+  display: grid; grid-template-columns: 80px 1fr 1fr;
+  background: var(--ink);
+  padding: 12px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  gap: 12px;
+}
+.uber-table-row {
+  display: grid; grid-template-columns: 80px 1fr 1fr;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  align-items: start;
+}
+.uber-table-row:last-child { border-bottom: none; }
+.uber-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300; color: var(--amber);
+}
+.uber-label { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.uber-idea { font-size: 12px; color: var(--ink); line-height: 1.5; font-weight: 500; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* scamper ipod grid */
+.ipod-grid {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ipod-grid-head {
+  display: grid; grid-template-columns: 40px 120px 1fr;
+  background: var(--paper2);
+  padding: 10px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ipod-row {
+  display: grid; grid-template-columns: 40px 120px 1fr;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px; align-items: start;
+}
+.ipod-row:last-child { border-bottom: none; }
+.ipod-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--amber);
+  line-height: 1.1;
+}
+.ipod-action { font-size: 12px; font-weight: 600; color: var(--ink); }
+.ipod-result { font-size: 12px; color: var(--ink2); line-height: 1.55; }
+
+/* metric row amber */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .scamper-grid { grid-template-columns: repeat(4, 1fr); }
+  .uber-table-head, .uber-table-row { grid-template-columns: 60px 1fr; }
+  .uber-table-head > *:last-child, .uber-table-row > *:last-child { display: none; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#21 · 创意生成</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1><em>SCAMPER</em></h1>
+  <p class="hero-desc">七种系统性创意策略：替换、组合、改编、修改、他用、删除、反转，确保思维不局限于常规路径。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/scamper.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>创新不需要从零开始</h2>
+  <p class="prose">大多数突破性创新来自对已有事物的系统性改造，而非凭空发明。但在头脑风暴中，团队往往被最大声的人或最显而易见的想法所主导，思维卡在熟悉的路径上无法突破。</p>
+  <p class="prose">SCAMPER 提供一份由七个维度构成的思维清单，强迫团队从七个不同角度审视同一个产品或流程——每个字母代表一种提问方式，每种方式都能打开一扇原本不会被注意到的门。</p>
+  <p class="prose">它的价值不在于替你思考，而在于<strong>确保你不会遗漏任何一个可能的创新角度</strong>。当团队在「替换」这个视角下卡住了，可以立刻切换到「组合」，不让思维停滞变成会议僵局。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>七个创意视角</h2>
+  <p class="prose">SCAMPER 的每个字母代表一种系统性的创意提问策略。选定一个你想要改进的现有产品或流程，依次用七个视角对它发问。</p>
+
+  <div class="scamper-grid">
+    <div class="scamper-card">
+      <div class="scamper-letter">S</div>
+      <div class="scamper-en">Substitute</div>
+      <div class="scamper-cn">替换</div>
+      <div class="scamper-def">把材料、人、流程、规则换成别的会怎样？</div>
+      <div class="scamper-eg">Spotify 把购买音乐替换为订阅流媒体</div>
+    </div>
+    <div class="scamper-card">
+      <div class="scamper-letter">C</div>
+      <div class="scamper-en">Combine</div>
+      <div class="scamper-cn">组合</div>
+      <div class="scamper-def">把两个或多个想法、功能、产品合并会产生什么？</div>
+      <div class="scamper-eg">iPhone 把手机、iPod 和互联网设备合三为一</div>
+    </div>
+    <div class="scamper-card">
+      <div class="scamper-letter">A</div>
+      <div class="scamper-en">Adapt</div>
+      <div class="scamper-cn">改编</div>
+      <div class="scamper-def">参考其他行业或领域的解决方案来改造它？</div>
+      <div class="scamper-eg">Airbnb 把酒店的共享逻辑改编到闲置房间</div>
+    </div>
+    <div class="scamper-card">
+      <div class="scamper-letter">M</div>
+      <div class="scamper-en">Modify</div>
+      <div class="scamper-cn">修改/放大/缩小</div>
+      <div class="scamper-def">改变形态、外观、大小、速度或感知会怎样？</div>
+      <div class="scamper-eg">Mini Cooper 把汽车极致缩小，成为城市文化符号</div>
+    </div>
+    <div class="scamper-card">
+      <div class="scamper-letter">P</div>
+      <div class="scamper-en">Put to other uses</div>
+      <div class="scamper-cn">他用</div>
+      <div class="scamper-def">以全新方式使用现有产品或功能？</div>
+      <div class="scamper-eg">Instagram 把手机相机重新定位为社交媒体工具</div>
+    </div>
+    <div class="scamper-card">
+      <div class="scamper-letter">E</div>
+      <div class="scamper-en">Eliminate</div>
+      <div class="scamper-cn">删除</div>
+      <div class="scamper-def">移除某个部分或步骤，看看会发生什么？</div>
+      <div class="scamper-eg">Uber 删除了现金支付和调度电话</div>
+    </div>
+    <div class="scamper-card">
+      <div class="scamper-letter">R</div>
+      <div class="scamper-en">Reverse</div>
+      <div class="scamper-cn">反转/重排</div>
+      <div class="scamper-def">把顺序、方向、角色或假设逆转会怎样？</div>
+      <div class="scamper-eg">Netflix 把「去租碟」反转为「影片来找你」</div>
+    </div>
+  </div>
+
+  <!-- Applied to iPod -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-top:48px;margin-bottom:16px;">SCAMPER 应用示例：重新审视随身听</div>
+  <div class="uber-table">
+    <div class="uber-table-head">
+      <div>视角</div>
+      <div>提问</div>
+      <div>得到的想法方向</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">S</div>
+      <div class="uber-label">如果替换储存介质？</div>
+      <div class="uber-idea">用硬盘替换磁带 → 存放 1000 首歌的设备</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">C</div>
+      <div class="uber-label">如果和音乐商店结合？</div>
+      <div class="uber-idea">播放器 + 购买入口 → iTunes 一体化生态</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">A</div>
+      <div class="uber-label">参考什么其他产品的交互？</div>
+      <div class="uber-idea">借鉴滚轮式拨号 → Click Wheel 界面</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">M</div>
+      <div class="uber-label">如果大幅缩小厚度？</div>
+      <div class="uber-idea">极致轻薄化 → 可以放进牛仔裤口袋的设备</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">P</div>
+      <div class="uber-label">还能用来做什么？</div>
+      <div class="uber-idea">作为便携存储盘 → 文件传输、备份</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">E</div>
+      <div class="uber-label">删掉什么？</div>
+      <div class="uber-idea">删除实体媒介（CD/磁带）→ 纯数字播放</div>
+    </div>
+    <div class="uber-table-row">
+      <div class="uber-letter">R</div>
+      <div class="uber-label">反转用户行为？</div>
+      <div class="uber-idea">从「去店里买碟」变成「音乐来找你」</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">SCAMPER 在任何需要对已有事物进行系统性创新的场合都能发挥作用——从产品功能到内部流程，从竞品回应到商业模式重构。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">产品改版工作坊</div>
+      <div class="sc-desc">在现有产品的迭代讨论前，用 SCAMPER 系统地探索所有改进方向，防止团队只看到最熟悉的解法。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">功能创新 Sprint</div>
+      <div class="sc-desc">当需要在一周内产生大量新功能想法时，SCAMPER 确保每个视角都被覆盖，避免头脑风暴流于表面。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">竞品威胁响应规划</div>
+      <div class="sc-desc">面对竞争对手的新产品，用 SCAMPER 系统分析己方产品的差异化可能性，快速找到反击角度。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">初创公司业务转型</div>
+      <div class="sc-desc">当原有商业模式遭遇增长瓶颈，SCAMPER 帮助团队系统性地探索 Pivot 方向，而不是仅凭直觉转型。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚙️</div>
+      <div class="sc-title">内部流程优化</div>
+      <div class="sc-desc">把 SCAMPER 应用到现有业务流程上，识别可以替换、删除或重排的环节，提升效率。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏆</div>
+      <div class="sc-title">黑客马拉松创意引导</div>
+      <div class="sc-desc">在 Hackathon 开始阶段，用 SCAMPER 给参与者提供结构化的创意框架，防止团队在发散阶段浪费时间。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Apple iPod (2001)<br>重新发明随身听</h2>
+  <p class="prose">2001 年，便携音乐播放器市场已存在超过 20 年——从索尼 Walkman 到 CD 随身听，再到早期 MP3 播放器。市场看起来已经成熟，没有多少创新空间。苹果的团队对「便携音乐播放器」这个已有产品进行了 SCAMPER 式的系统性审视。</p>
+  <p class="prose">结果不仅仅是一款更好的 MP3 播放器，而是一个彻底改变了音乐产业的平台生态。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Apple iPod</div>
+        <div class="case-subtitle">SCAMPER 驱动的产品革命 · 2001 年</div>
+      </div>
+      <div class="case-year-badge">2001</div>
+    </div>
+
+    <div class="ipod-grid">
+      <div class="ipod-grid-head">
+        <div>视角</div>
+        <div>苹果的提问</div>
+        <div>创新结果</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">S</div>
+        <div class="ipod-action">替换存储介质</div>
+        <div class="ipod-result">用 1.8 英寸硬盘替换闪存和 CD，实现「1000 首歌放进口袋」</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">C</div>
+        <div class="ipod-action">组合音乐商店</div>
+        <div class="ipod-result">iPod + iTunes + iTunes Store 三合一生态，播放器与购买入口无缝结合</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">A</div>
+        <div class="ipod-action">改编滚轮交互</div>
+        <div class="ipod-result">从机械滚轮改编出 Click Wheel，单手操作数千首歌成为可能</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">M</div>
+        <div class="ipod-action">极致轻薄化</div>
+        <div class="ipod-result">比同类产品薄 60%，塞进牛仔裤口袋成为产品的核心卖点</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">P</div>
+        <div class="ipod-action">他用：移动硬盘</div>
+        <div class="ipod-result">同时作为便携存储设备，为商务人士提供额外价值</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">E</div>
+        <div class="ipod-action">删除实体媒介</div>
+        <div class="ipod-result">彻底消除 CD、磁带，纯数字格式让「音乐库」的概念成为现实</div>
+      </div>
+      <div class="ipod-row">
+        <div class="ipod-letter">R</div>
+        <div class="ipod-action">反转购买模式</div>
+        <div class="ipod-result">从「去唱片店买专辑」反转为「音乐直接下载到设备」，按单曲定价 0.99 美元</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">1亿</div>
+        <div class="metric-label">iPod 上市 6 年内累计销量</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">50亿</div>
+        <div class="metric-label">iTunes Store 首年歌曲下载量</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">7个</div>
+        <div class="metric-label">SCAMPER 视角全部应用</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">为什么这个案例有代表性</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>iPod 并非从零创造，而是对已有产品的系统性重构</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>每一个 SCAMPER 视角都对应了一个真实的产品决策</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>单个视角的突破（删除实体媒介）改变了整个音乐行业</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>SCAMPER 最适合「存在一个现有参照物」的创新场景</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>七个视角不需要全部产生成果，一个有效视角就够了</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>将多个视角组合使用（S+C+E）往往产生最颠覆性的方案</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让 SCAMPER 真正有效的五个关键</h2>
+  <p class="prose">SCAMPER 看起来只是一个提问清单，但要从七个视角产生真正有质量的创意，需要避开几个常见的执行陷阱。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>先确定一个具体的参照对象，再开始 SCAMPER。</strong>没有具体产品或流程作为起点，七个视角都会变得空洞。「我们的 App」太模糊——「用户注册流程」或「推送通知功能」才是合适的起点。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>不要把 SCAMPER 当成走流程——每个视角至少花 5 分钟。</strong>团队常犯的错误是快速「打勾」过七个字母，每个花一分钟，什么都没有真正探索。每个视角要产生至少 3–5 个想法才算真正用过这个视角。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>在某个视角卡住时，立刻切换到下一个，不要死磕。</strong>SCAMPER 的设计允许你自由跳跃。「替换」视角产生不了想法，那就去「删除」——不同的人对不同视角有不同的思维优势。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>用不同的抽象层级应用同一个视角。</strong>「替换」可以应用于材料、用户群体、商业模式或定价策略。在一个层级卡住，换一个层级往往豁然开朗。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>组合多元背景的团队，不同专业背景对同一视角的理解截然不同。</strong>工程师看「替换」想到的是技术栈，设计师想到的是交互模式，运营想到的是渠道——多样性才能让 SCAMPER 的七个维度真正被充分探索。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从广告人的头脑风暴到七个动词改变世界的创新工具</h2>
+  <p class="prose">SCAMPER是由鲍勃·埃伯利（Bob Eberle）于1971年正式命名的创意激发工具，其思想根源可追溯至广告创意先驱亚历克斯·奥斯本20世纪50年代提出的创意检核表。七个英文字母代表的七种操作——替换、组合、适应、修改、换用、消除、重排——构成了一套系统化激发产品创新思维的实用框架。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1953</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">奥斯本创意检核表提供思想基础</div>
+        <div class="tl-detail">亚历克斯·奥斯本在《应用想象力》中列出了一份创意激发检核表，包含"能否替换？能否组合？能否适应？"等一系列提问。这份检核表为创意工作者提供了系统化突破思维定势的路径，成为SCAMPER框架最直接的思想来源。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1971</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">鲍勃·埃伯利将检核表提炼为SCAMPER</div>
+        <div class="tl-detail">美国教育工作者鲍勃·埃伯利将奥斯本的检核表重新组织，提炼出七个核心操作动词，以首字母拼合成SCAMPER这一便于记忆的缩写词，并将其应用于中小学创造力教育。SCAMPER的诞生使这套方法从广告人的私人工具箱变为可被系统教授的通用创新框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1991</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">迈克尔·米哈尔科扩展推广SCAMPER</div>
+        <div class="tl-detail">创意顾问迈克尔·米哈尔科（Michael Michalko）在畅销书《创意思考家的工具箱》（Thinkertoys）中大幅扩展了SCAMPER的应用案例与使用指南，将其从教育领域带入商业创新与产品开发的实践舞台，使SCAMPER在管理咨询与企业培训圈子中获得广泛认知。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">设计思维运动将SCAMPER带入产品圈</div>
+        <div class="tl-detail">随着设计思维（Design Thinking）在科技公司与设计学院的普及，SCAMPER作为构思阶段（Ideation Phase）的核心工具被大量工作坊采用。产品经理开始将SCAMPER应用于功能创新、竞品差异化分析及商业模式改造等场景，展现出超越其教育起源的强大实用价值。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-reverse-brainstorming.html">
+      <span class="rt-e-name">逆向头脑风暴</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：换角度以反向思维激发更多创意</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-crazy-eights.html">
+      <span class="rt-e-name">Crazy 8s</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将SCAMPER想法快速可视化发散</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-triz.html">
+      <span class="rt-e-name">TRIZ 创新矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：系统化解决创新过程中的矛盾</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-analogical-thinking.html">
+      <span class="rt-e-name">类比思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：借用跨领域类比丰富创意来源</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-six-thinking-hats.html">
+      <span class="rt-e-name">六顶思考帽</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：多角度评估SCAMPER产出的想法</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='scamper';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

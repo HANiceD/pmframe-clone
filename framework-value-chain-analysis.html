@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>价值链分析 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #111009; --ink2: #4a4740; --ink3: #8a8780;
+  --paper: #faf9f6; --paper2: #f2f0eb; --paper3: #e8e5de;
+  --amber: #c8860a; --amber-light: #fdf3e0; --amber-mid: #f5d080;
+  --teal: #6b1a52; --teal-light: #f8e8f3;
+  --rose: #b83a2e; --rose-light: #fbeae8; --line: #dedad2;
+}
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body { background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 15px; line-height: 1.65; }
+nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink3); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.15s; }
+.nav-back:hover { color: var(--ink); }
+.nav-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); background: var(--teal-light); padding: 3px 10px; border-radius: 3px; letter-spacing: 0.05em; }
+.hero { background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%); padding: 48px 48px 40px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero .float-svg { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 160px; height: 160px; color: var(--teal); opacity: 0.25; pointer-events: none; }
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc { font-size: 16px; color: var(--ink2); line-height: 1.75; max-width: 520px; margin-bottom: 20px; position: relative; z-index: 1; }
+.meta-inline { display: flex; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 32px; display: flex; align-items: center; gap: 16px; }
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px; }
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards; }
+.scenario-card:nth-child(1) { animation-delay: 0.05s; } .scenario-card:nth-child(2) { animation-delay: 0.12s; } .scenario-card:nth-child(3) { animation-delay: 0.19s; } .scenario-card:nth-child(4) { animation-delay: 0.26s; } .scenario-card:nth-child(5) { animation-delay: 0.33s; } .scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; } .sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; } .sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header { grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px; color: white; display: flex; align-items: center; justify-content: space-between; }
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); } .pi-amber { background: var(--amber-light); } .pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); } .bullet-amber { background: var(--amber-light); color: var(--amber); } .bullet-rose { background: var(--rose-light); color: var(--rose); }
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; } .tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); } .tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+/* Value Chain Diagram */
+.vc-diagram { margin-top: 32px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.vc-support { display: grid; grid-template-columns: 100px 1fr 1fr 1fr 1fr; border-bottom: 1px solid var(--line); }
+.vc-support-label { grid-row: 1 / 5; background: var(--paper2); padding: 16px 10px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); border-right: 1px solid var(--line); }
+.vc-support-cell { padding: 12px 14px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.vc-support-cell:last-child { border-right: none; }
+.vc-support-cell:nth-last-child(-n+4) { border-bottom: none; }
+.vc-support-name { font-size: 11px; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+.vc-support-desc { font-size: 11px; color: var(--ink3); line-height: 1.45; }
+.vc-primary { display: flex; border-top: 2px solid var(--teal); }
+.vc-primary-label { width: 100px; flex-shrink: 0; background: var(--teal); color: white; display: flex; align-items: center; justify-content: center; padding: 16px 8px; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+.vc-primary-cells { flex: 1; display: flex; }
+.vc-primary-cell { flex: 1; padding: 16px 12px; border-right: 1px solid var(--line); background: var(--paper); }
+.vc-primary-cell:last-child { border-right: none; background: var(--teal-light); }
+.vc-pc-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--teal); margin-bottom: 6px; }
+.vc-pc-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.vc-pc-desc { font-size: 11px; color: var(--ink3); line-height: 1.45; }
+.vc-margin { padding: 12px 20px; background: var(--teal); color: white; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; }
+footer { padding: 48px 48px 40px; text-align: center; border-top: 1px solid var(--line); background: var(--paper); }
+.fc-progress-row { display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 24px; flex-wrap: wrap; }
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 40px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal-light); transition: all 0.2s; text-decoration: none; }
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title, .fc-next-link:hover .fc-nl-label, .fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; } h1 { font-size: 38px; } section { padding: 40px 20px; } nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; } .fc-next-link { padding: 20px 24px; } .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; } .case-grid { grid-template-columns: 1fr; } .tips-grid { grid-template-columns: 1fr; }
+  .vc-primary { flex-direction: column; } .vc-primary-cells { flex-direction: column; } .vc-primary-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .vc-support { grid-template-columns: 60px 1fr 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#99 &middot; 系统思维</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>价值链<em>分析</em></h1>
+  <p class="hero-desc">Michael Porter 提出，将企业所有活动分解为主要活动（进料、运营、出货、销售、售后）与支持活动（基础设施、HR、技术研发、采购），识别哪些环节能创造真正的差异化竞争优势。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/value-chain-analysis.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 01: 框架原理 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>竞争优势来自活动，而非资产</h2>
+  <p class="prose">1985 年，Michael Porter 在《竞争优势》一书中提出：企业的竞争优势不是来自某一个资产或能力，而是来自企业内部一系列相互关联的「价值创造活动」的组合方式。两家看起来相似的公司，之所以盈利能力差异巨大，根本原因在于它们的活动组合方式不同。</p>
+  <p class="prose">价值链分析（Value Chain Analysis）的核心思想是：把企业的全部活动拆解成可以独立分析的单元，然后逐一检验——这个活动是在<strong>创造价值</strong>还是在<strong>消耗成本</strong>？如果它在创造价值，能否做得比竞争对手更好？如果它在消耗成本，能否外包或精简？</p>
+  <p class="prose">对于产品经理而言，价值链分析是一种「跳出产品」的思维工具——它强迫你从整个企业系统的视角审视产品所在的位置，以及产品功能如何影响（或被影响于）公司其他环节的价值创造活动。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>主要活动 + 支持活动 = 完整价值链</h2>
+  <p class="prose">Porter 将企业活动分为两大类：<strong>主要活动</strong>直接参与产品/服务的创造和交付；<strong>支持活动</strong>为主要活动提供所需资源和基础设施。两者共同作用，最终产生利润空间（Margin）。</p>
+
+  <div class="vc-diagram">
+    <!-- Support Activities -->
+    <div class="vc-support">
+      <div class="vc-support-label">支持活动</div>
+      <div class="vc-support-cell">
+        <div class="vc-support-name">企业基础设施</div>
+        <div class="vc-support-desc">财务、法务、规划、管理层——支撑整条价值链运转的行政体系</div>
+      </div>
+      <div class="vc-support-cell">
+        <div class="vc-support-name">人力资源管理</div>
+        <div class="vc-support-desc">招聘、培训、薪酬激励——人才是所有活动的底层资源</div>
+      </div>
+      <div class="vc-support-cell">
+        <div class="vc-support-name">技术研发</div>
+        <div class="vc-support-desc">产品研发、工程能力、自动化——通过技术在各环节创造效率优势</div>
+      </div>
+      <div class="vc-support-cell">
+        <div class="vc-support-name">采购</div>
+        <div class="vc-support-desc">原材料、SaaS 工具、外部服务的采购——影响全链条的成本结构</div>
+      </div>
+    </div>
+    <!-- Primary Activities -->
+    <div class="vc-primary">
+      <div class="vc-primary-label">主要活动</div>
+      <div class="vc-primary-cells">
+        <div class="vc-primary-cell">
+          <div class="vc-pc-num">01</div>
+          <div class="vc-pc-title">进料物流</div>
+          <div class="vc-pc-desc">接收、存储、分发原材料或输入资源。对数字产品而言是数据获取与处理。</div>
+        </div>
+        <div class="vc-primary-cell">
+          <div class="vc-pc-num">02</div>
+          <div class="vc-pc-title">运营生产</div>
+          <div class="vc-pc-desc">将输入转化为最终产品或服务的核心过程，包括制造、软件开发、内容生产。</div>
+        </div>
+        <div class="vc-primary-cell">
+          <div class="vc-pc-num">03</div>
+          <div class="vc-pc-title">出货物流</div>
+          <div class="vc-pc-desc">将产品交付给客户的过程：配送、交付、数字产品的部署与分发。</div>
+        </div>
+        <div class="vc-primary-cell">
+          <div class="vc-pc-num">04</div>
+          <div class="vc-pc-title">市场营销与销售</div>
+          <div class="vc-pc-desc">让买家了解并购买产品的所有活动：品牌、广告、销售渠道、定价策略。</div>
+        </div>
+        <div class="vc-primary-cell">
+          <div class="vc-pc-num">05</div>
+          <div class="vc-pc-title">售后服务</div>
+          <div class="vc-pc-desc">维持并提升产品交付后的价值：客户支持、用户培训、产品升级、社区运营。</div>
+        </div>
+      </div>
+    </div>
+    <div class="vc-margin">MARGIN · 利润空间 = 总价值 − 总成本</div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该做价值链分析？</h2>
+  <p class="prose">价值链分析是一个相对「重量级」的战略工具，不适合日常迭代。以下场景是它能发挥最大价值的时刻。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">寻找差异化竞争优势来源</div>
+      <div class="sc-desc">当你的产品与竞争对手看起来「功能差不多」时，价值链分析帮你找到在哪个活动环节能做到真正的与众不同。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💸</div>
+      <div class="sc-title">成本优化与效率提升</div>
+      <div class="sc-desc">系统性地审视每个环节的成本结构，找出不产生差异化价值的活动，评估是否可以外包、自动化或合并。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">合作伙伴与外包决策</div>
+      <div class="sc-desc">哪些活动是核心竞争力必须自己做，哪些是非核心可以外包？价值链分析提供了清晰的决策框架。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">平台产品的生态系统设计</div>
+      <div class="sc-desc">分析平台在整个行业价值链中的位置，以及平台能为哪些环节的参与者创造价值，从而确定生态系统策略。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">竞争对手深度分析</div>
+      <div class="sc-desc">用同样的框架拆解竞争对手的价值链，对比每个环节的能力强弱，找出攻守策略。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔀</div>
+      <div class="sc-title">垂直整合决策</div>
+      <div class="sc-desc">当考虑向上游（供应）或下游（分销）扩张时，先用价值链分析理解这些环节的利润结构和控制价值。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Apple 的差异化价值链</h2>
+  <p class="prose">Apple 是价值链分析中最经常被引用的案例——不是因为它的某个产品有多创新，而是因为它在价值链的每一个主要环节都做出了非常规的战略选择，而这些选择共同创造出一个几乎无法被复制的竞争优势体系。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Apple</div>
+        <div class="case-subtitle">消费电子 · 垂直整合价值链的极致实践</div>
+      </div>
+      <div class="case-year-badge">2007–今</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">⚙️</div>
+        <div class="panel-title">运营生产：自研芯片的底层优势</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>A 系列 / M 系列芯片自研，让硬件与软件深度协同，性能功耗比远超使用通用芯片的竞争对手</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Secure Enclave 等安全架构由芯片层实现，而非软件层——这是其他品牌在短期内无法复制的</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>芯片自研使 Apple 能够提前 2–3 年规划产品方向，不受第三方芯片路线图约束</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🛍️</div>
+        <div class="panel-title">出货物流：零售体验即产品</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Apple Store 自营零售：不依赖第三方渠道，直接控制购买体验的每一个细节</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>开箱体验的极致设计：包装本身是产品体验的一部分，传递品牌价值</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Genius Bar：售前咨询与售后支持合一，将服务能力变为销售优势</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📱</div>
+        <div class="panel-title">售后服务：生态系统锁定</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>iCloud、AirDrop、Handoff 等跨设备功能：每增加一个 Apple 设备，所有设备的价值都在提升</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>App Store 生态：第三方开发者的持续投入强化了平台对用户的价值，形成正向飞轮</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>长达 5–6 年的系统更新支持：竞争对手平均 2–3 年，直接影响二手残值与换机决策</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔧</div>
+        <div class="panel-title">支持活动：技术研发的战略选择</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>自研操作系统（iOS / macOS）+ 自研芯片：软硬件一体化是最难被模仿的护城河</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>大量专利保护关键技术环节，阻止竞争对手快速跟进</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>战略性收购填补价值链空白：Siri、PA Semi（芯片）、Intel 基带业务</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 如何操作 -->
+<section>
+  <div class="section-label"><span>05</span> 操作步骤</div>
+  <h2>六步完成一次价值链分析</h2>
+  <p class="prose">价值链分析是一个需要跨部门协作的系统性工作。以下六个步骤提供了一个可操作的路径。</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 32px;">
+    <div style="padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);">
+      <div style="font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--teal); margin-bottom: 10px; line-height: 1;">1</div>
+      <div style="font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">列出所有活动</div>
+      <div style="font-size: 12px; color: var(--ink3); line-height: 1.6;">把公司从采购到售后的所有活动罗列出来，不要遗漏任何环节，哪怕看起来很普通的行政活动。</div>
+    </div>
+    <div style="padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);">
+      <div style="font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--teal); margin-bottom: 10px; line-height: 1;">2</div>
+      <div style="font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">分类归入框架</div>
+      <div style="font-size: 12px; color: var(--ink3); line-height: 1.6;">将每个活动归入五个主要活动或四个支持活动类别。数字产品可能需要调整类别名称（如「进料物流」改为「数据获取」）。</div>
+    </div>
+    <div style="padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);">
+      <div style="font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--teal); margin-bottom: 10px; line-height: 1;">3</div>
+      <div style="font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">评估价值与成本</div>
+      <div style="font-size: 12px; color: var(--ink3); line-height: 1.6;">对每个活动评估两个维度：它为客户创造了多少价值（1–5分）？它消耗了多少成本（估算占总成本的 %）？</div>
+    </div>
+    <div style="padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);">
+      <div style="font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--teal); margin-bottom: 10px; line-height: 1;">4</div>
+      <div style="font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">标记差异化潜力</div>
+      <div style="font-size: 12px; color: var(--ink3); line-height: 1.6;">哪些活动你比竞争对手做得更好？哪些活动即使做好也不能形成差异化（只是行业底线）？重点投入前者。</div>
+    </div>
+    <div style="padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);">
+      <div style="font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--teal); margin-bottom: 10px; line-height: 1;">5</div>
+      <div style="font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">分析活动间的联系</div>
+      <div style="font-size: 12px; color: var(--ink3); line-height: 1.6;">价值链的真正威力在于活动间的「联系」。改善一个活动如何影响其他活动的成本或价值？这些联系往往是最难被模仿的护城河。</div>
+    </div>
+    <div style="padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);">
+      <div style="font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--teal); margin-bottom: 10px; line-height: 1;">6</div>
+      <div style="font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">制定行动优先级</div>
+      <div style="font-size: 12px; color: var(--ink3); line-height: 1.6;">基于分析结果，确定：哪些活动要加大投入？哪些可以外包？哪些需要通过技术手段降低成本？落地成具体的季度行动计划。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06: 与数字产品的结合 -->
+<section>
+  <div class="section-label"><span>06</span> 数字产品应用</div>
+  <h2>如何将价值链分析用于软件产品</h2>
+  <p class="prose">Porter 的原始框架是为制造业企业设计的，但其底层逻辑完全适用于数字产品公司——只需要对活动定义做相应的调整。</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">📥</div>
+      <div class="tip-body">
+        <div class="tip-title">进料物流 → 数据获取与处理</div>
+        <div class="tip-text">对数字产品，「原材料」是数据。数据的获取方式、质量和处理速度决定了产品核心功能的上限。差异化往往源于独特的数据来源或处理方式。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚙️</div>
+      <div class="tip-body">
+        <div class="tip-title">运营生产 → 软件开发与产品迭代</div>
+        <div class="tip-text">开发效率、工程质量、产品迭代速度是这个环节的核心。CI/CD 能力、测试覆盖率、架构设计质量都是可以创造差异化的活动。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚀</div>
+      <div class="tip-body">
+        <div class="tip-title">出货物流 → 用户获取与产品交付</div>
+        <div class="tip-text">App Store 分发、SEO、应用内更新推送、灰度发布机制——数字产品的「出货」发生在每次版本发布时。上线效率和灰度能力是竞争优势。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📣</div>
+      <div class="tip-body">
+        <div class="tip-title">营销销售 → 增长与转化</div>
+        <div class="tip-text">内容营销、SEO/ASO、Performance Marketing、销售漏斗优化——数字产品的营销活动高度可测量，A/B 测试能力本身就是竞争优势。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎧</div>
+      <div class="tip-body">
+        <div class="tip-title">售后服务 → 用户成功与留存</div>
+        <div class="tip-text">客户支持响应速度、用户教育内容质量、社区运营能力、产品内 Help 设计——这些活动直接影响留存率，但往往被产品团队低估。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔬</div>
+      <div class="tip-body">
+        <div class="tip-title">技术研发 → 核心技术壁垒</div>
+        <div class="tip-text">自研 AI 模型、专有算法、独特的架构设计——技术研发活动决定了哪些产品能力是可以被快速复制的，哪些需要数年积累才能达到。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>07</span> 来源与历史</div>
+  <h2>哈佛教授的一张分解图，重塑了四十年竞争战略思维</h2>
+  <p class="prose">价值链分析由哈佛商学院教授迈克尔·波特在其1985年著作《竞争优势》中正式提出，是其竞争战略理论体系的核心分析工具。波特将企业的价值创造活动分解为可独立分析的环节，使管理者得以系统识别成本优势与差异化优势的具体来源，这一框架至今仍是战略咨询与商业分析的基础语言之一。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1980</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">波特《竞争战略》奠定分析框架基础</div>
+        <div class="tl-detail">波特出版《竞争战略》，提出五力模型，从行业外部环境视角分析竞争动态。这部著作虽未直接提出价值链，但为后续从企业内部活动视角分析竞争优势来源埋下了理论伏笔，五力模型与价值链分析最终构成了波特竞争战略理论的两个互补维度。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1985</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《竞争优势》正式提出价值链框架</div>
+        <div class="tl-detail">波特在《竞争优势》中将企业活动划分为主要活动（内部物流、生产运营、外部物流、市场营销与销售、售后服务）与支持活动（采购、技术开发、人力资源管理、企业基础设施）两大类，构成经典的价值链模型。他主张企业的竞争优势最终源自特定价值活动在成本或差异化上的卓越表现。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">价值链分析成为战略咨询标准工具</div>
+        <div class="tl-detail">麦肯锡、贝恩、BCG等主要战略咨询公司将价值链分析纳入标准工具包，广泛应用于制造业、零售业与金融业的战略诊断项目。商学院将其列为MBA核心课程，使这一框架迅速成为全球管理者的共同分析语言。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">互联网时代的价值链重构与延伸</div>
+        <div class="tl-detail">互联网的兴起促使学者和咨询顾问提出"虚拟价值链""价值网络"等概念，探讨数字化如何重塑传统产业的价值活动边界。杰弗里·雷波特与约翰·斯维奥克拉在《哈佛商业评论》发表的"虚拟价值链"文章，是这一时期最具影响力的框架更新之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">平台经济挑战与重构价值链逻辑</div>
+        <div class="tl-detail">平台商业模式的兴起（Uber、Airbnb、微信等）对线性价值链模型构成根本性挑战：平台的核心价值创造来自网络效应而非线性活动的优化。学者们开始提出"价值星座""生态系统价值图"等延伸框架，但波特原版价值链在传统行业的战略分析中依然保持核心地位。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-porter-five-forces.html">
+      <span class="rt-e-name">波特五力模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结合外部竞争力分析内部价值活动</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-business-model-canvas.html">
+      <span class="rt-e-name">商业模式画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将价值链映射到商业模式各组成模块</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-wardley-mapping.html">
+      <span class="rt-e-name">Wardley 战略地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">深化延伸：将价值活动置于战略演化地图中分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='value-chain-analysis';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){ svgEl.innerHTML=MODAL_SVGS[slug]; }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

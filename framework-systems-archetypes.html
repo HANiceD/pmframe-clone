@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>系统基模 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP COMPONENTS ── */
+.map-triple {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.map-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map-card.accent-amber {
+  border-color: rgba(var(--amber-rgb), 0.22);
+  background: rgba(var(--amber-light-rgb), 0.76);
+}
+.map-card-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.map-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.map-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.map-card-sub {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink3); line-height: 1.55;
+}
+
+/* ── ARCHETYPE CARDS ── */
+.archetype-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.archetype-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.archetype-card.featured {
+  border-color: rgba(var(--amber-rgb), 0.22);
+  background: rgba(var(--amber-light-rgb), 0.8);
+}
+.arch-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--ink3); margin-bottom: 8px;
+}
+.arch-name-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.04em; margin-bottom: 4px;
+}
+.arch-name-zh {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300;
+  color: var(--ink); margin-bottom: 12px;
+  line-height: 1.2;
+}
+.arch-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 12px; }
+.arch-loop {
+  padding: 10px 12px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.55);
+  border-radius: 6px;
+  font-size: 11px; color: var(--ink3);
+  line-height: 1.6;
+  font-family: 'JetBrains Mono', monospace;
+}
+.archetype-card.featured .arch-loop {
+  background: rgba(255,255,255,0.88);
+}
+.arch-example {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(var(--amber-rgb),0.06);
+  border: 1px solid rgba(var(--amber-rgb),0.12);
+  border-radius: 6px;
+  font-size: 12px; color: var(--ink2); line-height: 1.55;
+}
+.arch-example strong { color: var(--amber); }
+
+/* Loop diagram area */
+.loop-diagrams {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.loop-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.38);
+}
+.loop-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 16px;
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.42);
+  border-radius: 8px;
+  border: 1px solid rgba(var(--amber-rgb), 0.18);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber-ink); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--ink2); }
+.metric-divider { width: 1px; background: rgba(var(--amber-rgb), 0.16); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber-ink);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, rgba(var(--amber-rgb), 0.32), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title {
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--amber-ink);
+  background: rgba(var(--amber-light-rgb), 0.7);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid rgba(var(--amber-rgb), 0.18);
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 16px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: rgba(var(--amber-light-rgb), 0.64);
+  border-left: 3px solid var(--amber-mid);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber-ink); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .archetype-grid { grid-template-columns: 1fr; }
+  .loop-diagrams { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#80 · 系统与战略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>系统<em>基模</em></h1>
+  <p class="hero-desc">Systems Archetypes。每一个反复出现的组织问题背后，都隐藏着一种可识别的系统结构。Peter Senge 把这些结构命名为「基模」——掌握它们，你就能在问题复发前找到真正的杠杆点。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/systems-archetypes.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么你的解决方案反而让问题更糟？</h2>
+  <p class="prose">产品和组织中最令人沮丧的现象：你花了大力气解决一个问题，问题暂时好转，然后几个月后不仅回来了，而且更严重了。Peter Senge 在《第五项修炼》中揭示：这不是意外，而是系统中存在的「基模」（Archetypes）——可识别的、反复出现的因果结构。</p>
+  <p class="prose">系统基模是一套描述常见问题模式的模板，每个基模都描述了某类系统行为的典型结构。最常见的几个：「饮鸩止渴」（Fixes That Backfire）——短期解决方案产生副作用，侵蚀长期能力；「成长的极限」（Limits to Growth）——增长驱动产生约束，约束限制进一步增长；「转移负担」（Shifting the Burden）——症状性方案替代根本方案，根本方案能力逐渐退化。</p>
+  <p class="prose">识别系统基模的实用价值：当你遇到一个反复发生的问题，或者发现解法总是带来新问题时，不要立刻寻找更强力的解决方案——先检查是否存在已知的基模。如果是，改变杠杆点（leverage point）往往比加大力度有效100倍。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>五个最常见系统基模</h2>
+  <p class="prose">Senge 识别出了十余种系统基模，以下五个在产品和组织管理场景中出现频率最高。每一个基模都是一种「陷阱模板」——一旦你认识了它，就能在掉进去之前绕开它。</p>
+
+  <div class="archetype-grid">
+    <!-- Card 1 -->
+    <div class="archetype-card featured">
+      <div class="arch-num">基模 01</div>
+      <div class="arch-name-en">Fixes That Backfire</div>
+      <div class="arch-name-zh">饮鸩止渴</div>
+      <div class="arch-desc">症状性解法→短期好转→副作用积累→问题更严重→更多症状性解法。这是最常见也最难察觉的基模，因为每一步看起来都是「有效」的。</div>
+      <div class="arch-loop">症状 → 解法 → 短期好转<br>↘ 副作用（延迟）→ 问题加重 ↗</div>
+      <div class="arch-example"><strong>产品案例：</strong>发布速度慢 → 加班赶进度 → 代码质量下降 → Bug 增多 → 速度更慢 → 继续加班</div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="archetype-card featured">
+      <div class="arch-num">基模 02</div>
+      <div class="arch-name-en">Limits to Growth</div>
+      <div class="arch-name-zh">成长的极限</div>
+      <div class="arch-desc">增长行动驱动正向结果，但增长本身产生副作用，最终触发约束机制，导致增长放缓甚至逆转。</div>
+      <div class="arch-loop">增长行动 → 成果 → 满足感<br>↘ 副作用/约束 → 放缓增长 ↗</div>
+      <div class="arch-example"><strong>产品案例：</strong>用户增长 → 基础设施跟不上 → 体验下降 → 口碑变差 → 增长停滞</div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="archetype-card featured">
+      <div class="arch-num">基模 03</div>
+      <div class="arch-name-en">Shifting the Burden</div>
+      <div class="arch-name-zh">转移负担</div>
+      <div class="arch-desc">根本解法难度大、周期长，于是转向症状性解法。症状性解法短期有效，但使根本问题的解决能力持续退化，对症状性解法的依赖越来越深。</div>
+      <div class="arch-loop">问题症状 → 症状解法 → 短期缓解<br>→ 根本能力退化 → 更依赖症状解法</div>
+      <div class="arch-example"><strong>产品案例：</strong>技术债务导致速度慢 → 用更多人力填坑 → 架构根本问题未解决 → 人力需求越来越大</div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="archetype-card">
+      <div class="arch-num">基模 04</div>
+      <div class="arch-name-en">Eroding Goals</div>
+      <div class="arch-name-zh">目标侵蚀</div>
+      <div class="arch-desc">当实际绩效与目标之间存在差距时，有两种选择：提升绩效或降低目标。选择后者会让期望不断下降，压力减小，绩效继续滑落。</div>
+      <div class="arch-loop">绩效差距 → 降低目标 → 期望降低<br>→ 绩效压力减小 → 绩效继续下滑</div>
+      <div class="arch-example"><strong>组织案例：</strong>NPS 目标完不成 → 调低目标 → 团队松懈 → 体验继续恶化</div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="archetype-card">
+      <div class="arch-num">基模 05</div>
+      <div class="arch-name-en">Escalation</div>
+      <div class="arch-name-zh">竞争升级</div>
+      <div class="arch-desc">A 的行动使 B 感受到威胁，B 采取更强烈的行动，反过来让 A 感受到更大威胁，双方不断升级，最终双输。</div>
+      <div class="arch-loop">A 行动 → B 感受威胁 → B 升级<br>→ A 感受威胁 → A 升级 → 循环</div>
+      <div class="arch-example"><strong>市场案例：</strong>平台 A 降价 → 平台 B 跟进降价 → A 继续降 → 行业整体利润归零</div>
+    </div>
+  </div>
+
+  <!-- Loop Diagrams -->
+  <div style="margin-top:40px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:20px;">三大核心基模：因果回路结构图</div>
+    <div class="loop-diagrams">
+      <!-- Loop 1: Fixes That Backfire -->
+      <div class="loop-card">
+        <div class="loop-title">饮鸩止渴 · 回路结构</div>
+        <svg viewBox="0 0 260 200" width="100%" style="display:block;">
+          <!-- Reinforcing loop (problem cycle) -->
+          <ellipse cx="130" cy="100" rx="90" ry="60" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Nodes -->
+          <rect x="80" y="20" width="100" height="32" rx="6" fill="rgba(var(--rose-light-rgb),0.86)" stroke="rgba(var(--rose-rgb),0.18)" stroke-width="1"/>
+          <text x="130" y="41" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--rose)">问题症状</text>
+          <rect x="166" y="84" width="80" height="32" rx="6" fill="rgba(var(--amber-light-rgb),0.78)" stroke="rgba(var(--amber-rgb),0.18)" stroke-width="1"/>
+          <text x="206" y="105" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--amber)">症状解法</text>
+          <rect x="80" y="148" width="100" height="32" rx="6" fill="rgba(var(--teal-light-rgb),0.76)" stroke="rgba(var(--teal-rgb),0.18)" stroke-width="1"/>
+          <text x="130" y="169" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--teal)">副作用（延迟）</text>
+          <rect x="14" y="84" width="80" height="32" rx="6" fill="var(--paper3)" stroke="var(--line)" stroke-width="1"/>
+          <text x="54" y="105" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--ink2)">短期好转</text>
+          <!-- Arrows -->
+          <path d="M155,52 Q185,52 186,84" fill="none" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#arrow-a)"/>
+          <path d="M186,116 Q186,148 180,148" fill="none" stroke="var(--rose)" stroke-width="1.5" marker-end="url(#arrow-r)" stroke-dasharray="4,2"/>
+          <path d="M80,164 Q40,164 54,116" fill="none" stroke="var(--rose)" stroke-width="1.5" marker-end="url(#arrow-r)"/>
+          <path d="M54,84 Q54,52 80,36" fill="none" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arrow-g)"/>
+          <!-- Delay label -->
+          <text x="155" y="140" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--ink3)">延迟</text>
+          <defs>
+            <marker id="arrow-a" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)"/>
+            </marker>
+            <marker id="arrow-r" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--rose)"/>
+            </marker>
+            <marker id="arrow-g" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--ink3)"/>
+            </marker>
+          </defs>
+        </svg>
+        <div style="font-size:11px;color:var(--ink3);line-height:1.55;margin-top:8px;">解法有效→副作用延迟出现→问题更重→更强解法。延迟是陷阱的核心。</div>
+      </div>
+
+      <!-- Loop 2: Limits to Growth -->
+      <div class="loop-card">
+        <div class="loop-title">成长的极限 · 回路结构</div>
+        <svg viewBox="0 0 260 200" width="100%" style="display:block;">
+          <defs>
+            <marker id="arrow-b2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)"/>
+            </marker>
+            <marker id="arrow-r2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--rose)"/>
+            </marker>
+            <marker id="arrow-a2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)"/>
+            </marker>
+          </defs>
+          <!-- Nodes -->
+          <rect x="80" y="16" width="100" height="32" rx="6" fill="rgba(var(--teal-light-rgb),0.78)" stroke="rgba(var(--teal-rgb),0.18)" stroke-width="1"/>
+          <text x="130" y="37" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--teal)">增长行动</text>
+          <rect x="166" y="84" width="80" height="32" rx="6" fill="rgba(var(--amber-light-rgb),0.78)" stroke="rgba(var(--amber-rgb),0.18)" stroke-width="1"/>
+          <text x="206" y="105" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--amber)">增长成果</text>
+          <rect x="80" y="152" width="100" height="32" rx="6" fill="rgba(var(--rose-light-rgb),0.86)" stroke="rgba(var(--rose-rgb),0.18)" stroke-width="1"/>
+          <text x="130" y="173" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--rose)">约束副作用</text>
+          <rect x="14" y="84" width="80" height="32" rx="6" fill="var(--paper3)" stroke="var(--line)" stroke-width="1"/>
+          <text x="54" y="105" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--ink2)">增长放缓</text>
+          <!-- R loop label -->
+          <text x="119" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="var(--teal)" font-weight="500">R</text>
+          <!-- B loop label -->
+          <text x="160" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="var(--rose)" font-weight="500">B</text>
+          <!-- Arrows - reinforcing -->
+          <path d="M155,32 Q206,32 206,84" fill="none" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#arrow-b2)"/>
+          <!-- Balancing -->
+          <path d="M206,116 Q206,168 180,168" fill="none" stroke="var(--rose)" stroke-width="1.5" marker-end="url(#arrow-r2)" stroke-dasharray="4,2"/>
+          <path d="M80,168 Q30,168 34,116" fill="none" stroke="var(--rose)" stroke-width="1.5" marker-end="url(#arrow-r2)"/>
+          <path d="M54,84 Q54,32 80,32" fill="none" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arrow-a2)"/>
+        </svg>
+        <div style="font-size:11px;color:var(--ink3);line-height:1.55;margin-top:8px;">增强回路驱动增长，调节回路产生约束。突破极限需改变约束，而非加速增长行动。</div>
+      </div>
+
+      <!-- Loop 3: Shifting the Burden -->
+      <div class="loop-card">
+        <div class="loop-title">转移负担 · 回路结构</div>
+        <svg viewBox="0 0 260 200" width="100%" style="display:block;">
+          <defs>
+            <marker id="arrow-sb1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)"/>
+            </marker>
+            <marker id="arrow-sb2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--teal)"/>
+            </marker>
+            <marker id="arrow-sb3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="var(--rose)"/>
+            </marker>
+          </defs>
+          <!-- Problem node -->
+          <rect x="80" y="16" width="100" height="32" rx="6" fill="rgba(var(--rose-light-rgb),0.86)" stroke="rgba(var(--rose-rgb),0.18)" stroke-width="1"/>
+          <text x="130" y="37" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--rose)">问题症状</text>
+          <!-- Symptom fix -->
+          <rect x="160" y="80" width="88" height="32" rx="6" fill="rgba(var(--amber-light-rgb),0.78)" stroke="rgba(var(--amber-rgb),0.18)" stroke-width="1"/>
+          <text x="204" y="97" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="10" fill="var(--amber)">症状性解法</text>
+          <text x="204" y="108" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="10" fill="var(--amber)">（快速有效）</text>
+          <!-- Fundamental fix -->
+          <rect x="12" y="80" width="88" height="32" rx="6" fill="rgba(var(--teal-light-rgb),0.76)" stroke="rgba(var(--teal-rgb),0.18)" stroke-width="1"/>
+          <text x="56" y="97" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="10" fill="var(--teal)">根本性解法</text>
+          <text x="56" y="108" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="10" fill="var(--teal)">（缓慢困难）</text>
+          <!-- Degradation -->
+          <rect x="70" y="152" width="120" height="32" rx="6" fill="var(--paper3)" stroke="var(--line)" stroke-width="1"/>
+          <text x="130" y="169" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="var(--ink2)">根本能力退化</text>
+          <!-- Arrows -->
+          <path d="M155,32 Q204,32 204,80" fill="none" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#arrow-sb1)"/>
+          <path d="M105,32 Q56,32 56,80" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-sb2)"/>
+          <path d="M204,112 Q204,168 190,168" fill="none" stroke="var(--rose)" stroke-width="1.5" marker-end="url(#arrow-sb3)"/>
+          <path d="M70,168 Q20,168 20,112" fill="none" stroke="var(--rose)" stroke-width="1.5" marker-end="url(#arrow-sb3)"/>
+          <path d="M20,80 Q20,32 80,32" fill="none" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow-sb2)"/>
+          <!-- labels -->
+          <text x="186" y="56" font-family="JetBrains Mono,monospace" font-size="8" fill="var(--amber)">习惯依赖</text>
+          <text x="24" y="56" font-family="JetBrains Mono,monospace" font-size="8" fill="var(--teal)">逐渐放弃</text>
+        </svg>
+        <div style="font-size:11px;color:var(--ink3);line-height:1.55;margin-top:8px;">症状性解法越来越顺手，根本解法能力持续退化。唯一的出路是主动承受短期痛苦。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">系统基模最适合用于诊断「反复出现」的问题——当你发现某个问题解决了又回来，或者解决方案总是带来新问题时，用基模框架做结构性诊断。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">技术债务积累原因诊断</div>
+      <div class="sc-desc">为什么技术债务总是越还越多？用「饮鸩止渴」基模诊断：快速上线→跳过质量→更多债务→更慢→更多捷径的螺旋。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">增长瓶颈根本原因分析</div>
+      <div class="sc-desc">增长到某个阶段突然放缓？用「成长的极限」基模找到约束因素——往往不是增长动作本身，而是增长带来的副作用没有同步解决。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品质量反复下降问题</div>
+      <div class="sc-desc">质量修复后总是反弹？检查「转移负担」基模：是否用表面的 QA 流程代替了根本的工程文化建设？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">组织绩效持续低迷诊断</div>
+      <div class="sc-desc">团队绩效年年下滑？检查「目标侵蚀」基模：是否每次完不成目标都用调低目标来解决？目标的水线在悄悄下降。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨部门协作冲突分析</div>
+      <div class="sc-desc">部门间协作冲突升级？用「竞争升级」基模分析：双方是否都在用「防御性行动」回应对方的行动，导致互信越来越低？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌱</div>
+      <div class="sc-title">产品增长模式健康度评估</div>
+      <div class="sc-desc">定期用五大基模检查产品增长结构：是否存在隐性的调节回路？是否在用症状方案积累系统性脆弱性？</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Myspace 的「饮鸩止渴」螺旋<br>（2006–2009）</h2>
+  <p class="prose">Myspace 在 2006 年是全球最大的社交网络，月活超过 1 亿，估值高达 120 亿美元。然而在短短 3 年内，它几乎走向消亡——不是因为竞争对手更努力，而是因为它掉进了两个经典的系统基模陷阱，且始终没有识别出来。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Myspace</div>
+        <div class="case-subtitle">「饮鸩止渴 + 转移负担」双重陷阱 · 2006–2009</div>
+      </div>
+      <div class="case-year-badge">2006–2009</div>
+    </div>
+
+    <!-- Archetype Diagnosis -->
+    <div class="case-panel" style="grid-column:1/-1; background:rgba(var(--rose-light-rgb),0.72); border-color:rgba(var(--rose-rgb),0.18);">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">🔍</div>
+        <div class="panel-title" style="color:var(--rose);font-size:15px;">系统基模识别：双重陷阱</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:rgba(255,255,255,0.9);border-radius:8px;border:1px solid rgba(var(--rose-rgb),0.16);">
+          <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:6px;">陷阱一：饮鸩止渴</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.65;">用户抱怨广告太多 → 增加广告量以保持营收 → 用户体验更差 → 更多用户流失 → 需要更多广告来弥补营收 → 恶性循环加速。每一次「增加广告」的决定在财务上都是「理性」的，但系统效应是毁灭性的。</div>
+        </div>
+        <div style="padding:16px;background:rgba(255,255,255,0.9);border-radius:8px;border:1px solid rgba(var(--rose-rgb),0.16);">
+          <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:6px;">陷阱二：转移负担</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.65;">技术体验差 → 应该重构平台（根本方案）→ 但重构风险大、周期长 → 转而靠营销噪音维持流量（症状方案）→ 技术能力持续退化 → 当 Facebook 出现时，已无力响应。根本问题从未被解决。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: 症状解法 -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📢</div>
+        <div class="panel-title">症状性解法（错误的杠杆点）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">1</div>
+          <div>用户流失 → 加大广告投放量 → 短期营收维持 → 体验持续恶化</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">2</div>
+          <div>技术落后 → 招募更多工程师填坑 → 系统复杂度增加 → 开发速度更慢</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">3</div>
+          <div>用户黏性下降 → 开放自定义页面（高度混乱的 HTML）→ 页面质量失控 → 用户体验进一步下降</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: 根本方案 -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🏗️</div>
+        <div class="panel-title">未被采取的根本方案</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">1</div>
+          <div>重建技术架构，解决核心性能和扩展性问题（需要 1–2 年）</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">2</div>
+          <div>建立用户体验质量标准，主动减少广告密度换取长期留存</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">3</div>
+          <div>投资产品研发能力，而不是用营销预算掩盖产品问题</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">$12B</div>
+        <div class="metric-label">2007 年估值（News Corp 收购价）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">$35M</div>
+        <div class="metric-label">2011 年贱卖价格，贬值 99.7%</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1 亿</div>
+        <div class="metric-label">月活高峰（2008）→ 之后归零</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">3 年</div>
+        <div class="metric-label">从巅峰到崩溃所用的时间</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何应用系统基模？</h2>
+  <div class="steps-flow">
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">描述正在经历的问题模式</div>
+          <span class="step-time">30 分钟</span>
+        </div>
+        <div class="step-desc">不要急着找原因，先描述：这个问题如何随时间变化？有没有周期性？之前采取的解法有没有暂时起效？问题有没有在解决后更严重地回来？画出「行为随时间变化图」（Behavior Over Time diagram）。</div>
+        <div class="step-tip"><strong>关键问题：</strong>如果你觉得「这个问题已经解决过好几次了」，这是系统基模存在的强烈信号。</div>
+      </div>
+    </div>
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">绘制因果回路图</div>
+          <span class="step-time">1–2 小时</span>
+        </div>
+        <div class="step-desc">识别系统中的增强回路（R，雪球效应）和调节回路（B，稳定/限制效应），找出关键的反馈结构。特别注意：延迟（Delay）往往是基模陷阱的核心机制——因为延迟，我们很难感知到副作用的到来。</div>
+        <div class="step-tip"><strong>工具推荐：</strong>Kumu.io 或手绘白板均可。不需要完美，先把重要的变量和箭头画出来。</div>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">与已知基模进行模式匹配</div>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">对照五大基模，找到与你绘制的因果图最相似的结构。不需要完美匹配——基模是模板，现实情况会有变体。问：「如果这是饮鸩止渴，哪里是那个副作用回路？」「如果这是成长的极限，约束在哪里？」</div>
+        <div class="step-tip"><strong>注意：</strong>现实问题往往是多个基模叠加的，Myspace 就是「饮鸩止渴 + 转移负担」的组合。</div>
+      </div>
+    </div>
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">识别系统杠杆点</div>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">在哪里干预可以改变整个系统行为？Meadows 的杠杆点理论提示：改变系统结构（调节回路的增益、延迟的长短）比改变参数（加大/减小某个变量）效果强 10 倍以上。改变系统的目标（goals）又比改变结构更有力。</div>
+        <div class="step-tip"><strong>最强杠杆点：</strong>往往是「断开副作用回路」或「缩短延迟」，而不是加大投入在已有的方向上。</div>
+      </div>
+    </div>
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">设计结构性干预（而非症状性干预）</div>
+          <span class="step-time">持续进行</span>
+        </div>
+        <div class="step-desc">根据杠杆点设计干预方案。关键原则：改变结构，而不是加大力度。如果基模是「饮鸩止渴」，不是「找更好的短期解法」，而是「断开副作用回路，让症状解法的代价变得可见」。定期重新审视系统，检查干预是否产生了新的基模。</div>
+        <div class="step-tip"><strong>系统思维的核心：</strong>今天的问题往往是昨天解法的后果。停止用今天的解法制造明天的问题。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从复杂系统的混沌中提炼出普遍规律</h2>
+  <p class="prose">系统基模由彼得·圣吉在其1990年经典著作《第五项修炼》中系统化整理，将复杂组织中反复出现的结构模式提炼为可复用的"原型"。这些基模并非圣吉的原创发明，而是他对此前数十年系统动力学研究成果的深度综合与普及。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1950s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">系统动力学奠基</div>
+        <div class="tl-detail">麻省理工学院的杰伊·福雷斯特开创系统动力学领域，发展出用反馈回路描述复杂系统行为的基础语言。这一框架为后来识别系统中重复出现的结构模式提供了理论土壤。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1970s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">MIT系统动力学小组深化研究</div>
+        <div class="tl-detail">福雷斯特的学生和同事们在MIT持续研究各类系统行为，逐渐归纳出若干在组织、生态与社会系统中反复出现的"增强回路"与"调节回路"组合结构。这些研究成果散布于学术论文和教学案例之中，尚未形成统一命名体系。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《第五项修炼》出版，基模体系正式确立</div>
+        <div class="tl-detail">彼得·圣吉在《第五项修炼》中将"成长上限""转移负担""舍本逐末"等十余种系统基模以清晰的图示与案例呈现给管理者，使复杂的系统动力学思想首次面向主流商业读者普及。该书迅速成为管理学经典，销量超过百万册。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1994</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《第五项修炼·实践篇》扩展应用</div>
+        <div class="tl-detail">圣吉与同事合著的实践指南进一步细化了各类基模的识别方法与干预策略，并提供了大量组织变革案例。这本书将系统基模从理论框架转化为可操作的团队学习工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字产品领域的广泛采用</div>
+        <div class="tl-detail">随着互联网产品的快速迭代，系统基模被产品经理和增长团队用于分析用户增长的"增强回路"、功能堆叠的"复杂性陷阱"等问题。Notion、Slack等产品的网络效应分析中均可见到系统基模思维的影子。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-systems-thinking.html">
+      <span class="rt-e-name">系统思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：提供识别基模所需的系统框架</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-theory-of-constraints.html">
+      <span class="rt-e-name">约束理论</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：将系统模式转化为可打破的约束</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-iceberg-model.html">
+      <span class="rt-e-name">冰山模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：揭示基模背后的深层结构与心智模式</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='systems-archetypes';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

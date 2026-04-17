@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>HEART 框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --amber: #c8860a;
+  --amber-light: #fdf3e0;
+  --amber-mid: #f5d080;
+  --teal: #7a1a1a;
+  --teal-light: #fce8e8;
+  --rose: #b83a2e;
+  --rose-light: #fbeae8;
+  --line: #dedad2;
+}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body { background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 15px; line-height: 1.65; }
+
+/* ── NAV ── */
+nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink3); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.15s; }
+.nav-back:hover { color: var(--ink); }
+.nav-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); background: var(--teal-light); padding: 3px 10px; border-radius: 3px; letter-spacing: 0.05em; }
+
+/* ── HERO ── */
+.hero { background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%); padding: 48px 48px 40px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero .float-svg { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 160px; height: 160px; color: var(--teal); opacity: 0.25; pointer-events: none; }
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc { font-size: 16px; color: var(--ink2); line-height: 1.75; max-width: 520px; margin-bottom: 20px; position: relative; z-index: 1; }
+.meta-inline { display: flex; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 32px; display: flex; align-items: center; gap: 16px; }
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px; }
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── HEART CARDS ── */
+.heart-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-top: 32px; }
+.heart-card { padding: 20px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); text-align: center; }
+.heart-letter { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 300; color: var(--teal); line-height: 1; margin-bottom: 8px; }
+.heart-name { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.heart-cn { font-size: 11px; color: var(--ink3); margin-bottom: 10px; }
+.heart-desc { font-size: 11px; color: var(--ink2); line-height: 1.55; text-align: left; }
+
+/* ── GSM TABLE ── */
+.gsm-table { width: 100%; border-collapse: collapse; margin-top: 32px; font-size: 13px; }
+.gsm-table th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); padding: 10px 14px; border-bottom: 2px solid var(--line); }
+.gsm-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--ink2); vertical-align: top; }
+.gsm-table tr:last-child td { border-bottom: none; }
+.gsm-table tr:hover td { background: var(--paper2); }
+.gsm-dim { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.gsm-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 2px 7px; border-radius: 3px; background: var(--teal-light); color: var(--teal); }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards; }
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.step-item { display: flex; gap: 16px; align-items: flex-start; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+.step-badge { width: 28px; height: 28px; border-radius: 6px; background: var(--teal-light); border: 1px solid var(--teal); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); flex-shrink: 0; }
+.step-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.step-content { flex: 1; padding-bottom: 24px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.step-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header { grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px; color: white; display: flex; align-items: center; justify-content: space-between; }
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+.tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer { padding: 48px 48px 40px; text-align: center; border-top: 1px solid var(--line); background: var(--paper); }
+.fc-progress-row { display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 24px; flex-wrap: wrap; }
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 40px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal-light); transition: all 0.2s; text-decoration: none; }
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title, .fc-next-link:hover .fc-nl-label, .fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .heart-grid { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#94 &middot; 验证测试</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1><em>HEART</em> 框架</h1>
+  <p class="hero-desc">Google 提出的用户体验度量框架：Happiness（幸福感）、Engagement（参与度）、Adoption（采用率）、Retention（留存率）、Task success（任务完成率）。把抽象的「体验好」转化为可追踪的量化指标。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/heart.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 1: 背景 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>当「体验很好」无法被度量时</h2>
+  <p class="prose">「用户体验好不好」是产品评审会上最常出现、也最难达成共识的话题。设计师说「界面很直觉」，工程师说「功能都实现了」，运营说「数据没变化」——三方说的都是事实，却得出不同结论。HEART 框架正是为了终结这种模糊讨论而诞生的。</p>
+  <p class="prose">2010 年，Google 研究员 Kerry Rodden 和她的团队在研究如何为大规模产品（数亿用户）建立可靠的 UX 度量体系时，发现传统的可用性测试无法规模化，而通用的商业指标（如 DAU、营收）又不能精准反映体验质量。HEART 框架因此被设计为一套「体验驱动」的指标选择方法论，而不是固定的 5 个指标。</p>
+  <p class="prose">它的核心价值在于：提供了一个共同语言，让产品、设计、数据团队在讨论体验改进时有清晰的分类框架，避免苹果和橘子混在一起比较。</p>
+</section>
+
+<!-- SECTION 2: 五个维度 -->
+<section>
+  <div class="section-label"><span>02 · 框架维度</span></div>
+  <h2>HEART 的五个度量维度</h2>
+  <p class="prose">每个字母代表一个体验维度，每个维度都需要根据具体产品场景选择适合的指标，而不是照搬通用公式：</p>
+  <div class="heart-grid">
+    <div class="heart-card">
+      <div class="heart-letter">H</div>
+      <div class="heart-name">Happiness</div>
+      <div class="heart-cn">幸福感</div>
+      <div class="heart-desc">用户对产品的主观满意度。通常通过 NPS、CSAT 调查、应用商店评分采集。是「感受」层面的指标。</div>
+    </div>
+    <div class="heart-card">
+      <div class="heart-letter">E</div>
+      <div class="heart-name">Engagement</div>
+      <div class="heart-cn">参与度</div>
+      <div class="heart-desc">用户在产品中的活跃程度。可以是会话频率、使用时长、内容生产量等，反映产品对用户的吸引力深度。</div>
+    </div>
+    <div class="heart-card">
+      <div class="heart-letter">A</div>
+      <div class="heart-name">Adoption</div>
+      <div class="heart-cn">采用率</div>
+      <div class="heart-desc">新用户或新功能的采纳速度。关注新注册用户的激活比例，或新功能在现有用户中的渗透率。</div>
+    </div>
+    <div class="heart-card">
+      <div class="heart-letter">R</div>
+      <div class="heart-name">Retention</div>
+      <div class="heart-cn">留存率</div>
+      <div class="heart-desc">用户随时间持续使用产品的比例。通常看次日、7 日、30 日留存，是衡量产品长期价值最核心的指标。</div>
+    </div>
+    <div class="heart-card">
+      <div class="heart-letter">T</div>
+      <div class="heart-name">Task success</div>
+      <div class="heart-cn">任务完成率</div>
+      <div class="heart-desc">用户完成目标操作的效率与成功率。包括任务完成时间、错误率、完成比例，直接反映产品的可用性质量。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: GSM 配套方法 -->
+<section>
+  <div class="section-label"><span>03 · 配套方法</span></div>
+  <h2>Goals-Signals-Metrics：让 HEART 落地的三步法</h2>
+  <p class="prose">HEART 框架本身只是维度划分，真正让它可操作的是 GSM（Goals-Signals-Metrics）方法。对每个 HEART 维度，都需要依次回答三个问题：</p>
+  <table class="gsm-table">
+    <thead>
+      <tr>
+        <th>层次</th>
+        <th>核心问题</th>
+        <th>说明</th>
+        <th>示例（以 Retention 为例）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="gsm-dim">Goals 目标</span></td>
+        <td>这个维度上，用户/产品的成功是什么样的？</td>
+        <td>用行为语言描述期望状态，而非数字。</td>
+        <td>「用户在尝试核心功能后，形成每周至少使用一次的习惯」</td>
+      </tr>
+      <tr>
+        <td><span class="gsm-dim">Signals 信号</span></td>
+        <td>用户的哪些行为或反应，说明我们正在/没在达成目标？</td>
+        <td>寻找行为上的可观测信号，不必是最终指标。</td>
+        <td>「用户在 7 天内再次登录并完成至少一个核心操作」</td>
+      </tr>
+      <tr>
+        <td><span class="gsm-dim">Metrics 指标</span></td>
+        <td>如何量化上述信号？</td>
+        <td>选择可追踪、可对比的具体数字形式。</td>
+        <td>「注册后 7 日内完成第二次核心任务的用户比例（次周激活留存率）」</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION 4: 使用步骤 -->
+<section>
+  <div class="section-label"><span>04 · 执行步骤</span></div>
+  <h2>在产品迭代中如何使用 HEART？</h2>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">01</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">明确当前迭代要解决的体验问题</div>
+        <div class="step-time">迭代规划阶段</div>
+        <div class="step-text">在开始之前，先问：这次迭代最主要的体验目标是什么？是提升新用户的激活（Adoption）？还是降低核心流程的错误率（Task success）？<strong>不需要同时关注所有 5 个维度</strong>——选择 1-2 个与本次迭代最相关的维度聚焦，其他作为监控指标即可。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">02</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">用 GSM 为选定维度定义指标</div>
+        <div class="step-time">指标设计阶段</div>
+        <div class="step-text">对每个选定的 HEART 维度，依次完成 Goals → Signals → Metrics 的推导。这个过程最好以工作坊形式进行，产品、设计、数据分析三方共同讨论。重点是<strong>从用户目标出发推导指标，而非从现有埋点反向定义目标</strong>。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">03</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">建立基线，设定改善目标</div>
+        <div class="step-time">上线前</div>
+        <div class="step-text">在功能上线前，先测量当前指标的基线值。基线是判断改善效果的参照系。同时设定改善目标——注意目标要基于历史数据和行业参考，而非主观期望。<strong>没有基线的「提升 10%」目标毫无意义。</strong></div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">04</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">上线后追踪，识别信号变化</div>
+        <div class="step-time">上线后 2-4 周</div>
+        <div class="step-text">监控各维度指标变化，特别注意<strong>意外的负向信号</strong>——有时某个维度的改善会以另一个维度的下降为代价。例如功能简化提升了 Task success，但可能降低了高级用户的 Engagement。这种权衡需要显性地讨论和决策。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">将度量结果反哺下一轮迭代</div>
+        <div class="step-time">迭代复盘</div>
+        <div class="step-text">复盘时不只看「指标有没有达成」，更重要的是理解「为什么」。指标改善的背后，是哪个设计决策起了作用？指标未改善，是假设本身有问题，还是执行质量不够？这些问题的答案，决定下一轮迭代的投入方向。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: 案例 -->
+<section>
+  <div class="section-label"><span>05 · 案例拆解</span></div>
+  <h2>Google Docs 的 HEART 实践</h2>
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Google Docs</div>
+        <div class="case-subtitle">协同文档 · HEART 框架原生使用场景</div>
+      </div>
+      <div class="case-year-badge">Kerry Rodden, 2010</div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📐</div>
+        <div class="panel-title">各维度指标选择</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">H</div>
+          <div>Happiness：通过弹窗调研采集 CSAT 分数，每季度一次，样本量足够大以覆盖不同用户群</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">E</div>
+          <div>Engagement：每用户每周的协同编辑次数（区分「只读」和「主动贡献」行为）</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">A</div>
+          <div>Adoption：新功能（如建议模式）在活跃用户中的 30 日渗透率</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">R</div>
+          <div>Retention：28 日活跃留存率，以「在文档中完成至少一次编辑」为活跃定义</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">T</div>
+          <div>Task success：从打开文档到完成首次分享链接的中位时间与失败率</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">应用中的关键发现</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">A</div>
+          <div>发现 Happiness 评分高的用户，Retention 不一定高——「喜欢但不用」是常见模式，说明两个维度需要分开追踪</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">B</div>
+          <div>Task success 中的「分享」流程是最大摩擦点，改善后带动了 Adoption 指标的显著提升</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">C</div>
+          <div>GSM 方法帮助团队发现原有指标（页面访问量）与体验目标脱节，推动了指标体系的重构</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: 注意事项 -->
+<section>
+  <div class="section-label"><span>06 · 注意事项</span></div>
+  <h2>使用 HEART 框架时的常见误区</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">把框架变成固定的 5 个指标</div>
+        <div class="tip-text">HEART 是维度分类，不是指标模板。每个产品、每个功能需要根据自身目标选择适合的指标，直接套用别人的指标会导致度量失焦。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">忽视维度间的权衡关系</div>
+        <div class="tip-text">Engagement 和 Happiness 可能是负相关的——高频使用有时来自产品设计的上瘾机制，而非真正满意。要识别并明确团队对这种权衡的态度。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">Happiness 指标采集频率过高</div>
+        <div class="tip-text">过于频繁的满意度调研会导致用户疲劳，反而降低调研质量。建议每季度一次大规模调研，配合事件触发的即时微调研。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div class="tip-body">
+        <div class="tip-title">最佳实践：建立体验健康看板</div>
+        <div class="tip-text">将 HEART 各维度的核心指标做成周报看板，让产品、设计、工程团队都能实时看到体验质量变化趋势，而不是等到季度复盘才发现问题。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>02</span> 来源与历史</div>
+  <h2>Google 用数据回答「用户真的喜欢这个产品吗」</h2>
+  <p class="prose">HEART 框架由 Google 用户体验研究员凯莉·罗登（Kerry Rodden）、霍利·罗杰斯（Hobby Hutchinson）和 Yvonne Rogers 于 2010 年共同提出，发表于 CHI 会议论文《Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications》。它将用户体验质量拆解为五个可量化维度，解决了产品团队长期面临的难题：如何用数据证明用户体验的改善。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2000s 初</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">大规模用户体验度量缺乏标准</div>
+        <div class="tl-detail">随着 Google 产品用户量级突破亿级，传统的可用性测试已无法代表整体用户体验。产品团队依赖页面访问量、点击率等单一工程指标，缺乏能够系统反映用户体验质量的多维度量化框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Kerry Rodden 等人发表 HEART 框架</div>
+        <div class="tl-detail">Kerry Rodden 等研究员在 ACM CHI 大会发表论文，提出 Happiness（幸福感）、Engagement（参与度）、Adoption（采纳率）、Retention（留存率）、Task Success（任务完成率）五个维度，以及配套的目标—信号—指标（GSM）方法，将定性体验目标与可量化指标系统连接。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Google 内部全面推广</div>
+        <div class="tl-detail">HEART 框架在 Google 内部被推广为产品设计与评估的标准工具，Google 搜索、Google Maps、Gmail 等核心产品团队将其纳入季度 OKR 和用户体验评审流程，推动了数据驱动设计文化在大型科技公司的落地。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Google Ventures 将框架推广至创业公司</div>
+        <div class="tl-detail">Google Ventures 设计合伙人开始在投资组合公司中推广 HEART 框架，与 Design Sprint 共同构成 GV 的产品设计工具包。框架随大量 Google 前员工流向 Facebook、Twitter、Airbnb 等公司，在科技行业广泛传播。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-north-star-metric.html">
+      <span class="rt-e-name">北极星指标框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：从体验指标提炼核心北极星指标</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ab-testing.html">
+      <span class="rt-e-name">A/B 测试框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：对 HEART 指标假设进行实验验证</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-task-completion-rate.html">
+      <span class="rt-e-name">任务完成率测试</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用完成率量化任务维度的具体表现</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pure.html">
+      <span class="rt-e-name">PURE 可用性评估</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：深入评估可用性维度的任务体验</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-aarrr.html">
+      <span class="rt-e-name">AARRR 海盗指标</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：从增长漏斗角度补充用户行为分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='heart';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

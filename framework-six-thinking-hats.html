@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>六顶思考帽 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  /* Hat colors */
+  --hat-white: #f5f5f5;
+  --hat-white-border: #d0d0d0;
+  --hat-white-text: #444;
+  --hat-red: #fbeae8;
+  --hat-red-border: var(--rose-mid);
+  --hat-red-text: #b83a2e;
+  --hat-black: #e8e5de;
+  --hat-black-border: #bab8b0;
+  --hat-black-text: #2a2820;
+  --hat-yellow: var(--amber-light);
+  --hat-yellow-border: var(--amber-mid);
+  --hat-yellow-text: var(--amber);
+  --hat-green: #e4f4ef;
+  --hat-green-border: var(--teal-mid);
+  --hat-green-text: #0f6e5a;
+  --hat-blue: #e8eef8;
+  --hat-blue-border: #b0c4e8;
+  --hat-blue-text: #1a4a8a;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── HAT CARDS ── */
+.hats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+.hat-card {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.hat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.hat-card.white { background: var(--hat-white); border-color: var(--hat-white-border); }
+.hat-card.white::before { background: var(--hat-white-border); }
+.hat-card.red { background: var(--hat-red); border-color: var(--hat-red-border); }
+.hat-card.red::before { background: var(--hat-red-text); }
+.hat-card.black { background: var(--hat-black); border-color: var(--hat-black-border); }
+.hat-card.black::before { background: var(--hat-black-text); }
+.hat-card.yellow { background: var(--hat-yellow); border-color: var(--hat-yellow-border); }
+.hat-card.yellow::before { background: var(--hat-yellow-text); }
+.hat-card.green { background: var(--hat-green); border-color: var(--hat-green-border); }
+.hat-card.green::before { background: var(--hat-green-text); }
+.hat-card.blue { background: var(--hat-blue); border-color: var(--hat-blue-border); }
+.hat-card.blue::before { background: var(--hat-blue-text); }
+
+.hat-emoji { font-size: 28px; margin-bottom: 10px; }
+.hat-name-en {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; margin-bottom: 2px;
+}
+.hat-name-cn {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  margin-bottom: 10px; line-height: 1.2;
+}
+.hat-card.white .hat-name-en, .hat-card.white .hat-name-cn { color: var(--hat-white-text); }
+.hat-card.red .hat-name-en, .hat-card.red .hat-name-cn { color: var(--hat-red-text); }
+.hat-card.black .hat-name-en, .hat-card.black .hat-name-cn { color: var(--hat-black-text); }
+.hat-card.yellow .hat-name-en, .hat-card.yellow .hat-name-cn { color: var(--hat-yellow-text); }
+.hat-card.green .hat-name-en, .hat-card.green .hat-name-cn { color: var(--hat-green-text); }
+.hat-card.blue .hat-name-en, .hat-card.blue .hat-name-cn { color: var(--hat-blue-text); }
+
+.hat-question {
+  font-size: 13px; line-height: 1.55;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding-top: 10px; margin-top: 4px;
+}
+.hat-card.white .hat-question { color: var(--hat-white-text); }
+.hat-card.red .hat-question { color: var(--hat-red-text); }
+.hat-card.black .hat-question { color: var(--hat-black-text); }
+.hat-card.yellow .hat-question { color: var(--hat-yellow-text); }
+.hat-card.green .hat-question { color: var(--hat-green-text); }
+.hat-card.blue .hat-question { color: var(--hat-blue-text); }
+
+/* ── MEETING AGENDA ── */
+.agenda-wrap { margin-top: 40px; max-width: 680px; }
+.agenda-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 20px;
+}
+.agenda-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 0;
+}
+.agenda-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 44px; flex-shrink: 0;
+}
+.agenda-hat {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.agenda-line { width: 1.5px; height: 20px; background: var(--line); }
+.agenda-content { flex: 1; padding-bottom: 20px; }
+.agenda-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3); margin-bottom: 2px;
+}
+.agenda-text { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+.agenda-text strong { color: var(--ink); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* NASA challenge panel */
+.nasa-panel {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.nasa-panel-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.hat-conflict-grid {
+  display: grid; grid-template-columns: 1fr 40px 1fr;
+  gap: 0; align-items: center;
+}
+.conflict-side {
+  padding: 16px 20px;
+  border-radius: 8px;
+}
+.conflict-side.black-hat { background: var(--hat-black); border: 1px solid var(--hat-black-border); }
+.conflict-side.yellow-hat { background: var(--hat-yellow); border: 1px solid var(--hat-yellow-border); }
+.conflict-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.conflict-side.black-hat .conflict-label { color: var(--hat-black-text); }
+.conflict-side.yellow-hat .conflict-label { color: var(--hat-yellow-text); }
+.conflict-text { font-size: 13px; line-height: 1.55; }
+.conflict-side.black-hat .conflict-text { color: var(--hat-black-text); }
+.conflict-side.yellow-hat .conflict-text { color: var(--hat-yellow-text); }
+.conflict-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--rose);
+}
+.conflict-resolution {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--teal-light);
+  border: 1px solid var(--hat-green-border);
+  border-radius: 8px;
+  font-size: 13px; color: var(--teal);
+  line-height: 1.6;
+}
+
+/* metric row amber */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .hats-grid { grid-template-columns: 1fr 1fr; }
+  .hat-conflict-grid { grid-template-columns: 1fr; }
+  .conflict-arrow { transform: rotate(90deg); }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#22 · 创意生成</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>六顶<em>思考帽</em></h1>
+  <p class="hero-desc">用六顶不同颜色的帽子代表六种思维模式，让团队在同一时间聚焦于同一种思维方式，消除会议中的角色冲突。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/six-thinking-hats.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么会议总是变成辩论？</h2>
+  <p class="prose">大多数会议里，人们同时从不同角度思考——有人在指出风险，有人在推销方案，有人在提创意，有人在要数据。这些思维模式相互碰撞，产生的是冲突，而非洞察。</p>
+  <p class="prose">六顶思考帽解决这个问题的方法出人意料地简单：把这些思维模式在时间上分开。每一时刻，所有人戴同一顶帽子，朝同一个方向思考——这就是 de Bono 称之为「平行思维」的方法。</p>
+  <p class="prose">当每个人都在「黑帽」阶段时，就连最乐观的人也必须专注于风险；当进入「绿帽」阶段时，就连最保守的人也必须提出创意。<strong>帽子改变的不是人，而是这一刻每个人的思维方向。</strong>这消除了基于角色和自我的争论，让每种思维模式都能被完整探索。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>六顶帽子，六种思维模式</h2>
+  <p class="prose">每顶帽子代表一种纯粹的思维模式。关键在于：每次只有一顶帽子是「活跃」的，整个团队同时戴它。</p>
+
+  <div class="hats-grid">
+    <div class="hat-card white">
+      <div class="hat-emoji">⚪</div>
+      <div class="hat-name-en">White Hat</div>
+      <div class="hat-name-cn">白帽——事实</div>
+      <div class="hat-question">只关注数据和信息。「我们有哪些数据？我们还缺什么数据？」不做判断，只陈述事实。</div>
+    </div>
+    <div class="hat-card red">
+      <div class="hat-emoji">🔴</div>
+      <div class="hat-name-en">Red Hat</div>
+      <div class="hat-name-cn">红帽——情绪</div>
+      <div class="hat-question">直觉与感受。「我的直觉告诉我什么？」不需要理由，只表达情绪和第一反应。</div>
+    </div>
+    <div class="hat-card black">
+      <div class="hat-emoji">⚫</div>
+      <div class="hat-name-en">Black Hat</div>
+      <div class="hat-name-cn">黑帽——风险</div>
+      <div class="hat-question">批判性判断，识别风险和问题。「这里有什么可能失败？有哪些逻辑漏洞？」</div>
+    </div>
+    <div class="hat-card yellow">
+      <div class="hat-emoji">🟡</div>
+      <div class="hat-name-en">Yellow Hat</div>
+      <div class="hat-name-cn">黄帽——价值</div>
+      <div class="hat-question">乐观地探索优势与价值。「这个方案最好的结果是什么？它的核心价值在哪里？」</div>
+    </div>
+    <div class="hat-card green">
+      <div class="hat-emoji">🟢</div>
+      <div class="hat-name-en">Green Hat</div>
+      <div class="hat-name-cn">绿帽——创意</div>
+      <div class="hat-question">自由发散，探索可能性。「还有哪些替代方案？有没有完全不同的做法？」</div>
+    </div>
+    <div class="hat-card blue">
+      <div class="hat-emoji">🔵</div>
+      <div class="hat-name-en">Blue Hat</div>
+      <div class="hat-name-cn">蓝帽——流程</div>
+      <div class="hat-question">管理整个思考过程。「我们在讨论什么？下一步戴哪顶帽子？我们的结论是什么？」</div>
+    </div>
+  </div>
+
+  <!-- Meeting agenda -->
+  <div class="agenda-wrap">
+    <div class="agenda-title">典型会议议程：评估一个产品决策（90 分钟）</div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-blue);font-size:18px;">🔵</div>
+        <div class="agenda-line"></div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">0–5 min · 蓝帽开场</div>
+        <div class="agenda-text"><strong>明确今天要讨论什么，以及帽子顺序。</strong>「我们在评估是否应该在 Q3 推出订阅功能。」</div>
+      </div>
+    </div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-white);">⚪</div>
+        <div class="agenda-line"></div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">5–20 min · 白帽事实</div>
+        <div class="agenda-text"><strong>列出所有已知数据。</strong>「目前月活 50k，付费转化率 2%，竞品订阅渗透率 35%……」</div>
+      </div>
+    </div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-yellow);">🟡</div>
+        <div class="agenda-line"></div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">20–35 min · 黄帽价值</div>
+        <div class="agenda-text"><strong>只说好处。</strong>「稳定现金流、提升用户粘性、可预测的营收……」——暂时不允许说「但是」。</div>
+      </div>
+    </div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-black);">⚫</div>
+        <div class="agenda-line"></div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">35–55 min · 黑帽风险</div>
+        <div class="agenda-text"><strong>只说风险。</strong>「现有用户会感到被锁定、技术实现复杂度高、定价策略未经验证……」</div>
+      </div>
+    </div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-green);">🟢</div>
+        <div class="agenda-line"></div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">55–70 min · 绿帽创意</div>
+        <div class="agenda-text"><strong>探索变体方案。</strong>「有没有免费增值模型？先做年费再做月费？还是先在某个用户群试验？」</div>
+      </div>
+    </div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-red);">🔴</div>
+        <div class="agenda-line"></div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">70–80 min · 红帽直觉</div>
+        <div class="agenda-text"><strong>每人用一句话说感受。</strong>「我对这个方向感到兴奋」或「我有一种不安全感，说不清楚为什么」。</div>
+      </div>
+    </div>
+
+    <div class="agenda-item">
+      <div class="agenda-left">
+        <div class="agenda-hat" style="background:var(--hat-blue);">🔵</div>
+      </div>
+      <div class="agenda-content">
+        <div class="agenda-time">80–90 min · 蓝帽总结</div>
+        <div class="agenda-text"><strong>形成结论和下一步行动。</strong>「我们的决定是……，下一步由谁在何时完成……」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">六顶思考帽特别适合那些「同时有多种合理立场」的情境——你需要所有视角，但不能让它们互相打架。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">产品上线 Go/No-Go 决策</div>
+      <div class="sc-desc">当团队对是否发布产生分歧，用六顶帽子让每种考量都被充分表达，而不是变成「支持派 vs 反对派」的对立。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎨</div>
+      <div class="sc-title">设计评审会</div>
+      <div class="sc-desc">传统设计 Critique 容易变成个人风格之争。六顶帽子把「我不喜欢」（红帽）和「这个方案有以下逻辑问题」（黑帽）清晰地区分开来。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">季度战略评审</div>
+      <div class="sc-desc">在 OKR 回顾和下季度规划时，确保团队既能客观看待数据（白帽），又能充分探索新方向（绿帽），而不是陷入对过去结果的防御。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨部门冲突解决</div>
+      <div class="sc-desc">当产品、技术、商务对同一问题有根本性分歧时，六顶帽子建立一个共同语言，让各方在同一帽子下暂时搁置本位立场。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💡</div>
+      <div class="sc-title">评估初创公司创意</div>
+      <div class="sc-desc">在内部 Demo Day 或投资评审中，用六顶帽子代替自由问答，确保对每个方案的评估既完整又平衡。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">分析竞争对手动作</div>
+      <div class="sc-desc">当竞品发布重大更新，用六顶帽子对其进行全面分析：事实（白帽）、威胁（黑帽）、机会（黄帽）、应对创意（绿帽）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>NASA × 挑战者号事故<br>重构决策文化 (1986)</h2>
+  <p class="prose">1986 年，美国航天飞机挑战者号在发射 73 秒后爆炸，7 名宇航员遇难。事后调查揭示了一个令人震惊的组织问题：工程师们早已知道 O 型环在低温下存在失效风险，但在发射决策会议上，这一关键信息被压制了。</p>
+  <p class="prose">调查结果发现，NASA 的组织文化存在一种系统性缺陷：管理层的「黄帽」乐观情绪（任务必须成功、进度不能延误）压制了工程师的「黑帽」风险警告。在一个权威氛围浓厚的会议室里，没有一个结构化的机制允许不同的思维模式被平等表达。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">NASA · 挑战者号</div>
+        <div class="case-subtitle">决策文化重构与思维分离机制 · 1986–1988</div>
+      </div>
+      <div class="case-year-badge">1986</div>
+    </div>
+
+    <div class="nasa-panel">
+      <div class="nasa-panel-title">事故的根源：两种帽子的冲突</div>
+      <div class="hat-conflict-grid">
+        <div class="conflict-side black-hat">
+          <div class="conflict-label">黑帽——工程师的警告</div>
+          <div class="conflict-text">Morton Thiokol 工程师 Roger Boisjoly 多次指出：O 型环在低温（发射当天预测 -1°C）下密封性能不达标，存在燃气泄漏风险。</div>
+        </div>
+        <div class="conflict-arrow">⚡</div>
+        <div class="conflict-side yellow-hat">
+          <div class="conflict-label">黄帽——管理层的压力</div>
+          <div class="conflict-text">NASA 管理层和承包商高管认为：任务已延误多次，政治压力巨大，需要「像管理者一样思考」而不是「像工程师一样思考」。</div>
+        </div>
+      </div>
+      <div class="conflict-resolution">
+        六顶思考帽的核心价值正在于此：黑帽思维需要一个被合法表达的空间，而不是被文化氛围所压制。当所有人同时戴黑帽时，风险陈述就不再是「唱反调」，而是会议的正式组成部分。
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">75%</div>
+        <div class="metric-label">ABB 使用六顶帽子后会议时长缩减</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">32年</div>
+        <div class="metric-label">de Bono 框架持续被全球大型组织采用</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1个</div>
+        <div class="metric-label">结构化思维机制可以防止的灾难</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">六顶帽子如何改变决策文化</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>黑帽阶段使风险陈述成为会议的规定动作，而非「负能量」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>将思维模式与个人角色脱钩——工程师不再是「悲观者」，而是「黑帽时刻的贡献者」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>蓝帽主持者有权中断对话并切换思维模式，打破权力不对等</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">组织实践案例（全球）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>ABB 在 1990 年代系统引入，报告会议时长缩短 75%</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Siemens、Boeing、IBM 均在内部培训中纳入六顶帽子方法论</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>新加坡政府将其纳入公务员创新培训标准课程</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让六顶思考帽真正有效的五个关键</h2>
+  <p class="prose">六顶思考帽看起来简单，但在实际会议中很容易流于形式。以下是区分真正有效使用与走流程的关键。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>蓝帽主持人是整个方法有效运作的关键，不能省略。</strong>主持人需要果断切换帽子、制止「混帽」行为（在黄帽阶段说风险），并确保每顶帽子都得到充分时间。没有强蓝帽，六顶帽子很快退化为普通讨论。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>不要让强势声音定义每顶帽子的内容。</strong>每个人都应该对当前帽子有所贡献——不只是最资深的人或最大声的人。可以要求每人用一句话说出自己的想法，防止某些视角被淹没。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>小决策不需要六顶帽子全套流程——选择 2–3 顶最相关的帽子。</strong>对于 15 分钟内能解决的问题，用完整的六顶帽子是过度设计。黑帽+黄帽的双视角组合通常已经足够。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>区分「戴帽子」和「扮演角色」的差异。</strong>六顶帽子不是角色扮演——不是让某人「永远戴黑帽」。每个人在每顶帽子阶段都应该从那个视角思考，而不是固守自己的习惯性角色。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>红帽阶段通常被跳过，但它往往揭示最重要的信息。</strong>理性驱动的团队倾向于忽略情绪和直觉，但「有些东西感觉不对」往往是重要风险的早期信号。给红帽足够的时间，并且不要要求人们为自己的感受辩护。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>一位马耳他医生为人类思维设计的六色交通系统</h2>
+  <p class="prose">六顶思考帽由横向思维（Lateral Thinking）创始人爱德华·德·博诺（Edward de Bono）于1985年在同名著作中提出，通过将不同思维模式以颜色编码区分，帮助个人与团队在讨论中有意识地切换思维视角，从根本上解决会议中常见的角色固化与无效争论问题。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1967</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">德·博诺提出横向思维概念</div>
+        <div class="tl-detail">马耳他医生爱德华·德·博诺在《横向思维》一书中提出，人类的思维存在"纵向"（深化已有逻辑）与"横向"（跳出固有框架）两种模式，并呼吁教育与商业世界重视横向思维的培养。这一理论奠定了德·博诺此后数十年创造力研究的核心脉络，也为六顶思考帽的诞生埋下种子。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1985</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《六顶思考帽》出版，框架正式问世</div>
+        <div class="tl-detail">德·博诺出版《Six Thinking Hats》，将六种颜色的帽子分别对应事实（白）、情绪（红）、悲观（黑）、乐观（黄）、创意（绿）、流程（蓝）六种思维模式。这套系统的独到之处在于：它不要求人们改变个性，而是通过"戴帽子"这一仪式化动作，合法化了在会议中切换思维模式的行为。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">世界500强企业大规模引入培训</div>
+        <div class="tl-detail">IBM、波音、英特尔等大型企业将六顶思考帽培训纳入管理层发展项目，德·博诺的咨询机构在全球数十个国家开展认证培训。框架被证明在跨职能团队决策、新产品评审、战略规划等场景中能显著提升讨论质量，企业培训市场的广泛采用奠定了其商业成功。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">进入设计思维与敏捷工具箱</div>
+        <div class="tl-detail">设计思维运动与敏捷社区将六顶思考帽引入产品评审、用户故事讨论与冲刺回顾等场景，重新诠释了六种帽子在数字产品开发情境下的应用方式。Google、Apple等科技公司的内部创新工作坊也频繁使用这一工具，使其在互联网世代焕发出新的活力。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2024</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">德·博诺遗产与框架持续传承</div>
+        <div class="tl-detail">德·博诺于2021年辞世，但其创立的机构持续推广六顶思考帽的认证与应用。在AI辅助决策兴起的背景下，研究者开始探索如何将六顶思考帽的结构化思维模式与大语言模型相结合，为这一经典框架开辟新的应用前景。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-reverse-brainstorming.html">
+      <span class="rt-e-name">逆向头脑风暴</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：黑帽思考后用反向法深挖风险</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：多角度审视后系统改造现有方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-how-now-wow.html">
+      <span class="rt-e-name">How Now Wow 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：讨论后对创意进行可行性分类</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-crazy-eights.html">
+      <span class="rt-e-name">Crazy 8s</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：充分讨论后快速产出多个方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='six-thinking-hats';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

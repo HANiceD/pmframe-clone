@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Jobs Portfolio 平衡 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP TRIPLE ── */
+.map-triple {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.map-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map-card.accent-amber { border-color: var(--teal-mid); background: var(--amber-light); }
+.map-card.accent-teal { border-color: #b0d9d0; background: var(--teal-light); }
+.map-card.accent-ink { border-color: var(--ink3); background: var(--paper2); }
+.map-card-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.map-card-letter.teal { color: var(--teal); }
+.map-card-letter.ink { color: var(--ink2); }
+.map-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.map-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.map-card-sub {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink3); line-height: 1.55;
+}
+.map-card.accent-amber .map-card-sub { border-top-color: var(--teal-mid); }
+.map-card.accent-teal .map-card-sub { border-top-color: #b0d9d0; }
+
+/* ── JOBS MATRIX ── */
+.jobs-matrix-wrap {
+  margin-top: 40px;
+  overflow-x: auto;
+}
+.jobs-matrix {
+  width: 100%;
+  max-width: 760px;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.jobs-matrix thead tr {
+  background: var(--ink);
+}
+.jobs-matrix thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+}
+.jobs-matrix thead th:first-child {
+  color: white;
+}
+.jobs-matrix tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+.jobs-matrix tbody tr:last-child {
+  border-bottom: none;
+}
+.jobs-matrix td {
+  padding: 16px 18px;
+  font-size: 13px;
+  color: var(--ink2);
+  vertical-align: top;
+}
+.jobs-matrix td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.jobs-matrix td.empty {
+  background: var(--paper2);
+  color: var(--ink3);
+}
+.jobs-matrix td.partial {
+  background: #fffbf0;
+}
+.jobs-matrix td.full {
+  background: var(--teal-light);
+  color: var(--teal);
+}
+.jobs-matrix td.opportunity {
+  background: var(--amber-light);
+  border: 2px solid var(--amber-mid);
+  font-weight: 600;
+  color: var(--amber);
+  position: relative;
+}
+.opportunity-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--amber);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+.satisfaction-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--teal-mid), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid var(--teal-mid);
+}
+.step-desc { font-size: 14px; color: var(--ink2); line-height: 1.75; margin-bottom: 16px; }
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#81 · 系统与战略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Jobs Portfolio<br><em>平衡</em></h1>
+  <p class="hero-desc">用户不只有一个 Job，而是有一个 Jobs 组合。健康的产品需要系统性地覆盖核心工作、相关工作和情感工作——找到「高重要度 × 低满足度」的空白，就找到了下一个增长引擎。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/jobs-portfolio.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>你的产品在帮用户完成哪些「工作」？<br>平衡了吗？</h2>
+  <p class="prose">大多数产品在成长过程中，会自然倾向于优化它「最擅长的那个 Job」，而忽视用户同样有需求的其他 Jobs。久而久之，产品在单一 Job 上越来越深，但总体对用户的价值密度却停滞不前。Jobs Portfolio 框架来自 Bob Moesta 对 JTBD 理论的扩展：用户不只有一个 Job，而是有一个 Jobs 组合，产品需要思考如何系统性地覆盖这个组合。</p>
+  <p class="prose">Moesta 和 Christensen 的研究发现，用户雇佣一个产品完成的 Jobs 可以分为三类：核心工作（Core Job，用户最主要的目的，也是用户最愿意付费的）、相关工作（Related Jobs，核心工作前后和周围的任务）、情感工作（Emotional Jobs，用户在完成核心工作时想要的感受）。健康的产品应该在三类 Jobs 上都有足够的覆盖。</p>
+  <p class="prose">Jobs Portfolio 框架的实用价值是帮助产品团队系统性地回答「我们还能服务用户哪些未被满足的 Jobs？」这不是功能蔓延，而是有原则地扩展价值覆盖范围。一旦找到了一个未被满足且高价值的 Related Job，往往就找到了下一个增长引擎。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三类工作 × 满足程度：找到增长空隙</h2>
+  <p class="prose">把用户的 Jobs 分为三个层次，再评估每个层次的当前满足程度——「高重要度 + 低满足度」的格子，就是产品最值得投资的增长机会。</p>
+
+  <div class="map-triple">
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">C</div>
+      <div class="map-card-title">核心工作 Core Job</div>
+      <div class="map-card-desc">用户雇佣产品的主要目的。这是产品存在的根基，必须做到出色，否则用户会「解雇」你。核心工作通常是用户最愿意付费的部分。</div>
+      <div class="map-card-sub" style="border-top-color:var(--teal-mid);">如果连核心工作都没做好，相关工作和情感工作再好也留不住用户。优先确保核心工作的质量。</div>
+    </div>
+    <div class="map-card accent-teal">
+      <div class="map-card-letter teal">R</div>
+      <div class="map-card-title">相关工作 Related Jobs</div>
+      <div class="map-card-desc">核心工作前后自然出现的任务。用户在完成核心工作的旅程中还需要做什么？这些 Jobs 通常由其他 App 或工具满足，存在被整合的机会。</div>
+      <div class="map-card-sub" style="border-top-color:#b0d9d0;">Related Jobs 是最常见的产品扩展机会来源。找到用户在使用前后在用哪些其他产品。</div>
+    </div>
+    <div class="map-card accent-ink">
+      <div class="map-card-letter ink">E</div>
+      <div class="map-card-title">情感工作 Emotional / Social Jobs</div>
+      <div class="map-card-desc">用户在使用过程中想要的感受和社会认同。往往是品牌差异化的来源——功能相同，体验可以完全不同。</div>
+      <div class="map-card-sub">情感工作被满足时，用户不只在使用产品，而是在认同这个产品代表的身份。</div>
+    </div>
+  </div>
+
+  <!-- Jobs Matrix -->
+  <div class="jobs-matrix-wrap">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-top:40px;margin-bottom:16px;">Jobs × 满足程度矩阵（以音乐流媒体产品为示例）</div>
+    <table class="jobs-matrix">
+      <thead>
+        <tr>
+          <th>Job 类型</th>
+          <th><span class="satisfaction-label">不满足</span><br><span style="font-size:9px;opacity:0.6;font-weight:400;">用户需求未被覆盖</span></th>
+          <th><span class="satisfaction-label">部分满足</span><br><span style="font-size:9px;opacity:0.6;font-weight:400;">有覆盖但体验粗糙</span></th>
+          <th><span class="satisfaction-label">充分满足</span><br><span style="font-size:9px;opacity:0.6;font-weight:400;">体验成熟、用户满意</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>核心工作<br><span style="font-weight:400;color:var(--ink3);font-size:11px;">发现并收听喜欢的音乐</span></td>
+          <td class="empty">—</td>
+          <td class="partial">早期推荐算法精度有限</td>
+          <td class="full">个性化推荐已成熟，用户满意度高</td>
+        </tr>
+        <tr>
+          <td>相关工作 1<br><span style="font-weight:400;color:var(--ink3);font-size:11px;">收听长篇内容（播客）</span></td>
+          <td class="opportunity">
+            2015 年前完全空白<br>
+            <span class="opportunity-badge">增长机会</span>
+          </td>
+          <td class="partial">2015–2018 初步布局</td>
+          <td class="full">2019 年后大规模投资后成熟</td>
+        </tr>
+        <tr>
+          <td>相关工作 2<br><span style="font-weight:400;color:var(--ink3);font-size:11px;">了解喜欢的艺人动态</span></td>
+          <td class="empty">基础信息很少</td>
+          <td class="opportunity">
+            艺人主页功能粗糙<br>
+            <span class="opportunity-badge">待优化</span>
+          </td>
+          <td class="empty">—</td>
+        </tr>
+        <tr>
+          <td>情感工作 1<br><span style="font-weight:400;color:var(--ink3);font-size:11px;">展示音乐品味/社交认同</span></td>
+          <td class="empty">—</td>
+          <td class="partial">分享功能基础可用</td>
+          <td class="full">年度报告「Wrapped」成为社交现象</td>
+        </tr>
+        <tr>
+          <td>情感工作 2<br><span style="font-weight:400;color:var(--ink3);font-size:11px;">专注工作 / 营造氛围</span></td>
+          <td class="opportunity">
+            专注/睡眠场景未覆盖<br>
+            <span class="opportunity-badge">增长机会</span>
+          </td>
+          <td class="partial">Lo-Fi 歌单部分满足</td>
+          <td class="empty">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.6;">
+      <span style="display:inline-block;width:12px;height:12px;background:var(--amber-light);border:1px solid var(--amber-mid);border-radius:2px;vertical-align:middle;margin-right:4px;"></span>增长机会 = 高重要度 × 低满足度的格子
+      <span style="display:inline-block;width:12px;height:12px;background:var(--teal-light);border:1px solid #b0d9d0;border-radius:2px;vertical-align:middle;margin-left:16px;margin-right:4px;"></span>已充分满足的 Jobs
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">当产品增长遇到瓶颈、需要寻找新的增长方向，或者在做产品线规划和版本设计时，Jobs Portfolio 是系统性寻找机会的有效工具。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔭</div>
+      <div class="sc-title">产品增长机会系统性挖掘</div>
+      <div class="sc-desc">当核心功能已经成熟、增长趋于平缓时，用 Jobs Portfolio 系统性地寻找用户的相关工作和情感工作，找到下一个增长引擎。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📐</div>
+      <div class="sc-title">产品线扩展决策支持</div>
+      <div class="sc-desc">该不该推出新产品线？用 Jobs Portfolio 评估新产品是否覆盖了当前产品未满足的 Related Jobs，而不是盲目扩张功能。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">用户访谈洞察分类整理</div>
+      <div class="sc-desc">访谈完用户后，用 Core/Related/Emotional Jobs 框架整理洞察——很多「功能需求」背后其实是 Related Job，用框架分类能帮助团队更准确地定义优先级。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">竞品差距分析</div>
+      <div class="sc-desc">绘制竞品的 Jobs Portfolio 地图：它们在哪些 Jobs 上已经充分满足？哪些 Jobs 存在空白？从竞品的 Jobs 空白中找到差异化机会。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📦</div>
+      <div class="sc-title">产品版本规划（基础版 vs 高级版）</div>
+      <div class="sc-desc">免费版和付费版该如何划分？用 Jobs 重要度划分：核心工作基础满足放免费版，高满足度和 Related Jobs 放付费版。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💎</div>
+      <div class="sc-title">订阅产品增值服务设计</div>
+      <div class="sc-desc">增值服务应该提供什么？从用户未被满足的 Related Jobs 和 Emotional Jobs 出发——用户愿意额外付费的，往往是能帮他们完成更完整旅程的功能。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Spotify 从音乐播放到播客生态的<br>Jobs Portfolio 扩展（2015–2020）</h2>
+  <p class="prose">2015 年，Spotify 的核心 Job 定义非常清晰：「发现和收听我喜欢的音乐」——这一点已经做得非常出色。但 Moesta 式的问题是：用户除了音乐，还有哪些 Related Jobs 在用其他产品满足？这个问题的答案，让 Spotify 做出了一个价值数十亿美元的战略决策。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Spotify</div>
+        <div class="case-subtitle">Jobs Portfolio 扩展：从音乐到播客生态 · 2015–2020</div>
+      </div>
+      <div class="case-year-badge">2015–2020</div>
+    </div>
+
+    <!-- Jobs Discovery Panel -->
+    <div class="case-panel" style="grid-column:1/-1;background:var(--amber-light);border-color:var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🎯</div>
+        <div class="panel-title" style="color:var(--amber);font-size:15px;">Jobs Portfolio 分析过程</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;">Core Job</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">发现和收听好音乐</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.65;">2015 年已做到行业最佳。算法推荐、Discover Weekly 等功能让用户满意度极高。<strong>充分满足。</strong></div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;">Related Job（空白）</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">收听深度长内容（播客）</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.65;">用户在收听音乐的前后，还在用其他 App（如 Overcast、Stitcher）听播客。这是个未被 Spotify 满足的 <strong>Related Job</strong>。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;">Emotional Job（扩展）</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">「学习成长 / 陪伴 / 专注」</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.65;">从「娱乐」扩展到「学习」「陪伴」「专注工作」等情感状态——播客恰好服务了这些情感 Jobs，而纯音乐做不到。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: 战略行动 -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🚀</div>
+        <div class="panel-title">战略行动时间线</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">15</div>
+          <div>2015 年：Spotify 正式进入播客领域，开始支持第三方播客接入</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">19</div>
+          <div>2019 年：斥资超 4 亿美元收购 Gimlet Media、Anchor、Parcast，建立独家内容护城河</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">20</div>
+          <div>2020 年：收购 Joe Rogan Experience 独家播出权（据报道超过 1 亿美元）</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">23</div>
+          <div>2023 年：播客 MAU 占总用户 40%+，播客用户日均使用时长显著高于纯音乐用户</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: 关键洞见 -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键洞见与教训</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">1</div>
+          <div>成功来自「找到用户在你的产品外完成什么 Job」——不是凭空创新，而是观察用户的日常行为</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">2</div>
+          <div>播客不只是功能扩展，而是覆盖了全新的情感 Jobs——这是用户粘性更高的根本原因</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">3</div>
+          <div>Jobs Portfolio 的扩展需要勇气：当时投资者并不看好 Spotify 进入播客，但数据验证了决策的正确性</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">7500万</div>
+        <div class="metric-label">2015 年 MAU</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">5 亿</div>
+        <div class="metric-label">2023 年 MAU（增长 567%）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">100万+</div>
+        <div class="metric-label">平台播客内容数量</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">+40%</div>
+        <div class="metric-label">播客用户日均使用时长提升</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何系统性地盘点你的 Jobs Portfolio？</h2>
+  <div class="steps-flow">
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">盘点当前产品覆盖的所有 Jobs</div>
+          <span class="step-time">1–2 小时</span>
+        </div>
+        <div class="step-desc">通过用户访谈 + 行为数据分析，梳理用户实际在用你的产品完成什么目的。不要只看功能列表，要看用户实际的目的（"我用它来……"）。收集 10–20 个真实用户的使用故事。</div>
+        <div class="step-tip"><strong>访谈问题：</strong>「你最近一次使用这个产品是什么情况？你当时想做什么？在那之前你在做什么，之后你做了什么？」</div>
+      </div>
+    </div>
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">将 Jobs 分类（Core / Related / Emotional）</div>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">把收集到的 Jobs 逐一分类：哪些是用户最主要的目的（Core）？哪些是主目的前后的任务（Related）？哪些是用户在过程中想要的感受（Emotional）？注意：同一个行为可以同时是 Related Job 也是 Emotional Job。</div>
+        <div class="step-tip"><strong>分类原则：</strong>看用户的「雇佣目的」，而不是功能本身。同一个功能（如分享）可能服务的是 Emotional Job（展示品味），而不是 Core Job。</div>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">评估每个 Job 的用户重要度和当前满足程度</div>
+          <span class="step-time">1–2 小时</span>
+        </div>
+        <div class="step-desc">对每个已识别的 Job，用 1–10 分别评估：这个 Job 对用户有多重要？（重要度）我们当前对这个 Job 的满足程度如何？（满足度）这两个维度最好来自用户调研数据，而不仅是团队主观判断。</div>
+        <div class="step-tip"><strong>数据来源：</strong>调研问卷 + NPS 细分 + 用户访谈综合判断。如果没有数据，先做小规模的定性访谈建立假设。</div>
+      </div>
+    </div>
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">找到「高重要度 + 低满足度」的 Jobs 空白</div>
+          <span class="step-time">30 分钟</span>
+        </div>
+        <div class="step-desc">把所有 Jobs 填入矩阵，标记出「重要度高 × 满足度低」的格子——这就是增长机会所在。特别关注：用户目前在用其他哪些产品满足这些未被你覆盖的 Jobs？这些产品就是你隐性的竞争对手。</div>
+        <div class="step-tip"><strong>增长机会优先级：</strong>相近的 Related Job > 陌生的新领域。从离现有用户旅程最近的未被满足 Job 开始投资，降低用户教育成本。</div>
+      </div>
+    </div>
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">制定 Jobs 扩展路线图并持续验证</div>
+          <span class="step-time">持续迭代</span>
+        </div>
+        <div class="step-desc">从「最近的 Related Job」开始，设计最小可行方案进行验证。不要一次性投入大量资源——先用轻量级功能验证用户是否真的有这个 Job，以及是否愿意在你的产品里完成它。验证通过后再加大投入。</div>
+        <div class="step-tip"><strong>验证指标：</strong>新功能的使用率是否高于基准？使用了新功能的用户留存率是否更高？这两个指标能证明 Job 是否真实成立。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>在不确定性中寻找平衡：创新组合管理的演进</h2>
+  <p class="prose">创新组合平衡（Innovation Portfolio Balance）脱胎于金融投资组合理论与波士顿矩阵，强调企业应同时在核心业务优化、相邻业务扩展与颠覆性创新三个层次上分配创新资源，以规避单一押注风险。这一框架由麦肯锡在2012年前后系统整理并推广，融合了克莱顿·克里斯滕森的颠覆性创新理论与JTBD方法中的增长机会视角。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1952</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">马科维茨投资组合理论奠定分散配置逻辑</div>
+        <div class="tl-detail">哈里·马科维茨（Harry Markowitz）发表现代投资组合理论，证明通过分散化配置可以在给定风险水平下最大化预期收益。这一框架后来被管理学者引申至创新投资领域，成为"不要把鸡蛋放在一个篮子里"的组合创新管理的理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1970</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">波士顿矩阵引入业务组合管理</div>
+        <div class="tl-detail">波士顿咨询集团（BCG）推出增长-份额矩阵（BCG Matrix），将企业业务单元按市场增长率与市场份额分为明星、现金牛、问题与瘦狗四类。这是企业首次以组合视角系统管理不同发展阶段的业务，对创新组合思想的形成产生了深远影响。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1997</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">克里斯滕森提出颠覆性创新理论</div>
+        <div class="tl-detail">克莱顿·克里斯滕森（Clayton Christensen）在《创新者的窘境》中揭示了市场领导者为何在颠覆性创新面前失败的规律，指出企业过度聚焦现有客户与核心业务是致命盲点。这一理论强化了在核心业务之外同步投入颠覆性探索的战略必要性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">麦肯锡发布"70-20-10"创新组合框架</div>
+        <div class="tl-detail">麦肯锡全球研究院通过对超过300家企业的研究，提出将创新资源按70%（核心）、20%（相邻）、10%（颠覆）比例分配的经验法则，并将这一框架发布于《哈佛商业评论》。这一比例建议因其简洁性在企业创新规划中获得广泛认可。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">与JTBD增长理论的融合应用</div>
+        <div class="tl-detail">产品管理实践者开始将创新组合框架与JTBD理论结合，以"待完成任务"为创新机会的识别单元，从用户需求视角重新划分核心、相邻与颠覆性创新的边界。这种融合使组合框架从战略层面延伸到产品层面的机会发现与资源分配。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-three-horizons.html">
+      <span class="rt-e-name">Three Horizons 三视野</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将组合配置映射到三个时间视野</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ansoff-matrix.html">
+      <span class="rt-e-name">Ansoff 增长矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：明确各组合方向对应的增长路径</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-product-lifecycle.html">
+      <span class="rt-e-name">产品生命周期管理</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结合生命周期优化组合资源分配</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-innovation-diffusion-curve.html">
+      <span class="rt-e-name">创新扩散曲线</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">分析工具：判断各创新项目的市场扩散阶段</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='jobs-portfolio';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

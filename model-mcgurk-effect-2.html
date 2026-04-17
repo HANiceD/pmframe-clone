@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>McGurk效应 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #111009; --ink2: #4a4740; --ink3: #8a8780;
+  --paper: #faf9f6; --paper2: #f2f0eb; --paper3: #e8e5de; --line: #dedad2;
+  --amber: #3a0a6b; --amber-rgb: 58,10,107; --amber-light: #f0e8fd;
+  --amber-light-rgb: 240,232,253; --amber-mid: #8050b8;
+  --amber-mid-rgb: 128,80,184; --amber-ink: #2a005a;
+  --amber-ink-rgb: 42,0,90;
+  --teal: #4a1a7a; --teal-rgb: 74,26,122; --teal-light: #f4eeff;
+  --teal-light-rgb: 244,238,255; --teal-mid: #9060c8;
+  --teal-mid-rgb: 144,96,200;
+  --rose: #300850; --rose-rgb: 48,8,80; --rose-light: #ece8f4;
+  --rose-light-rgb: 236,232,244; --rose-mid: #7848a8;
+  --rose-mid-rgb: 120,72,168;
+}
+html { scroll-behavior: smooth; }
+nav, .hero, section, footer { max-width: 1600px; margin-left: auto; margin-right: auto; }
+body { background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 15px; line-height: 1.65; }
+nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink3); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.15s; }
+.nav-back:hover { color: var(--ink); }
+.nav-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); background: var(--teal-light); padding: 3px 10px; border-radius: 3px; letter-spacing: 0.05em; }
+.hero { background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%); padding: 48px 48px 40px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero .float-svg { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 160px; height: 160px; color: var(--teal); opacity: 0.25; pointer-events: none; }
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc { font-size: 16px; color: var(--ink2); line-height: 1.75; max-width: 520px; margin-bottom: 20px; position: relative; z-index: 1; }
+.meta-inline { display: flex; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 32px; display: flex; align-items: center; gap: 16px; }
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px; }
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 32px; }
+.scenario-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards; }
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 80px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+.tl-year { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: var(--amber); width: 80px; flex-shrink: 0; text-align: right; padding-top: 2px; }
+.tl-dot { position: absolute; left: 74px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--amber-mid); z-index: 2; }
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+.case-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+.case-item { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.case-item:last-child { border-bottom: none; }
+.case-num { width: 36px; height: 36px; border-radius: 50%; background: var(--amber-light); border: 1px solid var(--amber-mid); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 15px; color: var(--amber); flex-shrink: 0; }
+.case-body { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0; margin-top: 32px; }
+.step-item { padding: 20px 16px; border-right: 1px solid var(--line); position: relative; }
+.step-item:last-child { border-right: none; }
+.step-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; color: var(--paper3); line-height: 1; margin-bottom: 8px; }
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--line); z-index: 2; background: var(--paper); padding: 2px 0; }
+.step-item:last-child .step-arrow { display: none; }
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 500; }
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+footer { padding: 48px 48px 40px; text-align: center; border-top: 1px solid var(--line); background: var(--paper); }
+.fc-progress-row { display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 24px; flex-wrap: wrap; }
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 40px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal-light); transition: all 0.2s; text-decoration: none; }
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title, .fc-next-link:hover .fc-nl-label, .fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+.rt-e-list { margin-top: 24px; }
+.rt-e-item { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); text-decoration: none; transition: background 0.15s; }
+.rt-e-item:last-child { border-bottom: none; }
+.rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+.rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+.rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+.rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+.rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+.rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em; color: var(--ink3); background: var(--paper2); border: 1px solid var(--line); padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 4px; }
+.nav-fav-btn:hover { background: var(--paper3); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+.skill-btn-meta { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--teal); background: var(--teal-light); border: 1px solid rgba(var(--teal-rgb),0.2); padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.18s; text-decoration: none; margin-left: auto; align-self: center; }
+.skill-btn-meta:hover { background: var(--teal); color: white; border-color: var(--teal); }
+.skill-btn-meta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero .float-svg svg > * { opacity: 0; transform-origin: center; animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .scenarios { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .skill-btn-meta { display: none !important; }
+  .nav-fav-btn { display: none !important; }
+  .nav-badge { display: none !important; }
+}
+</style>
+<script src="svgs/viz-templates.js"></script>
+<script src="svgs/thinking-progress.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="thinking.html">&larr; 返回模型列表</a>
+  <div class="nav-fav-group">
+    <span class="nav-badge">神经科学 &middot; #848</span>
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Thinking Model Deep Dive</div>
+  <h1>McGu<br><em>rk效应</em></h1>
+  <p class="hero-desc">McGurk &amp; MacDonald（1976）发现，当视觉唇形信息（如发&quot;ga&quot;音的口型）与听觉语音信息（如&quot;ba&quot;音）不一致时，感知到的是融合的第三音节（&quot;da&quot;），即多感觉整合系统自动将不一致的模态信息融合，而非独立保留。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">研究者</span><span class="m-value">McGurk &amp; MacDonald</span></div>
+    <div class="m-item"><span class="m-label">分类</span><span class="m-value">神经科学</span></div>
+    <div class="m-item"><span class="m-label">年份</span><span class="m-value">1976</span></div>
+    <a class="skill-btn-meta" href="model-skills/mcgurk-effect-2.md">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      下载 Skill
+    </a>
+  </div>
+</div>
+
+<section>
+  <div class="section-label"><span>01</span> 核心定义</div>
+  <h2>McGurk效应</h2>
+  <p class="prose">McGurk &amp; MacDonald（1976）发现，当视觉唇形信息（如发&quot;ga&quot;音的口型）与听觉语音信息（如&quot;ba&quot;音）不一致时，感知到的是融合的第三音节（&quot;da&quot;），即多感觉整合系统自动将不一致的模态信息融合，而非独立保留。神经基础是颞上沟（STS）区域的多模态整合，视觉对听觉语音知觉产生强制性影响。</p>
+    <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🧬</div>
+      <div class="sc-title">面对面沟通中，发言者的面部表情</div>
+      <div class="sc-desc">口型和体态与语音内容共同构成接收者感知到的&quot;信息&quot;。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">视听不一致（说着积极的话但面无</div>
+      <div class="sc-desc">表情、口型和语音错位）会产生神经层面的强制性融合感知，通常偏向视觉解读（&quot;眼见为实&quot;），导致接收者感知到一个融合扭曲的信息版本。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>02</span> 对信息传递的影响</div>
+  <h2>它如何影响沟通？</h2>
+  <p class="prose">面对面沟通中，发言者的面部表情、口型和体态与语音内容共同构成接收者感知到的&quot;信息&quot;。视听不一致（说着积极的话但面无表情、口型和语音错位）会产生神经层面的强制性融合感知，通常偏向视觉解读（&quot;眼见为实&quot;），导致接收者感知到一个融合扭曲的信息版本。</p>
+</section>
+
+<section>
+  <div class="section-label"><span>03</span> 经典研究</div>
+  <h2>关键研究与发现</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1976</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">McGurk &amp; MacDonald</div>
+        <div class="tl-detail">原始实验发表于《Nature》：将&quot;ba&quot;音频叠加到发&quot;ga&quot;口型的视频上，98%的成年受试者感知到&quot;da&quot;，且在明知实验操纵的情况下效应仍无法被意识抑制——多感觉整合发生在有意识感知之前的神经自动化阶段。后续研究（Tiippana等，2004）证明效应强度因人而异，自闭症谱系人群的McGurk效应显著较弱，提示视听整合存在个体神经差异。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>04</span> 日常案例</div>
+  <h2>身边的真实场景</h2>
+    <div class="case-list">
+    <div class="case-item">
+      <div class="case-num">1</div>
+      <div class="case-body">视频会议中，画面卡顿导致嘴型与声音轻微错位，即便只有几百毫秒延迟，接收者已经感知到&quot;说话奇怪&quot;甚至听错了内容——McGurk效应在日常视频通话中普遍发生。</div>
+    </div>
+    <div class="case-item">
+      <div class="case-num">2</div>
+      <div class="case-body">演讲者一边热情鼓励员工&quot;大胆创新&quot;，一边面无表情地盯着PPT，员工接收到的融合信息是&quot;敷衍的鼓励&quot;而非真诚的支持。</div>
+    </div>
+    <div class="case-item">
+      <div class="case-num">3</div>
+      <div class="case-body">配音电影中外语演员的原始唇形与中文配音不匹配，有经验的观众&quot;听&quot;出的声音会与字幕和配音略有不同——长年的McGurk训练使视觉主导的感知自动融合发生。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>05</span> 应对策略</div>
+  <h2>如何识别与应对</h2>
+    <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">在重要沟通场景中主动校准非语言信号与语言</div>
+      <div class="step-desc">负面情绪状态下（疲惫、紧张）的面部微表情会自动&quot;覆写&quot;言语内容，传递者需预先进行情绪调节而非仅关注措辞。</div>
+      <div class="step-arrow">&rsaquo;</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">重要信息通过音频录制或纯文字渠道补充传递</div>
+      <div class="step-desc">消除视觉通道对语音感知的干扰（特别是在跨文化场景中面部动作语义存在差异时）。</div>
+      <div class="step-arrow">&rsaquo;</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">接收者若感知到语言内容与表情/体态的强烈</div>
+      <div class="step-desc">应主动请求澄清（&quot;你说的是X，但我感觉你传达的是Y，你的实际意思是什么？&quot;），而非依赖神经自动整合的融合版本。</div>
+      
+    </div>
+  </div>
+    <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">&check; 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>在重要沟通场景中主动校准非语言信号与语言：负面情绪状态下（疲惫、紧张）的面部微表情会自动&quot;覆写&quot;言语内容，传递者需预先进行情绪调节而非仅关注措辞。</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>重要信息通过音频录制或纯文字渠道补充传递：消除视觉通道对语音感知的干扰（特别是在跨文化场景中面部动作语义存在差异时）。</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>接收者若感知到语言内容与表情/体态的强烈：应主动请求澄清（&quot;你说的是X，但我感觉你传达的是Y，你的实际意思是什么？&quot;），而非依赖神经自动整合的融合版本。</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">&cross; 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>忽视在重要沟通场景中主动校准非语言信号与语言的存在</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>忽视重要信息通过音频录制或纯文字渠道补充传递的存在</span></div>
+        <div class="tip-row"><span class="tip-icon">&rarr;</span><span>忽视接收者若感知到语言内容与表情/体态的强烈的存在</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label"><span>关联</span></div>
+  <h2>相关概念与模型</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="model-ventriloquism-effect.html">
+      <span class="rt-e-name">腹语术效应</span>
+      <span class="rt-e-sep">&mdash;</span>
+      <span class="rt-e-rel">相关概念</span>
+      <span class="rt-e-arrow">&rarr;</span>
+    </a>
+    <a class="rt-e-item" href="model-mirror-neurons-and-empathy.html">
+      <span class="rt-e-name">镜像神经元与共情：面部口型作为动作信号通过镜像神经元系统被解读，这一镜像激活参与了McGurk效应的视觉语音信息提取过程。</span>
+      <span class="rt-e-sep">&mdash;</span>
+      <span class="rt-e-rel">相关概念</span>
+      <span class="rt-e-arrow">&rarr;</span>
+    </a>
+    <a class="rt-e-item" href="model-cerebral-lateralization.html">
+      <span class="rt-e-name">大脑半球偏侧化：语音感知主要在左半球处理，而视觉面部动作同时激活双侧系统，不对称的半球输入是McGurk效应产生的神经解剖背景之一。</span>
+      <span class="rt-e-sep">&mdash;</span>
+      <span class="rt-e-rel">相关概念</span>
+      <span class="rt-e-arrow">&rarr;</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">&rarr;</span>
+  </a>
+  <div class="fc-bottom">pmframe.works &middot; &copy; 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='mcgurk-effect-2';
+  // Generate hero SVG using viz-templates
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl && typeof renderViz==='function'){
+    var steps=["在重要沟通场景中主动校准非语言", "重要信息通过音频录制或纯文字渠", "接收者若感知到语言内容与表情/"];
+    var colors={bg:'#f0e8fd',text:'#3a0a6b',border:'#c0a0f0'};
+    svgEl.innerHTML=renderViz('flow',steps,colors);
+  }
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

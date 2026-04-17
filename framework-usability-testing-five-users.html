@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>用户测试五法则 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #671817;
+  --amber-rgb: 103, 24, 23;
+  --amber-light: #fdefef;
+  --amber-light-rgb: 253, 239, 239;
+  --amber-mid: #a96464;
+  --amber-mid-rgb: 169, 100, 100;
+  --amber-ink: #501613;
+  --amber-ink-rgb: 80, 22, 19;
+  --teal: #7a1a1a;
+  --teal-rgb: 122, 26, 26;
+  --teal-light: #fce8e8;
+  --teal-light-rgb: 252, 232, 232;
+  --teal-mid: #c28b8b;
+  --teal-mid-rgb: 194, 139, 139;
+  --rose: #5d1715;
+  --rose-rgb: 93, 23, 21;
+  --rose-light: #fcecec;
+  --rose-light-rgb: 252, 236, 236;
+  --rose-mid: #bb8181;
+  --rose-mid-rgb: 187, 129, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── DIMINISHING RETURNS CHART ── */
+.chart-wrap { margin-top: 40px; max-width: 680px; }
+.chart-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink3); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.chart-bars { display: flex; align-items: flex-end; gap: 4px; height: 160px; margin-bottom: 12px; }
+.chart-bar-group {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  flex: 1;
+}
+.chart-bar {
+  width: 100%; border-radius: 4px 4px 0 0;
+  animation: growUp 0.8s ease forwards;
+  transform-origin: bottom;
+}
+@keyframes growUp { from { height: 0; } }
+.chart-bar-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  text-align: center;
+}
+.chart-bar-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink2);
+  font-weight: 500;
+}
+.chart-x-axis {
+  display: flex; gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.chart-x-label {
+  flex: 1; font-size: 11px; color: var(--ink3); text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* iteration cycles */
+.cycle-flow { margin-top: 40px; display: flex; gap: 0; align-items: stretch; max-width: 720px; }
+.cycle-step {
+  flex: 1; padding: 16px 14px;
+  border: 1px solid var(--line);
+  border-right: none;
+  background: var(--paper);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.cycle-step:first-child { border-radius: 8px 0 0 8px; }
+.cycle-step:last-child { border-right: 1px solid var(--line); border-radius: 0 8px 8px 0; }
+.cycle-step.test { background: var(--rose-light); border-color: var(--rose-mid); }
+.cycle-step.fix { background: var(--paper2); }
+.cycle-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.cycle-step.test .cycle-step-label { color: var(--rose); }
+.cycle-step-text { font-size: 12px; color: var(--ink2); line-height: 1.4; }
+.cycle-arrow {
+  width: 24px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+/* severity sidebar */
+.severity-wrap { margin-top: 32px; display: flex; gap: 24px; align-items: flex-start; }
+.severity-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 200px;
+}
+.severity-head {
+  padding: 10px 16px;
+  background: var(--paper2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); border-bottom: 1px solid var(--line);
+}
+.severity-item {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+}
+.severity-item:last-child { border-bottom: none; }
+.sev-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sev-critical { background: var(--amber-ink); }
+.sev-serious { background: var(--teal); }
+.sev-minor { background: var(--amber-mid); }
+.sev-cosmetic { background: var(--teal-mid); }
+.severity-name { font-weight: 600; color: var(--ink); }
+.severity-desc { font-size: 12px; color: var(--ink3); margin-top: 1px; }
+.severity-note { flex: 1; font-size: 13px; color: var(--ink2); line-height: 1.7; padding: 4px 0; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* iteration timeline */
+.iter-timeline {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.iter-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+.iter-rounds { display: flex; flex-direction: column; gap: 0; }
+.iter-round {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 0; border-bottom: 1px solid var(--line);
+}
+.iter-round:last-child { border-bottom: none; }
+.iter-round-head {
+  padding: 16px 16px;
+  background: var(--paper2);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 4px;
+  align-items: center; justify-content: center;
+}
+.iter-round-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink3);
+}
+.iter-round-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300; color: var(--rose);
+}
+.iter-round-month {
+  font-size: 11px; color: var(--ink3);
+}
+.iter-round-body {
+  padding: 16px 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.iter-issue { font-size: 13px; color: var(--ink2); }
+.iter-issue strong { color: var(--ink); }
+.iter-fix {
+  font-size: 12px; color: var(--teal);
+  padding: 6px 12px;
+  background: var(--teal-light);
+  border-radius: 4px; border-left: 3px solid var(--teal);
+}
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--rose); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .cycle-flow { flex-direction: column; }
+  .cycle-step { border-right: 1px solid var(--line); border-bottom: none; border-radius: 0; }
+  .cycle-step:first-child { border-radius: 8px 8px 0 0; }
+  .cycle-step:last-child { border-bottom: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+  .cycle-arrow { display: none; }
+  .severity-wrap { flex-direction: column; }
+  .iter-round { grid-template-columns: 1fr; }
+  .iter-round-head { border-right: none; border-bottom: 1px solid var(--line); flex-direction: row; gap: 12px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#36 · 验证测试</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>用户测试<em>五法则</em></h1>
+  <p class="hero-desc">Jakob Nielsen 的研究表明：对 5 位目标用户进行可用性测试，可以发现约 85% 的可用性问题。更多用户带来的边际收益急剧递减。资源有限时，多轮 5 人小测试远胜于一次大型测试。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/usability-testing-five-users.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么测 100 个用户还不如测 5 个？</h2>
+  <p class="prose">团队通常面临两个极端：要么等待一次昂贵的大规模用户测试（耗时数月，产出堆叠报告，发现的问题根本来不及修）；要么干脆不测试（直接上线，在真实用户身上发现问题）。</p>
+  <p class="prose">Nielsen 在 1993 年通过研究证明了第三条路。可用性问题的发现遵循边际递减规律：第 1 位用户揭示最明显的核心问题，到第 5 位用户，你已经开始重复听到相同的问题——收益开始急剧下降。</p>
+  <p class="prose">真正的洞见不是「5 个用户」本身，而是<strong>「多轮 5 人迭代测试」</strong>的节奏：测 5 人 → 发现问题 → 修复 → 再测 5 人 → 发现新问题 → 再修复。三轮下来，15 个人就解决了你本来需要 45 个人才能解决的问题——而且已经修好了前两轮发现的 bug。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>边际递减曲线与迭代测试节奏</h2>
+  <p class="prose">理解 5 用户法则的关键，是理解两件事：为什么边际收益在第 5 人后骤降，以及如何通过迭代轮次最大化每一个测试用户的价值。</p>
+
+  <!-- Chart -->
+  <div class="chart-wrap">
+    <div class="chart-title">可用性问题发现率 · 边际递减曲线</div>
+    <div class="chart-bars">
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~31%</div>
+        <div class="chart-bar" style="height:136px; background:var(--rose); animation-delay:0s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~22%</div>
+        <div class="chart-bar" style="height:96px; background:var(--rose); opacity:0.8; animation-delay:0.1s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~15%</div>
+        <div class="chart-bar" style="height:66px; background:var(--rose); opacity:0.65; animation-delay:0.2s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~10%</div>
+        <div class="chart-bar" style="height:44px; background:var(--rose); opacity:0.5; animation-delay:0.3s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~7%</div>
+        <div class="chart-bar" style="height:30px; background:var(--rose); opacity:0.4; animation-delay:0.4s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~5%</div>
+        <div class="chart-bar" style="height:22px; background:var(--ink3); opacity:0.3; animation-delay:0.5s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~4%</div>
+        <div class="chart-bar" style="height:16px; background:var(--ink3); opacity:0.25; animation-delay:0.6s;"></div>
+      </div>
+      <div class="chart-bar-group">
+        <div class="chart-bar-pct">~2%</div>
+        <div class="chart-bar" style="height:10px; background:var(--ink3); opacity:0.2; animation-delay:0.7s;"></div>
+      </div>
+    </div>
+    <div class="chart-x-axis">
+      <div class="chart-x-label">用户 1</div>
+      <div class="chart-x-label">用户 2</div>
+      <div class="chart-x-label">用户 3</div>
+      <div class="chart-x-label">用户 4</div>
+      <div class="chart-x-label">用户 5</div>
+      <div class="chart-x-label">用户 6</div>
+      <div class="chart-x-label">用户 7</div>
+      <div class="chart-x-label">用户 8</div>
+    </div>
+    <div style="margin-top:12px; font-size:12px; color:var(--ink3);">前 5 位用户合计发现约 85% 的可用性问题 · 之后每增加一位用户，新发现的问题数量骤降</div>
+  </div>
+
+  <!-- Iteration cycle -->
+  <div style="margin-top: 40px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink3); margin-bottom:16px;">推荐的迭代测试节奏</div>
+  <div class="cycle-flow">
+    <div class="cycle-step test">
+      <div class="cycle-step-label">第一轮</div>
+      <div class="cycle-step-text"><strong>5 位用户</strong> 测试 → 发现核心可用性问题</div>
+    </div>
+    <div class="cycle-arrow">›</div>
+    <div class="cycle-step fix">
+      <div class="cycle-step-label">修复</div>
+      <div class="cycle-step-text">修复第一轮发现的 Critical 和 Serious 问题</div>
+    </div>
+    <div class="cycle-arrow">›</div>
+    <div class="cycle-step test">
+      <div class="cycle-step-label">第二轮</div>
+      <div class="cycle-step-text"><strong>5 位新用户</strong> 测试 → 验证修复效果，发现新问题</div>
+    </div>
+    <div class="cycle-arrow">›</div>
+    <div class="cycle-step fix">
+      <div class="cycle-step-label">修复</div>
+      <div class="cycle-step-text">修复第二轮发现的问题</div>
+    </div>
+    <div class="cycle-arrow">›</div>
+    <div class="cycle-step test">
+      <div class="cycle-step-label">第三轮</div>
+      <div class="cycle-step-text"><strong>5 位新用户</strong> → 就绪度确认</div>
+    </div>
+  </div>
+
+  <!-- Severity scale -->
+  <div class="severity-wrap">
+    <div class="severity-box">
+      <div class="severity-head">问题严重程度分级</div>
+      <div class="severity-item">
+        <div class="sev-dot sev-critical"></div>
+        <div>
+          <div class="severity-name">Critical 严重</div>
+          <div class="severity-desc">用户无法完成任务，必须立刻修复</div>
+        </div>
+      </div>
+      <div class="severity-item">
+        <div class="sev-dot sev-serious"></div>
+        <div>
+          <div class="severity-name">Serious 较严重</div>
+          <div class="severity-desc">明显影响体验，下轮测试前修复</div>
+        </div>
+      </div>
+      <div class="severity-item">
+        <div class="sev-dot sev-minor"></div>
+        <div>
+          <div class="severity-name">Minor 轻微</div>
+          <div class="severity-desc">有摩擦但不阻断，排入 Backlog</div>
+        </div>
+      </div>
+      <div class="severity-item">
+        <div class="sev-dot sev-cosmetic"></div>
+        <div>
+          <div class="severity-name">Cosmetic 表面</div>
+          <div class="severity-desc">视觉或措辞问题，有时间再处理</div>
+        </div>
+      </div>
+    </div>
+    <div class="severity-note">
+      严重程度分级让你不会把精力花在「修复按钮颜色」上，而是先确保用户能完成最核心的任务。一轮测试后，团队的第一个问题应该是：「有几个 Critical 问题？」——这决定了发布前还需要做什么。
+      <br><br>
+      出声思考法（Think Aloud Protocol）是获取数据的核心方法：让用户在操作时说出他们正在想什么，即使是碎碎念，也比事后访谈更真实。
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">5 用户可用性测试适合任何需要快速发现真实交互问题的节点，特别是在开发周期内嵌入的迭代测试，而非作为发布前的一次性审查。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">新功能上线前的可用性预检</div>
+      <div class="sc-desc">在功能正式发布前，用 5 人测试快速排查关键交互路径上的障碍，降低上线后的问题风险。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">竞品比较测试</div>
+      <div class="sc-desc">给每个竞品各 5 位用户测试相同任务，横向对比找出体验差距，数据比主观感受更有说服力。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📱</div>
+      <div class="sc-title">移动端 vs PC 端体验对比</div>
+      <div class="sc-desc">同一功能在不同平台的体验差异往往比预期大，分平台各做 5 人测试可以快速量化差距。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🗺️</div>
+      <div class="sc-title">信息架构与导航结构验证</div>
+      <div class="sc-desc">观察 5 位用户能否找到关键内容，是最快速验证导航设计的方式——卡片分类法的补充。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📝</div>
+      <div class="sc-title">表单与注册流程摩擦点排查</div>
+      <div class="sc-desc">注册、填写、支付等高摩擦流程是最容易积累隐性问题的地方，5 人测试就能发现大多数障碍。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">♿</div>
+      <div class="sc-title">无障碍设计问题快速发现</div>
+      <div class="sc-desc">邀请有特殊需求的目标用户参与测试，是发现无障碍设计盲点最直接的方法。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Intuit TurboTax<br>年度迭代测试循环</h2>
+  <p class="prose">TurboTax 的报税产品是市场上最复杂的消费级软件之一——用户需要在压力下完成数十步操作，任何一个可用性问题都可能导致用户放弃并转向竞品。Intuit 从 2000 年代初开始，将每年的产品迭代建立在多轮 5 用户测试循环上。</p>
+  <p class="prose">以下是一个完整的迭代测试周期记录，展示了三轮测试如何在三个月内将核心可用性问题逐步消除。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Intuit TurboTax</div>
+        <div class="case-subtitle">年度可用性迭代测试循环 · 新引导式问答流程</div>
+      </div>
+      <div class="case-year-badge">2010s · 持续实践</div>
+    </div>
+
+    <!-- Iteration timeline -->
+    <div class="iter-timeline">
+      <div class="iter-title">三轮迭代：15 位用户，解决 3 轮问题</div>
+      <div class="iter-rounds">
+        <div class="iter-round">
+          <div class="iter-round-head">
+            <div class="iter-round-label">第一轮</div>
+            <div class="iter-round-num">5</div>
+            <div class="iter-round-month">一月</div>
+          </div>
+          <div class="iter-round-body">
+            <div class="iter-issue">测试新「引导式问答」流程。<strong>问题：4/5 用户在「联邦税」和「州税」之间感到困惑</strong>，反复点错步骤，不清楚两者的区别和填写顺序。</div>
+            <div class="iter-fix">修复措施：添加通俗语言解释卡片，将两个问题合并为一组，重新设计层级提示。</div>
+          </div>
+        </div>
+        <div class="iter-round">
+          <div class="iter-round-head">
+            <div class="iter-round-label">第二轮</div>
+            <div class="iter-round-num">5</div>
+            <div class="iter-round-month">二月</div>
+          </div>
+          <div class="iter-round-body">
+            <div class="iter-issue">第一轮问题：混淆率从 4/5 降至 1/5，修复有效。<strong>新问题：3/5 用户不确定数据是否被自动保存</strong>，反复焦虑地多次点击「保存」按钮，担心进度丢失。</div>
+            <div class="iter-fix">修复措施：在顶部导航栏添加实时可见的「自动保存中…」状态指示器，使用绿色对勾确认已保存。</div>
+          </div>
+        </div>
+        <div class="iter-round">
+          <div class="iter-round-head">
+            <div class="iter-round-label">第三轮</div>
+            <div class="iter-round-num">5</div>
+            <div class="iter-round-month">三月</div>
+          </div>
+          <div class="iter-round-body">
+            <div class="iter-issue"><strong>两个原始问题均已解决（0/5 用户出现）</strong>，没有发现新的 Critical 或 Serious 问题。流程就绪，进入宽泛 Beta 测试。</div>
+            <div class="iter-fix">结论：3 轮 15 位用户，将核心可用性问题归零——此后大规模 Beta 测试的错误率明显低于往年。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">📊</div>
+        <div class="panel-title">对比：一次测 15 人 vs 三轮各 5 人</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">✗</div><span>一次测 15 人：能列出所有问题，但来不及修复——下一轮用户仍会遇到同样的问题</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>三轮各 5 人：每轮修复上一轮的问题，后续用户测试的是已改进版本，发现的都是新问题</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>用更少的资源解决了更多的问题——因为「修复」本身就是测试预算的一部分</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🏆</div>
+        <div class="panel-title">TurboTax 的可用性成果</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>连续多年在报税软件 NPS 排名第一，被誉为最复杂品类中体验最好的产品</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>迭代式 5 用户测试方法被 Intuit 内部称为「可用性的心跳」，嵌入年度开发日历</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>每年节省的客服成本远超测试投入——发现一个问题并在上线前修复，成本是上线后修复的 1/100</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让 5 用户测试真正有效的五个关键</h2>
+  <p class="prose">5 用户法则很容易被误解为「只测 5 个人」，但真正的价值在于迭代节奏和测试质量。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>5 个人是单轮次的数量，每轮测完必须先修再测。</strong>如果你测了 15 人但没有在中间修复任何问题，你只是花了三倍成本发现了同样的问题。迭代修复才是价值所在。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>参与者必须是真实目标用户，不是同事或产品经理。</strong>内部人员对产品太熟悉，他们会「猜」出正确答案。真实用户的困惑才能反映上线后的真实情况。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>出声思考法（Think Aloud）是核心方法：让用户说出他们在想什么。</strong>不要打断，不要解释，只要记录。用户说「我以为这个按钮是……」比任何问卷数据都有价值。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>严重程度分级（Critical / Serious / Minor）帮助你先修最重要的。</strong>不要试图在下一轮测试前修复所有问题——只修 Critical 和 Serious，Minor 排入 Backlog，才能在规定时间内完成迭代。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>记录真实引语，不要解读——直接引用比转述更有说服力。</strong>「我不知道这个按钮是干什么的」比「用户觉得按钮不够清晰」更能说服设计师和工程师立刻去修复。保留原话，不要翻译。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>一个数学公式，终结了"测试多少用户才够"的争论</h2>
+  <p class="prose">"测试5个用户就足够发现85%的可用性问题"这一结论，来自可用性研究之父雅各布·尼尔森与数学家托马斯·兰道尔1993年发表的经典论文。这项研究将可用性测试从昂贵的大规模项目转变为任何产品团队都能负担的日常实践，深刻改变了互联网时代软件产品的迭代节奏。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1980s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">可用性测试在大型软件公司兴起</div>
+        <div class="tl-detail">IBM、Apple等大型软件公司开始建立专职的可用性实验室，招募大批测试参与者（有时多达数十人）进行系统评估。这种做法成本高昂、周期漫长，仅有资金雄厚的大公司才能负担，可用性测试被视为一项奢侈的专业活动。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">尼尔森提出"折扣可用性工程"</div>
+        <div class="tl-detail">雅各布·尼尔森在ACM CHI大会上提出"折扣可用性工程"（Discount Usability Engineering）概念，主张用小样本快速迭代代替大规模正式测试。他同年出版的《可用性工程》一书系统阐述了启发式评估、出声思维测试等低成本方法，为后续研究奠定基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1993</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">尼尔森与兰道尔发表"5用户法则"核心论文</div>
+        <div class="tl-detail">尼尔森与数学家托马斯·兰道尔在《Behavior & Information Technology》期刊发表论文，用数学模型证明可用性问题的发现率遵循特定的幂律曲线，测试5个用户所发现的问题数量约为全量问题的85%，而增加更多用户的边际收益急剧递减。这一结论为小样本测试提供了严谨的定量依据。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">尼尔森在个人网站发布普及版文章</div>
+        <div class="tl-detail">尼尔森在其广受关注的专业网站NNG（Nielsen Norman Group）发表文章《为何只需测试5个用户》，以通俗语言重新阐释1993年论文的核心结论，迅速在互联网产品社区中广泛传播，成为可用性研究史上引用次数最多的文章之一。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">游击式测试与持续研究文化普及</div>
+        <div class="tl-detail">随着Agile和精益UX运动的兴起，"每个Sprint做一轮5人测试"成为众多产品团队的标准实践。IDEO等设计公司将快速小样本测试固化为设计冲刺（Design Sprint）的核心环节，使"5用户法则"从研究结论演变为产品团队的日常工作节奏。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-task-completion-rate.html">
+      <span class="rt-e-name">任务完成率测试</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">量化补充：用任务完成率量化可用性测试发现</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-journey-map.html">
+      <span class="rt-e-name">用户旅程地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将测试问题点映射回完整用户旅程</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pure.html">
+      <span class="rt-e-name">PURE 可用性评估</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：PURE适合更轻量的单任务可用性评分</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-wizard-of-oz.html">
+      <span class="rt-e-name">Wizard of Oz 测试</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：未实现功能先用Wizard方式测试反应</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='usability-testing-five-users';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

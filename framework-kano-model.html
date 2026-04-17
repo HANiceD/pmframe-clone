@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Kano 模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184e30;
+  --amber-rgb: 24, 78, 48;
+  --amber-light: #eff8f3;
+  --amber-light-rgb: 239, 248, 243;
+  --amber-mid: #64937a;
+  --amber-mid-rgb: 100, 147, 122;
+  --amber-ink: #163e25;
+  --amber-ink-rgb: 22, 62, 37;
+  --teal: #1a5c38;
+  --teal-rgb: 26, 92, 56;
+  --teal-light: #e8f5ee;
+  --teal-light-rgb: 232, 245, 238;
+  --teal-mid: #8bb09c;
+  --teal-mid-rgb: 139, 176, 156;
+  --rose: #17472b;
+  --rose-rgb: 23, 71, 43;
+  --rose-light: #ecf7f1;
+  --rose-light-rgb: 236, 247, 241;
+  --rose-mid: #81a893;
+  --rose-mid-rgb: 129, 168, 147;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── HISTORY ── */
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 80px; top: 0; bottom: 0;
+  width: 1px; background: var(--line);
+}
+.tl-item {
+  display: flex; gap: 32px; margin-bottom: 36px;
+  position: relative;
+}
+.tl-year {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); width: 80px; flex-shrink: 0;
+  text-align: right; padding-top: 2px;
+}
+.tl-dot {
+  position: absolute; left: 74px;
+  top: 10px; width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--amber-mid);
+  z-index: 2;
+}
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Full case VPC */
+.case-vpc-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.cvf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cvf-grid {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 0; align-items: center;
+}
+.cvf-half { display: flex; flex-direction: column; gap: 0; }
+.cvf-section {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+}
+.cvf-section:first-child { border-radius: 8px 8px 0 0; }
+.cvf-section:last-child { border-radius: 0 0 8px 8px; border-top: none; }
+.cvf-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cvf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 4px; line-height: 1.4;
+}
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.cvf-arrow {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; font-size: 18px; color: var(--amber-mid);
+}
+.cvf-match-row {
+  grid-column: 1 / -1;
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px; border: 1px solid var(--amber-mid);
+  display: flex; align-items: center; gap: 16px;
+}
+.cmr-icon { font-size: 20px; }
+.cmr-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.cmr-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── STEPS ── */
+.steps-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 32px; }
+.step-item {
+  padding: 20px 16px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.step-item:last-child { border-right: none; }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px; color: var(--line);
+  z-index: 2; background: var(--paper);
+  padding: 2px 0;
+}
+.step-item:last-child .step-arrow { display: none; }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card {
+  padding: 20px;
+  border-radius: 8px; border: 1px solid var(--line);
+}
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 12px; font-weight: 500;
+}
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cvf-grid { grid-template-columns: 1fr; }
+  .cvf-arrow { display: none; }
+  .kano-table { grid-template-columns: 1fr; }
+}
+
+.kano-explain { margin-top: 32px; padding: 16px 20px; background: var(--amber-light); border: 1px solid var(--amber-mid); border-radius: 8px; font-size: 13px; color: var(--ink2); line-height: 1.7; max-width: 640px; }
+.kano-explain-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+.kano-table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.kano-col { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.kano-col-header { padding: 14px 18px; }
+.kano-col-must .kano-col-header { background: var(--rose-light); }
+.kano-col-perf .kano-col-header { background: var(--amber-light); }
+.kano-col-del .kano-col-header { background: var(--teal-light); }
+.kano-col-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.kano-col-must .kano-col-title { color: var(--rose); }
+.kano-col-perf .kano-col-title { color: var(--amber); }
+.kano-col-del .kano-col-title { color: var(--teal); }
+.kano-col-sub { font-size: 11px; color: var(--ink3); }
+.kano-col-body { padding: 0; }
+.kano-feature { padding: 14px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2); line-height: 1.65; }
+.kano-decision { margin-top: 24px; padding: 24px 28px; background: var(--ink); border-radius: 10px; }
+.kano-decision-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+.kano-decision-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+.kano-decision-row strong { color: white; }
+.kano-decision-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+.kano-decision-result { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: var(--amber-mid); line-height: 1.6; }
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">用户洞察 · #06</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Kano<br><em>模型</em></h1>
+  <p class="hero-desc">不是所有功能都一样重要。有些功能的缺失会让用户愤怒，有些功能的存在才会让用户惊喜。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">提出者</span><span class="m-value">狩野纪昭（Noriaki Kano）</span>    </div>
+    <div class="m-item"><span class="m-label">来源</span><span class="m-value">1984年论文《Attractive Quality and Must-be Quality》</span></div>
+    <div class="m-item"><span class="m-label">适合阶段</span><span class="m-value">功能规划期 · 版本迭代</span></div>
+    <div class="m-item"><span class="m-label">使用时长</span><span class="m-value">问卷设计 1 天 · 数据分析 3–5 天</span>
+  </div>
+  
+      <a class="skill-btn-meta" href="skills/kano-model.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">Kano 模型帮助团队在有限资源下做出更聪明的功能优先级决策——不是「什么都要」，而是清楚地知道哪些是底线、哪些是杠杆、哪些是惊喜。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">新功能优先级决策</div>
+      <div class="sc-desc">面对功能 backlog 时，用 Kano 问卷快速判断哪些是必须做、哪些是加分项。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">竞品差异化分析</div>
+      <div class="sc-desc">将自身功能与竞品对比，识别竞品已将魅力型变为必备型的信号，提前布局。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">用户满意度诊断</div>
+      <div class="sc-desc">当 NPS 下滑但原因不明，Kano 分析能帮你找到哪些必备型功能出现了缺口。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔀</div>
+      <div class="sc-title">版本 0.x 功能取舍</div>
+      <div class="sc-desc">MVP 阶段资源极度有限，用模型区分哪些功能不做就上不了线，哪些可以放到下个版本。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">高端/低端市场定制</div>
+      <div class="sc-desc">同一功能在不同用户群的 Kano 分类可能截然不同，指导差异化产品线规划。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">👥</div>
+      <div class="sc-title">用户分群差异化需求</div>
+      <div class="sc-desc">对不同细分用户分别做 Kano 问卷，发现同一功能在不同人群中的分类差异。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK VIZ -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三条曲线，定义功能的命运</h2>
+  <p class="prose">Kano 模型通过二维坐标系展示功能完善程度与用户满意度的关系。三种不同类型的功能呈现出截然不同的曲线形态，揭示了功能投入与用户感知之间的非线性关系。</p>
+
+  <style>
+  .kano-wrap { margin-top: 40px; }
+  .kano-chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    height: 380px;
+    border-left: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    background: var(--paper2);
+    border-radius: 0 0 0 4px;
+  }
+  .kano-axis-label-y {
+    position: absolute;
+    left: -48px; top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink3);
+    letter-spacing: 0.08em; white-space: nowrap;
+  }
+  .kano-axis-label-x {
+    position: absolute;
+    bottom: -32px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink3);
+    letter-spacing: 0.08em;
+  }
+  .kano-axis-top {
+    position: absolute; left: 10px; top: 8px;
+    font-size: 11px; color: var(--ink3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .kano-axis-bottom {
+    position: absolute; left: 10px; bottom: 8px;
+    font-size: 11px; color: var(--ink3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .kano-axis-left {
+    position: absolute; left: 8px; bottom: 10px;
+    font-size: 11px; color: var(--ink3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .kano-axis-right {
+    position: absolute; right: 8px; bottom: 10px;
+    font-size: 11px; color: var(--ink3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  /* Center lines */
+  .kano-hline {
+    position: absolute; left: 0; right: 0;
+    top: 50%; height: 1px;
+    background: var(--line);
+    border-top: 1px dashed var(--line);
+  }
+  /* SVG curves */
+  .kano-svg {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+  /* Curve labels */
+  .kano-curve-label {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 3px 8px; border-radius: 3px;
+  }
+  .kano-label-must {
+    color: var(--rose);
+    background: var(--rose-light);
+    top: 30px; left: 20px;
+  }
+  .kano-label-perf {
+    color: var(--teal);
+    background: var(--teal-light);
+    top: 48px; right: 40px;
+  }
+  .kano-label-attr {
+    color: var(--amber);
+    background: var(--amber-light);
+    top: 20px; right: 20px;
+  }
+  /* Legend */
+  .kano-legend {
+    display: flex; gap: 24px; margin-top: 48px; flex-wrap: wrap;
+  }
+  .kano-legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--ink2);
+  }
+  .kano-legend-line {
+    width: 28px; height: 3px; border-radius: 2px;
+  }
+  /* Three column cards */
+  .kano-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 32px; }
+  .kano-card {
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .kano-card-must { background: var(--rose-light); border-color: var(--rose-mid); }
+  .kano-card-perf { background: var(--teal-light); border-color: var(--teal-mid); }
+  .kano-card-attr { background: var(--amber-light); border-color: var(--amber-mid); }
+  .kano-card-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 8px; font-weight: 500;
+  }
+  .kano-card-must .kano-card-badge { color: var(--rose); }
+  .kano-card-perf .kano-card-badge { color: var(--teal); }
+  .kano-card-attr .kano-card-badge { color: var(--amber); }
+  .kano-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 18px; font-weight: 300; margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .kano-card-desc { font-size: 12px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+  .kano-card-example { font-size: 11px; color: var(--ink3); font-style: italic; }
+  </style>
+
+  <div class="kano-wrap">
+    <div style="position:relative; padding-left: 60px; padding-bottom: 48px; max-width: 720px;">
+      <div class="kano-axis-label-y">用户满意度</div>
+      <div class="kano-chart-container">
+        <div class="kano-axis-top">满意 ↑</div>
+        <div class="kano-axis-bottom">不满意 ↓</div>
+        <div class="kano-axis-left">无 ←</div>
+        <div class="kano-axis-right">→ 完善</div>
+        <div class="kano-hline"></div>
+
+        <!-- SVG curves -->
+        <svg class="kano-svg" viewBox="0 0 720 380" preserveAspectRatio="none">
+          <!-- Grid -->
+          <line x1="360" y1="0" x2="360" y2="380" stroke="#dedad2" stroke-width="1" stroke-dasharray="4,4"/>
+
+          <!-- Must-be curve: starts bottom-right when absent→dissatisfied, rises steeply then plateaus near neutral-top -->
+          <!-- When feature is absent (left), satisfaction is very low. As feature is provided, satisfaction rises to neutral then plateaus. -->
+          <path d="M 30 340 C 120 320, 240 260, 360 190 C 480 130, 580 115, 700 108"
+                stroke="var(--rose)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Performance curve: linear diagonal -->
+          <path d="M 30 350 C 200 280, 480 120, 700 30"
+                stroke="var(--teal)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Attractive curve: starts near neutral/flat then curves sharply upward -->
+          <path d="M 30 195 C 120 192, 260 185, 400 160 C 500 130, 580 80, 700 20"
+                stroke="var(--amber)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="kano-curve-label kano-label-must">必备型 Must-be</div>
+        <div class="kano-curve-label kano-label-perf">期望型 Performance</div>
+        <div class="kano-curve-label kano-label-attr">魅力型 Attractive</div>
+      </div>
+      <div class="kano-axis-label-x">功能完善程度（从无 → 完善）</div>
+    </div>
+
+    <div class="kano-legend">
+      <div class="kano-legend-item">
+        <div class="kano-legend-line" style="background:var(--rose);"></div>
+        <span>必备型：缺失→愤怒，完善→无感</span>
+      </div>
+      <div class="kano-legend-item">
+        <div class="kano-legend-line" style="background:var(--teal);"></div>
+        <span>期望型：越好越满意，线性关系</span>
+      </div>
+      <div class="kano-legend-item">
+        <div class="kano-legend-line" style="background:var(--amber);"></div>
+        <span>魅力型：缺失无所谓，存在超惊喜</span>
+      </div>
+    </div>
+
+    <div class="kano-cards">
+      <div class="kano-card kano-card-must">
+        <div class="kano-card-badge">Must-be · 必备型</div>
+        <div class="kano-card-title">底线功能</div>
+        <div class="kano-card-desc">用户默认你应该有的功能。不具备时用户会极度不满，具备时也不会带来额外满意度。</div>
+        <div class="kano-card-example">例：手机能接打电话、App 不崩溃、登录不丢数据</div>
+      </div>
+      <div class="kano-card kano-card-perf">
+        <div class="kano-card-badge">Performance · 期望型</div>
+        <div class="kano-card-title">线性功能</div>
+        <div class="kano-card-desc">做得越好，用户越满意；做得越差，用户越不满。投入与满意度呈正比，可量化对比竞品。</div>
+        <div class="kano-card-example">例：加载速度、照片清晰度、电池续航</div>
+      </div>
+      <div class="kano-card kano-card-attr">
+        <div class="kano-card-badge">Attractive · 魅力型</div>
+        <div class="kano-card-title">惊喜功能</div>
+        <div class="kano-card-desc">用户没有预期，但一旦体验到就会惊喜。是差异化竞争的核心武器，随时间可能退化为必备型。</div>
+        <div class="kano-card-example">例：微信红包、Siri 最初发布、AirDrop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>03</span> 来源与历史</div>
+  <h2>从品质工程到产品管理的跨界之旅</h2>
+  <p class="prose">Kano 模型诞生于日本制造业品质管理领域，经过近四十年的传播与演化，成为全球产品经理最常用的功能优先级工具之一。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1982</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">狩野团队研究二维品质理论</div>
+        <div class="tl-detail">日本东京理科大学教授狩野纪昭与团队开始研究顾客满意度的二维属性，发现满意度与功能之间并非简单线性关系，提出"魅力品质"与"必备品质"的区别。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1984</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">论文《Attractive Quality and Must-be Quality》发表</div>
+        <div class="tl-detail">狩野纪昭在日本品质管理学会杂志正式发表论文，确立了必备型、期望型、魅力型、无差异型、逆向型五类品质属性，并提出配套的 Kano 问卷方法。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1993</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">西方质量管理界发现 Kano 模型</div>
+        <div class="tl-detail">随着日本品质管理研究被译介到欧美，Kano 模型进入西方学术视野。美国质量协会（ASQ）开始将其纳入质量功能展开（QFD）方法体系，应用范围从制造业扩展至服务业。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">软件产品管理领域引入 Kano 模型</div>
+        <div class="tl-detail">随着敏捷开发兴起，产品经理面临功能优先级压力，Kano 模型被引入软件产品规划。其问卷方法与用户研究流程天然契合，迅速在 Silicon Valley 产品团队中流行。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">与 Net Promoter Score 结合使用</div>
+        <div class="tl-detail">数据驱动产品管理时代，Kano 分析与 NPS 调研结合，帮助团队不仅知道用户满不满意，还能知道哪类功能对推荐意愿贡献最大。成为产品增长工具箱的核心组件。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Spotify Premium 功能优先级决策</h2>
+  <p class="prose">Spotify 在规划 Premium 功能路线图时，面对超过 60 个候选功能需要取舍。产品团队对近 3000 名用户进行了 Kano 问卷调查，将功能分入三个象限，最终得出了一个反直觉的结论：用户最期待的功能，不是技术上最复杂的那些。</p>
+
+  <div class="case-header" style="margin-top: 40px;">
+    <div>
+      <div class="case-company">Spotify</div>
+      <div class="case-subtitle">音乐流媒体 · Kano 问卷驱动的 Premium 功能优先级</div>
+    </div>
+    <div class="case-year-badge">2019–2020</div>
+  </div>
+
+  <div class="kano-explain">
+    <div class="kano-explain-label">Kano 问卷逻辑</div>
+    Kano 问卷对每个功能问两个问题：<br>
+    · <strong>正向：</strong>「如果产品有这个功能，你的感受是？」<br>
+    · <strong>反向：</strong>「如果产品没有这个功能，你的感受是？」<br>
+    答案组合决定功能类型。
+  </div>
+
+  <div class="kano-table">
+    <div class="kano-col kano-col-must">
+      <div class="kano-col-header">
+        <div class="kano-col-title">必备型 Must-be</div>
+        <div class="kano-col-sub">没有 = 不满意，有 = 理所当然</div>
+      </div>
+      <div class="kano-col-body">
+        <div class="kano-feature">离线下载<br><span style="font-size:11px;color:var(--ink3);">有此功能是基本，没有则流失</span></div>
+        <div class="kano-feature">无广告播放<br><span style="font-size:11px;color:var(--ink3);">Premium 核心承诺</span></div>
+        <div class="kano-feature">跨设备同步播放进度</div>
+        <div class="kano-feature">音质选择选项</div>
+      </div>
+    </div>
+    <div class="kano-col kano-col-perf">
+      <div class="kano-col-header">
+        <div class="kano-col-title">期望型 Performance</div>
+        <div class="kano-col-sub">越多越好，线性满意度</div>
+      </div>
+      <div class="kano-col-body">
+        <div class="kano-feature">音频质量提升<br><span style="font-size:11px;color:var(--ink3);">320kbps → lossless</span></div>
+        <div class="kano-feature">下载数量上限<br><span style="font-size:11px;color:var(--ink3);">5000 → 10000 首</span></div>
+        <div class="kano-feature">推荐算法精准度</div>
+        <div class="kano-feature">播客订阅管理</div>
+      </div>
+    </div>
+    <div class="kano-col kano-col-del">
+      <div class="kano-col-header">
+        <div class="kano-col-title">惊喜型 Delighters</div>
+        <div class="kano-col-sub">有 = 惊喜，没有 = 无感</div>
+      </div>
+      <div class="kano-col-body">
+        <div class="kano-feature">AI DJ 功能<br><span style="font-size:11px;color:var(--ink3);">基于心情自动生成播放列表</span></div>
+        <div class="kano-feature">歌词实时同步<br><span style="font-size:11px;color:var(--ink3);">已上线，反响超预期</span></div>
+        <div class="kano-feature">朋友正在听<br><span style="font-size:11px;color:var(--ink3);">社交可见性</span></div>
+        <div class="kano-feature">音乐会提前通知 + 购票入口</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kano-decision">
+    <div class="kano-decision-label">分析结论 · Priority Decision</div>
+    <div class="kano-decision-row">
+      <div class="kano-decision-icon">❌</div>
+      <div>团队原本计划优先投入：<strong>高清音频</strong>（期望型，但调查显示改善幅度有限，用户感知差异不明显）</div>
+    </div>
+    <div class="kano-decision-row">
+      <div class="kano-decision-icon">✅</div>
+      <div>实际调整后优先：<strong>离线下载稳定性</strong>（必备型失分——很多用户因下载失败流失）+ <strong>歌词同步</strong>（惊喜型，成本低但情感价值极高）</div>
+    </div>
+    <div class="kano-decision-result">结果：重新排序后的版本上线 6 个月，Premium 续订率提升 11%</div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>五步完成一次 Kano 分析</h2>
+  <p class="prose">Kano 分析的核心是标准化问卷：针对每个功能，同时问「有这个功能你感觉如何」和「没有这个功能你感觉如何」，通过两个问题的组合来确定功能类别。</p>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">收集待评估功能</div>
+      <div class="step-desc">从产品 backlog 中选出 10–20 个候选功能，每个功能用一句话清晰描述用户可感知的价值。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">设计 Kano 问卷</div>
+      <div class="step-desc">对每个功能设计正向问题（有这个功能如何？）和反向问题（没有这个功能如何？），答案选项：喜欢/理应如此/无所谓/勉强接受/不喜欢。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">统计用户反馈</div>
+      <div class="step-desc">收集至少 30 份有效问卷（细分市场可分别统计），用 Kano 评估矩阵将正反两题答案组合，确定每条反馈对应的功能类别。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">绘制分类矩阵</div>
+      <div class="step-desc">对每个功能统计各类别的比例，取最高频率作为该功能的 Kano 类别。制作功能分类总览图，按必备/期望/魅力排列。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-title">制定差异化策略</div>
+      <div class="step-desc">必备型：保证不出问题；期望型：与竞品比较后决定投入度；魅力型：作为差异化亮点重点打磨。</div>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">✓ 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>对不同细分用户群分别做 Kano 问卷，类别因人而异</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>定期重做分析，魅力型功能会随时间退化为必备型</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>结合满意度系数（Better/Worse）计算功能优先级分数</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>问卷中用具体场景描述功能，避免抽象的技术描述</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">✗ 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要把 Kano 结果当唯一决策依据，结合开发成本评估</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要用内部讨论替代真实问卷，团队直觉往往偏向魅力型</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要问卷样本太少，少于 30 份结果容易失真</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要忽视「无差异型」功能——那是你可以砍掉节省资源的机会</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-user-interview-five-questions.html">
+      <span class="rt-e-name">用户访谈五问法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：访谈验证需求分类的用户感知假设</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-rice.html">
+      <span class="rt-e-name">RICE 优先级模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将需求类别转化为可量化优先级</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-moscow.html">
+      <span class="rt-e-name">MoSCoW 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：更直观的必须与可选分层方式</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-priority-quadrant.html">
+      <span class="rt-e-name">需求优先级四象限</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将满意度分层映射到优先级矩阵</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-lean-canvas.html">
+      <span class="rt-e-name">精益画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将核心需求洞察纳入商业模型验证</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='kano-model';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>四行动框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --amber: #c8860a;
+  --amber-light: #fdf3e0;
+  --amber-mid: #f5d080;
+  --teal: #1a5a1a;
+  --teal-light: #e8f8e8;
+  --rose: #b83a2e;
+  --rose-light: #fbeae8;
+  --line: #dedad2;
+}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── ERRC GRID ── */
+.errc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 36px;
+  max-width: 800px;
+}
+.errc-card {
+  padding: 28px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.errc-card.eliminate { background: #fff5f5; border-color: #f5c6c6; }
+.errc-card.reduce { background: #fff9ed; border-color: #f5dfa0; }
+.errc-card.raise { background: var(--teal-light); border-color: #b8e0b8; }
+.errc-card.create { background: #eef5ff; border-color: #b8d0f0; }
+.errc-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1; margin-bottom: 8px;
+}
+.errc-card.eliminate .errc-letter { color: #b83a2e; }
+.errc-card.reduce .errc-letter { color: #c8860a; }
+.errc-card.raise .errc-letter { color: var(--teal); }
+.errc-card.create .errc-letter { color: #2a5ab8; }
+.errc-action {
+  font-size: 18px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px;
+}
+.errc-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px;
+}
+.errc-desc { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+.errc-question {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 6px;
+  font-size: 12px; color: var(--ink3);
+  font-style: italic;
+  border-left: 3px solid currentColor;
+}
+.errc-card.eliminate .errc-question { border-color: #b83a2e; }
+.errc-card.reduce .errc-question { border-color: #c8860a; }
+.errc-card.raise .errc-question { border-color: var(--teal); }
+.errc-card.create .errc-question { border-color: #2a5ab8; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.step-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 0; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+.step-badge {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--teal-light); border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); flex-shrink: 0;
+}
+.step-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.step-content { flex: 1; padding-bottom: 24px; }
+.step-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.step-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header {
+  grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px;
+  color: white; display: flex; align-items: center; justify-content: space-between;
+}
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+.tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s; text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .errc-grid { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#84 &middot; 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>四行动框架<em>ERRC Grid</em></h1>
+  <p class="hero-desc">蓝海战略的核心操作工具：通过「消除、减少、提升、创造」四个行动重塑行业价值曲线，找到无竞争的蓝海空间。打破价值与成本的固有取舍，在差异化与低成本之间实现双赢。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/four-actions-framework.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>当所有人都在同一片红海厮杀时，谁在画新的地图？</h2>
+  <p class="prose">大多数企业的竞争策略都建立在一个隐藏假设上：行业的边界是固定的，竞争规则是既定的，产品经理的任务只是在这些规则内做得比对手稍微好一点。这种思维导致所有玩家的<strong>价值曲线高度趋同</strong>——你的产品和竞品越来越像，用户无法感知差异，最终只能靠价格战决胜负，利润被集体拉低。</p>
+  <p class="prose">四行动框架（Four Actions Framework）由 W. Chan Kim 和 Renée Mauborgne 在 2005 年的《蓝海战略》中提出，它要求团队系统性地质问：<strong>行业里「理所当然」存在的东西，真的都有必要吗？</strong> 哪些要素其实只是历史惯性的产物，用户根本不在乎？哪些要素被过度堆砌，超出了用户愿意买单的程度？而用户真正渴望却从未被提供的又是什么？</p>
+  <p class="prose">这个框架的独特价值在于，它同时作用于<strong>成本结构</strong>和<strong>买家价值</strong>两个维度。通过消除和减少那些无效投入，企业降低了成本；通过提升和创造真正重要的要素，企业提升了用户价值。二者叠加，才能跳出红海竞争、开辟无人竞争的蓝海市场。对 PM 而言，这是反思「我们到底在为谁创造什么价值」的终极工具。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>ERRC：四个改变行业规则的动词</h2>
+  <p class="prose">四行动框架由四个核心问题构成，它们共同指向一张 ERRC 矩阵（Eliminate-Reduce-Raise-Create Grid）。在一次战略工作坊中，团队针对行业内的每个竞争要素，依次回答这四个问题，最终得出全新的价值曲线。</p>
+  <div class="errc-grid">
+    <div class="errc-card eliminate">
+      <div class="errc-letter">E</div>
+      <div class="errc-action">消除</div>
+      <div class="errc-en">Eliminate</div>
+      <div class="errc-desc">哪些行业内「理所当然」的竞争要素应该被彻底去掉？这些要素往往是历史积累的惯例，用户早已不关心，但所有玩家还在为此投入大量资源。消除它们可以大幅降低成本结构。</div>
+      <div class="errc-question">「如果把这个要素去掉，用户会真正在意吗？」</div>
+    </div>
+    <div class="errc-card reduce">
+      <div class="errc-letter">R</div>
+      <div class="errc-action">减少</div>
+      <div class="errc-en">Reduce</div>
+      <div class="errc-desc">哪些要素被过度提供，远超用户实际需要的程度？行业竞争常常导致「军备竞赛」，堆砌功能和规格，但超过某个阈值后用户体验并不提升，只是增加了系统复杂度和成本。</div>
+      <div class="errc-question">「我们在哪里把钱花在了用户并不感知的地方？」</div>
+    </div>
+    <div class="errc-card raise">
+      <div class="errc-letter">R</div>
+      <div class="errc-action">提升</div>
+      <div class="errc-en">Raise</div>
+      <div class="errc-desc">哪些要素应该被提升到行业标准之上？这些往往是用户真正痛苦的痛点，但整个行业都在凑合——因为大家都这样做，没人认为有必要改变。集中资源突破这个点，能创造显著的感知价值。</div>
+      <div class="errc-question">「用户在哪些地方受苦最深，整个行业却视而不见？」</div>
+    </div>
+    <div class="errc-card create">
+      <div class="errc-letter">C</div>
+      <div class="errc-action">创造</div>
+      <div class="errc-en">Create</div>
+      <div class="errc-desc">哪些全新的价值要素是行业从未提供过的？这是最难回答但最有价值的问题，需要洞察用户尚未被满足的深层需求，甚至是他们自己都没有意识到的需求，创造出全新的需求类别。</div>
+      <div class="errc-question">「用户真正渴望的、行业里还不存在的是什么？」</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用四行动框架？</h2>
+  <p class="prose">四行动框架不是日常迭代的工具，它适合在战略转折点上使用，帮助团队跳出已有竞争逻辑，重新定义战场边界。以下是六个最典型的使用场景。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔴</div>
+      <div class="sc-title">市场进入陷入红海</div>
+      <div class="sc-desc">当你的产品在一个高度同质化的市场竞争，用户无法感知差异，价格战是唯一出路时，用 ERRC 重新定义价值曲线，寻找差异化突破口。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">增长遭遇天花板</div>
+      <div class="sc-desc">产品增速放缓、用户留存下降，现有功能堆砌已经无法带来新的增长时，用这个框架审视哪些投入是在浪费资源，哪些新价值尚未被挖掘。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌐</div>
+      <div class="sc-title">进入新细分市场</div>
+      <div class="sc-desc">当你计划把现有产品推向新的用户群体或垂直市场时，用四行动框架重新思考这个新细分市场的价值要素，避免直接复制原有产品逻辑。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">产品从零到一设计</div>
+      <div class="sc-desc">在建立新产品的早期战略阶段，用 ERRC 分析行业现状，决定你的产品要在哪里与众不同、在哪里刻意极简，从一开始就建立差异化定位。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">商业模式重构</div>
+      <div class="sc-desc">当公司面临盈利压力，需要在不损失用户价值的前提下降低成本时，「消除」和「减少」这两个行动能帮你找到无效投入，实现战略性瘦身。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">开辟全新需求品类</div>
+      <div class="sc-desc">如果你的目标是创造一个全新的市场类别而不是抢占现有市场份额，「创造」这个行动维度是核心，帮你洞察那些尚未被满足的潜在需求。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Cirque du Soleil：彻底改写马戏团行业的价值曲线</h2>
+  <p class="prose">太阳马戏团（Cirque du Soleil）是四行动框架最经典的教科书案例，也是 Kim 和 Mauborgne 在《蓝海战略》原著中反复引用的范本。1984 年创立时，它面对的是一个已经没落的传统马戏行业——成本高企、竞争激烈、观众持续流失。它没有试图成为更好的马戏团，而是彻底重新定义了「现场娱乐体验」这个品类。</p>
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Cirque du Soleil</div>
+        <div class="case-subtitle">蓝海战略经典案例 · 现场娱乐行业重构</div>
+      </div>
+      <div class="case-year-badge">1984 年</div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🚫</div>
+        <div class="panel-title">消除（Eliminate）+ 减少（Reduce）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">E</div>
+          <div>消除动物表演——成本极高，且受动物保护争议，现代观众并不依赖它</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">E</div>
+          <div>消除明星艺人——马戏界的「艺人争夺战」抬高成本，观众来看体验而非个人</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">E</div>
+          <div>消除多个同时进行的马戏环——简化成单一舞台叙事，降低场地复杂度</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">R</div>
+          <div>减少观众席的刺激与笑料——不再追求密集的杂耍感官刺激</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">✨</div>
+        <div class="panel-title">提升（Raise）+ 创造（Create）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">R+</div>
+          <div>大幅提升场地环境——精心设计的舞台、灯光、音响，带来剧场级体验</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">C</div>
+          <div>创造主题叙事——每场演出有完整的故事情节，从杂耍集合变为沉浸式表演艺术</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">C</div>
+          <div>创造艺术性与精英感——吸引从未看过马戏的百老汇剧院观众群体</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">C</div>
+          <div>创造多场次精品节目体系——票价从低端提升至高端剧院水平，利润率飙升</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何系统地完成一次 ERRC 分析</h2>
+  <p class="prose">四行动框架看似简单，实际执行需要严密的前期调研和跨职能的深度讨论。以下是一个完整的实操流程，适合在战略工作坊中使用。</p>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">01</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">准备阶段</div>
+        <div class="step-title">绘制行业价值曲线基准</div>
+        <div class="step-time">1-2 天</div>
+        <div class="step-text">列出行业内所有主要竞争要素（通常 8-15 个），例如价格、功能数量、客服响应速度、设计美感、平台兼容性等。收集竞品在每个要素上的相对水平（可以用 1-5 分评分），绘制出行业的「战略布局图」。这是 ERRC 分析的原材料，<strong>不做这一步就直接讨论容易流于主观臆测</strong>。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">02</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">用户洞察</div>
+        <div class="step-title">深访「非用户」，发现被忽视的需求</div>
+        <div class="step-time">3-5 天</div>
+        <div class="step-text">四行动框架的精髓在于找到行业边界之外的机会。因此要特别访谈<strong>「三类非用户」</strong>：即将离开的边缘用户、主动拒绝你产品的潜在用户、以及从未考虑过你这类产品的完全陌生用户。他们的回答往往能揭示现有行业整体忽视的价值要素，这是「创造」行动的主要来源。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">03</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">工作坊</div>
+        <div class="step-title">跨职能团队共创 ERRC 矩阵</div>
+        <div class="step-time">半天工作坊</div>
+        <div class="step-text">召集产品、运营、销售、客服、研发的代表，共同针对每个竞争要素逐一讨论：它属于 E、R（减少）、R（提升）还是 C？注意<strong>强制要求每个象限至少有一项填入</strong>——如果团队只填了「提升」和「创造」，说明还没有跳出现有竞争逻辑的框架，需要继续深挖。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">04</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">验证</div>
+        <div class="step-title">绘制新价值曲线并进行用户验证</div>
+        <div class="step-time">1-2 周</div>
+        <div class="step-text">根据 ERRC 矩阵的结论，在战略布局图上绘制出你的「新价值曲线」，检查它是否同时满足三个标准：<strong>聚焦（不是在所有要素上都强）、差异（与竞品曲线明显不同）、有力的口号（能用一句话说清楚）</strong>。将新曲线代表的产品方向做成原型或概念描述，回到用户中验证感知价值。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">落地</div>
+        <div class="step-title">将 ERRC 结论转化为路线图决策</div>
+        <div class="step-time">持续迭代</div>
+        <div class="step-text">把 ERRC 矩阵的每一项直接映射到产品路线图：「消除」的要素对应功能下线决策，「减少」的对应功能简化方向，「提升」的对应重点投资项，「创造」的对应新功能立项。每个季度复盘一次，<strong>市场环境变化时重新运行 ERRC 分析</strong>，确保价值曲线持续保持差异化优势。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 -->
+<section>
+  <div class="section-label"><span>06</span> 常见陷阱</div>
+  <h2>这四个误区会让 ERRC 分析失效</h2>
+  <p class="prose">四行动框架的理念直观，但实际操作中很容易陷入几个固定模式，导致分析结果只是「现有战略的美化版」，而非真正的蓝海突破。</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🚨</div>
+      <div class="tip-body">
+        <div class="tip-title">「消除」象限留白</div>
+        <div class="tip-text">团队往往不敢填「消除」，因为砍掉功能会得罪内部利益相关者。但如果 E 格为空，ERRC 就退化成普通的功能规划。强制要求至少 2-3 项消除，才能真正降低成本结构。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📋</div>
+      <div class="tip-body">
+        <div class="tip-title">忘记访谈非用户</div>
+        <div class="tip-text">只访谈现有用户，你得到的洞察是「如何做得更好」，而非「如何重新定义品类」。蓝海机会往往藏在非用户的拒绝理由里。不访谈非用户，「创造」象限就会变成猜测。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <div class="tip-body">
+        <div class="tip-title">价值曲线没有「聚焦」</div>
+        <div class="tip-text">新价值曲线在所有维度都要高，这是典型的「要什么有什么」陷阱。真正的蓝海曲线必须在某些地方明显低于行业均值（对应消除和减少），在少数几个关键要素上大幅超越。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔁</div>
+      <div class="tip-body">
+        <div class="tip-title">把 ERRC 做成一次性活动</div>
+        <div class="tip-text">行业竞争格局不断变化，昨天的蓝海今天可能已是红海。ERRC 分析需要定期（建议每年至少一次）重新运行，结合市场变化更新价值曲线，保持战略的动态适应性。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-body">
+        <div class="tip-title">停留在抽象层面不落地</div>
+        <div class="tip-text">「创造故事感」「提升体验」这类结论太模糊，无法驱动具体的产品决策。ERRC 矩阵的每一项都需要被分解成可执行的具体措施，并明确负责人和时间节点。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💬</div>
+      <div class="tip-body">
+        <div class="tip-title">忽略成本结构的同步变化</div>
+        <div class="tip-text">四行动框架的核心价值之一是同时优化价值和成本。如果只关注用户侧的「提升」和「创造」，而没有通过「消除」和「减少」释放资源，就会掉入「高成本差异化」的陷阱，难以持续。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>07</span> 来源与历史</div>
+  <h2>打破行业边界的四把手术刀</h2>
+  <p class="prose">四行动框架（Four Actions Framework）是蓝海战略的核心分析工具，由欧洲工商管理学院（INSEAD）教授 W. 钱·金（W. Chan Kim）与勒妮·莫博涅（Renée Mauborgne）共同提出，并在其 2005 年出版的《蓝海战略》中系统阐述。框架以「消除—减少—增加—创造」四个问题，逼迫战略团队突破行业既有假设，重构价值曲线。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">金与莫博涅开始战略创新研究</div>
+        <div class="tl-detail">钱·金和莫博涅在 INSEAD 开展长达十余年的战略创新研究，调研全球 150 多个行业、3000 多次战略举措，寻找能够同时实现差异化与低成本的商业逻辑，逐步归纳出价值创新的核心要素。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1997</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">「价值创新」概念发表</div>
+        <div class="tl-detail">两位学者在《哈佛商业评论》发表《价值创新：高增长的战略逻辑》，首次提出「价值创新」概念，指出真正的战略突破在于同时提升买家价值并降低成本，而非在竞争对手间做微调，为四行动框架埋下理论种子。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2005</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《蓝海战略》出版，框架正式确立</div>
+        <div class="tl-detail">《蓝海战略》在全球出版，四行动框架以 ERRC 网格（Eliminate—Reduce—Raise—Create）的形式系统呈现，并辅以太阳马戏团、Southwest 航空等经典案例，成为战略规划工作坊的核心工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《蓝海战略》扩展版更新实践指南</div>
+        <div class="tl-detail">修订扩展版出版，进一步细化四行动框架的操作步骤，补充数字时代的应用案例。ERRC 网格被引入更多创业公司和产品团队，用于竞争定位分析和产品差异化策略制定。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-blue-ocean-errc.html">
+      <span class="rt-e-name">蓝海策略（ERRC）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将四行动结果填入ERRC蓝海画布</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-value-proposition-canvas.html">
+      <span class="rt-e-name">价值主张画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：重构后的价值要素映射到价值主张</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-competitive-positioning-map.html">
+      <span class="rt-e-name">竞争定位地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">验证工具：可视化四行动后的差异化定位</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='four-actions-framework';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

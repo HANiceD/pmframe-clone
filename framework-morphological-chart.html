@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>形态分析图 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP TRIPLE ── */
+.map-triple {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.map-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map-card.accent-amber { border-color: var(--teal-mid); background: var(--amber-light); }
+.map-card-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.map-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.map-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.map-card-sub {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink3); line-height: 1.55;
+}
+.map-card.accent-amber .map-card-sub { border-top-color: var(--teal-mid); }
+
+/* ── MORPHOLOGICAL TABLE ── */
+.morph-wrap {
+  margin-top: 40px;
+  overflow-x: auto;
+}
+.morph-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 16px;
+}
+.morph-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.morph-table thead tr {
+  background: var(--ink);
+}
+.morph-table thead th {
+  padding: 12px 16px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+}
+.morph-table thead th:first-child {
+  text-align: left;
+  color: rgba(255,255,255,0.8);
+  width: 160px;
+}
+.morph-table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+.morph-table tbody tr:last-child {
+  border-bottom: none;
+}
+.morph-table td {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+  vertical-align: middle;
+}
+.morph-table td:last-child { border-right: none; }
+.morph-table td:first-child {
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper2);
+  border-right: 2px solid var(--line);
+  letter-spacing: 0.02em;
+}
+/* Highlighted combination */
+.morph-table td.highlight {
+  background: var(--amber-light);
+  border: 2px solid var(--amber-mid);
+  color: var(--amber);
+  font-weight: 600;
+  position: relative;
+}
+.morph-table td.highlight::after {
+  content: '★';
+  position: absolute;
+  top: 4px; right: 5px;
+  font-size: 8px;
+  color: var(--amber);
+  opacity: 0.7;
+}
+.morph-table tbody tr:nth-child(odd) td:not(:first-child):not(.highlight) {
+  background: var(--paper);
+}
+.morph-table tbody tr:nth-child(even) td:not(:first-child):not(.highlight) {
+  background: var(--paper2);
+}
+/* Combination callout */
+.combination-note {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 8px;
+  max-width: 760px;
+}
+.combination-note-head {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.combination-note-body {
+  font-size: 13px; color: var(--ink2); line-height: 1.65;
+}
+.combination-note-body strong { color: var(--ink); }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--teal-mid), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid var(--teal-mid);
+}
+.step-desc { font-size: 14px; color: var(--ink2); line-height: 1.75; margin-bottom: 16px; }
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#82 · 系统与战略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1><em>形态</em>分析图</h1>
+  <p class="hero-desc">Morphological Chart。把复杂问题分解为独立参数维度，为每个维度穷举所有取值，再系统性地组合——这是天体物理学家 Fritz Zwicky 发明的方法，也是保证你不遗漏最佳方案的唯一途径。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/morphological-chart.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>如何保证你探索了所有可能的解决方案？</h2>
+  <p class="prose">在产品方案设计阶段，团队通常只讨论 2–3 个方案，然后选择看起来最好的一个。这个过程有一个根本性缺陷：你怎么知道你没有遗漏更好的方案？Fritz Zwicky 在研究天体物理问题时发明了形态分析法（Morphological Analysis），专门解决这个问题——如何系统性地穷举所有可能的解决方案组合。</p>
+  <p class="prose">形态图（Morphological Chart）的工作原理是：把一个复杂问题分解为若干独立的参数维度，然后为每个维度列出所有可能的取值，最后通过组合不同维度的不同取值来生成大量解决方案候选。一个有 5 个维度、每个维度 4 个取值的形态图，理论上能生成 4⁵ = 1024 个不同的方案组合。</p>
+  <p class="prose">对产品团队，形态图最有价值的场景是：当你面临一个需要创新突破的设计挑战，或者需要在大量方案中系统性比较时。它不会替你做决策，但它能保证你的决策是在充分探索了可能性空间之后做出的——这是创新质量的基本保障。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>分解维度，系统组合</h2>
+  <p class="prose">以「设计一款外卖 App」为例，将产品设计问题分解为 5 个独立参数维度，每个维度列出 4 种可能的取值。通过组合不同维度的取值，系统性地生成方案候选。标注的方案组合是通过形态图发现的一个创新性组合。</p>
+
+  <div class="morph-wrap">
+    <div class="morph-label">外卖 App 形态分析图 · 5 维度 × 4 取值 = 1024 种理论组合</div>
+    <table class="morph-table">
+      <thead>
+        <tr>
+          <th>参数维度</th>
+          <th>取值 A</th>
+          <th>取值 B</th>
+          <th>取值 C</th>
+          <th>取值 D</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>订单方式</td>
+          <td>按需即时</td>
+          <td class="highlight">预约订餐</td>
+          <td>订阅套餐</td>
+          <td>AI 推荐</td>
+        </tr>
+        <tr>
+          <td>支付方式</td>
+          <td>在线支付</td>
+          <td>货到付款</td>
+          <td class="highlight">信用赊账</td>
+          <td>积分抵扣</td>
+        </tr>
+        <tr>
+          <td>配送方式</td>
+          <td class="highlight">平台自营</td>
+          <td>众包骑手</td>
+          <td>商家自配</td>
+          <td>无人配送</td>
+        </tr>
+        <tr>
+          <td>个性化方式</td>
+          <td>手动筛选</td>
+          <td>历史推荐</td>
+          <td>饮食偏好</td>
+          <td class="highlight">社交推荐</td>
+        </tr>
+        <tr>
+          <td>优惠机制</td>
+          <td>折扣码</td>
+          <td class="highlight">会员制</td>
+          <td>积分制</td>
+          <td>拼团</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="combination-note">
+      <div class="combination-note-head">标注组合（高亮方案）的创新洞见</div>
+      <div class="combination-note-body">
+        <strong>预约订餐 × 信用赊账 × 平台自营配送 × 社交推荐 × 会员制</strong>——这个组合描述了一种「高端企业餐饮订阅服务」的产品形态：公司提前预约、企业信用账期结算、品质可控的自营配送、同事之间分享推荐、年度会员制。传统团队通常会直接讨论「按需即时 + 众包配送」，这个组合在不使用形态图的情况下，很少会被主动提出。
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Principles -->
+  <div class="map-triple">
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">D</div>
+      <div class="map-card-title">维度分解 Parameter Definition</div>
+      <div class="map-card-desc">将复杂问题拆解为独立、互不依赖的设计参数。维度之间应该正交——改变一个维度的取值不应该自动决定另一个维度的取值。</div>
+      <div class="map-card-sub" style="border-top-color:var(--teal-mid);">维度分解是形态图最难也最重要的步骤。建议用「这个系统沿哪些轴可以独立变化？」来引导分解。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">E</div>
+      <div class="map-card-title">穷举取值 Value Enumeration</div>
+      <div class="map-card-desc">为每个参数列出所有可能（甚至看起来不可行）的取值。不要在这一步自我审查——「不可行」的判断留到后续筛选阶段，不要提前过滤。</div>
+      <div class="map-card-sub" style="border-top-color:var(--teal-mid);">每个维度 4–6 个取值通常足够。取值少于 3 个说明分解不够充分；超过 8 个则组合数量会爆炸式增长，难以管理。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">S</div>
+      <div class="map-card-title">系统组合 Systematic Combination</div>
+      <div class="map-card-desc">通过跨维度组合生成大量候选方案，再用「可行性 × 新颖性」快速过滤。重点关注「非直觉」的组合——那里往往藏着颠覆性的方向。</div>
+      <div class="map-card-sub" style="border-top-color:var(--teal-mid);">不需要评估所有 N 个组合。用随机组合 + 系统采样的方式，覆盖足够多的「方案空间区域」即可。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">形态分析图最适合用于需要「突破惯性思维、系统性探索可能性空间」的设计挑战。当你的团队总是在讨论相同的几个方案时，形态图能强迫你看到被忽视的组合。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🧩</div>
+      <div class="sc-title">产品新功能方向探索</div>
+      <div class="sc-desc">面对一个开放性的功能设计挑战时，用形态图系统性地探索功能的各个维度——交互方式、触达时机、数据来源、个性化程度……避免只讨论显而易见的方案。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💼</div>
+      <div class="sc-title">商业模式创新生成</div>
+      <div class="sc-desc">商业模式包含多个独立维度（收入方式、用户获取、分发渠道、成本结构……），用形态图系统性地组合，往往能找到行业内尚未有人尝试的商业模式。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔩</div>
+      <div class="sc-title">硬件产品设计变体探索</div>
+      <div class="sc-desc">硬件产品的形态、材料、交互方式、尺寸……每个维度独立变化，形态图是硬件工程师用来系统性比较设计变体的经典工具。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌍</div>
+      <div class="sc-title">市场进入策略系统化生成</div>
+      <div class="sc-desc">进入新市场的策略包含：目标细分、进入模式（自营/合作/收购）、价格定位、渠道选择……用形态图生成所有可能的进入路径组合，再系统评估。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价模式创新设计</div>
+      <div class="sc-desc">定价维度包括：计费方式、计价单位、套餐结构、折扣机制……这些维度的组合能生成大量差异化的定价策略，帮助团队超越「按月/按年订阅」的惯性。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">用户体验流程重新设计</div>
+      <div class="sc-desc">当需要从零重新设计一个关键用户流程时，用形态图探索每个步骤的所有可能实现方式，找到最佳的整体组合——而不是逐步修改现有流程。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Airbus 应用形态分析设计 A380 客舱配置<br>（2000–2005）</h2>
+  <p class="prose">Airbus 在设计 A380 时面临有史以来最复杂的客舱配置决策：这是全球最大的双层宽体客机，舱位等级、座位布局、服务设施、娱乐系统、餐饮方案……每个维度都有大量可能性，传统方法根本无法有效处理这种复杂度。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Airbus A380</div>
+        <div class="case-subtitle">形态分析法应用于客舱配置设计 · 2000–2005</div>
+      </div>
+      <div class="case-year-badge">2000–2005</div>
+    </div>
+
+    <!-- Before/After Panel -->
+    <div class="case-panel" style="background:var(--paper2);border-color:var(--line);">
+      <div class="panel-head">
+        <div class="panel-icon" style="background:var(--paper3);">❌</div>
+        <div class="panel-title">传统方法（应用前）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet" style="background:var(--paper3);color:var(--ink3);">1</div>
+          <div>工程师团队基于经验提出 2–3 个方案（通常是对现有机型的改良）</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet" style="background:var(--paper3);color:var(--ink3);">2</div>
+          <div>高层管理团队从有限选项中选择，决策主要依赖直觉和经验</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet" style="background:var(--paper3);color:var(--ink3);">3</div>
+          <div>大量创新组合因为「没有人想到」而被遗漏，设计空间探索不充分</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Method Panel -->
+    <div class="case-panel" style="background:var(--amber-light);border-color:var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔭</div>
+        <div class="panel-title" style="color:var(--amber);">形态分析法（应用后）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">1</div>
+          <div>将客舱设计分解为 8 个独立维度：舱位等级划分、座位排列、隔断方式、通道布局、娱乐系统、餐饮服务、储物设计、照明方案</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">2</div>
+          <div>每个维度列出 4–6 种取值（包括看起来「不可能的」选项），系统生成数千种配置组合</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">3</div>
+          <div>通过形态图发现了一个此前从未被认真考虑的组合：<strong style="color:var(--amber);">双层全开放头等舱套间 + 机上商务区 + 吧台/休息区</strong>——航空史上从未有人这样组合</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discovery Panel -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">💡</div>
+        <div class="panel-title">关键发现：颠覆性组合</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">A</div>
+          <div>「全私人套间」在宽体机上从未实现过（成本与空间限制），但 A380 的双层结构使其成为可能</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">B</div>
+          <div>「机上社交空间（吧台/休息区）」原本被认为是「浪费座位」，但结合高端头等舱定位，它成为差异化核心</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">C</div>
+          <div>阿联酋航空首先采用了这个配置，后来的「头等舱套间 + 机上淋浴」成为全球最受追捧的航空奢华体验</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Panel -->
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">📊</div>
+        <div class="panel-title">产业影响</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet" style="background:var(--rose-light);color:var(--rose);">1</div>
+          <div>A380 客舱满意度成为同期商用客机中最高，尤其是头等舱和商务舱</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet" style="background:var(--rose-light);color:var(--rose);">2</div>
+          <div>阿联酋航空 A380 头等舱套间被 Skytrax 连续多年评为全球最佳头等舱</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet" style="background:var(--rose-light);color:var(--rose);">3</div>
+          <div>这一设计直接启发了波音 777X 和多家航司的舱位革新，成为行业标杆</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">8</div>
+        <div class="metric-label">客舱设计独立参数维度</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">数千</div>
+        <div class="metric-label">通过形态图生成的配置组合数</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">连续</div>
+        <div class="metric-label">多年蝉联全球最佳头等舱（Skytrax）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">行业</div>
+        <div class="metric-label">启发多家航司舱位设计革新</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何构建并使用形态分析图？</h2>
+  <div class="steps-flow">
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">明确设计挑战和目标</div>
+          <span class="step-time">30 分钟</span>
+        </div>
+        <div class="step-desc">你要解决的核心问题是什么？评价方案的标准是什么？在构建形态图之前，必须先明确问题边界——否则你的维度分解会失去焦点。用一句话定义设计挑战：「为 [目标用户] 设计一个 [功能/产品]，使其能 [实现目标]，约束条件是 [限制]。」</div>
+        <div class="step-tip"><strong>关键原则：</strong>问题定义太宽会导致维度无限蔓延；太窄会限制创新空间。「设计一款外卖 App」比「优化结账流程」更适合形态图。</div>
+      </div>
+    </div>
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">分解设计参数维度</div>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">这个设计问题可以沿哪些独立维度变化？找到 4–7 个关键参数维度，确保它们之间相互独立（改变一个不会自动决定另一个）。可以用「这个系统的 X 是由什么决定的？」来引导发现维度：订单方式、支付方式、配送方式……</div>
+        <div class="step-tip"><strong>检查标准：</strong>如果两个维度高度相关（知道一个就基本能预测另一个），它们可能应该合并为一个维度或者一个是另一个的子集。</div>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">为每个维度穷举取值</div>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">包括看起来不切实际的取值，不要自我审查。这是形态图方法最违反直觉的地方：「无人配送」「AI 推荐全自动下单」「以物换物」……听起来不可能的选项，往往在组合之后会变得有趣。每个维度列出 4–6 个取值。</div>
+        <div class="step-tip"><strong>激发取值的问题：</strong>「如果没有成本/技术限制，我们还有什么选择？」「竞品不敢做的事情里有什么值得探索的取值？」</div>
+      </div>
+    </div>
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">系统组合并初筛</div>
+          <span class="step-time">1–2 小时</span>
+        </div>
+        <div class="step-desc">生成有趣的组合，用可行性/新颖性快速过滤。不需要评估所有组合——用以下策略：① 随机抽样：随机选择每行一个取值，生成 20–30 个组合；② 极端组合：每行都选最激进的取值；③ 反直觉组合：选择通常不会组合在一起的取值。</div>
+        <div class="step-tip"><strong>筛选标准：</strong>第一轮只过滤「明显技术上不可行」的组合，保留「不确定是否可行」的组合。颠覆性创新往往藏在「不确定」里。</div>
+      </div>
+    </div>
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">深度评估最有价值的候选方案</div>
+          <span class="step-time">1–2 小时</span>
+        </div>
+        <div class="step-desc">对保留下来的方案（通常 5–10 个）进行深度可行性分析。评估维度：技术可行性、市场需求验证、资源要求、与现有战略的契合度、竞争壁垒。最终选出 1–3 个进入原型/验证阶段。</div>
+        <div class="step-tip"><strong>形态图的最大价值：</strong>即使最终选择的方案看起来「显而易见」，形态图也让你能够证明你系统性地探索了替代方案——这是决策质量的重要组成部分。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从天文学家的工具箱到创新设计的系统探索法</h2>
+  <p class="prose">形态图法（Morphological Chart），又称"兹维基盒"（Zwicky Box），由瑞士天文学家弗里茨·兹维基（Fritz Zwicky）在1940年代发明，最初用于系统穷举天文学与工程学问题的所有可能解空间。这一方法通过将系统参数独立列出并枚举各参数的可能取值，再系统组合形成解决方案空间，被后人引入产品创新、概念设计与战略规划领域，成为创意发散与方案探索的经典工具。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1942</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">兹维基提出形态学分析法</div>
+        <div class="tl-detail">保加利亚裔瑞士天文学家弗里茨·兹维基（Fritz Zwicky）在加州理工学院开发了"形态学分析"（Morphological Analysis）方法，最初用于系统研究喷气发动机的设计空间。他将系统分解为独立参数，为每个参数列举所有可能取值，通过矩阵组合探索全部潜在解，后将这一方法推广到多个科学与工程领域。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1948</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《形态天文学》出版，方法正式发布</div>
+        <div class="tl-detail">兹维基出版《形态天文学》（Morphological Astronomy），系统介绍了形态学分析的方法论基础及其在天文研究中的应用。书中对"形态盒"（Morphological Box）的详细描述使这一工具有了规范化的方法论表述，为后续工程与设计领域的引用提供了明确参照。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1960s至1970s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">工程设计领域的广泛采用</div>
+        <div class="tl-detail">兹维基的形态图法被航空航天、汽车与机械工程设计领域广泛引入，用于概念设计阶段的方案空间探索。德国工程设计教育者格哈德·帕尔（Gerhard Pahl）等人将其纳入系统化工程设计方法论，使其成为工科教育的标准内容。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980s至1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">创新管理与概念设计中的传播</div>
+        <div class="tl-detail">随着创新管理学科的兴起，形态图法被引入新产品开发与创新管理课程，成为创意发散工具集的重要组成部分。它与TRIZ、头脑风暴等方法并列，被用于帮助团队超越思维惯性、系统探索设计空间的边界。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字化工具与产品设计场景的应用扩展</div>
+        <div class="tl-detail">形态图法随着设计思维在科技公司的普及而重新获得关注，被引入产品概念探索、用户界面设计与商业模式创新等场景。在线协作工具的出现使形态矩阵的构建与团队共创更加便捷，其系统穷举思路也被数字化工具开发者用于参数化设计生成的算法基础。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用SCAMPER对形态组合进一步发散</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-triz.html">
+      <span class="rt-e-name">TRIZ 创新矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：用TRIZ解决形态组合中的技术矛盾</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-analogical-thinking.html">
+      <span class="rt-e-name">类比思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：类比启发形态维度与属性选项</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='morphological-chart';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

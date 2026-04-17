@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Fogg 行为模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP COMPONENTS ── */
+.map-triple {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.map-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map-card.accent-amber {
+  border-color: var(--teal-mid);
+  background: var(--amber-light);
+}
+.map-card-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.map-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.map-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.map-card-sub {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink3); line-height: 1.55;
+}
+
+/* ── FOGG CHART ── */
+.fogg-chart-wrap {
+  margin-top: 40px;
+  position: relative;
+}
+.fogg-chart {
+  width: 100%; max-width: 680px;
+  height: 380px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper2);
+  position: relative;
+  overflow: hidden;
+}
+.chart-axis-y {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 44px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0;
+}
+.axis-label-y {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.chart-axis-x {
+  position: absolute; bottom: 0; left: 44px; right: 0;
+  height: 36px;
+  display: flex; align-items: center; justify-content: center;
+}
+.axis-label-x {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3);
+}
+.chart-plot {
+  position: absolute;
+  left: 44px; top: 0; right: 0; bottom: 36px;
+}
+/* Action line SVG */
+.action-zone {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+/* Quadrant labels */
+.q-label {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.q-label.above { color: var(--amber); top: 12px; right: 12px; }
+.q-label.below { color: var(--ink3); bottom: 48px; left: 12px; }
+/* Data points */
+.dp {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.dp-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--paper);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.dp-label {
+  position: absolute;
+  left: 14px; top: -6px;
+  font-size: 11px; color: var(--ink2);
+  white-space: nowrap;
+  background: var(--paper);
+  padding: 2px 6px; border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--teal-mid), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title {
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid var(--teal-mid);
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 16px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#68 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Fogg <em>行为模型</em></h1>
+  <p class="hero-desc">B = MAP。行为发生的那一刻，动机（Motivation）、能力（Ability）和触发（Prompt）必须同时到位。这个模型告诉我们：不要试图改变用户动机——把行为变得足够简单，在正确的时刻触发。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/fogg-behavior-model.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么用户不做你希望他们做的事？</h2>
+  <p class="prose">产品团队最常犯的错误，是把用户不行动归结于「动机不够」，然后疯狂地增加激励机制——积分、徽章、弹窗、邮件——却发现效果越来越差。Fogg 行为模型揭示了一个反直觉的真相：动机不是瓶颈，能力和触发才是。</p>
+  <p class="prose">BJ Fogg 在斯坦福研究人类行为超过20年后得出结论：行为发生需要三个要素同时满足——<strong>动机</strong>（用户想做这件事吗？）、<strong>能力</strong>（用户能轻松做到吗？）和<strong>触发</strong>（用户在正确时刻被提醒了吗？）。只要其中任何一个缺失，行为就不会发生。</p>
+  <p class="prose">这个模型最实用的地方是它的优先级指引：改变动机成本高、速度慢；而降低行为难度（提升能力）和设计正确的触发，成本低且效果立竿见影。这是产品设计中真正的杠杆点。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>B = MAP：三要素必须同时到位</h2>
+  <p class="prose">Fogg 模型的核心是一个二维图：Y 轴为动机（高→低），X 轴为能力（难→易）。图中有一条弯曲的「行动线」——只有当用户的动机-能力组合落在行动线以上时，行为才会在触发出现时发生。</p>
+
+  <div class="map-triple">
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">M</div>
+      <div class="map-card-title">动机 Motivation</div>
+      <div class="map-card-desc">用户有多想完成这个行为？动机来源于三对核心驱动力：快感/痛苦、希望/恐惧、社会认同/排斥。</div>
+      <div class="map-card-sub">改变动机成本极高，且常常不可控。设计决策应尽量减少对动机的依赖。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">A</div>
+      <div class="map-card-title">能力 Ability</div>
+      <div class="map-card-desc">用户完成这个行为有多简单？影响因素：时间成本、金钱成本、脑力消耗、体力消耗、与日常习惯的偏差程度。</div>
+      <div class="map-card-sub">这是产品设计的核心杠杆。每减少一个步骤、一秒等待时间，都在提升能力。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">P</div>
+      <div class="map-card-title">触发 Prompt</div>
+      <div class="map-card-desc">用户在正确时刻被提醒了吗？三种触发类型：Spark（低动机时激励）、Facilitator（低能力时提供帮助）、Signal（动机和能力都高时只需一个信号）。</div>
+      <div class="map-card-sub">错误的触发时机不只是无效，还会引起反感。触发必须在用户「行动线以上」时到达。</div>
+    </div>
+  </div>
+
+  <!-- Fogg Chart -->
+  <div class="fogg-chart-wrap">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;">Fogg 行为图：行动线模型</div>
+    <div class="fogg-chart">
+      <!-- SVG with action curve and zones -->
+      <svg style="position:absolute;left:44px;top:0;right:0;bottom:36px;width:calc(100% - 44px);height:calc(100% - 36px);" viewBox="0 0 560 344" preserveAspectRatio="none">
+        <!-- Below-line zone: light gray -->
+        <path d="M0,344 Q80,280 160,220 Q240,160 340,110 Q420,70 560,30 L560,344 Z" fill="#f2f0eb" />
+        <!-- Above-line zone: amber tinted -->
+        <path d="M0,0 L0,344 Q80,280 160,220 Q240,160 340,110 Q420,70 560,30 L560,0 Z" fill="var(--amber-light)" />
+        <!-- Action line curve -->
+        <path d="M0,344 Q80,280 160,220 Q240,160 340,110 Q420,70 560,30" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="none" />
+        <!-- Grid lines subtle -->
+        <line x1="0" y1="172" x2="560" y2="172" stroke="#dedad2" stroke-width="1" />
+        <line x1="280" y1="0" x2="280" y2="344" stroke="#dedad2" stroke-width="1" />
+      </svg>
+      <!-- Axis labels -->
+      <div style="position:absolute;left:0;top:0;bottom:36px;width:44px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink3);writing-mode:vertical-rl;transform:rotate(180deg);">动机 (高 → 低)</span>
+      </div>
+      <div style="position:absolute;bottom:0;left:44px;right:0;height:36px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink3);">能力 (难 ← → 易)</span>
+      </div>
+      <!-- Zone labels -->
+      <div style="position:absolute;top:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);">行为发生区</div>
+      <div style="position:absolute;bottom:52px;left:56px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink3);">行为不发生</div>
+      <!-- Data points: percentage-based positioning (left offset from 44px) -->
+      <!-- "分享文章" high motivation, high ability = top right -->
+      <div style="position:absolute;left:calc(44px + 72%);top:12%;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:-4px;top:14px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">分享文章（易触发）</div>
+      </div>
+      <!-- "完成首课" medium motivation, medium ability -->
+      <div style="position:absolute;left:calc(44px + 48%);top:28%;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:14px;top:-6px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">完成首课（需设计）</div>
+      </div>
+      <!-- "写评价" lower motivation, lower ability -->
+      <div style="position:absolute;left:calc(44px + 22%);top:60%;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--ink3);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:14px;top:-6px;font-size:10px;color:var(--ink3);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">写评价（行动线以下）</div>
+      </div>
+      <!-- "每日打卡" -->
+      <div style="position:absolute;left:calc(44px + 60%);top:42%;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--amber);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:14px;top:-6px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">每日打卡（连击加分）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny Habits insight box -->
+  <div style="margin-top:24px;padding:20px 24px;background:var(--amber-light);border:1px solid var(--teal-mid);border-radius:8px;max-width:680px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">核心洞见：微习惯（Tiny Habits）</div>
+    <div style="font-size:14px;color:var(--ink2);line-height:1.7;">Fogg 的 Tiny Habits 方法是该模型的直接应用：把目标行为缩小到 <strong style="color:var(--ink);">不到 30 秒</strong>就能完成，直到能力极高，行动线轻松越过。「每天做 2 个俯卧撑」比「每天锻炼 30 分钟」更容易养成习惯——不是因为 2 个俯卧撑有多大效果，而是它突破了行动线。</div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">Fogg 模型适用于任何「希望用户采取特定行动」的设计决策节点，尤其当你发现行为转化率低但原因不明时。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">产品激活率优化</div>
+      <div class="sc-desc">新用户注册后没有完成关键动作？用 MAP 诊断：是步骤太多（能力问题）还是价值不清晰（动机问题）还是缺少引导（触发问题）。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔔</div>
+      <div class="sc-title">推送通知策略设计</div>
+      <div class="sc-desc">决定发什么通知、何时发、发给谁。在用户「行动线以上」时发 Signal，在用户低迷时发 Spark，永远不要在行动线以下时打扰用户。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔁</div>
+      <div class="sc-title">习惯养成功能设计</div>
+      <div class="sc-desc">设计每日签到、连续打卡、学习提醒等功能时，用 MAP 模型确保每个习惯循环都在能力高、触发精准的条件下触发。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">用户流失原因诊断</div>
+      <div class="sc-desc">用户在哪个环节流失？MAP 诊断框架帮你快速定位：是动机衰减（内容质量问题）、能力下降（流程复杂化）还是触发失效（通知未送达）。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">转化漏斗设计</div>
+      <div class="sc-desc">电商结账、SaaS 付费转化、表单提交——每一个转化漏斗都可以用 MAP 分析，找到能力最低的瓶颈步骤进行针对性优化。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📱</div>
+      <div class="sc-title">Onboarding 流程重设计</div>
+      <div class="sc-desc">新用户 Onboarding 的每一步都应该设计在「行动线以上」运行。用 Fogg 模型评估每个 Onboarding 步骤的 MAP 状态，识别并消除卡点。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Duolingo 连击功能重设计<br>（2017–2018）</h2>
+  <p class="prose">Duolingo 是全球最大的语言学习应用，但在 2016–2017 年面临严重的留存危机：用户注册后前几天学习热情高涨，但第 3–4 天后迅速流失，30 天留存率令人担忧。联合创始人 Luis von Ahn 开始系统性地用 Fogg 行为模型诊断问题。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Duolingo</div>
+        <div class="case-subtitle">连击（Streak）功能重设计 · 2017–2018</div>
+      </div>
+      <div class="case-year-badge">2017–2018</div>
+    </div>
+
+    <!-- MAP Diagnosis panel -->
+    <div class="case-panel" style="grid-column:1/-1;background:var(--amber-light);border-color:var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔍</div>
+        <div class="panel-title" style="color:var(--amber);font-size:15px;">MAP 诊断结果</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:300;color:var(--amber);line-height:1;margin-bottom:8px;">M</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">动机衰减</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">初始动机高（想学语言）→ 新鲜感消退后急速下滑。没有可见的进度感，用户不知道自己学到了哪里。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:300;color:var(--amber);line-height:1;margin-bottom:8px;">A</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">能力不足</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">每节课 10–15 分钟，对于忙碌用户能力评分极低。「没有整块时间」成为最常见的放弃理由。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:300;color:var(--amber);line-height:1;margin-bottom:8px;">P</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">触发失效</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">通用提醒邮件打开率低，推送通知时机与用户实际空闲时间不匹配，触发到达时用户往往在行动线以下。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">⚡</div>
+        <div class="panel-title">三项 MAP 干预措施</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">A</div><span><strong>能力提升：</strong>引入「5 分钟迷你课程」。把完成一节课的时间门槛从 10–15 分钟降到 5 分钟以内，通勤途中也能完成，能力评分大幅提升。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">M</div><span><strong>动机维持：</strong>连击计数器（Streak Counter）让学习进度变得可见，利用损失厌恶心理——用户不想打断已有的连击记录，形成自我强化的动机。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">P</div><span><strong>触发优化：</strong>推送通知根据用户历史行为数据个性化时机，内容也因连击长度而变化：「你的 7 天连击记录有风险！」比通用提醒有效 3 倍以上。</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📈</div>
+        <div class="panel-title">关键设计原则</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>从不试图「说服」用户更努力，而是降低每次行动的成本</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>连击功能利用损失厌恶（loss aversion）自然强化动机，无需额外激励</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>BJ Fogg 本人后来公开引用 Duolingo 作为 MAP 模型最成功的产品实践之一</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">+14%</div>
+        <div class="metric-label">30 天留存率提升</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">15M→25M</div>
+        <div class="metric-label">DAU 18 个月内增长</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">数百万</div>
+        <div class="metric-label">每天被连击功能挽救的学习记录</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何系统应用 Fogg 模型</h2>
+  <p class="prose">以下是一套完整的操作指南，可用于产品设计、通知策略或行为优化任何场景。每个步骤都设计为可独立执行的工作单元。</p>
+
+  <div class="steps-flow">
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">01</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">选定目标行为</div>
+          <div class="step-time">30 分钟</div>
+        </div>
+        <div class="step-desc">定义你希望用户完成的那一个具体行为。必须做到：可以直接观察到，并且足够具体到可以计数。<br><br>
+        <strong>不合格示例</strong>（太模糊）：「提升用户参与度」「让用户更活跃」<br>
+        <strong>合格示例</strong>（可设计）：「用户在注册后 24 小时内完成第一节课」「用户在 Feed 上分享内容」<br><br>
+        不要同时处理多个行为——MAP 模型针对单一行为的诊断才有意义。</div>
+        <div class="step-tip"><strong>关键提示：</strong>如果团队对目标行为的描述有分歧，说明还没对准。先花时间对齐行为定义，后面的分析才有价值。</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">02</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">评估当前 MAP 状态</div>
+          <div class="step-time">45 分钟</div>
+        </div>
+        <div class="step-desc">对目标行为进行三项诚实评估（用真实数据和用户访谈支撑，不要靠猜）：<br><br>
+        <strong>动机评分（1–10）：</strong>用户为什么会想做这件事？调查数据或 NPS 是否支持这个动机评分？<br>
+        <strong>能力评分（1–10）：</strong>完成这个行为需要多少步骤、多少时间、多少脑力？实际计时测量，不要估算。<br>
+        <strong>触发状态（有/无/错误时机）：</strong>目前是否有清晰的提醒？提醒的时机是否是用户「空闲且在意」的时刻？<br><br>
+        把结果标注在 Fogg 行为图上——如果你在行动线以下，就找到了根本原因。</div>
+        <div class="step-tip"><strong>关键提示：</strong>能力评分要针对你的<strong>最懒、最忙的用户</strong>，而不是你的典型用户。行为设计必须对高门槛用户也有效。</div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">03</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">设计能力干预</div>
+          <div class="step-time">设计 Sprint</div>
+        </div>
+        <div class="step-desc">「缩小行为」——让目标行为变得无法拒绝地简单。可行的能力提升手段：<br><br>
+        <strong>减少步骤：</strong>去掉非必须的表单字段、确认步骤、注册要求。<br>
+        <strong>缩短时间承诺：</strong>把「完成一课」改为「完成一题」。先做最小单元，降低进入门槛。<br>
+        <strong>减少决策负担：</strong>智能默认值（smart defaults）比让用户选择更有效。<br>
+        <strong>减少物理/认知摩擦：</strong>自动填充、一键操作、预填写内容。<br><br>
+        设计原则：每减少一个障碍，就是在提升能力。把「用户需要记住做这件事」变成「用户只需要说是」。</div>
+        <div class="step-tip"><strong>关键提示：</strong>行为越小，越容易成为习惯的起点。Fogg 说：「先不要担心行为是否足够大——先让它发生。」</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">04</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">设计触发策略</div>
+          <div class="step-time">设计 Sprint</div>
+        </div>
+        <div class="step-desc">触发只在用户「已经在行动线以上」时才有效。设计触发前，先问：<strong>用户什么时候最可能完成这个行为？</strong><br><br>
+        <strong>三种触发类型选择：</strong><br>
+        • Spark（动机火花）：用于低动机用户，内容需要激励和情感召唤，如「你上周的进步让同组 3 人也开始学习了！」<br>
+        • Facilitator（助力者）：用于低能力用户，内容需要提供帮助，如「只需 3 分钟，继续你昨天的进度 →」<br>
+        • Signal（信号）：用于动机和能力都高的用户，只需一个简单提醒即可。<br><br>
+        <strong>错误做法：</strong>每周固定时间的通用提醒，无论用户状态如何。<br>
+        <strong>正确做法：</strong>基于用户行为信号（刚打开 App、完成某个步骤后、历史活跃时段）触发。</div>
+        <div class="step-tip"><strong>关键提示：</strong>没有到达行动线以上的触发不只是无效——它会让用户对你的通知产生负面联想。触发频率宁少勿滥。</div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">05</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">测量并迭代</div>
+          <div class="step-time">2 周为一个周期</div>
+        </div>
+        <div class="step-desc">部署干预措施后，设立明确的测量指标并持续监控。核心问题：<strong>目标行为的发生率提升了吗？</strong><br><br>
+        <strong>动机信号：</strong>自主发起行为的次数（不依赖推送），返回频率，评分和反馈质量。<br>
+        <strong>能力信号：</strong>行为流程的中途放弃率，各步骤完成时间，用户求助量。<br>
+        <strong>触发信号：</strong>推送打开率，点击后完成率，通知屏蔽率。<br><br>
+        如果动机是瓶颈：增加社会证明、进度可视化、庆祝里程碑。<br>
+        如果能力是瓶颈：继续简化，找下一个摩擦点。<br>
+        <strong>原则：永远是减少摩擦，而不是增加压力。</strong></div>
+        <div class="step-tip"><strong>关键提示：</strong>不要同时改变 MAP 的多个变量——这样无法判断是哪项干预起了作用。每个测试周期只改变一个变量。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>斯坦福说服技术实验室与行为设计科学</h2>
+  <p class="prose">Fogg 行为模型（FBM）由斯坦福大学说服技术实验室（Persuasive Technology Lab）创始人 BJ Fogg 于 2007 年前后正式提出，核心公式为：行为 = 动机 × 能力 × 提示（B = MAP）。这一模型将心理学、行为经济学和人机交互研究整合为一套可操作的设计框架，深刻影响了移动应用、社交媒体和健康科技领域的产品设计逻辑。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1993</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">BJ Fogg 进入斯坦福研究说服技术</div>
+        <div class="tl-detail">BJ Fogg 在斯坦福大学开始研究计算机技术如何改变人类态度和行为，率先提出「说服技术」（Persuasive Technology）概念，探索技术产品影响用户行为的机制，为行为模型的建立积累了大量实验基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2003</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《说服技术》出版</div>
+        <div class="tl-detail">Fogg 出版《Persuasive Technology: Using Computers to Change What We Think and Do》，系统介绍功能性、社交性和媒体性三类说服机制，成为该领域的奠基性著作，引发学术界和业界广泛关注。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2007</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Fogg 行为模型正式提出</div>
+        <div class="tl-detail">BJ Fogg 在学术论文和课程中正式提出行为模型，将影响行为的要素归纳为动机（Motivation）、能力（Ability）和提示（Prompt/Trigger）三维，并以公式 B=MAP 表达，为产品设计师提供了可量化操作的行为干预框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2009</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">斯坦福行为设计课程影响力爆发</div>
+        <div class="tl-detail">Fogg 开设的「行为设计」课程吸引大量硅谷产品人参与，Instagram、Twitter 等产品的早期设计师均受其影响。课程中的实践练习直接催生了多款以行为改变为核心的移动应用。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《微习惯》出版，框架进入大众视野</div>
+        <div class="tl-detail">Fogg 出版面向大众的《Tiny Habits》（微习惯），将行为模型从产品设计工具推广为个人习惯养成的方法论，登上《纽约时报》畅销书榜，使 B=MAP 框架在产品、教育和健康领域获得更广泛的应用与讨论。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-hook-model.html">
+      <span class="rt-e-name">Hook 上钩模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：从行为触发延伸到习惯养成设计</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-journey-map.html">
+      <span class="rt-e-name">用户旅程地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将行为要素映射到用户全旅程</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-kano-model.html">
+      <span class="rt-e-name">Kano 模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：分析行为动机后评估功能优先级</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='fogg-behavior-model';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

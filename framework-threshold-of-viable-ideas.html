@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>创意可行性门槛 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --amber: #8b4337;
+  --amber-light: #f8efec;
+  --amber-mid: #d2a196;
+  --teal: #7a1a1a;
+  --teal-light: #fce8e8;
+  --rose: #b83a2e;
+  --rose-light: #fbeae8;
+  --line: #dedad2;
+}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── THRESHOLD CRITERIA ── */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+.criterion-card {
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.criterion-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--teal);
+}
+.crit-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 12px; display: block;
+}
+.crit-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.crit-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 12px; }
+.crit-question {
+  font-size: 12px; color: var(--teal);
+  font-style: italic;
+  padding: 8px 12px;
+  background: var(--teal-light);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+/* ── PASS / FAIL VISUAL ── */
+.threshold-flow {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  max-width: 680px;
+  flex-wrap: wrap;
+}
+.tf-stage {
+  flex: 1; min-width: 120px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tf-arrow {
+  padding: 0 8px;
+  font-size: 20px; color: var(--ink3);
+  flex-shrink: 0;
+}
+.tf-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 6px;
+}
+.tf-status {
+  font-size: 13px; font-weight: 600;
+}
+.tf-pass .tf-status { color: var(--rose); }
+.tf-fail .tf-status { color: var(--teal); }
+.tf-pass { border-color: #d8b2ab; background: var(--rose-light); }
+.tf-fail { border-color: #e3b4b4; background: var(--teal-light); }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.step-item { display: flex; gap: 16px; align-items: flex-start; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+.step-badge {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--teal-light); border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); flex-shrink: 0;
+}
+.step-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.step-content { flex: 1; padding-bottom: 24px; }
+.step-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.step-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header {
+  grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px;
+  color: white; display: flex; align-items: center; justify-content: space-between;
+}
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+.tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s; text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .criteria-grid { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#87 &middot; 验证测试</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>创意<em>可行性门槛</em></h1>
+  <p class="hero-desc">在投入资源之前，为每个创意设定「最低可行标准」门槛，系统性筛除低质量方向，把有限精力聚焦到真正有潜力的想法上。让「杀掉一个坏想法」和「接受一个好想法」一样清晰可执行。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/threshold-of-viable-ideas.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>想法的通货膨胀：为什么「多想法」反而是危险信号</h2>
+  <p class="prose">产品团队通常不缺想法，缺的是<strong>筛选想法的系统</strong>。每周头脑风暴后，白板上密密麻麻的便利贴，每张都「看起来不错」。但没有明确的筛选标准，团队就会陷入两种极端：要么用政治影响力决定哪个想法被执行（谁职级高谁的想法优先），要么陷入无休止的讨论循环，用相同的标准比较不同性质的想法，最终选了个「大家都不反对」的折中方案。</p>
+  <p class="prose">创意可行性门槛（Threshold of Viable Ideas）的核心思路是：在进行深度讨论之前，先用一组<strong>预设的最低标准</strong>快速筛掉明显不可行的方向。这不是否定创意的工具，而是节省讨论资源的过滤器。被「门槛」排除的想法，不是说它不好，而是说它在当前阶段、当前资源和当前目标下，还不具备被深度探索的条件。</p>
+  <p class="prose">对 PM 来说，这个框架解决的深层问题是：<strong>如何在不打击创造力的前提下，建立理性的创意淘汰机制</strong>。「好想法」和「对的时机、对的资源、对的目标」是两回事。门槛框架帮助团队把这两件事分开——先判断「这个想法适合现在追吗」，再讨论「它是否足够好」。两者混在一起，永远无法高效决策。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三类门槛，六个核心标准</h2>
+  <p class="prose">可行性门槛通常由三类维度构成：用户价值门槛（这个想法解决真实问题吗？）、战略对齐门槛（它符合我们当前的方向吗？）、资源可行门槛（我们现在有能力执行吗？）。在每类维度下，根据产品阶段和团队情况设定具体标准。</p>
+  <div class="criteria-grid">
+    <div class="criterion-card">
+      <span class="crit-num">维度 01 · 用户价值</span>
+      <div class="crit-title">真实问题验证</div>
+      <div class="crit-desc">这个想法是否有证据表明它解决了用户真实存在的痛点？不是「我们认为用户有这个问题」，而是有用户访谈、数据、或市场信号支持。</div>
+      <div class="crit-question">「我们有几条用户原话支持这个方向？」</div>
+    </div>
+    <div class="criterion-card">
+      <span class="crit-num">维度 01 · 用户价值</span>
+      <div class="crit-title">问题严重性评估</div>
+      <div class="crit-desc">这个问题对目标用户有多严重？是让他们每天抓狂的痛点，还是「有了更好、没有也行」的痒点？越严重的问题，创意的潜力越大。</div>
+      <div class="crit-question">「如果我们不解决这个问题，用户会怎样？」</div>
+    </div>
+    <div class="criterion-card">
+      <span class="crit-num">维度 02 · 战略对齐</span>
+      <div class="crit-title">目标一致性检查</div>
+      <div class="crit-desc">这个想法是否与团队当前季度 / 年度的核心目标直接相关？不相关不代表不好，但意味着现在不是追它的时机，应该进入「以后再说」的暂存区。</div>
+      <div class="crit-question">「这个想法服务于我们今年最重要的哪个目标？」</div>
+    </div>
+    <div class="criterion-card">
+      <span class="crit-num">维度 02 · 战略对齐</span>
+      <div class="crit-title">竞争差异性判断</div>
+      <div class="crit-desc">这个想法是否带来差异化价值？如果竞品已经有了类似功能，我们的版本有明显的差异吗？「我们也做一个」通常不是好的资源分配理由。</div>
+      <div class="crit-question">「如果我们不做，用户为什么不用竞品的同类功能？」</div>
+    </div>
+    <div class="criterion-card">
+      <span class="crit-num">维度 03 · 资源可行</span>
+      <div class="crit-title">最小验证成本评估</div>
+      <div class="crit-desc">是否存在一种低成本方式（1-2 周内）验证核心假设？如果验证一个想法需要 3 个月和 5 个工程师，它就需要更高的通过标准才能进入执行阶段。</div>
+      <div class="crit-question">「我们能用什么方式在两周内知道这个想法是否成立？」</div>
+    </div>
+    <div class="criterion-card">
+      <span class="crit-num">维度 03 · 资源可行</span>
+      <div class="crit-title">时机窗口判断</div>
+      <div class="crit-desc">现在是执行这个想法的最佳时机吗？用户需求、技术成熟度、市场环境的共同就绪程度。好想法在错误时机也会失败，「晚三年」和「早三年」一样糟糕。</div>
+      <div class="crit-question">「为什么现在是做这件事的正确时机？」</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 36px; max-width: 680px;">
+    <p class="prose" style="margin-bottom: 16px;">通过以上六个标准的评估，每个创意被分为三个状态：</p>
+    <div class="threshold-flow">
+      <div class="tf-stage tf-pass">
+        <div class="tf-label">通过门槛</div>
+        <div class="tf-status">深度探索</div>
+      </div>
+      <div class="tf-arrow">→</div>
+      <div class="tf-stage" style="border-color:var(--amber-mid); background:var(--amber-light);">
+        <div class="tf-label">部分通过</div>
+        <div class="tf-status" style="color:var(--amber);">条件暂存</div>
+      </div>
+      <div class="tf-arrow">→</div>
+      <div class="tf-stage tf-fail">
+        <div class="tf-label">未过门槛</div>
+        <div class="tf-status">明确放弃</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候需要设立可行性门槛？</h2>
+  <p class="prose">可行性门槛最有价值的时机，是在创意产生之后、资源投入之前的「评估阶段」。它不适合用于扼杀早期头脑风暴（那个阶段应该鼓励发散），而适合在创意要进入排期讨论时进行系统性筛选。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🌊</div>
+      <div class="sc-title">头脑风暴后的收敛</div>
+      <div class="sc-desc">当团队产生了 20-50 个创意后，需要在「深度讨论」阶段之前进行初步筛选。可行性门槛能帮助在 30 分钟内把候选项从 40 个缩减到 8 个，避免讨论被大量平庸选项稀释。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📬</div>
+      <div class="sc-title">外部需求的快速响应</div>
+      <div class="sc-desc">来自销售、客服或高管的功能请求需要快速回应时，用门槛标准给出「能否进入排期」的初步判断，避免每个请求都触发完整的分析流程，节省 PM 大量时间。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">实验项目立项审批</div>
+      <div class="sc-desc">在决定是否启动一个探索性项目之前，用可行性门槛评估它是否值得投入「探索资源」。通过门槛的创意才能申请 spike 时间或 20% 项目资源。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📅</div>
+      <div class="sc-title">季度规划前的 Backlog 清理</div>
+      <div class="sc-desc">每个季度规划之前，用可行性门槛重新评估积压的历史需求。市场和用户需求已经变化，三个月前「部分通过」的想法，现在可能已经完全不符合门槛，应该彻底关闭。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤖</div>
+      <div class="sc-title">AI 功能方向筛选</div>
+      <div class="sc-desc">当 AI 技术开放带来大量「我们可以用 AI 做 X」的想法时，可行性门槛尤为重要——技术可行不等于用户需要。门槛帮助过滤掉「技术炫技」类方向，专注真实价值。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨团队提案评审</div>
+      <div class="sc-desc">当其他团队（运营、销售、市场）提出产品改动需求时，共享一套可行性门槛标准，能够把「行不行」的讨论从主观拉力转化为客观评估，减少内部摩擦。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Google X：世界上最激进的创意筛选机制</h2>
+  <p class="prose">Google X（现 X Development）是 Alphabet 的登月工厂，专门孵化超高难度的创新项目。它面临的挑战是：如何在大量疯狂创意中，快速找到「疯得有道理」的方向，并在巨额投入之前就杀掉「疯得没有价值」的方向。他们建立了一套业内最为严格的可行性门槛体系——「快速失败哲学」。</p>
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Google X</div>
+        <div class="case-subtitle">Alphabet 登月工厂 · 创意筛选与快速失败机制</div>
+      </div>
+      <div class="case-year-badge">2010 年至今</div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🎯</div>
+        <div class="panel-title">X 的三重可行性门槛</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">1</div>
+          <div>问题规模门槛：这个问题是否影响至少 10 亿人？小于这个量级的问题不属于「登月」项目范畴</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">2</div>
+          <div>解法激进度门槛：解决方案是否比现有最佳方案激进 10 倍以上，而不只是 10% 的改进？</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">3</div>
+          <div>技术可行性门槛：在未来 5-10 年内，是否有合理的技术路径使这个方案成为可能？</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">+</div>
+          <div>快速失败机制：每个项目必须在最短时间内找到「为什么这个方向行不通」，主动寻找致命缺陷</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📊</div>
+        <div class="panel-title">门槛机制的实际成果</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">通过</div>
+          <div>Waymo（自动驾驶）：通过三重门槛，成为独立公司，估值超 1000 亿美元</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">通过</div>
+          <div>Project Loon（气球互联网）：通过门槛进入深度探索，最终因商业可行性关闭，但已充分验证技术边界</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">关闭</div>
+          <div>Google Glass（消费者版）：进入市场后因用户价值门槛未能通过（隐私争议、实用场景缺失）被快速关闭</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">机制</div>
+          <div>X 团队的激励机制：主动「杀掉」自己负责的项目被视为重大贡献，而非失败——这才是门槛文化能运行的关键</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何在你的团队建立可行性门槛体系</h2>
+  <p class="prose">建立可行性门槛不是一次性的工具引入，而是需要培养团队文化和建立制度保障。以下是从零建立到持续运行的完整路径。</p>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">01</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">定制门槛</div>
+        <div class="step-title">根据产品阶段定制你的门槛标准</div>
+        <div class="step-time">半天工作坊</div>
+        <div class="step-text">不同阶段的产品需要不同的门槛。早期产品（PMF 前）的门槛应该强调「是否解决真实痛点」，而成熟产品的门槛应该加入「是否符合战略方向」和「投入产出比」。与团队共同起草 3-5 个最核心的门槛问题，<strong>每个问题必须能用「是/否」或「1-5 分」回答</strong>，避免模糊。制定「任何一项不过则不进入深度讨论」的基本规则。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">02</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">建立流程</div>
+        <div class="step-title">设计创意提交和评估的标准格式</div>
+        <div class="step-time">1-2 天</div>
+        <div class="step-text">制作一个「创意提案单页」模板，要求提交者在申请深度讨论前，必须用一页纸回答门槛问题。这个格式有双重作用：它迫使提案者在提交之前自行过一遍门槛，<strong>让低质量创意在提交前就被自我过滤</strong>；同时为评审者提供统一的信息格式，减少因信息不对称导致的无效讨论。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">03</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">试运行</div>
+        <div class="step-title">用历史创意进行回溯测试，校准门槛</div>
+        <div class="step-time">2-3 小时</div>
+        <div class="step-text">取过去 6-12 个月已经做出决策（执行了或放弃了）的创意，重新用新门槛评估，看结果是否与当时实际的好坏结果相符。如果「已被证明失败」的项目通过了门槛，说明某个标准设定得不够严格；如果「已被证明成功」的项目没过门槛，说明门槛过于保守。<strong>这一步是校准门槛有效性的关键</strong>，不要跳过。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">04</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">文化建设</div>
+        <div class="step-title">让「被门槛拒绝」成为正向体验</div>
+        <div class="step-time">持续进行</div>
+        <div class="step-text">可行性门槛最大的文化障碍是：提案者害怕被拒绝，评审者害怕「扼杀创意」的名声。需要建立明确的共识：<strong>被门槛拒绝是「节省了资源」，不是「否定了人」</strong>。对被拒绝的创意给出具体的「下次可以再提交的条件」，例如「当我们有了 X 数据支持时」，让拒绝变成有条件的「暂时不是」，而非永久的「不行」。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-label">迭代优化</div>
+        <div class="step-title">每季度复盘门槛的有效性</div>
+        <div class="step-time">每季度 1 小时</div>
+        <div class="step-text">追踪两类数据：被门槛通过并执行的创意最终成功率，以及被门槛拒绝但后来被证明「应该做」的误杀率。<strong>好的门槛体系应该保持约 70% 的通过项目成功率，误杀率低于 15%</strong>。如果偏离这个范围，重新校准门槛标准。门槛本身也需要迭代，随产品战略和市场变化而更新。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06 -->
+<section>
+  <div class="section-label"><span>06</span> 常见陷阱</div>
+  <h2>可行性门槛最容易犯的五个错误</h2>
+  <p class="prose">门槛框架本身逻辑严密，但在实际组织中落地时，很容易因为流程设计问题或文化因素而失效，反而制造更多问题。</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🪓</div>
+      <div class="tip-body">
+        <div class="tip-title">把门槛变成否决工具</div>
+        <div class="tip-text">当某个人或团队持续用门槛阻止他们不喜欢的想法时，门槛就变成了政治武器。解决方法：门槛评估应该由跨职能小组进行，任何单一维度的「不通过」需要多人确认，避免一票否决。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <div class="tip-body">
+        <div class="tip-title">门槛标准一成不变</div>
+        <div class="tip-text">六个月前定的门槛，放到今天可能完全失效。产品处于不同阶段（增长期 vs 成熟期）、不同市场环境（红海 vs 蓝海）需要不同的门槛重点。每季度至少检查一次标准的适用性。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📝</div>
+      <div class="tip-body">
+        <div class="tip-title">门槛问题太多太复杂</div>
+        <div class="tip-text">超过 8 个问题的门槛清单会让评估变成负担，团队开始敷衍填写，门槛失去意义。好的门槛是「3-5 个核心问题」，每个问题回答不超过 2 分钟。宁可少而精，不要多而滥。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔮</div>
+      <div class="tip-body">
+        <div class="tip-title">用现有数据评估未来创新</div>
+        <div class="tip-text">突破性创新在早期往往无法通过「用户访谈支持」的门槛，因为用户不知道他们需要一个还不存在的东西。对于探索性创新，需要单独设计「假设验证型」门槛，而非「证据支持型」门槛。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🗑️</div>
+      <div class="tip-body">
+        <div class="tip-title">被拒绝的想法没有出路</div>
+        <div class="tip-text">如果被门槛拒绝就意味着永久关闭，提案者会感到沮丧，系统也会失去对「好想法在错误时机」的记录。建立「暂存库」，记录被拒原因和重新评估的触发条件，让好想法在对的时候回来。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">👑</div>
+      <div class="tip-body">
+        <div class="tip-title">高管想法绕过门槛</div>
+        <div class="tip-text">「这是 CEO 的想法，我们直接执行吧」是可行性门槛最致命的破坏方式。门槛的价值在于一视同仁。需要在推行初期明确：门槛适用于所有创意，包括高层提案，否则整个体系很快失去公信力。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>07</span> 来源与历史</div>
+  <h2>从登月工厂到产品团队：创意过滤思维的演进</h2>
+  <p class="prose">创意可行性门槛框架并非单一作者的原创发明，而是创新管理、风险投资与精益产品开发等多个领域思想汇流的产物。谷歌X（Alphabet X）的"登月思维"体系中包含了对创意"可行性门槛"的系统化评估方法，将技术可行性、市场规模与差异化程度三重标准并行考量，对现代产品创意筛选实践产生了深远影响。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1960s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">NASA阿波罗计划催生系统化创意评估</div>
+        <div class="tl-detail">阿波罗登月计划中，NASA首次在超大规模工程项目中实施阶段门控（Phase-Gate）评估体系，对每个技术方案同时评估技术可行性与资源约束。这一实践为后来的创意可行性评估框架提供了最早的组织实践范本。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">阶段门控模型在新产品开发中普及</div>
+        <div class="tl-detail">罗伯特·库珀（Robert Cooper）提出Stage-Gate产品开发流程，在每个研发阶段设置正式的"门控"评审，以市场吸引力、竞争优势与技术可行性作为创意晋级的核心判断标准。这一模型在快消品、制药等行业得到广泛应用。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">谷歌X成立，"登月思维"重塑创意筛选标准</div>
+        <div class="tl-detail">谷歌X实验室成立后，其创始人阿斯特罗·泰勒公开阐述了一套创意筛选哲学：只追求能够改变10亿人生活的方案（宏大问题），同时要求存在可信的技术路径（可行性门槛）。这种"大胆但有根据"的筛选逻辑影响了硅谷众多产品团队对创意评估标准的重构。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2011</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">精益创业强化"可行性优先"的验证文化</div>
+        <div class="tl-detail">埃里克·莱斯的《精益创业》将"技术可行性"与"客户需求验证"并列为创意进入开发阶段的前提条件，强调用最小可行产品（MVP）快速检验创意是否跨越可行性门槛，而非依赖内部评审判断。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">创意可行性门槛融入现代产品决策框架</div>
+        <div class="tl-detail">双钻模型、Jobs to be Done等产品框架开始内嵌结构化的可行性评估维度，产品团队在创意收敛阶段普遍采用"技术可行性×用户需求强度×市场规模"的三维评分矩阵。这种评估思维在AI产品时代尤为关键，因为技术可行性边界正在快速移动。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-lean-startup-mvp.html">
+      <span class="rt-e-name">精益创业 MVP</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：通过门槛筛选后快速构建MVP验证</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-assumption-validation-board.html">
+      <span class="rt-e-name">假设验证板</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将门槛判断转化为结构化假设验证</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-rice.html">
+      <span class="rt-e-name">RICE 优先级模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：用RICE量化评分决定创意优先顺序</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-how-now-wow.html">
+      <span class="rt-e-name">How Now Wow 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：进一步区分创意的可行性与新颖度</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='threshold-of-viable-ideas';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

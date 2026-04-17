@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>任务完成率测试 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #671817;
+  --amber-rgb: 103, 24, 23;
+  --amber-light: #fdefef;
+  --amber-light-rgb: 253, 239, 239;
+  --amber-mid: #a96464;
+  --amber-mid-rgb: 169, 100, 100;
+  --amber-ink: #501613;
+  --amber-ink-rgb: 80, 22, 19;
+  --teal: #7a1a1a;
+  --teal-rgb: 122, 26, 26;
+  --teal-light: #fce8e8;
+  --teal-light-rgb: 252, 232, 232;
+  --teal-mid: #c28b8b;
+  --teal-mid-rgb: 194, 139, 139;
+  --rose: #5d1715;
+  --rose-rgb: 93, 23, 21;
+  --rose-light: #fcecec;
+  --rose-light-rgb: 252, 236, 236;
+  --rose-mid: #bb8181;
+  --rose-mid-rgb: 187, 129, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── TCR MATRIX ── */
+.tcr-wrap { margin-top: 40px; }
+
+/* Formula card */
+.tcr-formula {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 16px 24px;
+  background: var(--amber-light);
+  border: 1px solid var(--amber-mid);
+  border-radius: 8px;
+  margin-bottom: 32px;
+}
+.tcr-formula-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px; color: var(--amber-ink);
+  letter-spacing: 0.04em;
+}
+.tcr-formula-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--amber); opacity: 0.72;
+}
+
+/* TCR threshold bar */
+.tcr-threshold {
+  margin-bottom: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tcr-threshold-header {
+  background: var(--paper2);
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+}
+.tcr-bar-wrap { padding: 20px; }
+.tcr-bar {
+  height: 12px; border-radius: 6px;
+  background: linear-gradient(to right, var(--rose-light) 0%, var(--rose-light) 50%, var(--amber-light) 50%, var(--amber-light) 78%, var(--paper2) 78%, var(--paper2) 100%);
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+  position: relative;
+}
+.tcr-bar-marker {
+  position: absolute; top: -4px;
+  width: 2px; height: 20px;
+  background: var(--ink3);
+}
+.tcr-bar-labels {
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+.tcr-zone-labels {
+  display: flex; gap: 0; margin-top: 12px;
+}
+.tcr-zone {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; margin-right: 24px;
+}
+.tcr-zone-dot {
+  width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0;
+}
+.tz-red { background: var(--rose); }
+.tz-amber { background: var(--amber); }
+.tz-teal { background: var(--amber-ink); }
+
+/* Completion matrix */
+.matrix-wrap { margin-top: 0; }
+.matrix-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 16px;
+}
+.tcr-matrix {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 680px;
+}
+.matrix-header {
+  display: grid; grid-template-columns: 120px repeat(4, 1fr) 80px;
+  background: var(--paper2);
+  padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.matrix-row {
+  display: grid; grid-template-columns: 120px repeat(4, 1fr) 80px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  gap: 8px;
+  align-items: center;
+}
+.matrix-row:last-child { border-bottom: none; }
+.matrix-user { color: var(--ink3); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.cell-pass {
+  background: var(--paper2);
+  color: var(--amber-ink);
+  border: 1px solid rgba(var(--amber-rgb),0.18);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px; font-weight: 600;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.cell-fail {
+  background: var(--rose-light);
+  color: var(--rose);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px; font-weight: 600;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.cell-rate-pass {
+  background: var(--paper2);
+  color: var(--amber-ink);
+  border: 1px solid rgba(var(--amber-rgb),0.18);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px; font-weight: 600;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.cell-rate-warn {
+  background: var(--amber-light);
+  color: var(--amber-ink);
+  border: 1px solid rgba(var(--amber-rgb),0.24);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px; font-weight: 600;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.cell-rate-fail {
+  background: var(--rose-light);
+  color: var(--rose);
+  border: 1px solid rgba(var(--rose-rgb),0.18);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px; font-weight: 600;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.matrix-task-rate {
+  display: grid; grid-template-columns: 120px repeat(4, 1fr) 80px;
+  padding: 8px 12px;
+  background: var(--paper2);
+  font-size: 11px;
+  gap: 8px;
+  align-items: center;
+  border-top: 2px solid var(--line);
+}
+.mtr-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* Variant cards */
+.tcr-variants { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.tv-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+}
+.tv-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber-ink); margin-bottom: 8px;
+}
+.tv-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.tv-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--paper2);
+  border-radius: 8px;
+  border: 1px solid rgba(var(--amber-rgb),0.18);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber-ink); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: rgba(var(--amber-rgb),0.18); align-self: stretch; }
+
+/* GDS journey */
+.gds-journey {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gds-header {
+  background: var(--paper2);
+  padding: 16px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+}
+.gds-row {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.gds-row:last-child { border-bottom: none; }
+.gds-phase {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  width: 100px; flex-shrink: 0; padding-top: 2px;
+}
+.gds-phase-before { color: var(--rose); }
+.gds-phase-after { color: var(--amber-ink); }
+.gds-content { flex: 1; font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.gds-content strong { color: var(--ink); }
+.gds-tcr {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  flex-shrink: 0; width: 80px; text-align: right;
+}
+.gds-tcr-before { color: var(--rose); }
+.gds-tcr-after { color: var(--amber-ink); }
+
+/* ── STEPS ── */
+.steps-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 24px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 56px;
+}
+.step-num-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--paper2);
+  border: 2px solid var(--amber-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300; color: var(--amber-ink);
+  flex-shrink: 0; position: relative; z-index: 1;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 32px;
+  background: var(--line);
+  margin: 4px 0;
+}
+.step-body {
+  flex: 1;
+  padding: 0 0 40px;
+}
+.step-card:last-child .step-body { padding-bottom: 0; }
+.step-card:last-child .step-connector { display: none; }
+
+.step-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 4px;
+}
+.step-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+.step-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  color: var(--amber-ink);
+  background: var(--amber-light);
+  padding: 2px 8px; border-radius: 3px;
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.7;
+  margin-bottom: 12px; margin-top: 8px;
+}
+.step-who {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--ink3); margin-bottom: 12px;
+}
+.step-who-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--paper2);
+  border-left: 3px solid var(--amber-mid);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber-ink); }
+
+/* Task examples */
+.task-examples { margin-bottom: 16px; }
+.task-ex {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 13px; line-height: 1.5;
+}
+.task-ex-good { background: var(--paper2); color: var(--amber-ink); border: 1px solid rgba(var(--amber-rgb),0.16); }
+.task-ex-bad { background: var(--rose-light); color: var(--rose); }
+.task-ex-icon { flex-shrink: 0; font-weight: 700; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tcr-variants { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .matrix-header, .matrix-row, .matrix-task-rate { grid-template-columns: 80px repeat(4,1fr) 60px; font-size: 10px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#42 · 验证测试</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>任务<em>完成率测试</em></h1>
+  <p class="hero-desc">Task Completion Rate 是最基础的可用性指标：用户能做到这件事，还是不能？它不测量「用户喜不喜欢这个设计」，而是测量「用户能不能用这个产品完成他们的目标」。78% 是 Nielsen 的关键流程基准线。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/task-completion-rate.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>你的用户其实根本不知道怎么用你的产品</h2>
+  <p class="prose">设计师和 PM 都对自己的产品太熟悉了——他们知道每个按钮在哪里、每个流程怎么走。这种「专家盲点」导致的结果是：他们觉得产品显而易见，而真实用户却在关键步骤上卡住。</p>
+  <p class="prose">用户调研中的口头反馈往往是乐观的：「我觉得还不错」「挺直观的」。但实际行为数据往往是残酷的：只有 48% 的用户能独立完成表单提交，没有任何错误。口头说好用，不等于真的好用。</p>
+  <p class="prose">任务完成率测试（TCR）用客观的行为数据替代主观的用户感受。<strong>「能完成 / 不能完成」是二进制的事实，不受表达方式或礼貌因素影响。</strong>配合失败点分析，TCR 不仅告诉你「有多少人失败了」，还告诉你「他们在哪一步失败的」——这才是设计改进的真正输入。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>测试设置 · 评分矩阵 · 完成率计算</h2>
+  <p class="prose">TCR 测试的结构由三个核心要素组成：任务脚本、观察记录、完成率计算。以下展示一个完整的测试矩阵示例。</p>
+
+  <div class="tcr-wrap">
+    <!-- Formula -->
+    <div class="tcr-formula">
+      <div>
+        <div class="tcr-formula-label">计算公式</div>
+        <div class="tcr-formula-text">TCR = (成功完成的任务数 ÷ 总尝试任务数) × 100%</div>
+      </div>
+    </div>
+
+    <!-- Threshold bar -->
+    <div class="tcr-threshold">
+      <div class="tcr-threshold-header">完成率基准参考（Nielsen 研究标准）</div>
+      <div class="tcr-bar-wrap">
+        <div class="tcr-bar">
+          <div class="tcr-bar-marker" style="left: 50%;"></div>
+          <div class="tcr-bar-marker" style="left: 78%;"></div>
+        </div>
+        <div class="tcr-bar-labels">
+          <span style="color:var(--rose)">0%</span>
+          <span style="color:var(--rose)">50% 危险线</span>
+          <span style="color:var(--amber-ink)">78% 基准线</span>
+          <span style="color:var(--amber-ink)">100%</span>
+        </div>
+        <div class="tcr-zone-labels">
+          <div class="tcr-zone"><div class="tcr-zone-dot tz-red"></div><span style="color:var(--rose)">低于 50%：必须重新设计</span></div>
+          <div class="tcr-zone"><div class="tcr-zone-dot tz-amber"></div><span style="color:var(--amber)">50–77%：需要显著改进</span></div>
+          <div class="tcr-zone"><div class="tcr-zone-dot tz-teal"></div><span style="color:var(--amber-ink)">78%+：关键流程可接受基准</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TCR Matrix -->
+    <div class="matrix-wrap">
+      <div class="matrix-title">示例：8 用户 × 4 任务完成率矩阵</div>
+      <div class="tcr-matrix">
+        <div class="matrix-header">
+          <div>用户</div>
+          <div>任务 A<br>账户注册</div>
+          <div>任务 B<br>搜索商品</div>
+          <div>任务 C<br>添加到购物车</div>
+          <div>任务 D<br>完成结账</div>
+          <div>完成率</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 01</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-rate-warn">75%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 02</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-rate-pass">100%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 03</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-rate-fail">25%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 04</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-rate-warn">75%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 05</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-rate-fail">25%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 06</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-rate-pass">100%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 07</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-rate-warn">50%</div>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-user">用户 08</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-pass">✓ 完成</div>
+          <div class="cell-fail">✗ 失败</div>
+          <div class="cell-rate-warn">75%</div>
+        </div>
+        <div class="matrix-task-rate">
+          <div class="mtr-label">按任务<br>完成率</div>
+          <div class="cell-rate-pass">88%</div>
+          <div class="cell-rate-pass">88%</div>
+          <div class="cell-rate-warn">63%</div>
+          <div class="cell-rate-fail">25%</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3);">整体 66%</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:8px;">分析：任务 D（结账）完成率仅 25%，低于危险线，优先修复。任务 C（加购）63% 低于基准，需改进。</div>
+    </div>
+
+    <!-- TCR Variants -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin: 32px 0 16px;">三种 TCR 变体</div>
+    <div class="tcr-variants">
+      <div class="tv-card">
+        <div class="tv-num">变体 01</div>
+        <div class="tv-title">二元完成率</div>
+        <div class="tv-desc">最简单：完成或未完成，没有中间值。适用于有明确终点的任务，如「成功提交表单」。结果最干净，分析最直接。</div>
+      </div>
+      <div class="tv-card">
+        <div class="tv-num">变体 02</div>
+        <div class="tv-title">难度分级完成率</div>
+        <div class="tv-desc">三级评分：独立完成 / 在提示下完成 / 彻底失败。区分「可以完成」和「容易完成」，对设计优化方向有更细颗粒度的指导。</div>
+      </div>
+      <div class="tv-card">
+        <div class="tv-num">变体 03</div>
+        <div class="tv-title">完成时间测量</div>
+        <div class="tv-desc">记录每个用户完成任务的时间。离群值（异常慢）揭示摩擦点——即使用户「完成了」任务，耗时是基准的 3 倍也是设计问题。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">TCR 测试最有价值的时机是有具体任务流程需要验证的时候——从注册到支付，从搜索到下单，每个关键路径都是 TCR 的测试对象。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚦</div>
+      <div class="sc-title">上线前的最后质量关</div>
+      <div class="sc-desc">新功能或重新设计的流程上线前，用 TCR 测试关键路径。低于 78% 就要推迟上线，而不是在线上用真实用户学习。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚖️</div>
+      <div class="sc-title">A/B 设计方案对比</div>
+      <div class="sc-desc">当有两个设计方案争论不下时，用 TCR 测试代替主观讨论。哪个方案的完成率更高，数据说话，结束辩论。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💸</div>
+      <div class="sc-title">转化率问题诊断</div>
+      <div class="sc-desc">当漏斗数据显示某个步骤转化率异常低时，TCR 测试找到真正的失败原因——是用户不理解、找不到，还是操作出错？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">♿</div>
+      <div class="sc-title">无障碍可用性评估</div>
+      <div class="sc-desc">对特定用户群（老年人、视障用户、低数字素养用户）进行 TCR 测试，量化无障碍差距，为产品优先级提供数据支持。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">监管合规与政府服务</div>
+      <div class="sc-desc">政府数字服务、医疗平台、金融工具等高风险场景中，TCR 是必需的合规证明，证明关键功能对所有用户可用。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📈</div>
+      <div class="sc-title">改进效果量化验证</div>
+      <div class="sc-desc">设计改进之后，用相同测试方案重新测试，比较前后 TCR 变化。让「设计改进了用户体验」从定性描述变成可量化的数字。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Gov.uk：用 TCR 数据<br>说服政府拨款 3500 万英镑</h2>
+  <p class="prose">2013 年，英国政府数字服务局（GDS）对当时的「全民信用」（Universal Credit）福利申请流程进行了 TCR 可用性测试。这个测试的结果成为英国政府数字化历史上影响最大的一次数据报告。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Gov.uk / GDS</div>
+        <div class="case-subtitle">Universal Credit 申请流程可用性测试 · 2013–2014</div>
+      </div>
+      <div class="case-year-badge">2013–2014</div>
+    </div>
+
+    <!-- Journey -->
+    <div class="gds-journey">
+      <div class="gds-header">测试前后对比</div>
+      <div class="gds-row">
+        <div class="gds-phase gds-phase-before">测试前</div>
+        <div class="gds-content">对真实申请用户进行 TCR 测试：完成表格全程（无需工作人员介入）的比率为 <strong>48%</strong>。即每两个申请人中，就有一个在没有人工帮助的情况下无法完成申请。这个数字被递交给了国会。</div>
+        <div class="gds-tcr gds-tcr-before">48%</div>
+      </div>
+      <div class="gds-row">
+        <div class="gds-phase" style="color:var(--amber)">主要问题</div>
+        <div class="gds-content">失败点分析显示：<strong>62% 的失败发生在「收入证明」上传步骤</strong>，30% 发生在「银行账户验证」步骤。用户不理解要上传什么文件，也不清楚验证失败的原因。</div>
+        <div class="gds-tcr" style="color:var(--amber);font-size:20px">2个<br>问题点</div>
+      </div>
+      <div class="gds-row">
+        <div class="gds-phase gds-phase-after">重新设计</div>
+        <div class="gds-content">基于 TCR 失败点数据，GDS 重新设计了文件上传流程（添加了示例图）和账户验证提示。相同测试方案复测，完成率提升至 <strong>82%</strong>，超过了 78% 的基准线。</div>
+        <div class="gds-tcr gds-tcr-after">82%</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">48%→82%</div>
+        <div class="metric-label">任务完成率提升（+34 个百分点）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">£35M</div>
+        <div class="metric-label">TCR 数据说服政府批准的重设计预算</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">2个</div>
+        <div class="metric-label">识别并修复的核心失败点</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">为什么 TCR 数据有决策力</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>「一半人无法完成申请」是政策制定者能直接理解的语言，比 NPS 或满意度分数更有力</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>TCR 与失败点结合，直接指向了问题所在，不需要猜测解决方向</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>前后对比数据（48% → 82%）证明了改进有效，使项目具有可追责性</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>GDS 的整个设计准则（GOV.UK Design System）正是基于 TCR 为核心质量标准建立的</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>「用数据说话」在政府环境中尤其关键——TCR 是跨越技术与非技术受众的通用语言</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这个案例已记录在 GDS Design Blog，成为政府数字化领域的标准参考案例</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用步骤 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何运行一轮完整的 TCR 测试</h2>
+  <p class="prose">TCR 测试是标准化可重复的流程。从任务脚本到复测改进，每一步都有明确的操作规范。一轮完整测试可以在 2–5 个工作日内完成。</p>
+
+  <div class="steps-flow">
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">定义任务脚本</div>
+          <div class="step-duration">2 小时</div>
+        </div>
+        <div class="step-desc">写 3–5 个以真实场景为背景的任务描述，而非操作指令。任务脚本的质量直接决定测试数据的有效性。</div>
+        <div class="task-examples">
+          <div class="task-ex task-ex-good"><span class="task-ex-icon">✓</span>「你收到一封邮件提醒你的账户即将到期，请完成续费。」（场景化，不含操作提示）</div>
+          <div class="task-ex task-ex-bad"><span class="task-ex-icon">✗</span>「点击账户设置，找到续费按钮，完成续费流程。」（含操作指引，无效测试）</div>
+        </div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>PM + UX 研究员（必须由未深度参与该设计的人撰写，避免专家盲点）</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>每个任务必须有明确的「完成标准」——什么状态算完成？例如：「用户停在订单确认页面」才算完成结账，而不是「点击了支付按钮」。模糊的完成标准会让评分人意见不一。</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">招募测试用户</div>
+          <div class="step-duration">2–3 天</div>
+        </div>
+        <div class="step-desc">招募 5–8 位匹配目标用户画像的参与者。远程工具（Lookback、UserTesting、Maze）或面对面均可。关键要求：他们之前没有见过这个设计。测试开始前的简介词要点：「我们在测试设计，不是在测试你。没有错误答案。如果你做不到，这是设计的问题，不是你的问题。」</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>UX 研究员 / PM 负责招募；确保用户招募筛选标准匹配真实目标用户</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>5 个用户已经能发现 85% 的主要可用性问题（Nielsen 研究结论）。不要等到招满 20 人才开始测试——5 个人的快速测试比 20 人的长流程测试在多数情况下更实用。</div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">执行观察</div>
+          <div class="step-duration">1–2 天</div>
+        </div>
+        <div class="step-desc">让用户尝试每个任务，全程观察并记录：是否完成、完成时间、发生的错误、用户表达疑惑或沮丧的时刻（犹豫超过 5 秒、叹气、说「这在哪里？」）。铁律：不论用户多么困难，不要给予任何帮助或提示。沉默对你来说很难，但对研究的完整性至关重要。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>研究员 1 人主持；1–2 人旁观记录（建议 PM 和设计师都要旁观至少 1 次真实测试）</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>用「出声思考法（Think Aloud）」让用户说出他们正在思考什么。「我以为这个按钮会……」「我在找……但找不到」——这些语言是定位失败原因的最快方式。</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">计算与分析</div>
+          <div class="step-duration">3 小时</div>
+        </div>
+        <div class="step-desc">填写完成率矩阵，计算每个任务的 TCR。然后分析失败点：用户在哪一步停下来了？3 个以上用户在同一步失败 = 系统性问题，不是个人问题。重点关注：最低完成率的任务是哪个？该任务的失败集中在哪个操作步骤？用户在失败前尝试了什么（错误路径）？</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>UX 研究员主导分析；PM 参与结论讨论；设计师准备改进方案</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>不要只关注整体 TCR，任务级别的完成率才是真正的行动输入。一个 75% 整体完成率可能隐藏着某个关键任务 30% 完成率的危机——分任务看数据。</div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">修复并复测</div>
+          <div class="step-duration">1 周后</div>
+        </div>
+        <div class="step-desc">针对步骤 4 识别的前 3 个失败点进行设计改进。用完全相同的任务脚本、相同的测试环境，招募新的测试用户（不能是上次参与的人），重新测试。比较改进前后的 TCR 变化。重复这个循环，直到所有关键流程的 TCR 达到 78% 以上基准。</div>
+        <div class="step-who">
+          <span class="step-who-label">参与者：</span>
+          <span>设计师完成改进 → 研究员确认测试方案一致性 → 新用户参与复测</span>
+        </div>
+        <div class="step-tip"><strong>关键提示：</strong>每次只修复最严重的 3 个问题，然后立即复测，而不是一次修复所有问题再测试。这样你才能准确判断每个修复的效果，避免改动相互干扰的评估。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从人机工程学实验室走向产品度量标准间</h2>
+  <p class="prose">任务完成率作为可用性测试的核心指标，起源于20世纪70至80年代人机交互（HCI）研究对"用户绩效"的量化探索。ISO 9241系列标准的制定将这一指标正式纳入国际规范，使其从学术研究工具演变为全球软件与硬件产品质量评估的通用语言。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1970s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">人机工程学引入绩效测量</div>
+        <div class="tl-detail">早期人机工程学研究者开始在受控实验室环境中测量操作员完成特定任务的成功率与时间，主要应用于航空、核电等安全关键系统的界面设计。此阶段的测量方法尚不统一，缺乏跨研究可比性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">个人电脑普及推动软件可用性研究</div>
+        <div class="tl-detail">Apple、IBM等公司推出个人电脑后，软件界面的可用性问题开始进入公众视野。研究者将任务完成率引入软件评估，结合出声思维协议（Think Aloud Protocol），形成早期可用性测试的标准范式。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1998</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">ISO 9241-11正式定义可用性三要素</div>
+        <div class="tl-detail">国际标准化组织发布ISO 9241-11，将可用性正式定义为效果（effectiveness）、效率（efficiency）与满意度（satisfaction）三个维度，其中"效果"直接对应任务完成率。这一标准使任务完成率成为国际公认的产品质量评估指标。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">SUPR-Q与基准测试方法成熟</div>
+        <div class="tl-detail">Jakob Nielsen等研究者推动可用性基准测试（Benchmark Testing）方法的普及，系统化地使用任务完成率、任务时间与错误率组成评估矩阵。这一时期互联网企业开始将任务完成率纳入产品发布前的质量门控指标。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">远程测试工具使大规模测量成为可能</div>
+        <div class="tl-detail">UserTesting、Maze等远程可用性测试平台的兴起，使企业得以在全球范围内以极低成本收集任务完成率数据。与此同时，任务完成率被纳入HEART框架（Google）等产品度量体系，成为衡量用户体验健康度的核心指标之一。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-usability-testing-five-users.html">
+      <span class="rt-e-name">用户测试五法则</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：小规模测试快速定位任务失败根因</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pure.html">
+      <span class="rt-e-name">PURE 可用性评估</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">深化评估：对问题任务做结构化可用性分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-heart.html">
+      <span class="rt-e-name">HEART 框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：将完成率数据纳入整体体验指标体系</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ab-testing.html">
+      <span class="rt-e-name">A/B 测试框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：针对低完成率任务做方案对比验证</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='task-completion-rate';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

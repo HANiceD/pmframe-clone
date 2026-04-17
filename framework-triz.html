@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>TRIZ 创新矩阵 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP TRIPLE (3 core components) ── */
+.map-triple {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.triple-card {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+}
+.triple-card:last-child { border-right: none; }
+.triple-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.triple-card:nth-child(1)::before { background: var(--rose); }
+.triple-card:nth-child(2)::before { background: var(--amber); }
+.triple-card:nth-child(3)::before { background: var(--teal); }
+.triple-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 12px;
+}
+.triple-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300;
+  color: var(--ink); margin-bottom: 8px;
+  line-height: 1.2;
+}
+.triple-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink3);
+  margin-bottom: 14px;
+}
+.triple-desc { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+/* ── PRINCIPLES TABLE ── */
+.principles-header {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  display: flex; align-items: center; gap: 16px;
+}
+.principles-header::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+.principles-table {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.pt-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.pt-row:last-child { border-bottom: none; }
+.pt-row.header { background: var(--paper2); }
+.pt-cell {
+  padding: 12px 16px;
+  font-size: 13px; color: var(--ink2);
+  border-right: 1px solid var(--line);
+}
+.pt-cell:last-child { border-right: none; }
+.pt-row.header .pt-cell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3);
+}
+.pt-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; font-weight: 500;
+  color: var(--amber);
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* contradiction highlight panel */
+.highlight-panel {
+  grid-column: 1 / -1;
+  background: var(--amber-light);
+  border: 1px solid var(--amber-mid);
+  border-radius: 10px;
+  padding: 28px;
+}
+.highlight-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 12px;
+}
+.highlight-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); line-height: 1.4;
+  margin-bottom: 14px;
+}
+.highlight-body { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── STEPS ── */
+.steps-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 0;
+  position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 64px; flex-shrink: 0;
+}
+.step-num-badge {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--amber-light);
+  border: 2px solid var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber);
+  flex-shrink: 0;
+  z-index: 2;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--amber-mid), var(--line));
+  margin: 4px 0;
+}
+.step-card:last-child .step-connector { display: none; }
+.step-body {
+  flex: 1;
+  padding: 0 0 40px 20px;
+}
+.step-header {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 12px; padding-top: 8px;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  background: var(--paper2);
+  padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 14px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .triple-card { border-right: none; border-bottom: 1px solid var(--line); }
+  .triple-card:last-child { border-bottom: none; }
+  .pt-row { grid-template-columns: 48px 1fr; }
+  .pt-cell:nth-child(3) { display: none; }
+  .metric-row { flex-direction: column; gap: 12px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#30 · 创意方法</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>TRIZ <em>创新矩阵</em></h1>
+  <p class="hero-desc">苏联发明家 Altshuller 分析 40 万份专利后得出的结论：所有工程创新都在解决有限的几类矛盾，且有规律可循。TRIZ 把创新从随机灵感变成了可查表的系统工程——当你的产品面临「提升 A 必然恶化 B」的设计困境时，这个框架给你的不是灵感，而是历史上解决同类矛盾最有效的原理。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/triz.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>把「拍脑袋创新」变成可查表的系统工程</h2>
+  <p class="prose">工程师和产品经理在面对复杂设计矛盾时（提升 A 会恶化 B），常常只能靠直觉和经验碰运气。TRIZ 是苏联发明家 Altshuller 分析了 40 万份专利后总结出的系统性创新方法：他发现所有创新本质上都在解决有限的几类矛盾，且高级别的发明往往使用同一套原理。</p>
+  <p class="prose">Altshuller 的核心洞见：创新不是随机灵感，而是有规律可循的。他将所有工程矛盾归纳为 40 个发明原理和一个 39×39 的矛盾矩阵——当你面对特定类型的矛盾时，查表就能找到历史上解决同类问题最常用的原理。这意味着你不必从零开始思考，你站在了 40 万个发明的肩膀上。</p>
+  <p class="prose">对产品团队最实用的是 TRIZ 的前两个工具：矛盾矩阵（用于技术矛盾）和 40 个发明原理（通用创新思路）。不需要掌握全部 TRIZ 体系，这两个工具就能带来突破性思考。三星电子正是因为系统性地将 TRIZ 引入工程培训，才在硬件创新上取得了持续领先优势。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三层工具 · 从矛盾识别到原理应用</h2>
+  <p class="prose">TRIZ 的核心工作流程分为三步：先识别矛盾类型，再查矛盾矩阵找到推荐原理，最后将抽象原理转化为具体产品方案。</p>
+
+  <div class="map-triple">
+    <div class="triple-card">
+      <div class="triple-num">工具 01</div>
+      <div class="triple-name">矛盾识别</div>
+      <div class="triple-en">Contradiction</div>
+      <div class="triple-desc">
+        <strong style="color: var(--rose); font-size: 12px;">技术矛盾</strong>：改善参数 A → 导致参数 B 恶化。例：增加续航（A）→ 增加重量（B）。<br><br>
+        <strong style="color: var(--amber); font-size: 12px;">物理矛盾</strong>：系统需要同时满足 A 和 非A。例：手机需要足够大（体验）又要足够小（便携）。<br><br>
+        <em style="font-size: 12px; color: var(--ink3);">识别矛盾类型是整个 TRIZ 流程中最重要的一步——矛盾描述错了，查出来的原理就会南辕北辙。</em>
+      </div>
+    </div>
+    <div class="triple-card">
+      <div class="triple-num">工具 02</div>
+      <div class="triple-name">矛盾矩阵</div>
+      <div class="triple-en">Contradiction Matrix</div>
+      <div class="triple-desc">
+        <strong style="color: var(--amber); font-size: 12px;">39 × 39</strong> 工程参数矩阵：横轴是需要改善的参数（39个），纵轴是被恶化的参数（39个），交叉点给出 2-4 个最相关的发明原理编号。<br><br>
+        <em style="font-size: 12px; color: var(--ink3);">来自分析 40 万份专利的统计结论——高频出现在同类矛盾中的原理，就是查表推荐的原理。</em>
+      </div>
+    </div>
+    <div class="triple-card">
+      <div class="triple-num">工具 03</div>
+      <div class="triple-name">40 个发明原理</div>
+      <div class="triple-en">40 Inventive Principles</div>
+      <div class="triple-desc">
+        从 40 万份专利中提炼的 40 种通用创新模式，例如：<br><br>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber);">#01 分割</span>、
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber);">#07 嵌套</span>、
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber);">#10 预操作</span>、
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber);">#35 参数转变</span>……<br><br>
+        <em style="font-size: 12px; color: var(--ink3);">每个原理都是一个抽象的创新方向，需要工程师/产品人将其翻译成具体的设计决策。</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="principles-header">最常用的 8 个发明原理 · 软硬件产品场景示例</div>
+
+  <div class="principles-table">
+    <div class="pt-row header">
+      <div class="pt-cell">#</div>
+      <div class="pt-cell">原理名称与核心思路</div>
+      <div class="pt-cell">产品应用示例</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">01</span></div>
+      <div class="pt-cell"><strong>分割</strong>——把整体拆解为独立部分或模块</div>
+      <div class="pt-cell">微服务架构；模块化手机（Project Ara）；分期付款</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">07</span></div>
+      <div class="pt-cell"><strong>嵌套</strong>——将一个对象放入另一个对象内部</div>
+      <div class="pt-cell">折叠屏手机；俄罗斯套娃式功能层级；可收纳手柄</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">10</span></div>
+      <div class="pt-cell"><strong>预操作</strong>——提前完成部分或全部功能</div>
+      <div class="pt-cell">预加载缓存；离线模式数据预同步；预测性打字</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">15</span></div>
+      <div class="pt-cell"><strong>动态性</strong>——使系统在最优状态下自适应调整</div>
+      <div class="pt-cell">自适应 UI；动态定价；响应式布局；智能亮度调节</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">25</span></div>
+      <div class="pt-cell"><strong>自服务</strong>——使系统能完成自修复与自维护</div>
+      <div class="pt-cell">自动更新；用户生成内容（UGC）；自我修复材料</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">28</span></div>
+      <div class="pt-cell"><strong>替代机械系统</strong>——用场/波代替机械交互</div>
+      <div class="pt-cell">NFC 支付；无线充电；触控替代物理按键</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">35</span></div>
+      <div class="pt-cell"><strong>参数转变</strong>——改变物理状态或聚合形态</div>
+      <div class="pt-cell">折叠屏；固态电池；云原生架构替代本地部署</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-num">40</span></div>
+      <div class="pt-cell"><strong>复合材料</strong>——从均一材料转为复合/多层材料</div>
+      <div class="pt-cell">多层感应屏；混合云架构；多模态 AI 模型</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">TRIZ 最适合那些「我们已经试了所有明显的方案，都行不通」的困境。当团队陷入设计矛盾、无法通过常规优化突破时，TRIZ 提供了一个结构化的「超越直觉」路径。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">⚙️</div>
+      <div class="sc-title">硬件产品设计矛盾解决</div>
+      <div class="sc-desc">当产品同时需要轻薄（便携性）和大屏（体验）、长续航（容量）和轻量（重量），TRIZ 给出超越折中的系统性方案。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔐</div>
+      <div class="sc-title">软件性能与安全性矛盾</div>
+      <div class="sc-desc">加密保护（安全性↑）→ 响应速度（性能↓）。TRIZ 原理 #10「预操作」和 #25「自服务」可提供突破性思路。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">用户体验与数据收集矛盾</div>
+      <div class="sc-desc">更多数据收集（商业价值↑）→ 用户打扰感（体验↓）。TRIZ「动态性」原理：只在用户主动行为时触发，而非被动推送。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">价格与质量定位矛盾</div>
+      <div class="sc-desc">更低价格（市场覆盖↑）→ 利润率（盈利能力↓）。TRIZ「分割」原理：模块化定价，让用户按需付费而非全量购买。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎛️</div>
+      <div class="sc-title">功能丰富与简洁性矛盾</div>
+      <div class="sc-desc">更多功能（满足多样需求↑）→ 界面复杂度（可用性↓）。TRIZ「嵌套」原理：专家模式藏在简洁的新手界面之后。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🛡️</div>
+      <div class="sc-title">个性化与隐私保护矛盾</div>
+      <div class="sc-desc">更精准个性化（用户体验↑）→ 数据收集（隐私风险↑）。TRIZ「替代机械系统」：本地联邦学习，无需上传原始数据。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>三星电子应用 TRIZ 开发折叠屏手机（2015–2019）</h2>
+  <p class="prose">三星在研发 Galaxy Fold 时面临核心矛盾：屏幕需要足够大以提供沉浸式视觉体验，但又必须足够小以保持便携性。这是一个经典的物理矛盾——同一个参数需要同时满足两个对立的要求。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">三星电子 × Galaxy Fold</div>
+        <div class="case-subtitle">TRIZ 在工业产品创新中的系统性应用 · 2000–2019</div>
+      </div>
+      <div class="case-year-badge">2000s–2019</div>
+    </div>
+
+    <div class="highlight-panel">
+      <div class="highlight-eyebrow">核心矛盾与 TRIZ 解法</div>
+      <div class="highlight-quote">「手机需要大屏幕（体验），又需要便携（物理约束）——这两个需求在传统设计框架中无法同时满足。」</div>
+      <div class="highlight-body">
+        三星工程团队识别出这是一个<strong>物理矛盾</strong>：同一个参数（屏幕尺寸）需要同时满足「大」和「小」。TRIZ 矛盾矩阵指向了两个核心原理：<strong>原理 #07「嵌套」</strong>——将大屏幕折叠收纳进小形态；<strong>原理 #35「参数转变」</strong>——改变屏幕的物理状态（从刚性→柔性），使「大」和「小」成为同一物理实体的两种状态，而非两个独立设计之间的妥协。三星在 2000 年代初专门建立了 TRIZ 培训体系，到 Galaxy Fold 立项时，核心工程团队已有超过 2000 名 TRIZ 认证工程师参与系统性创新攻关。
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">TRIZ 原理的具体应用路径</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>原理 #07「嵌套」：折叠屏把 7.3 英寸展开屏幕嵌入 4.6 英寸折叠形态，两种状态共享一块屏幕</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>原理 #35「参数转变」：屏幕材料从玻璃（刚性）转变为超薄柔性聚合物（UTG），改变物理属性而非妥协形态</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>原理 #01「分割」：铰链机构被拆解为 100+ 个微型齿轮组件，分布式承受折叠压力</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📈</div>
+        <div class="panel-title">三星 TRIZ 体系建设与产出</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>2000 年代初三星与俄罗斯 TRIZ 专家合作，系统性引入 TRIZ 方法论并建立内部认证体系</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>超过 2000 名三星工程师获得 TRIZ 认证，覆盖手机、半导体、家电多个产品线</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>2023 年 Galaxy Z Fold 系列全球出货量突破 1000 万台，成为折叠屏品类绝对龙头</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">2000+</div>
+        <div class="metric-label">三星 TRIZ 认证工程师人数，建立了全球最大的企业 TRIZ 培训体系</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1000万</div>
+        <div class="metric-label">Galaxy Z Fold 系列 2023 年出货量（台），折叠屏品类全球市占率第一</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">40</div>
+        <div class="metric-label">发明原理数量，覆盖人类迄今 40 万份专利中归纳出的所有创新模式</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用步骤 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何用 TRIZ 解决真实的产品矛盾</h2>
+  <p class="prose">TRIZ 的核心是「先精确描述矛盾，再查找原理，最后翻译成具体方案」。每一步都需要刻意的严谨，任何一步的模糊都会导致最终方案偏离真实问题。</p>
+
+  <div class="steps-flow">
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">定义改善目标和恶化参数</div>
+          <div class="step-time">1 小时</div>
+        </div>
+        <div class="step-desc">用 TRIZ 的标准语言描述你的矛盾：「当我们改善 [参数A] 时，[参数B] 会恶化」。参数必须从 TRIZ 的 39 个标准工程参数中选择（速度、重量、可靠性、信息损耗……），而非用自定义的描述。这一步常被跳过，但矛盾描述的精确度直接决定了后续查表的准确率。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>如果你发现自己有多个「改善 A 恶化 B」的矛盾，先选最根本的一个——通常解决了根本矛盾，其他矛盾会自然消解或变得可接受。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">在矛盾矩阵中查找推荐原理</div>
+          <div class="step-time">30 分钟</div>
+        </div>
+        <div class="step-desc">用改善参数（横轴）和恶化参数（纵轴）定位矩阵中的交叉格，格中会给出 2-4 个发明原理编号。这些编号是统计结论——历史上面对同类矛盾的发明家最常使用的思路。矩阵可在网上免费获取（搜索「TRIZ contradiction matrix」），现代版（Matriz 2003）比原版有更多参数覆盖。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>同时查「技术矛盾」和「物理矛盾」的推荐原理——两类矛盾的处理逻辑不同，但有时同一个原理在两个路径中都会出现，这通常意味着它特别适合你的问题。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">将发明原理转化为具体方案</div>
+          <div class="step-time">2–4 小时</div>
+        </div>
+        <div class="step-desc">查表得到的原理是抽象的（如「嵌套」「动态性」），需要工程师/产品人将其翻译成你产品领域的具体方案。这是 TRIZ 中最需要创造力的一步——原理是方向，不是答案。对每个推荐原理，团队应生成至少 2-3 个具体的应用方案，不要在这一步过早评估可行性。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>把发明原理打印出来贴在白板上，然后问「在我们的产品里，'嵌套'意味着什么？」——让不同领域背景的团队成员各自翻译，往往能产生意想不到的交叉创意。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">评估方案可行性并选择最优解</div>
+          <div class="step-time">1 小时</div>
+        </div>
+        <div class="step-desc">对第 3 步产出的所有方案进行可行性评估：技术可行性（能实现吗）、成本（代价多大）、时效性（多快能出来）、矛盾消解度（真的解决了原始矛盾吗？有没有引入新矛盾）。TRIZ 的理想最终结果（IFR）是「系统自己解决问题，且不增加任何复杂度」——用这个标准来衡量方案的优劣。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>用「IFR 接近度」作为评分维度——越接近「系统自行解决、零额外成本」的方案得分越高，即使现在无法实现，也值得记录为长期技术目标。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-badge">5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">小规模验证后推进实施</div>
+          <div class="step-time">2 周 Sprint</div>
+        </div>
+        <div class="step-desc">TRIZ 给出的是方向，不是验证。选定方案后，用最小可验证原型（MVP 思路）先测试关键假设：这个原理在我们的系统里真的能消解矛盾吗？用 2 周的工程 Sprint 验证核心技术可行性，然后决定是否投入完整开发资源。三星在 Galaxy Fold 的早期验证阶段进行了超过 200 次铰链材料和结构测试，才确定了最终方案。</div>
+        <div class="step-tip"><strong>实战贴士：</strong>验证时只测试「TRIZ 原理是否成立」，不测试「产品是否完整」。把「嵌套是否能在我们的约束下实现」和「完整产品是否好用」分开验证，避免两个问题互相干扰，浪费验证资源。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>苏联专利局的发现：四十万件专利背后的创新规律</h2>
+  <p class="prose">TRIZ（发明问题解决理论）由苏联工程师根里奇·阿奇舒勒历时近四十年创立，其研究起点是对大量专利文献的系统分析——他试图找出真正的发明背后是否存在可重复的思维规律。这一在冷战时期诞生于苏联的工程师方法论，在苏联解体后流入西方世界，逐渐发展为全球工程创新与产品设计领域最具影响力的系统化创新方法之一。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1946</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">阿奇舒勒开始系统研究专利</div>
+        <div class="tl-detail">年仅20岁的根里奇·阿奇舒勒在苏联海军专利局工作期间，开始系统研究大量发明专利，寻找其中的共同规律。他的核心假设是：发明不是随机灵感的产物，而是遵循可发现、可学习的客观规律。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1950</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">因致信斯大林而系狱，研究被迫中断</div>
+        <div class="tl-detail">1950年阿奇舒勒致信斯大林批评苏联的创新体制，随即被捕并送入古拉格劳改营。尽管如此，他在狱中仍未停止思考，与狱友探讨创新方法论。1953年斯大林逝世后获释，研究工作随之恢复。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1956</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">TRIZ基本理论在苏联学术期刊首次发表</div>
+        <div class="tl-detail">阿奇舒勒与同事拉法伊洛维奇在《心理学问题》期刊发表论文，首次系统阐述基于专利分析的发明问题解决方法。此后数十年，他持续扩大研究样本，最终分析了超过40万件专利，提炼出40条发明原理与矛盾矩阵。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1985</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">TRIZ理论体系基本成熟</div>
+        <div class="tl-detail">经过近四十年的持续研究，阿奇舒勒完成了TRIZ核心工具体系的构建，包括40条发明原理、矛盾矩阵、物质-场模型（Su-Field）和ARIZ发明问题算法。这一体系在苏联工程教育界得到广泛应用，培训了数以万计的工程师。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">苏联解体后TRIZ走向全球</div>
+        <div class="tl-detail">随着苏联解体，大批掌握TRIZ方法的工程师移民西方，TRIZ迅速在三星、波音、英特尔等跨国公司的研发团队中传播。三星将TRIZ引入产品创新流程后，在多个技术领域的专利产出大幅提升，进一步证明了这一方法在工业界的实用价值。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：SCAMPER更轻量适合早期创意激发</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-analogical-thinking.html">
+      <span class="rt-e-name">类比思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用类比思维寻找跨领域解决原型</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-morphological-chart.html">
+      <span class="rt-e-name">形态图法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游组合：将TRIZ方向拆解为形态要素矩阵</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-first-principles.html">
+      <span class="rt-e-name">第一性原理</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：第一性原理帮助定义问题的本质矛盾</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='triz';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

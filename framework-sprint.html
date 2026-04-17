@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Sprint 冲刺框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── SPRINT CYCLE VISUAL ── */
+.sprint-layout { display: grid; grid-template-columns: 1fr 280px; gap: 32px; margin-top: 40px; align-items: start; }
+.cycle-wrap {
+  position: relative;
+}
+.cycle-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 20px;
+}
+.cycle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cycle-phase {
+  padding: 28px 24px;
+  position: relative;
+}
+.phase-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  margin-bottom: 10px;
+  opacity: 0.15;
+}
+.phase-name {
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  margin-bottom: 6px;
+}
+.phase-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 12px;
+}
+.phase-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.phase-1 { background: var(--amber-light); border-right: 1px solid rgba(var(--amber-rgb),0.2); border-bottom: 1px solid rgba(var(--amber-rgb),0.2); }
+.phase-1 .phase-num { color: var(--amber); opacity: 0.3; }
+.phase-2 { background: var(--paper2); border-bottom: 1px solid var(--line); }
+.phase-2 .phase-num { color: var(--ink3); }
+.phase-3 { background: var(--teal-light); border-right: 1px solid rgba(var(--teal-rgb),0.2); }
+.phase-3 .phase-num { color: var(--teal); opacity: 0.3; }
+.phase-4 { background: var(--paper2); }
+.phase-4 .phase-num { color: var(--ink3); }
+
+.cycle-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--amber-mid);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 3;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.cycle-center-label {
+  font-family: 'Fraunces', serif;
+  font-size: 11px; color: var(--amber);
+  text-align: center; line-height: 1.3;
+}
+.cycle-center-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--ink3);
+  text-align: center; margin-top: 2px;
+}
+
+/* Roles sidebar */
+.roles-sidebar {}
+.roles-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 16px;
+}
+.role-card {
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.role-icon { font-size: 18px; margin-bottom: 8px; }
+.role-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.role-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* Discover Weekly timeline */
+.sprint-timeline-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.stf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.sprint-blocks {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.sprint-block {
+  border: 1px solid var(--line);
+  border-radius: 8px; overflow: hidden;
+}
+.sb-header {
+  padding: 12px 14px;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sb-num {
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 300; color: white;
+}
+.sb-weeks {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: rgba(255,255,255,0.5);
+}
+.sb-body { padding: 14px; }
+.sb-goal {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  margin-bottom: 8px;
+}
+.sb-tasks { display: flex; flex-direction: column; gap: 4px; }
+.sb-task {
+  font-size: 11px; color: var(--ink3);
+  display: flex; align-items: flex-start; gap: 6px;
+  line-height: 1.5;
+}
+.sb-task::before {
+  content: '·';
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.sb-outcome {
+  margin-top: 10px; padding: 8px 10px;
+  border-radius: 4px; font-size: 11px;
+  line-height: 1.5;
+}
+.sb-outcome.done { background: var(--teal-light); color: var(--teal); }
+.sb-outcome.test { background: var(--amber-light); color: var(--amber); }
+
+.insight-box {
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px; border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.insight-icon { font-size: 20px; flex-shrink: 0; }
+.insight-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.insight-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── TIPS ── */
+.tips-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber-mid); line-height: 1;
+  flex-shrink: 0; width: 32px;
+}
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tip-desc { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .sprint-layout { grid-template-columns: 1fr; }
+  .cycle-grid { grid-template-columns: 1fr; }
+  .cycle-center { display: none; }
+  .case-grid { grid-template-columns: 1fr; }
+  .sprint-blocks { grid-template-columns: 1fr 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#47 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Sprint <em>冲刺框架</em></h1>
+  <p class="hero-desc">将产品开发划分为固定时间盒（通常 1–2 周），每个 Sprint 包含计划、执行、评审、回顾四个环节，持续交付可用软件并建立快速反馈循环。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/sprint.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: PROBLEM -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>瀑布开发把反馈推迟<br>到一切都「完成」之后</h2>
+  <p class="prose">传统的瀑布式开发有一个根本缺陷：在产品完全交付之前，团队无法获得真实用户的反馈。这意味着你可能花了六个月时间精心构建了一个用户不需要的功能，而发现问题的那一刻恰好是最难修正的时候。</p>
+  <p class="prose">Sprint 通过「固定时间盒」创建迷你交付循环。每隔 1–2 周，团队就必须交付一个可以被评审的产品增量。这不只是进度管理的技巧，更是强制让真实反馈在开发过程中持续流入的系统设计。固定时间盒也迫使团队做出真实的优先级选择——当时间有限，你必须决定什么是最重要的。</p>
+</section>
+
+<!-- SECTION 02: STRUCTURE -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四个环节构成一个完整<br>的 Sprint 循环</h2>
+  <p class="prose">每个 Sprint 都包含四个有序环节，形成一个闭合的计划—执行—学习循环。</p>
+
+  <div class="sprint-layout">
+    <!-- Cycle Visual -->
+    <div class="cycle-wrap">
+      <div class="cycle-title">Sprint 循环 · 1–2 周时间盒</div>
+      <div class="cycle-grid" style="position:relative;">
+        <div class="cycle-phase phase-1">
+          <div class="phase-num">01</div>
+          <div class="phase-name">Sprint 计划</div>
+          <div class="phase-sub">Planning · 半天</div>
+          <div class="phase-desc">团队从 Backlog 中选取要完成的故事，共同估算工作量，确立本 Sprint 的明确目标。目标是一个句子：「完成后用户能做到什么」。</div>
+        </div>
+        <div class="cycle-phase phase-2">
+          <div class="phase-num">02</div>
+          <div class="phase-name">执行</div>
+          <div class="phase-sub">Daily Scrum + Work · 核心阶段</div>
+          <div class="phase-desc">团队专注于交付承诺。每日 15 分钟站会同步进展、识别阻碍。Scrum Master 负责清除影响团队专注度的外部干扰。</div>
+        </div>
+        <div class="cycle-phase phase-3">
+          <div class="phase-num">03</div>
+          <div class="phase-name">Sprint 评审</div>
+          <div class="phase-sub">Review · 1–2 小时</div>
+          <div class="phase-desc">向利益相关者展示可工作的软件（不是 PPT），收集真实反馈。这是产品方向调整最自然的时机，而不是等到下次季度规划。</div>
+        </div>
+        <div class="cycle-phase phase-4">
+          <div class="phase-num">04</div>
+          <div class="phase-name">Sprint 回顾</div>
+          <div class="phase-sub">Retrospective · 1 小时</div>
+          <div class="phase-desc">团队内部复盘：什么做得好？什么需要改进？每次回顾至少提炼 1 个可执行的改进点，下个 Sprint 立即实施。</div>
+        </div>
+        <!-- Center -->
+        <div class="cycle-center">
+          <div class="cycle-center-label">Sprint<br>循环</div>
+          <div class="cycle-center-sub">1–2 周</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roles Sidebar -->
+    <div class="roles-sidebar">
+      <div class="roles-title">Sprint 中的核心角色</div>
+      <div class="role-card">
+        <div class="role-icon">👤</div>
+        <div class="role-name">Product Owner</div>
+        <div class="role-desc">维护并优先级排序 Backlog，代表用户和业务利益，对 Sprint 目标负责。</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🛡️</div>
+        <div class="role-name">Scrum Master</div>
+        <div class="role-desc">保护团队专注度，清除外部障碍，推动 Scrum 流程正确运作。不是项目经理，是服务型领导。</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">👥</div>
+        <div class="role-name">开发团队</div>
+        <div class="role-desc">跨职能（开发、设计、测试）的自组织团队，对 Sprint 承诺的工作量共同负责，自主决定如何完成。</div>
+      </div>
+      <div style="margin-top:12px;padding:14px 16px;background:var(--amber-light);border:1px solid var(--amber-mid);border-radius:8px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;">理想团队规模</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.6;">3–9 人。太小则技能不完整，太大则沟通成本激增。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: SCENARIOS -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">Sprint 不是银弹，但在需要快速反馈和持续交付节奏的场景中，它是最被验证的框架之一。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">新功能迭代开发</div>
+      <div class="sc-desc">将大功能拆分为多个 Sprint 逐步交付，每次都能基于真实反馈调整方向，避免「大爆炸」式发布风险。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌱</div>
+      <div class="sc-title">产品从 0 到 1 的早期建设</div>
+      <div class="sc-desc">早期产品方向不确定性最高，Sprint 的快速循环让团队能够在投入大量资源之前持续验证假设。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">大型跨职能团队协作对齐</div>
+      <div class="sc-desc">Sprint 会议（计划、评审、回顾）为跨职能团队提供结构化的同步节点，减少信息断层。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📡</div>
+      <div class="sc-title">快速响应市场反馈</div>
+      <div class="sc-desc">当市场出现新信号（竞品动态、用户投诉爆发），Sprint 的时间盒允许团队在下一个计划会中快速重新调整优先级。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">技术债与新功能的平衡规划</div>
+      <div class="sc-desc">通过每个 Sprint 分配固定比例的技术债时间，避免技术债无限积累，也避免技术债「一次性清算」对业务的冲击。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌐</div>
+      <div class="sc-title">远程团队同步与节奏建立</div>
+      <div class="sc-desc">对于分布式团队，Sprint 节奏提供了可预测的协作结构，每日站会和 Sprint 边界成为跨时区同步的锚点。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Spotify 如何用 Sprint<br>在 8 周内构建 Discover Weekly</h2>
+  <p class="prose">2015 年 Spotify 推出的 Discover Weekly 功能成为流媒体行业最成功的个性化推荐产品之一，首周发布后吸引 1000 万用户使用。但鲜为人知的是，整个功能从概念到上线只用了 4 个两周 Sprint——共 8 周。这得益于 Spotify 在标准 Scrum Sprint 基础上演化出的独特实践。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Spotify · Discover Weekly</div>
+        <div class="case-subtitle">个性化推荐功能 · 4 个 Sprint 从概念到上线</div>
+      </div>
+      <div class="case-year-badge">2015</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔄</div>
+        <div class="panel-title">Spotify 的 Sprint 演化</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">1</div><span><strong>每日站会</strong>：分布式小队异步 Slack 同步，同地办公者 10 分钟内结束</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">2</div><span><strong>Sprint 评审</strong>：Demo Friday——向其他小队展示成果，跨团队想法碰撞</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">3</div><span><strong>回顾会</strong>：Health Check 格式，小队对 12 个维度自评（包括「发布容易度」「团队支持」）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">4</div><span><strong>Sprint 目标</strong>：与 Tribe 级别 OKR 绑定，每个 Sprint 目标都是 OKR Key Result 的子集</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📈</div>
+        <div class="panel-title">为什么 Sprint 让它成功</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>每个 Sprint 可独立验证，推荐算法在 Sprint 2 就经过了内部用户测试</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>Sprint 4 的 A/B 测试向 10% 用户灰度，在全量上线前提前发现边缘问题</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>Demo Friday 让数据团队在 Sprint 3 提供了关键的播放列表质量信号</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">✓</div><span>固定时间盒防止了范围蔓延——算法完善性总可以无限追求，Sprint 边界强制停止</span></div>
+      </div>
+    </div>
+
+    <!-- Sprint Timeline -->
+    <div class="sprint-timeline-full">
+      <div class="stf-title">Discover Weekly · 4 个 Sprint 时间线</div>
+      <div class="sprint-blocks">
+        <div class="sprint-block">
+          <div class="sb-header">
+            <div class="sb-num">Sprint 1</div>
+            <div class="sb-weeks">第 1–2 周</div>
+          </div>
+          <div class="sb-body">
+            <div class="sb-goal">数据管道搭建</div>
+            <div class="sb-tasks">
+              <div class="sb-task">收集用户历史收听记录</div>
+              <div class="sb-task">建立播放列表数据库索引</div>
+              <div class="sb-task">确定协同过滤算法方向</div>
+            </div>
+            <div class="sb-outcome done">交付：数据管道可正常运行</div>
+          </div>
+        </div>
+        <div class="sprint-block">
+          <div class="sb-header">
+            <div class="sb-num">Sprint 2</div>
+            <div class="sb-weeks">第 3–4 周</div>
+          </div>
+          <div class="sb-body">
+            <div class="sb-goal">推荐算法原型</div>
+            <div class="sb-tasks">
+              <div class="sb-task">实现基础推荐算法</div>
+              <div class="sb-task">内部团队试用（约 50 人）</div>
+              <div class="sb-task">调整推荐多样性参数</div>
+            </div>
+            <div class="sb-outcome done">交付：算法通过内部质量验收</div>
+          </div>
+        </div>
+        <div class="sprint-block">
+          <div class="sb-header">
+            <div class="sb-num">Sprint 3</div>
+            <div class="sb-weeks">第 5–6 周</div>
+          </div>
+          <div class="sb-body">
+            <div class="sb-goal">UI 与策划逻辑</div>
+            <div class="sb-tasks">
+              <div class="sb-task">设计 Discover Weekly 专属 UI</div>
+              <div class="sb-task">实现每周一自动刷新机制</div>
+              <div class="sb-task">优化冷启动用户体验</div>
+            </div>
+            <div class="sb-outcome done">交付：完整功能可端到端运行</div>
+          </div>
+        </div>
+        <div class="sprint-block">
+          <div class="sb-header">
+            <div class="sb-num">Sprint 4</div>
+            <div class="sb-weeks">第 7–8 周</div>
+          </div>
+          <div class="sb-body">
+            <div class="sb-goal">A/B 测试与灰度上线</div>
+            <div class="sb-tasks">
+              <div class="sb-task">向 10% 用户灰度发布</div>
+              <div class="sb-task">监控播放率与完播率</div>
+              <div class="sb-task">修复灰度期间发现的 3 个问题</div>
+            </div>
+            <div class="sb-outcome test">交付：全量上线，首周 1000 万用户</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-icon">💡</div>
+        <div class="insight-text">Spotify 最重要的发现：<strong>将用户带入 Demo Friday 后，Sprint 评审质量显著提升</strong>。从团队内部检查点变成真实反馈循环，每个 Sprint 结束时团队都知道「用户怎么想」而非「我们觉得应该怎样」。这是 Discover Weekly 能在 Sprint 4 就达到可全量发布质量的关键原因。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: TIPS -->
+<section>
+  <div class="section-label"><span>05</span> 使用技巧</div>
+  <h2>让 Sprint 真正运转的<br>五条原则</h2>
+  <p class="prose">Sprint 的仪式很容易学会，但让它真正产生价值的是团队对「承诺」和「反馈」的态度。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-body">
+        <div class="tip-title">Sprint 目标是承诺，不是愿望清单</div>
+        <div class="tip-desc">Sprint 计划结束时，团队对 Sprint 目标的完成要有真实的承诺感。「我们尽量」不是承诺。如果团队认为目标不可达，在计划会上说出来，而不是在 Sprint 结束时以「我们努力了」收场。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-body">
+        <div class="tip-title">Backlog Refinement 在 Sprint 中就要做</div>
+        <div class="tip-desc">不要等到计划会前一天才开始梳理下个 Sprint 的故事。每个 Sprint 中期，产品负责人和团队应该花 1–2 小时细化未来 2–3 个 Sprint 的故事——让计划会变成对话，而不是临时讨论。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-body">
+        <div class="tip-title">「完成的定义」必须团队一致同意</div>
+        <div class="tip-desc">「开发完成」不等于「完成」。在第一个 Sprint 开始前，团队要明确写下 Definition of Done（DoD）：代码审查通过？测试覆盖率达到 X%？产品负责人验收？DoD 不统一，Sprint 结束时的争议就不可避免。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-body">
+        <div class="tip-title">评审会展示能用的软件，不是 PPT</div>
+        <div class="tip-desc">Sprint 评审的价值在于真实反馈，而 PPT 演示能轻易掩盖产品实际状态。要求团队在真实环境或 staging 环境中演示功能。如果「功能还没好到可以 Demo」，这本身就是一个需要讨论的信号。</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-body">
+        <div class="tip-title">回顾会是改进团队的最快工具，不要跳过</div>
+        <div class="tip-desc">当项目压力大时，回顾会往往是第一个被砍掉的会议。这是错误的——压力大时恰恰最需要改进工作方式。一次有效的回顾会只需要 45 分钟，但它带来的流程改进可以在接下来几个 Sprint 中节省数倍时间。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从丰田生产线到全球敏捷软件开发的核心节奏单元</h2>
+  <p class="prose">Sprint（冲刺）是Scrum框架的核心时间盒单元，由肯·施瓦伯（Ken Schwaber）与杰夫·萨瑟兰（Jeff Sutherland）在1990年代初共同发展的Scrum方法论中正式确立。这一固定时长的迭代周期将复杂的软件开发过程切割为可管理、可检视的小段，从根本上改变了全球软件产品团队的工作方式。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1986</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">野中郁次郎发表"橄榄球式"开发研究</div>
+        <div class="tl-detail">日本管理学家野中郁次郎与竹内弘高在《哈佛商业评论》发表论文，以橄榄球比赛中整队推进的协作方式类比新产品开发，强调跨职能小团队、高度自主与快速迭代的重要性。这篇论文直接启发了Scrum名称的由来，并为敏捷开发的核心理念奠定了学术基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1993至1995</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">萨瑟兰与施瓦伯独立发展Scrum</div>
+        <div class="tl-detail">杰夫·萨瑟兰在Easel公司首次将Scrum方法应用于软件开发实践，肯·施瓦伯同期在ADM公司进行类似探索。1995年，两人在OOPSLA大会联合发表论文《Scrum开发流程》，正式将短周期迭代（Sprint）、每日站会、冲刺评审等核心实践系统化，Scrum框架正式进入软件工程视野。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">敏捷宣言将Sprint提升为行业共识</div>
+        <div class="tl-detail">十七位软件开发领袖在犹他州雪鸟滑雪场共同签署《敏捷软件开发宣言》，确立了"可工作的软件胜于详尽的文档"等四项核心价值观。Scrum作为敏捷宣言发布后最迅速普及的方法论框架，Sprint概念随之进入全球软件开发团队的标准词汇。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Scrum指南正式发布并持续更新</div>
+        <div class="tl-detail">施瓦伯与萨瑟兰联合发布《Scrum指南》，以权威文档形式定义Sprint的标准规则：固定时长（通常1-4周）、冲刺目标不可变更、冲刺结束须交付可用增量。《Scrum指南》此后多次修订，成为全球Scrum Master认证考试的核心参考文件。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2019至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Google Sprint衍生并拓展应用边界</div>
+        <div class="tl-detail">Jake Knapp在Google Ventures推出"设计冲刺"（Design Sprint）方法，将Sprint概念压缩为五天的原型验证流程并向产品、设计领域大幅延伸。两种Sprint的并行传播使这一概念超越软件开发，成为现代产品创新工作的通用时间管理范式。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-google-design-sprint.html">
+      <span class="rt-e-name">Google Design Sprint</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：设计冲刺专注五天快速验证产品方向</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-shape-up.html">
+      <span class="rt-e-name">Shape Up</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：Shape Up采用六周周期替代两周迭代</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-story-map.html">
+      <span class="rt-e-name">用户故事地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：故事地图为Sprint提供范围与优先级</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-crazy-eights.html">
+      <span class="rt-e-name">Crazy 8s</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：快速发散产生多个方案供Sprint选择</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='sprint';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

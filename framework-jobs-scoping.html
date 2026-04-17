@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Jobs Scoping · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #183259;
+  --amber-rgb: 24, 50, 89;
+  --amber-light: #eff3fa;
+  --amber-light-rgb: 239, 243, 250;
+  --amber-mid: #647b9e;
+  --amber-mid-rgb: 100, 123, 158;
+  --amber-ink: #162944;
+  --amber-ink-rgb: 22, 41, 68;
+  --teal: #1a3a6b;
+  --teal-rgb: 26, 58, 107;
+  --teal-light: #e8eef8;
+  --teal-light-rgb: 232, 238, 248;
+  --teal-mid: #8b9db9;
+  --teal-mid-rgb: 139, 157, 185;
+  --rose: #172e50;
+  --rose-rgb: 23, 46, 80;
+  --rose-light: #ecf1f9;
+  --rose-light-rgb: 236, 241, 249;
+  --rose-mid: #8194b2;
+  --rose-mid-rgb: 129, 148, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── JOB MAP ── */
+.job-map-wrap { margin-top: 40px; overflow-x: auto; }
+.job-map-header {
+  display: grid;
+  grid-template-columns: 180px repeat(8, 1fr);
+  gap: 0;
+  margin-bottom: 0;
+}
+.jm-corner {
+  padding: 12px 16px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-right: none;
+  border-radius: 8px 0 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  display: flex; align-items: center;
+}
+.jm-stage-head {
+  padding: 12px 10px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-left: none;
+  display: flex; flex-direction: column; gap: 4px;
+  align-items: center; text-align: center;
+}
+.jm-stage-head:last-child { border-radius: 0 8px 0 0; }
+.jm-stage-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--ink3);
+  letter-spacing: 0.06em;
+}
+.jm-stage-name {
+  font-family: 'Fraunces', serif;
+  font-size: 13px; font-weight: 400;
+  color: var(--ink);
+}
+.job-map-row {
+  display: grid;
+  grid-template-columns: 180px repeat(8, 1fr);
+  gap: 0;
+}
+.job-map-row + .job-map-row { }
+.jm-row-label {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-top: none;
+  background: var(--paper2);
+  font-size: 12px; color: var(--ink2);
+  display: flex; align-items: flex-start;
+  font-weight: 500;
+}
+.jm-cell {
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-top: none;
+  border-left: none;
+  font-size: 11px; color: var(--ink2);
+  line-height: 1.5;
+  text-align: center;
+}
+.jm-cell.owns {
+  background: var(--teal-light);
+  color: var(--teal);
+  font-weight: 500;
+}
+.jm-cell.partial {
+  background: #fdf8e8;
+  color: #8a7020;
+}
+.jm-cell.none {
+  background: var(--paper);
+  color: var(--ink3);
+}
+.jm-cell.decision {
+  background: var(--rose-light);
+  color: var(--rose);
+  font-weight: 500;
+}
+.jm-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px; border-radius: 3px;
+  margin-bottom: 4px;
+}
+.badge-owns { background: var(--teal-light); color: var(--teal); border: 1px solid var(--teal-mid); }
+.badge-partial { background: #fdf8e8; color: #8a7020; border: 1px solid #e8d48c; }
+.badge-none { background: var(--paper2); color: var(--ink3); border: 1px solid var(--line); }
+.badge-decision { background: var(--rose-light); color: var(--rose); border: 1px solid var(--rose-mid); }
+
+.map-legend {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin-top: 16px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--ink3);
+}
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0;
+}
+.ld-owns { background: var(--teal-light); border: 1px solid var(--teal-mid); }
+.ld-partial { background: #fdf8e8; border: 1px solid #e8d48c; }
+.ld-none { background: var(--paper2); border: 1px solid var(--line); }
+.ld-decision { background: var(--rose-light); border: 1px solid var(--rose-mid); }
+
+.scoping-callout {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--rose-light);
+  border: 1px solid var(--rose-mid);
+  border-radius: 8px;
+  max-width: 680px;
+}
+.scoping-callout-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--rose);
+  margin-bottom: 8px;
+}
+.scoping-callout-text { font-size: 14px; color: var(--rose); line-height: 1.7; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--teal); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+.decision-moment {
+  grid-column: 1 / -1;
+  padding: 24px 28px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 10px;
+}
+.dm-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 12px;
+}
+.dm-question {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300;
+  color: var(--teal); line-height: 1.4;
+  margin-bottom: 12px;
+}
+.dm-text { font-size: 14px; color: var(--teal); line-height: 1.7; opacity: 0.85; }
+
+/* ── STEP FLOW ── */
+.step-flow { margin-top: 40px; display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.step-card {
+  display: flex; gap: 0; position: relative;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 64px; flex-shrink: 0;
+}
+.step-num-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  color: white; flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.step-connector {
+  width: 2px; flex: 1; min-height: 24px;
+  background: linear-gradient(to bottom, var(--teal), var(--teal-light));
+  margin: 0;
+}
+.step-card:last-child .step-connector { display: none; }
+.step-body {
+  flex: 1;
+  padding: 0 0 32px 20px;
+  margin-top: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.step-duration {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 8px; border-radius: 3px;
+}
+.step-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.step-meta-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  background: var(--paper2);
+  padding: 2px 8px; border-radius: 3px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 4px;
+}
+.step-desc { font-size: 14px; color: var(--ink2); line-height: 1.7; margin-bottom: 10px; }
+.step-tip {
+  padding: 10px 14px;
+  background: var(--teal-light);
+  border-radius: 6px;
+  border-left: 3px solid var(--teal);
+  font-size: 13px; color: var(--teal);
+  line-height: 1.6;
+}
+.step-tip strong { font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .job-map-wrap { font-size: 11px; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#20 · 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Jobs <em>Scoping</em></h1>
+  <p class="hero-desc">用户「雇用」产品来完成特定任务。Jobs Scoping 精确定义你的产品将服务哪些任务、拒绝哪些任务——划定战略边界，防止功能蔓延与范围盲区同时发生。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/jobs-scoping.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么产品总是越做越大，却越来越模糊？</h2>
+  <p class="prose">产品团队面临两种相反的失败模式，往往同时存在。第一种是<strong>功能蔓延</strong>（Scope Creep）：每个季度都在加功能，每个功能都有合理理由，但产品的核心价值却越来越难被用户感知。第二种是<strong>范围盲区</strong>（Scope Blindness）：用户其实在你的产品旁边完成另一个相关任务，而你完全没有意识到那也是一个机会。</p>
+  <p class="prose">这两种失败的根源相同：团队没有清晰定义「我们的产品被用户雇用来做什么」。Jobs Scoping 从 JTBD（Jobs-to-be-Done）理论出发，通过绘制完整的<strong>任务地图（Job Map）</strong>，让团队看清任务的全貌，然后做出明确的覆盖决策——而不是让功能优先级在每次需求会议上被重新谈判。</p>
+  <p class="prose">好的 Scoping 不只是说「我们不做 X」——它要说清楚「我们不做 X，因为用户雇用我们是为了 Y，而 X 属于另一个不同的任务」。这个区别至关重要：它让拒绝变成战略选择，而不是资源限制。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>Job Map：任务的八个普遍阶段</h2>
+  <p class="prose">无论什么任务，用户完成一个「工作」都遵循相同的八个阶段序列。这是 Bob Moesta 和 Chris Spiek 在研究数百个消费者行为后归纳的普遍结构。下表以 Spotify 完成「听到我会喜欢的音乐」这个任务为例，展示每个阶段的用户需求，以及 Spotify 的覆盖决策。</p>
+
+  <div class="job-map-wrap">
+    <div class="job-map-header">
+      <div class="jm-corner">任务阶段</div>
+      <div class="jm-stage-head"><div class="jm-stage-num">01</div><div class="jm-stage-name">Define</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">02</div><div class="jm-stage-name">Locate</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">03</div><div class="jm-stage-name">Prepare</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">04</div><div class="jm-stage-name">Confirm</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">05</div><div class="jm-stage-name">Execute</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">06</div><div class="jm-stage-name">Monitor</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">07</div><div class="jm-stage-name">Modify</div></div>
+      <div class="jm-stage-head"><div class="jm-stage-num">08</div><div class="jm-stage-name">Conclude</div></div>
+    </div>
+
+    <div class="job-map-row">
+      <div class="jm-row-label">用户需要做什么</div>
+      <div class="jm-cell none">决定我现在的心情和场景（跑步、专注、放松）</div>
+      <div class="jm-cell none">找到符合这个心情的音乐类型或艺术家</div>
+      <div class="jm-cell owns">创建/选择播放列表，调节音质和音量</div>
+      <div class="jm-cell owns">确认这首歌/这个列表符合当前状态</div>
+      <div class="jm-cell owns">实际聆听，不被打断</div>
+      <div class="jm-cell owns">感知音乐是否还在匹配状态，是否需要切换</div>
+      <div class="jm-cell owns">跳过、重复、调整列表</div>
+      <div class="jm-cell partial">保存喜欢的歌；后续发现更多类似音乐</div>
+    </div>
+
+    <div class="job-map-row">
+      <div class="jm-row-label">Spotify 覆盖状态</div>
+      <div class="jm-cell none"><div class="jm-badge badge-none">不覆盖</div><br>Spotify 不诊断用户情绪</div>
+      <div class="jm-cell partial"><div class="jm-badge badge-partial">部分覆盖</div><br>算法推荐，但用户仍需浏览筛选</div>
+      <div class="jm-cell owns"><div class="jm-badge badge-owns">完全覆盖</div><br>Playlist、下载、音质设置</div>
+      <div class="jm-cell owns"><div class="jm-badge badge-owns">完全覆盖</div><br>Preview、播放即确认</div>
+      <div class="jm-cell owns"><div class="jm-badge badge-owns">完全覆盖</div><br>流畅播放是核心体验</div>
+      <div class="jm-cell owns"><div class="jm-badge badge-owns">完全覆盖</div><br>「Radio」持续生成相似内容</div>
+      <div class="jm-cell owns"><div class="jm-badge badge-owns">完全覆盖</div><br>Skip / Repeat / Queue 管理</div>
+      <div class="jm-cell decision"><div class="jm-badge badge-decision">刻意不覆盖</div><br>不卖演唱会票——这属于另一个任务</div>
+    </div>
+  </div>
+
+  <div class="map-legend">
+    <div class="legend-item"><div class="legend-dot ld-owns"></div>完全覆盖</div>
+    <div class="legend-item"><div class="legend-dot ld-partial"></div>部分覆盖</div>
+    <div class="legend-item"><div class="legend-dot ld-none"></div>不覆盖（不属于此任务）</div>
+    <div class="legend-item"><div class="legend-dot ld-decision"></div>刻意不做的战略决策</div>
+  </div>
+
+  <div class="scoping-callout">
+    <div class="scoping-callout-title">Scoping 决策示例</div>
+    <div class="scoping-callout-text">Spotify 在 Conclude 阶段面临一个「邻近机会」：用户喜欢了一首歌后自然会想「买演唱会票」。这在 Job Map 里属于相邻但独立的任务——「计划现场音乐体验」。Spotify 明确选择不覆盖这个阶段，将其留给 Ticketmaster/Songkick 等专注于该任务的产品。这个决策让 Spotify 保持了专注，避免成为「音乐超级 App」却每个功能都平庸。</div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">Jobs Scoping 是战略校准工具，在任何需要定义「我们是谁、不是谁」的关键时刻都能发挥作用。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">制定年度产品战略时</div>
+      <div class="sc-desc">在 OKR 规划前先跑一次 Jobs Scoping，确保所有功能投入都指向同一个核心任务，而非分散在多个不相关的任务上。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚧</div>
+      <div class="sc-title">发现功能蔓延迹象时</div>
+      <div class="sc-desc">当路线图上出现越来越多「用户想要」但和核心无关的需求，用 Job Map 检验：这些功能服务的是同一个任务吗？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">探索新功能机会时</div>
+      <div class="sc-desc">系统性扫描 Job Map 的每个阶段，找到用户需要完成但产品尚未覆盖（或覆盖很差）的环节——这是最有根据的机会发现方法。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">面对竞品压力需要差异化时</div>
+      <div class="sc-desc">用竞品的 Job Map 和自己的对比，找到「我们深度覆盖而他们只是浅尝」的阶段——那就是你的护城河所在。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">对齐跨部门团队的边界认知时</div>
+      <div class="sc-desc">产品、销售、市场对「我们做什么」的理解常常不一致。一张共同确认的 Job Map 比任何产品文档更能统一心智模型。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品 Pivot 或战略重定位时</div>
+      <div class="sc-desc">如果用户对产品的「雇用原因」和你预期不同，Job Map 能帮你看清他们实际在用你完成什么任务，为 Pivot 方向提供依据。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Intercom 的范围决策<br>「我们是客户消息工具还是 CRM？」(2016)</h2>
+  <p class="prose">2016 年，Bob Moesta 与 Intercom 团队合作进行了一次 Jobs Scoping 练习。当时 Intercom 面临一个战略迷局：他们的产品覆盖「实时客户消息」，但也有 CRM（客户关系管理）功能。两者听起来相近，但任务地图完全不同。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Intercom</div>
+        <div class="case-subtitle">Jobs Scoping 战略决策 · 2016 年</div>
+      </div>
+      <div class="case-year-badge">2016</div>
+    </div>
+
+    <div class="decision-moment">
+      <div class="dm-title">核心范围问题</div>
+      <div class="dm-question">「用户雇用我们是为了『在关键时刻实时响应客户』，<br>还是『管理完整的客户关系生命周期』？」</div>
+      <div class="dm-text">这两个任务听起来相邻，但 Job Map 的阶段序列完全不同。前者是「实时触发 → 快速响应 → 解决即结束」的短周期循环；后者是「客户导入 → 长期追踪 → 健康评分 → 续签管理」的长生命周期管理。它们对应不同的用户习惯、不同的工作流，也需要完全不同的产品能力。</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">🔍</div>
+        <div class="panel-title">研究发现：用户实际的雇用原因</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>用户描述 Intercom 的价值时，反复提到「客户刚进入某个页面时我能立刻看到并联系」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>雇用场景是「用户在操作过程中遇到问题的那一刻」——高度时间敏感</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>没有一个用户提到「我用 Intercom 管理客户的整个生命周期」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">✗</div><span>CRM 功能的使用率持续偏低，客户不把它当成 CRM 来用</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">Scoping 决策与结果</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>明确定义核心任务：「在客户需求的关键时刻，帮助团队快速响应」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>叫停 CRM 路线图——CRM 属于另一个完全不同的任务范围</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>资源集中投入实时消息、触发规则、上下文感知功能</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">★</div><span>随后完成 Series D 融资，估值达 15.1 亿美元</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">$1.51B</div>
+        <div class="metric-label">Jobs Scoping 后的 Series D 估值</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1个</div>
+        <div class="metric-label">被叫停的错误方向（CRM 路线图）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">100%</div>
+        <div class="metric-label">资源重新聚焦到核心任务</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用步骤 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何实际运行一次 Jobs Scoping</h2>
+  <p class="prose">Jobs Scoping 是一个团队工作坊，通常需要产品负责人、设计师和研究员共同参与。完整流程约 3 小时，包含准备、绘图、决策和验证四个阶段。</p>
+
+  <div class="step-flow">
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">选择目标任务</div>
+          <div class="step-duration">30 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：产品负责人 + 核心团队</div>
+        </div>
+        <div class="step-desc">从你认为是核心的用户任务出发，用标准句式将它写出来：「当 [情境]，我想要 [推进某件事]，这样我就能 [实现某个成果]」。例如：「当我想放松入睡时，我想要找到适合的背景音乐，这样我就能不假思索地听下去直到睡着。」一次只选 ONE 个任务——贪多会稀释整个练习的价值。</div>
+        <div class="step-tip"><strong>提示：</strong>如果你写出了超过 3 个「同等重要的任务」，说明你的产品战略还没有真正聚焦。这本身就是一个发现。先选最能代表核心价值的那一个继续。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">绘制 Job Map</div>
+          <div class="step-duration">45 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：全团队</div>
+          <div class="step-meta-tag">工具：白板 / Miro</div>
+        </div>
+        <div class="step-desc">在白板上画出 8 个阶段（Define → Locate → Prepare → Confirm → Execute → Monitor → Modify → Conclude）。为每个阶段填写：「在这个阶段，用户需要做什么？需要知道什么？面临什么不确定性？」要尽可能详尽，不要跳过任何一个阶段——即使你认为某个阶段不重要，写出来才能确认。</div>
+        <div class="step-tip"><strong>提示：</strong>Job Map 描述的是用户的任务，不是产品功能。「用户需要确认这首歌适合现在的状态」是任务；「播放按钮」是功能。先写任务，后映射功能。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">标注当前产品覆盖</div>
+          <div class="step-duration">30 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：产品 + 设计</div>
+        </div>
+        <div class="step-desc">逐阶段评估产品当前状态，标记三种覆盖程度：✅ 完全覆盖（产品深度服务这个阶段）、⚠️ 部分覆盖（有功能但体验薄弱）、⬜ 不覆盖（用户靠自己或第三方工具完成）。要诚实——高估覆盖程度是 Scoping 练习最常见的偏差。</div>
+        <div class="step-tip"><strong>提示：</strong>邀请一名不在核心产品团队的人来参与标注，他们的「不确定」往往暴露了团队的认知盲区。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">识别边界决策点</div>
+          <div class="step-duration">30 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：产品负责人 + 业务 / 战略</div>
+        </div>
+        <div class="step-desc">对每个「不覆盖」或「部分覆盖」的阶段，团队需要明确做出决定：「我们将/不会覆盖这个阶段，理由是……」这不是「以后再说」的讨论——Scoping 的价值正在于强迫团队现在做出显式决策。把所有决定写在地图旁边，注明理由。</div>
+        <div class="step-tip"><strong>提示：</strong>「因为资源不够」不是有效理由，「因为这属于另一个不同任务，用户不雇用我们做这件事」才是。区分这两种理由会改变你的战略视野。</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num-circle">5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">验证与对齐</div>
+          <div class="step-duration">60 分钟</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-tag">参与者：产品 + 5 名真实用户</div>
+        </div>
+        <div class="step-desc">将 Job Map 展示给 5 名真实用户。不要问「你觉得这对不对？」而是问：「你完成这个任务时，这 8 个阶段的顺序和你的实际经历匹配吗？有哪个阶段我们遗漏了？有哪个阶段你实际上不需要？」基于反馈更新 Map，然后将最终版本分享给所有相关团队——这是对齐共识的里程碑，也是拒绝范围蔓延的依据。</div>
+        <div class="step-tip"><strong>提示：</strong>用户常常会描述一个你没有写进 Job Map 的阶段。这是最宝贵的发现——它意味着你对任务的理解有系统性缺口，需要在做任何优先级决策前修正。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从需求模糊到边界清晰：JTBD派生的任务界定实践</h2>
+  <p class="prose">任务界定法（Jobs Scoping）是待完成任务（JTBD）理论在产品定义阶段的延伸应用，聚焦于如何精确界定产品所要解决的"任务"范围——既不过宽导致资源分散，也不过窄导致用户价值受限。这一方法综合了克里斯滕森JTBD框架的任务层次模型与敏捷产品管理中的用户故事映射实践，帮助产品团队在立项阶段建立共同的问题边界认知。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">克里斯滕森早期JTBD研究提供任务层次框架</div>
+        <div class="tl-detail">克莱顿·克里斯滕森在哈佛商学院的创新研究中发现，消费者"雇用"产品是为了完成特定任务，任务本身具有功能性、情感性与社会性三个层次。这一洞见为后续任务界定工具提供了分析维度，帮助从业者区分用户真正想要完成的"核心任务"与"关联任务"。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2005</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Tony Ulwick的ODI方法引入任务范围界定</div>
+        <div class="tl-detail">Tony Ulwick在其结果驱动创新（Outcome-Driven Innovation, ODI）方法中提出了系统化的任务分解流程，明确区分"功能性任务""情感性任务"与"消费链任务"，并通过需求访谈确定各类任务的边界。这一体系化方法为任务界定提供了可操作的工具集。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Jeff Patton用户故事地图丰富任务范围工具</div>
+        <div class="tl-detail">Jeff Patton在《用户故事地图》一书中提出以用户活动旅程为主轴的需求分层方法，帮助团队从整体任务流程出发界定MVP范围。这一方法与JTBD任务界定在实践中高度互补，形成了"用户任务流程+需求切片"的产品范围定义范式。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Bob Moesta推动JTBD任务界定的实践传播</div>
+        <div class="tl-detail">Bob Moesta与Chris Spiek通过"需求调研访谈"（Switch Interview）方法进一步细化了任务界定的实操技巧，强调通过时间线重建用户"雇用"与"解雇"产品的决策场景来精确定位任务边界。这一方法在产品管理社区引发广泛传播。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2018至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">任务界定与产品发现流程的深度整合</div>
+        <div class="tl-detail">随着精益产品发现（Lean Product Discovery）方法的普及，任务界定被整合进产品立项与机会评估的标准流程。产品团队越来越重视在进入方案设计之前通过定性研究与任务界定工作坊明确"我们在为谁、解决哪个层次的什么任务"，以避免后期方向性返工。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-jtbd.html">
+      <span class="rt-e-name">JTBD（任务驱动）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：界定范围后深挖任务动机</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pov-statement.html">
+      <span class="rt-e-name">POV 陈述</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将任务界定转化为用户视角陈述</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-hmw.html">
+      <span class="rt-e-name">HMW 问题框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：任务明确后提出设计挑战问题</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-opportunity-solution-tree.html">
+      <span class="rt-e-name">机会解决方案树</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将任务转化为机会与解决方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='jobs-scoping';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

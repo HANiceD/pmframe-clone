@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Network Effects 网络效应 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── NETWORK VALUE CURVE ── */
+.curve-container {
+  margin-top: 40px;
+  max-width: 680px;
+}
+.curve-wrap {
+  position: relative;
+  height: 240px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+  overflow: hidden;
+  padding: 20px;
+}
+.curve-svg { width: 100%; height: 100%; }
+.curve-cold-zone {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 32%;
+  background: rgba(var(--rose-rgb),0.06);
+  border-right: 1px dashed rgba(var(--rose-rgb),0.25);
+}
+.curve-cold-label {
+  position: absolute;
+  left: 8px; top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--rose);
+}
+.curve-inflect-label {
+  position: absolute;
+  left: 33%; top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--amber);
+  padding: 2px 6px;
+  background: var(--amber-light);
+  border-radius: 3px;
+}
+.curve-x-labels {
+  display: flex; justify-content: space-between;
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3);
+}
+.curve-y-label {
+  position: absolute;
+  left: 8px; top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink3);
+  transform-origin: left center;
+}
+
+/* ── NE TYPES ── */
+.ne-types {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.ne-type {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.ne-type:nth-child(1) { animation-delay: 0.05s; }
+.ne-type:nth-child(2) { animation-delay: 0.12s; }
+.ne-type:nth-child(3) { animation-delay: 0.19s; }
+.ne-type:nth-child(4) { animation-delay: 0.26s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.ne-type-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber-mid); line-height: 1;
+  margin-bottom: 8px;
+}
+.ne-type-title {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.ne-type-cn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 10px;
+}
+.ne-type-desc { font-size: 12px; color: var(--ink3); line-height: 1.6; }
+.ne-type-examples {
+  margin-top: 8px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.ne-example-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 3px;
+  color: var(--ink3);
+}
+
+/* ── COLD START ── */
+.cold-start-box {
+  margin-top: 32px;
+  padding: 24px;
+  border: 2px dashed rgba(var(--rose-rgb),0.3);
+  border-radius: 10px;
+  background: var(--rose-light);
+  max-width: 680px;
+}
+.cold-start-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 12px;
+}
+.cold-start-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.cold-start-text strong { color: var(--rose); }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+
+/* whatsapp viral loop */
+.viral-loop {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.viral-loop-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.loop-step {
+  padding: 16px 14px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.loop-step:last-child { border-right: none; }
+.loop-step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 26px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 6px;
+}
+.loop-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 6px;
+}
+.loop-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.loop-step-text strong { color: var(--ink); }
+.loop-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper); padding: 2px 0;
+}
+.loop-step:last-child .loop-arrow { display: none; }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 36px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .ne-types { grid-template-columns: 1fr; }
+  .loop-steps { grid-template-columns: 1fr 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#65 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>Network Effects<br><em>网络效应</em></h1>
+  <p class="hero-desc">当产品随着用户增加而变得更有价值，你就拥有了科技行业最强大的护城河。但网络效应在零用户时毫无用处——冷启动问题是网络效应的死穴，也是最难解的产品挑战。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/network-effects.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么有些产品越大越强，<br>有些越大越慢？</h2>
+  <p class="prose">大多数产品遵循边际效用递减规律：加一个用户，价值增加一点点，但也带来更多服务器成本、支持压力、噪音。这是线性增长，也是资源消耗。</p>
+  <p class="prose">具有网络效应的产品不同：加一个用户，价值不是加一，而是乘法增长。电话网络里第 1000 个用户的价值，远大于第 2 个用户的价值——因为第 1000 个人意味着第 999 个潜在的通话连接。</p>
+  <p class="prose"><strong>网络效应是科技行业最持久的竞争壁垒。</strong> NFX Guild 研究发现，过去 25 年最有价值的科技公司中，超过 70% 的价值来自于网络效应。但它也是最难建立的：在达到临界质量（Critical Mass）之前，产品对每一个新用户来说都毫无价值。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四种网络效应类型与冷启动问题</h2>
+  <p class="prose">不是所有的网络效应都一样强大。理解你的产品具有哪种类型，决定了你的增长策略和冷启动方案。</p>
+
+  <div class="ne-types">
+    <div class="ne-type">
+      <div class="ne-type-num">01</div>
+      <div class="ne-type-title">Direct Network Effects</div>
+      <div class="ne-type-cn">直接网络效应</div>
+      <div class="ne-type-desc">同一侧用户互相产生价值。用户越多，每个用户能连接的人越多，产品越有价值。这是 Metcalfe's Law 描述的经典模式：价值与用户数的平方成正比（n²）。</div>
+      <div class="ne-type-examples">
+        <span class="ne-example-tag">WhatsApp</span>
+        <span class="ne-example-tag">微信</span>
+        <span class="ne-example-tag">电话网络</span>
+        <span class="ne-example-tag">Zoom</span>
+      </div>
+    </div>
+    <div class="ne-type">
+      <div class="ne-type-num">02</div>
+      <div class="ne-type-title">Indirect Network Effects</div>
+      <div class="ne-type-cn">间接网络效应</div>
+      <div class="ne-type-desc">不同侧用户互相增强价值。典型于双边市场：司机多了，乘客等待时间更短；乘客多了，司机收入更高。两侧用户通过平台中介产生价值，但不直接互动。</div>
+      <div class="ne-type-examples">
+        <span class="ne-example-tag">Uber</span>
+        <span class="ne-example-tag">Airbnb</span>
+        <span class="ne-example-tag">App Store</span>
+        <span class="ne-example-tag">淘宝</span>
+      </div>
+    </div>
+    <div class="ne-type">
+      <div class="ne-type-num">03</div>
+      <div class="ne-type-title">Data Network Effects</div>
+      <div class="ne-type-cn">数据网络效应</div>
+      <div class="ne-type-desc">用户越多 → 数据越多 → 模型越好 → 产品越好 → 吸引更多用户。这是 AI 时代最重要的网络效应类型，也是为何先动优势在数据密集型产品里如此关键。</div>
+      <div class="ne-type-examples">
+        <span class="ne-example-tag">Google Search</span>
+        <span class="ne-example-tag">Spotify</span>
+        <span class="ne-example-tag">Waze</span>
+        <span class="ne-example-tag">TikTok</span>
+      </div>
+    </div>
+    <div class="ne-type">
+      <div class="ne-type-num">04</div>
+      <div class="ne-type-title">Social Network Effects</div>
+      <div class="ne-type-cn">社交网络效应</div>
+      <div class="ne-type-desc">用户通过平台建立身份认同、地位和归属感。「所有人都在 LinkedIn 上」本身就是留在 LinkedIn 的理由。这种效应更难量化，但往往是最强的心理锁定机制。</div>
+      <div class="ne-type-examples">
+        <span class="ne-example-tag">LinkedIn</span>
+        <span class="ne-example-tag">Facebook</span>
+        <span class="ne-example-tag">GitHub</span>
+        <span class="ne-example-tag">Stack Overflow</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Network Value Curve -->
+  <div class="curve-container">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;margin-top:32px;">网络价值曲线</div>
+    <div class="curve-wrap">
+      <div class="curve-cold-zone"></div>
+      <div class="curve-cold-label">冷启动区域<br>（价值接近零）</div>
+      <div class="curve-inflect-label">临界质量 → 价值拐点</div>
+      <svg class="curve-svg" viewBox="0 0 600 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid lines -->
+        <line x1="0" y1="40" x2="600" y2="40" stroke="#dedad2" stroke-width="0.5"/>
+        <line x1="0" y1="80" x2="600" y2="80" stroke="#dedad2" stroke-width="0.5"/>
+        <line x1="0" y1="120" x2="600" y2="120" stroke="#dedad2" stroke-width="0.5"/>
+        <!-- Cold start flat region then exponential curve -->
+        <path d="M 20 145 C 80 143, 140 140, 180 138 C 220 136, 240 118, 260 95 C 280 70, 310 45, 360 28 C 400 16, 460 10, 580 6" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Virality threshold marker -->
+        <line x1="185" y1="20" x2="185" y2="155" stroke="var(--amber-mid)" stroke-width="1" stroke-dasharray="4 3"/>
+        <!-- Labels -->
+        <text x="20" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a8780">0</text>
+        <text x="565" y="155" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a8780">n</text>
+        <text x="8" y="44" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a8780">High</text>
+        <text x="8" y="149" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a8780">Low</text>
+      </svg>
+    </div>
+    <div class="curve-x-labels">
+      <span>用户数量 →</span>
+      <span>价值爆炸增长</span>
+    </div>
+  </div>
+
+  <div class="cold-start-box">
+    <div class="cold-start-title">冷启动问题（The Cold Start Problem）</div>
+    <div class="cold-start-text">网络效应是一把双刃剑。<strong>在达到临界质量之前，产品对每一个新用户来说价值为零</strong>——没有联系人的 WhatsApp，没有司机的 Uber，没有卖家的 Amazon。这个「临界质量之前的死亡区域」就是冷启动问题。解法：人工构建初始网络（Airbnb 从 Craigslist 导流）、地理聚焦（Uber 先拿下旧金山单个城市）、借助现有网络（WhatsApp 导入手机通讯录）。</div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">网络效应框架有两种用法：分析（我的产品有网络效应吗？是哪种？）和设计（如何在产品里故意植入网络效应机制？）</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🏗️</div>
+      <div class="sc-title">平台产品设计</div>
+      <div class="sc-desc">从第一天就设计好哪一侧先增长、如何解决鸡和蛋问题，决定了平台能否活过冷启动阶段。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌐</div>
+      <div class="sc-title">社交产品增长</div>
+      <div class="sc-desc">设计病毒传播循环、社交图谱导入、邀请机制——每一个功能决策都应该回答「这如何加强网络效应？」</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">双边市场策略</div>
+      <div class="sc-desc">决定先发展哪一侧、补贴哪一侧、如何防止两侧绕过平台直接交易（disintermediation）。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔒</div>
+      <div class="sc-title">竞争壁垒分析</div>
+      <div class="sc-desc">评估竞争对手的网络效应强度，判断进入某个市场的难度和时机，以及是否值得挑战在位者。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">融资叙事构建</div>
+      <div class="sc-desc">向投资人解释为什么你的产品会形成护城河——「我们有直接网络效应，每新增一个用户价值增加的幂次增长」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>WhatsApp 的网络效应策略<br>（2009–2014）</h2>
+  <p class="prose">2009 年，即时通讯 App 市场已经有数十个玩家：BBM、Line、Kik、Viber、Skype……每一个都在试图建立网络效应。WhatsApp 用一个产品决策解决了所有人都在挣扎的冷启动问题。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">WhatsApp</div>
+        <div class="case-subtitle">5 年 · 4.5 亿用户 · 55 名员工 · 190 亿美元 · 2009–2014</div>
+      </div>
+      <div class="case-year-badge">2009–2014</div>
+    </div>
+
+    <!-- core insight -->
+    <div class="case-panel" style="grid-column: 1 / -1; background: var(--amber-light); border-color: var(--amber-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title" style="color: var(--amber); font-size: 15px;">那个解决冷启动的洞察</div>
+      </div>
+      <div style="font-family:'Fraunces',serif; font-size:20px; font-weight:300; color:var(--amber); line-height:1.5; margin-bottom:12px;">
+        「你的网络早就存在了——它就在你的手机通讯录里。」
+      </div>
+      <div style="font-size:13px; color:var(--ink2);">WhatsApp 不需要让用户建立一个新的社交图谱。它直接把手机通讯录导入，绿色标记已在 WhatsApp 的联系人。用户打开 App 的第一秒，就发现已有十几个朋友在等他。<strong>冷启动问题通过借用现有网络被绕过了。</strong></div>
+    </div>
+
+    <!-- viral loop -->
+    <div class="viral-loop">
+      <div class="viral-loop-title">WhatsApp 的病毒增长循环</div>
+      <div class="loop-steps">
+        <div class="loop-step">
+          <div class="loop-step-num">01</div>
+          <div class="loop-step-label">Install</div>
+          <div class="loop-step-text">下载 WhatsApp，<strong>自动导入手机通讯录</strong>，立即看到哪些联系人已在使用</div>
+          <div class="loop-arrow">›</div>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-num">02</div>
+          <div class="loop-step-label">Hook</div>
+          <div class="loop-step-text">绿色标记已注册用户，<strong>即时价值实现</strong>——不用等网络建立就能发消息</div>
+          <div class="loop-arrow">›</div>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-num">03</div>
+          <div class="loop-step-label">Viral</div>
+          <div class="loop-step-text">向未注册联系人发消息时，对方收到 SMS：「你的朋友 X 在用 WhatsApp」<strong>直接社交压力</strong></div>
+          <div class="loop-arrow">›</div>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-num">04</div>
+          <div class="loop-step-label">Cluster</div>
+          <div class="loop-step-text">地理聚集效应：先在印度、巴西、欧洲特定市场形成<strong>密集网络</strong>，再向外扩散</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">网络效应的类型与强度</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span><strong>直接网络效应</strong>：通讯 App 的核心，连接越多人价值越高</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span><strong>地理聚集效应</strong>：先在特定国家达到临界质量，再扩张</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span><strong>沉没成本锁定</strong>：所有对话历史在 WhatsApp，迁移成本极高</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span><strong>跨国连接壁垒</strong>：在 FB Messenger 弱势的市场建立网络护城河</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📈</div>
+        <div class="panel-title">护城河的证明</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Facebook 2014 年以 $190 亿收购，创下史上最高单人员价格：$3.45 亿/人</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Facebook 收购后无法迁移用户至 Messenger——网络效应已地理性锚定</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>在印度、巴西、欧洲等核心市场，竞品至今难以撼动</span></div>
+      </div>
+    </div>
+
+    <!-- metrics -->
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">4.5 亿</div>
+        <div class="metric-label">5 年内用户数（无营销预算）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">55 人</div>
+        <div class="metric-label">被收购时的员工总数</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">$190 亿</div>
+        <div class="metric-label">Facebook 收购价格（2014）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>网络效应设计最常见的五个错误</h2>
+  <p class="prose">网络效应是最被滥用的产品概念之一。「我们有网络效应」是很多 Pitch Deck 里最不经推敲的一句话。这五个错误帮你区分真正的网络效应和一厢情愿。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>不是所有产品都能有网络效应——强行植入反而损害产品。</strong>大多数 SaaS 工具（CRM、文档编辑器）没有真正的网络效应。「分享功能」不等于网络效应。问自己：如果用户数量减半，产品是否变得更没价值？如果不是，你没有网络效应。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>不解决冷启动问题，网络效应永远不会启动。</strong>在冷启动阶段，产品没有网络效应带来的价值，但有所有构建网络的成本。需要用非网络效应的方式（直接销售、内容、工具价值）撑过死亡谷，直到网络开始自增强。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>把病毒性（Virality）和网络效应混淆。</strong>病毒性让用户增加，网络效应让用户留下。一个营销活动可以带来病毒性增长，但不会创造网络效应。WhatsApp 的网络效应是留存机制，不是获客机制。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>为错误的网络效应类型设计产品。</strong>试图为一个自然具有直接网络效应的产品引入间接网络效应（比如给通讯 App 加「内容平台」），往往分散焦点，削弱核心网络。先诊断你的产品天然适合哪种类型，再设计。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>让双边市场的主导侧提取过多价值，破坏整个网络。</strong>Uber 对司机抽佣越来越高，司机开始流失，等待时间增加，乘客也流失。双边市场的核心设计原则：确保两侧都能从网络效应中获益，任何一侧感到被剥削，整个网络开始瓦解。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从电话网络到平台经济：网络效应理论的百年演进</h2>
+  <p class="prose">网络效应的核心洞见——网络的价值随用户数量增长而非线性提升——最早可追溯至 19 世纪末的电话工业，但直到 1980 年代才被信息技术领域正式理论化。从 Metcalfe 定律到 Andreessen Horowitz 对平台护城河的系统论述，网络效应经历了从工程观察到商业战略核心原则的完整演变。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1908</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Theodore Vail 与贝尔电话的网络垄断论述</div>
+        <div class="tl-detail">AT&T 总裁 Theodore Vail 在年报中首次以商业语言描述了电话网络的规模价值：每一个新用户的加入都让既有所有用户受益。这一论断为贝尔系统的垄断扩张提供了商业逻辑，也是有据可查的最早"网络效应"商业论述。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Robert Metcalfe 提出网络价值平方定律</div>
+        <div class="tl-detail">以太网发明者 Robert Metcalfe 在推广 3Com 以太网设备时提出：网络的价值与节点数的平方成正比（V ∝ n²），即著名的梅特卡夫定律。这一公式最初是销售工具，后被学界和投资界广泛引用，成为衡量网络规模价值的标准表达式。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1994</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Brian Arthur 发表正反馈与锁定效应研究</div>
+        <div class="tl-detail">经济学家 W. Brian Arthur 在《哈佛商业评论》发表论文，系统分析了技术市场中正反馈循环如何导致"赢家通吃"格局，并将网络效应确立为高技术行业竞争优势的核心机制。这项研究为后来的平台经济学奠定了理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2004–2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Facebook、YouTube 等平台将网络效应效应具象化</div>
+        <div class="tl-detail">Facebook 的病毒式增长让"网络效应"从抽象理论变为可观察的商业现实：用户加入是因为朋友在上面，朋友在上面又因为更多朋友加入。Reid Hoffman、Peter Thiel 等硅谷创投人开始将"是否具备网络效应"列为早期投资的首要评判标准。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2016</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">a16z 系统化平台网络效应分析框架</div>
+        <div class="tl-detail">Andreessen Horowitz 合伙人 Andrew Chen 及 NFX 基金的 James Currier 相继发表深度研究，将网络效应细分为直接、间接、双边、数据、社交等多种类型，并量化分析其对估值和竞争壁垒的影响。这套分类体系被 VC 和产品团队广泛采用，成为平台战略分析的标准语言。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-growth-flywheel.html">
+      <span class="rt-e-name">增长飞轮</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：将网络效应嵌入增长飞轮的正向循环</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-platform-ecosystem-canvas.html">
+      <span class="rt-e-name">平台生态系统画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：识别网络效应后设计平台生态系统结构</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-aarrr.html">
+      <span class="rt-e-name">AARRR 海盗指标</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：追踪网络效应对各阶段增长指标的影响</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-business-model-canvas.html">
+      <span class="rt-e-name">商业模式画布</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将网络效应优势纳入整体商业模式设计</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='network-effects';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

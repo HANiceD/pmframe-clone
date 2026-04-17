@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>冰山模型 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+  --ocean-1: #eef3fb;
+  --ocean-2: #dbe6f6;
+  --ocean-3: #bccfe8;
+  --ocean-4: #6f8fb8;
+
+  --amber: #183259;
+  --amber-rgb: 24, 50, 89;
+  --amber-light: #eff3fa;
+  --amber-light-rgb: 239, 243, 250;
+  --amber-mid: #647b9e;
+  --amber-mid-rgb: 100, 123, 158;
+  --amber-ink: #162944;
+  --amber-ink-rgb: 22, 41, 68;
+  --teal: #1a3a6b;
+  --teal-rgb: 26, 58, 107;
+  --teal-light: #e8eef8;
+  --teal-light-rgb: 232, 238, 248;
+  --teal-mid: #8b9db9;
+  --teal-mid-rgb: 139, 157, 185;
+  --rose: #172e50;
+  --rose-rgb: 23, 46, 80;
+  --rose-light: #ecf1f9;
+  --rose-light-rgb: 236, 241, 249;
+  --rose-mid: #8194b2;
+  --rose-mid-rgb: 129, 148, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── ICEBERG VISUALIZATION ── */
+.iceberg-wrap { margin-top: 40px; }
+
+.iceberg-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* The iceberg diagram */
+.iceberg-diagram {
+  position: relative;
+}
+
+.water-line-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal);
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 4px 0;
+}
+.water-line-label::after {
+  content: '';
+  flex: 1; height: 2px;
+  background: linear-gradient(to right, var(--teal), transparent);
+}
+
+/* Above water */
+.ice-above {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  padding: 20px;
+  position: relative;
+}
+.ice-above-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 6px;
+}
+.ice-above-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.ice-above-q { font-size: 12px; color: var(--ink3); margin-bottom: 12px; }
+.ice-above-example {
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px; color: var(--ink2);
+  font-style: italic;
+}
+
+/* Water separator */
+.water-sep {
+  height: 4px;
+  background: linear-gradient(to right, var(--ocean-3), var(--ocean-2));
+  position: relative;
+}
+.water-sep::before {
+  content: '水面';
+  position: absolute;
+  right: 0; top: -10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--teal);
+  letter-spacing: 0.08em;
+}
+
+/* Below water levels */
+.ice-below {
+  display: flex;
+  flex-direction: column;
+}
+
+.ice-level {
+  padding: 18px 20px;
+  border-left: 1px solid;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  position: relative;
+}
+.ice-level-1 {
+  background: var(--ocean-1);
+  border-color: rgba(var(--teal-rgb), 0.22);
+}
+.ice-level-2 {
+  background: var(--ocean-2);
+  border-color: rgba(var(--teal-rgb), 0.18);
+}
+.ice-level-3 {
+  background: var(--ocean-3);
+  border-color: rgba(var(--amber-rgb), 0.2);
+  border-radius: 0 0 10px 10px;
+}
+
+.ice-level-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.ice-depth-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 6px; border-radius: 3px;
+}
+.depth-1 { background: rgba(var(--teal-rgb),0.1); color: var(--teal); }
+.depth-2 { background: rgba(var(--teal-rgb),0.14); color: var(--amber-ink); }
+.depth-3 { background: rgba(var(--amber-rgb),0.14); color: var(--amber-ink); }
+
+.ice-level-title { font-size: 14px; font-weight: 600; }
+.l1 .ice-level-title { color: var(--teal); }
+.l2 .ice-level-title { color: var(--amber-ink); }
+.l3 .ice-level-title { color: var(--amber-ink); }
+.ice-level-q { font-size: 11px; color: var(--teal); margin-bottom: 6px; font-style: italic; }
+.ice-level-example { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.l2 .ice-level-example, .l3 .ice-level-example { color: var(--ink2); }
+
+/* Right side: annotation */
+.iceberg-annotation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+.annot-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.annot-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.dot-surface { background: var(--ink3); }
+.dot-l1 { background: var(--teal-light); border: 1px solid var(--teal); }
+.dot-l2 { background: var(--ocean-2); border: 1px solid rgba(var(--teal-rgb), 0.45); }
+.dot-l3 { background: var(--ocean-3); border: 1px solid rgba(var(--amber-rgb), 0.35); }
+.annot-content { flex: 1; }
+.annot-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.annot-text { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+.annot-leverage {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+  margin-top: 4px;
+}
+.lev-low { color: var(--rose); }
+.lev-mid { color: var(--amber-ink); }
+.lev-high { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* Toyota iceberg levels */
+.toyota-iceberg {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.toyota-level {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.toyota-level:last-child { border-bottom: none; }
+.toyota-level-tag {
+  padding: 16px 20px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--line);
+}
+.toyota-level-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.toyota-level-eng { font-size: 13px; font-weight: 600; }
+.toyota-level-content {
+  padding: 16px 20px;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.toyota-level-content strong { color: var(--ink); }
+.lv-event { background: var(--paper2); }
+.lv-event .toyota-level-name { color: var(--ink3); }
+.lv-event .toyota-level-eng { color: var(--ink); }
+.lv-pattern { background: var(--ocean-1); }
+.lv-pattern .toyota-level-name { color: var(--teal); }
+.lv-pattern .toyota-level-eng { color: var(--teal); }
+.lv-structure { background: var(--ocean-2); }
+.lv-structure .toyota-level-name { color: var(--amber-ink); }
+.lv-structure .toyota-level-eng { color: var(--amber-ink); }
+.lv-mental { background: var(--ocean-3); }
+.lv-mental .toyota-level-name { color: var(--amber-ink); }
+.lv-mental .toyota-level-eng { color: var(--amber-ink); }
+.lv-pattern .toyota-level-content { color: var(--ink2); }
+.lv-structure .toyota-level-content { color: var(--ink2); }
+.lv-mental .toyota-level-content { color: var(--ink2); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.4);
+  border-radius: 8px;
+  border: 1px solid rgba(var(--teal-rgb), 0.16);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber-ink); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--ink2); }
+.metric-divider { width: 1px; background: rgba(var(--teal-rgb), 0.16); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid rgba(var(--teal-rgb), 0.12);
+  border-radius: 8px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.24);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber-ink); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .iceberg-layout { grid-template-columns: 1fr; }
+  .toyota-level { grid-template-columns: 1fr; }
+  .toyota-level-tag { border-right: none; border-bottom: 1px solid var(--line); }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#16 · 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>冰山<em>模型</em></h1>
+  <p class="hero-desc">问题的表层是事件，水面下依次是模式、结构和心智模式。只处理事件是治标，改变结构才是治本。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/iceberg-model.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>同样的问题，为什么总是反复出现？</h2>
+  <p class="prose">每个组织都有「老问题」——那些被修复过无数次、却总是以不同形式卷土重来的问题。每次出现，团队都花时间「处理」，情况短暂改善，然后再次恶化。</p>
+  <p class="prose">这是因为大多数团队只在<strong>事件层（Events）</strong>操作：看到用户流失率上升就分析本周的指标变化，看到线上 Bug 就修复这个 Bug，看到团队冲突就调解这次冲突。每次「处理」都是真实的，但问题的根源从未被触及。</p>
+  <p class="prose">冰山模型（Iceberg Model）来自系统思维（Systems Thinking）的核心洞察：<strong>任何可见的事件，都只是更深层系统结构的表面症状</strong>。水面以上是我们能看见、能直接反应的事件。水面以下依次是：</p>
+  <p class="prose">• <strong>模式层（Patterns）</strong>：这个事件是否反复发生？有什么趋势？<br>• <strong>结构层（Structures）</strong>：是什么制度、激励、流程造成了这些模式？<br>• <strong>心智模式层（Mental Models）</strong>：是什么样的集体信念和假设，创造了这些结构？</p>
+  <p class="prose">真正的改变只能发生在结构层和心智模式层。在事件层的反应再迅速，也只是治标。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四层冰山 · 从事件到心智模式</h2>
+  <p class="prose">以「用户流失率突然上升」为例，展示如何用冰山模型逐层下潜，从可见症状追溯到真正的系统根因。</p>
+
+  <div class="iceberg-wrap">
+    <div class="iceberg-layout">
+      <!-- Left: The iceberg diagram -->
+      <div class="iceberg-diagram">
+
+        <!-- Above water label -->
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;">水面以上</div>
+
+        <!-- Above water block -->
+        <div class="ice-above">
+          <div class="ice-above-label">事件层 · Events</div>
+          <div class="ice-above-title">什么正在发生？</div>
+          <div class="ice-above-q">「这件事今天发生了。」</div>
+          <div class="ice-above-example">「本周用户流失率突然上升了 15%。」</div>
+        </div>
+
+        <!-- Water line -->
+        <div style="height:6px;background:linear-gradient(to right,var(--ocean-3),var(--ocean-2),var(--ocean-3));position:relative;margin:0;">
+          <div style="position:absolute;right:8px;top:-14px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--teal);letter-spacing:0.06em;">── 水 面 ──</div>
+        </div>
+
+        <!-- Below water label -->
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin:8px 0 0 0;">水面以下</div>
+
+        <!-- Level 1: Patterns -->
+        <div class="ice-level ice-level-1 l1">
+          <div class="ice-level-header">
+            <span class="ice-depth-badge depth-1">第一层</span>
+            <span class="ice-level-title">模式层 · Patterns</span>
+          </div>
+          <div class="ice-level-q">「这个趋势已经持续多久了？」</div>
+          <div class="ice-level-example">流失率其实在过去 6 个月里缓慢爬升，只是本周触发了警报阈值。每次产品发布后 2 周内流失率都会小幅上升。</div>
+        </div>
+
+        <!-- Level 2: Structures -->
+        <div class="ice-level ice-level-2 l2">
+          <div class="ice-level-header">
+            <span class="ice-depth-badge depth-2">第二层</span>
+            <span class="ice-level-title">结构层 · Structures</span>
+          </div>
+          <div class="ice-level-q">「是什么制度造成了这些模式？」</div>
+          <div class="ice-level-example">发布流程不包含「用户影响评估」环节。OKR 对「发布速度」有量化指标，对「用户体验连续性」没有。产品与客服之间没有信息流转机制。</div>
+        </div>
+
+        <!-- Level 3: Mental Models -->
+        <div class="ice-level ice-level-3 l3">
+          <div class="ice-level-header">
+            <span class="ice-depth-badge depth-3">第三层</span>
+            <span class="ice-level-title">心智模式层 · Mental Models</span>
+          </div>
+          <div class="ice-level-q">「是什么集体信念创造了这些结构？」</div>
+          <div class="ice-level-example">「快速发布比稳定体验更重要。」「用户会适应变化。」「流失是获客问题，不是产品问题。」这些隐性假设决定了所有结构的设计方式。</div>
+        </div>
+      </div>
+
+      <!-- Right: Annotations -->
+      <div class="iceberg-annotation">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;">各层杠杆力对比</div>
+
+        <div class="annot-item">
+          <div class="annot-dot dot-surface"></div>
+          <div class="annot-content">
+            <div class="annot-title">事件层（可见）</div>
+            <div class="annot-text">最容易反应，影响最小。每次处理只是暂时压制症状，问题不会消失。</div>
+            <div class="annot-leverage lev-low">杠杆力 · 低</div>
+          </div>
+        </div>
+
+        <div class="annot-item">
+          <div class="annot-dot dot-l1"></div>
+          <div class="annot-content">
+            <div class="annot-title">模式层（趋势）</div>
+            <div class="annot-text">识别趋势让预测成为可能。可以为预防性行动提供依据，但仍是症状层面。</div>
+            <div class="annot-leverage lev-low">杠杆力 · 低–中</div>
+          </div>
+        </div>
+
+        <div class="annot-item">
+          <div class="annot-dot dot-l2"></div>
+          <div class="annot-content">
+            <div class="annot-title">结构层（规则与激励）</div>
+            <div class="annot-text">改变结构能改变行为模式。修改流程、重设激励、建立反馈机制都是结构层干预。这里有真正的杠杆。</div>
+            <div class="annot-leverage lev-high">杠杆力 · 高</div>
+          </div>
+        </div>
+
+        <div class="annot-item">
+          <div class="annot-dot dot-l3"></div>
+          <div class="annot-content">
+            <div class="annot-title">心智模式层（信念）</div>
+            <div class="annot-text">最难改变，但影响最深远。改变集体信念能改变一切结构。领导力和文化变革都发生在这一层。</div>
+            <div class="annot-leverage lev-high">杠杆力 · 最高</div>
+          </div>
+        </div>
+
+        <!-- Key insight box -->
+        <div style="margin-top:16px;padding:16px 18px;background:rgba(var(--teal-light-rgb),0.7);border:1px solid rgba(var(--teal-rgb),0.18);border-radius:8px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">核心洞察</div>
+          <div style="font-size:13px;color:var(--ink2);line-height:1.6;">大多数「解决方案」停留在事件层，因为那里最直观、最快速、最容易被汇报为「完成」。但事件层干预不会改变系统，只会制造「忙碌感」。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">冰山模型特别适合处理「反复出现」的问题。如果一个问题只出现一次，直接修复即可。如果同样的问题以不同形式一再出现，说明系统结构需要被审视。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🐛</div>
+      <div class="sc-title">反复出现的产品 Bug</div>
+      <div class="sc-desc">同类型 Bug 不断以不同面貌出现，说明测试流程、代码审查机制或技术规范存在结构性缺口，而非个人失误。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💬</div>
+      <div class="sc-title">长期存在的团队冲突</div>
+      <div class="sc-desc">同样的人之间反复出现矛盾，往往不是个性问题，而是职责边界不清、激励错位或信息不对称的结构性问题。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">用户在同一位置持续流失</div>
+      <div class="sc-desc">如果特定步骤的转化率始终无法提升，即使界面改了多次，说明背后有更深的认知障碍或预期错位，不是 UI 问题。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏛️</div>
+      <div class="sc-title">组织机能障碍诊断</div>
+      <div class="sc-desc">当「效率低下」「执行力差」「沟通断层」成为组织的长期标签，这些症状背后有需要被识别的结构性原因。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">市场份额持续侵蚀</div>
+      <div class="sc-desc">对手不断蚕食市场，而每次「反击方案」只能短暂应对，说明竞争优势的结构本身需要被重新审视。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">需求总是一再被提出</div>
+      <div class="sc-desc">同一个功能需求不断从用户和内部冒出来，每次都被「评估」后搁置，说明有一个尚未被解决的结构性需求存在。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>丰田召回危机（2010）<br>从事件应对到心智模式重建</h2>
+  <p class="prose">2010 年，丰田因油门踏板粘连问题召回超过 800 万辆汽车，这是汽车历史上规模最大的召回之一。表面上，这是一个工程问题——油门踏板的机械设计存在缺陷。但冰山模型的分析揭示，这次危机是一个系统性失败，而非单一工程失误。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">丰田汽车</div>
+        <div class="case-subtitle">2010 年大规模召回危机 · 系统思维分析</div>
+      </div>
+      <div class="case-year-badge">2009–2010</div>
+    </div>
+
+    <!-- Toyota Iceberg -->
+    <div class="toyota-iceberg">
+      <div class="toyota-level lv-event">
+        <div class="toyota-level-tag">
+          <div class="toyota-level-name">事件层</div>
+          <div class="toyota-level-eng">Events</div>
+        </div>
+        <div class="toyota-level-content">
+          <strong>油门踏板粘连导致多起加速失控事故</strong>，至少 37 人死亡。2009 年底丰田开始召回，2010 年 1 月被迫在美国暂停销售，股价单周下跌超 15%。
+        </div>
+      </div>
+      <div class="toyota-level lv-pattern">
+        <div class="toyota-level-tag">
+          <div class="toyota-level-name">模式层</div>
+          <div class="toyota-level-eng">Patterns</div>
+        </div>
+        <div class="toyota-level-content">
+          <strong>这不是第一次大规模召回</strong>：2005–2010 年间，丰田因不同问题已进行了多次召回。客户投诉系统中，相关信号早在 2007 年就出现，但没有被升级处理。丰田的质量排名在 2000 年代后期持续下滑。
+        </div>
+      </div>
+      <div class="toyota-level lv-structure">
+        <div class="toyota-level-tag">
+          <div class="toyota-level-name">结构层</div>
+          <div class="toyota-level-eng">Structures</div>
+        </div>
+        <div class="toyota-level-content">
+          <strong>急速扩张带来的供应商压力</strong>：2000 年代，丰田以超越 GM 成为全球销量第一为目标，对供应商施加了大幅降本要求。质量审核流程在快速扩张期被简化。<strong>内部投诉机制</strong>激励了「不报告问题」而非「解决问题」的行为——报告问题会被视为影响生产节奏。
+        </div>
+      </div>
+      <div class="toyota-level lv-mental">
+        <div class="toyota-level-tag">
+          <div class="toyota-level-name">心智模式层</div>
+          <div class="toyota-level-eng">Mental Models</div>
+        </div>
+        <div class="toyota-level-content">
+          <strong>「制造效率高于一切」</strong>：丰田生产方式（TPS）的核心精神是消除浪费，但在扩张期这一价值观被扭曲为「速度优先于质量审查」。领导层隐性地传递了「销量目标不可妥协」的信号，这个信念渗透进了整个供应链的决策方式。
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">800万</div>
+        <div class="metric-label">召回车辆数量</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">48亿</div>
+        <div class="metric-label">美元罚款与和解金额</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1</div>
+        <div class="metric-label">需要改变的核心心智模式：「效率 vs. 安全」</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">丰田的心智模式层变革</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>丰田章男亲自向国会道歉，公开承认公司「在追求增长中迷失了方向」——这是对心智模式的公开重置</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>重建「安全第一、质量第二、销量第三」的价值观层级，修改了绩效评估体系（结构层）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>设立全球质量特别委员会，让一线工人有权叫停生产线（与原 TPS 精神回归）</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>只修复踏板设计（事件层）不够——同样的心智模式会在下一个零部件上产生下一次危机</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>心智模式的改变需要领导者亲身示范，而不只是制度修订——这是为何丰田章男必须亲自出面</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>危机是罕见的「被允许改变心智模式」的时刻，错过这个窗口，系统会回到原来的轨道</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 常见误区 -->
+<section>
+  <div class="section-label"><span>05</span> 常见误区</div>
+  <h2>使用冰山模型的五个常见错误</h2>
+  <p class="prose">冰山模型要求团队愿意追问「更深的原因」，这在组织中并不自然——深挖往往意味着揭示不舒适的真相，包括对现有制度和领导决策的质疑。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>分析停留在模式层，以为「发现趋势」就是完成了分析。</strong>「用户流失率在每次发布后上升，这是一个模式」——这只是冰山的第一层。模式层告诉你「发生了什么」，但不告诉你「为什么」。必须继续追问结构层和心智模式层。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>把结构层视为固定不变的约束，而非可以改变的设计。</strong>「流程就是这样的，我们改不了」「激励机制是公司定的」——这类思维让结构层分析变成了抱怨清单。结构是人设计的，也可以被人重新设计。识别结构问题的目的是为了改变它。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>在个人层面而非系统层面归因——责怪个人，而非检视系统。</strong>「这个问题是因为那个人决策失误」通常是在事件层面归因。系统思维的核心洞察是：<strong>好人在糟糕的系统里也会产出糟糕的结果</strong>。聚焦在「系统为什么允许这件事发生」，而非「谁的错」。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>识别了所有层次，但没有对应到具体可行动的干预措施。</strong>冰山模型不是用来理解问题后就放弃的——每一层都应该对应具体的干预手段。事件层：应急措施。结构层：流程改造、激励重设。心智模式层：领导示范、文化叙事、团队仪式重构。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>把冰山模型当做分析框架，而不当做对话工具。</strong>最有效的冰山模型分析发生在团队对话中，而非个人独立完成后汇报结论。让相关的所有人一起「下潜」，过程中产生的共识比最终结论更有价值——因为只有理解了深层原因的人，才会愿意真正改变行为。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从文化人类学到系统思考的跨界认知框架</h2>
+  <p class="prose">冰山模型最早由美国人类学家Edward Hall在1976年的著作《超越文化》（Beyond Culture）中以文化冰山的形式提出，用于解释不同文化中"可见"与"隐性"层面的差异。此后，系统思考领域将这一隐喻进一步发展为分析事件、行为模式、结构与心智模式四个层次的通用分析框架，被广泛应用于组织诊断、产品问题分析与变革管理。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1976</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Edward Hall提出文化冰山概念</div>
+        <div class="tl-detail">美国人类学家Edward T. Hall在《超越文化》一书中将文化比作冰山，指出语言、习俗等可见行为只是水面以上的一小部分，而价值观、信念、思维方式等深层要素则隐藏在水面之下。这一隐喻深刻影响了跨文化沟通研究，也为后续系统思考工具的借鉴提供了原型。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">彼得·圣吉将系统思考引入组织学习</div>
+        <div class="tl-detail">彼得·圣吉（Peter Senge）在《第五项修炼》中系统阐述了系统思考的核心概念，强调组织问题往往根植于深层结构与心智模式，而非表层事件。书中提出的"冰山"式分层分析思路——从事件到行为模式、结构再到心智模式——奠定了现代冰山模型的理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1994</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">系统动力学教育者将模型工具化</div>
+        <div class="tl-detail">Waters Center for Systems Thinking等机构将冰山分析进一步结构化为可操作的工作坊工具，定义了事件、模式、结构、心智模式四个明确层次。这一工具化过程使冰山模型从抽象隐喻变为可教授、可复制的分析方法。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">引入产品与组织诊断领域</div>
+        <div class="tl-detail">随着精益、敏捷与设计思维的兴起，冰山模型被产品经理和组织顾问引入用户研究、根因分析与问题界定场景。从"用户抱怨"（事件）追溯到"使用习惯"（模式）再到"产品架构假设"（结构），冰山思维成为深度洞察的重要工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">心理学与UX领域的进一步融合</div>
+        <div class="tl-detail">冰山模型还与弗洛伊德意识/潜意识模型产生了广泛的文化关联，被应用于用户心理研究、品牌深层价值挖掘以及组织文化诊断。在产品管理实践中，它帮助团队超越表层需求，探索驱动用户行为的深层动机与系统结构。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-systems-thinking.html">
+      <span class="rt-e-name">系统思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：看见深层结构后理解系统动态</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-five-why.html">
+      <span class="rt-e-name">5 Why 分析</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：挖掘水面下各层级的根本原因</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-rca.html">
+      <span class="rt-e-name">根本原因分析（RCA）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：揭示隐藏层后系统化归因分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-cynefin.html">
+      <span class="rt-e-name">Cynefin 框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：判断问题所处的复杂度象限</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='iceberg-model';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

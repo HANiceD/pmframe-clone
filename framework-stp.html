@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>STP 市场定位 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP COMPONENTS ── */
+.map-triple {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.map-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map-card.accent-amber {
+  border-color: var(--teal-mid);
+  background: var(--amber-light);
+}
+.map-card-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.map-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.map-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.map-card-sub {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink3); line-height: 1.55;
+}
+
+/* ── CALLOUT BOX ── */
+.callout-box {
+  margin-top: 32px;
+  padding: 28px 32px;
+  background: var(--amber-light);
+  border: 1px solid var(--teal-mid);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  max-width: 680px;
+}
+.callout-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 12px;
+}
+.callout-text {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300; font-style: italic;
+  color: var(--ink); line-height: 1.7;
+}
+.callout-text em { color: var(--amber); font-style: normal; font-weight: 400; }
+
+/* ── POSITIONING MAP (Perception) ── */
+.perception-map-wrap {
+  margin-top: 32px;
+  max-width: 560px;
+}
+.perception-map {
+  width: 100%; aspect-ratio: 1 / 1;
+  max-width: 420px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper2);
+  overflow: visible;
+}
+.pm-axis-h {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px; background: var(--line);
+}
+.pm-axis-v {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px; background: var(--line);
+}
+.pm-label {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.pm-dot {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.pm-dot-label {
+  position: absolute;
+  font-size: 10px; color: var(--ink2);
+  white-space: nowrap;
+  background: var(--paper);
+  padding: 2px 6px; border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--teal-mid), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title {
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid var(--teal-mid);
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 16px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#67 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>STP <em>市场定位</em></h1>
+  <p class="hero-desc">Segmentation · Targeting · Positioning。市场营销学中最经典的战略框架——把异质的市场切分成片段，选择你能赢的战场，然后在用户心智中占据一个无可替代的位置。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/stp.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么你的产品无法同时取悦所有人？</h2>
+  <p class="prose">很多产品团队陷入「大市场陷阱」：既然所有人都可能用到我的产品，为什么不面向所有人？结果是产品定位模糊，营销语言对谁都有一点吸引力，但对谁都不够有力。STP 框架是市场营销学中最经典的解决方案。</p>
+  <p class="prose">STP 的逻辑很简单：市场是异质的（不同用户有不同需求），所以第一步是细分（Segmentation）；资源是有限的（你不能同时满足所有人），所以第二步是选择目标（Targeting）；竞争是存在的（用户有选择），所以第三步是建立独特定位（Positioning）。</p>
+  <p class="prose">对产品经理而言，STP 最重要的价值不在于营销，而在于迫使团队做出一个最难的决定：我们为谁而存在？这个决定一旦清晰，产品设计、功能优先级、GTM 策略都会变得更加聚焦。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三步走：从市场全景到精准定位</h2>
+  <p class="prose">STP 是一个顺序执行的框架，三个步骤相互依赖：细分是选择的基础，选择是定位的前提。每一步都必须足够具体，才能让下一步有意义。</p>
+
+  <div class="map-triple">
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">S</div>
+      <div class="map-card-title">市场细分 Segmentation</div>
+      <div class="map-card-desc">将整体市场切分为具有相似需求的子群体。常用维度：地理细分（区域、城市规模）、人口细分（年龄、收入、职业）、行为细分（使用频率、购买阶段）、心理细分（价值观、生活方式）。</div>
+      <div class="map-card-sub">好的细分标准：可度量、可触达、规模足够大、差异显著。不要为细分而细分——每个维度都应与你的产品决策相关。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">T</div>
+      <div class="map-card-title">目标选择 Targeting</div>
+      <div class="map-card-desc">评估各细分市场并选择1–3个重点目标。评估维度：市场规模（TAM/SAM）、增长率（是否在扩大）、竞争强度（你能赢吗？）、战略契合度（与你的核心能力匹配吗？）。</div>
+      <div class="map-card-sub">集中化策略（1个市场）风险高收益高；差异化策略（多个市场分别对待）资源消耗大；无差异策略适合极少数品类。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">P</div>
+      <div class="map-card-title">市场定位 Positioning</div>
+      <div class="map-card-desc">在目标用户心智中建立一个清晰、独特、有价值的位置。定位不是产品特性描述，而是「相对于竞争对手，你为目标用户带来什么独特价值」的一句话。</div>
+      <div class="map-card-sub">感知地图（Perceptual Map）是验证定位的利器——把你和竞品标注在二维坐标上，找到差异化空间。</div>
+    </div>
+  </div>
+
+  <!-- 定位声明模板 -->
+  <div class="callout-box">
+    <div class="callout-label">定位声明模板 · Positioning Statement Template</div>
+    <div class="callout-text">
+      「<em>[产品名]</em> 是为 <em>[目标用户]</em> 设计的 <em>[产品类型]</em>，
+      它能帮助他们 <em>[核心功能/价值]</em>，
+      与 <em>[竞争对手]</em> 不同的是，<em>[独特差异化]</em>。」
+    </div>
+  </div>
+
+  <!-- 感知地图可视化 -->
+  <div style="margin-top:40px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;">感知地图示例：流媒体市场定位</div>
+    <div style="position:relative;width:100%;max-width:480px;aspect-ratio:1/1;border:1px solid var(--line);border-radius:12px;background:var(--paper2);overflow:hidden;">
+      <!-- Axes -->
+      <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line);"></div>
+      <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);"></div>
+      <!-- Axis labels -->
+      <div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;">内容丰富</div>
+      <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;">内容有限</div>
+      <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);">价格高</div>
+      <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);">价格低</div>
+
+      <!-- Brand dots -->
+      <!-- Netflix: rich content, mid-high price → top-right quadrant -->
+      <div style="position:absolute;left:72%;top:22%;transform:translate(-50%,-50%);">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:16px;top:-4px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">Netflix</div>
+      </div>
+      <!-- Disney+: rich content, mid price -->
+      <div style="position:absolute;left:62%;top:32%;transform:translate(-50%,-50%);">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:16px;top:-4px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">Disney+</div>
+      </div>
+      <!-- YouTube Premium: mid content, low price -->
+      <div style="position:absolute;left:80%;top:60%;transform:translate(-50%,-50%);">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;right:16px;top:-4px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">YouTube</div>
+      </div>
+      <!-- HBO Max: rich, premium -->
+      <div style="position:absolute;left:38%;top:18%;transform:translate(-50%,-50%);">
+        <div style="width:12px;height:12px;border-radius:50%;background:#7b5ea7;border:2px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,0.2);"></div>
+        <div style="position:absolute;left:16px;top:-4px;font-size:10px;color:var(--ink2);white-space:nowrap;background:var(--paper);padding:2px 6px;border-radius:4px;border:1px solid var(--line);">HBO Max</div>
+      </div>
+      <!-- 机会空间 label -->
+      <div style="position:absolute;left:20%;top:68%;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--amber);letter-spacing:0.04em;white-space:nowrap;background:var(--amber-light);padding:3px 8px;border-radius:4px;border:1px dashed var(--teal-mid);">机会空间?</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候应该用 STP？</h2>
+  <p class="prose">STP 是一个战略级框架，适合在产品生命周期的关键节点使用——不适合每周使用，但每次重大方向决策前都值得过一遍。</p>
+
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">新产品上市策略规划</div>
+      <div class="sc-desc">在 GTM 策略制定前，用 STP 明确「为谁」「对抗谁」「说什么」——这三个问题的答案直接决定上市成败。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚔️</div>
+      <div class="sc-title">竞品重新定位应对</div>
+      <div class="sc-desc">当主要竞品调整定位时，用 STP 重新审视自己的目标细分，判断是跟进还是找到竞品撤退留下的空间。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🗺️</div>
+      <div class="sc-title">进入新市场细分</div>
+      <div class="sc-desc">评估是否进入新的地理市场或用户群体时，用 STP 系统性评估新细分的吸引力和你的竞争优势匹配度。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎨</div>
+      <div class="sc-title">品牌刷新和重新定位</div>
+      <div class="sc-desc">品牌老化或与目标用户脱节时，从细分重新审视：目标用户变了吗？竞争格局变了吗？定位声明还有效吗？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📦</div>
+      <div class="sc-title">多产品线差异化管理</div>
+      <div class="sc-desc">当公司拥有多个产品时，用 STP 确保每个产品面向不同细分市场，避免内耗和自相残杀（cannibalization）。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📣</div>
+      <div class="sc-title">精准营销内容规划</div>
+      <div class="sc-desc">内容策略和广告创意的根基是清晰的目标细分——知道为谁写、写什么，才能让每一分营销预算都精准发力。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Netflix 从 DVD 到流媒体的<br>STP 重构（2007–2010）</h2>
+  <p class="prose">2007 年，Netflix 面临战略转折点：DVD 租赁市场见顶，数字化浪潮不可逆转。当时 CEO Reed Hastings 面临一个根本性问题：流媒体时代的 Netflix 应该为谁服务，凭什么赢？这是一次教科书级别的 STP 重构。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Netflix</div>
+        <div class="case-subtitle">从 DVD 租赁到流媒体平台的战略重定位</div>
+      </div>
+      <div class="case-year-badge">2007–2010</div>
+    </div>
+
+    <!-- STP Analysis Panel -->
+    <div class="case-panel" style="grid-column:1/-1;background:var(--amber-light);border-color:var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">🔍</div>
+        <div class="panel-title" style="color:var(--amber);font-size:15px;">STP 重构分析</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:300;color:var(--amber);line-height:1;margin-bottom:8px;">S</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">重新细分用户群体</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">从「DVD 租赁用户」重新细分为：<strong>连续观看重度用户</strong>（追剧族）、随机观看轻度用户、家庭娱乐观众。三类用户的需求和付费意愿差异显著。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:300;color:var(--amber);line-height:1;margin-bottom:8px;">T</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">选择核心目标细分</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">选择「连续剧重度消费者」作为核心目标——他们愿意为订阅付费，粘性高（追完一季立刻追下一季），且对内容多样性要求高，是流媒体商业模式的完美用户。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:300;color:var(--amber);line-height:1;margin-bottom:8px;">P</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">重新定位品牌心智</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">从「最方便的 DVD 租赁服务」→「<strong>你的个人专属影视内容平台</strong>」。个性化推荐算法成为核心差异化，定位从便利性转向个人化体验。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">⚡</div>
+        <div class="panel-title">定位重构的关键动作</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">1</div><span><strong>2007 年：</strong>同时保留 DVD 业务，推出流媒体服务，明确告知用户「这是未来」，用双轨过渡降低存量用户流失风险。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">2</div><span><strong>2008–2009 年：</strong>大规模投入推荐算法（Netflix Prize 竞赛），把「个人化」做到竞品无法复制的深度，建立技术护城河。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">3</div><span><strong>2010 年：</strong>内容目录从约 1 万部扩充至超 2 万部，「内容丰富度」成为与竞品（Hulu、iTunes）的核心差异化维度。</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📈</div>
+        <div class="panel-title">定位成功的信号</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>「Netflix 在看什么？」成为社交货币——用户主动分享观看记录，品牌完成从工具到生活方式的跃迁</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>追剧文化（binge-watching）这个词几乎被 Netflix 单独创造，品牌定位与用户行为深度绑定</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>2013 年推出自制剧《纸牌屋》，是定位逻辑的延续：从「帮你看别人的内容」升级为「创造只有我们才有的内容」</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">2000万</div>
+        <div class="metric-label">2010 年订阅量突破</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">+2000%</div>
+        <div class="metric-label">2007–2011 年股价涨幅</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">2万部</div>
+        <div class="metric-label">内容目录扩展至（从 1 万部）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何执行一次完整的 STP 分析</h2>
+  <p class="prose">以下是一套可以在半天内完成初稿的操作指南。每个步骤都有明确产出，方便团队异步协作和对齐。</p>
+
+  <div class="steps-flow">
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">01</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">细分市场维度选择</div>
+          <div class="step-time">2 小时</div>
+        </div>
+        <div class="step-desc">选择 2–4 个与你的产品相关的细分维度。常见组合：B2C 产品用「人口 + 行为」；B2B 产品用「行业规模 + 使用场景」；消费品用「心理 + 地理」。<br><br>
+        不要选择超过 4 个维度——维度越多，细分越碎，反而失去决策价值。每个维度都要问：「这个维度的差异会让我们的产品/营销/价格策略有所不同吗？」如果不会，就去掉它。</div>
+        <div class="step-tip"><strong>常见错误：</strong>选择「年龄 18–35 岁」这样宽泛的人口维度，而不深挖行为差异。行为细分（如「每周使用 5 次以上」vs「每月偶尔用一次」）往往比人口细分更有预测力。</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">02</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">绘制细分市场地图</div>
+          <div class="step-time">2 小时</div>
+        </div>
+        <div class="step-desc">用选定维度交叉切割市场，画出所有可能的细分组合。为每个有意义的细分块估算：市场规模（用户数或营收体量）、增长率（过去 3 年，未来预测）、目前被满足的程度（竞品覆盖情况）。<br><br>
+        这一步的产出是一张「细分市场全景图」，通常有 6–12 个有意义的细分块。不需要精确数字，量级估算即可。</div>
+        <div class="step-tip"><strong>数据来源建议：</strong>行业报告（艾瑞、QuestMobile、Statista）、竞品的公开融资材料、用户访谈中对自身群体的描述、App Store 评论关键词分析。</div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">03</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">目标细分市场评估与选择</div>
+          <div class="step-time">1 小时</div>
+        </div>
+        <div class="step-desc">对每个细分市场打分（1–5 分），评估维度：<strong>规模吸引力</strong>（市场足够大吗？）、<strong>增长潜力</strong>（在增长吗？）、<strong>竞争强度</strong>（能赢吗？）、<strong>战略契合度</strong>（与我们的核心能力匹配吗？）。<br><br>
+        加权汇总后，选出 1–3 个核心目标细分市场。记录每个未选中细分市场不选的理由——这能帮助团队未来重新评估时快速恢复上下文。</div>
+        <div class="step-tip"><strong>关键决策：</strong>优先选择你能「成为第一」的细分，而不是最大的细分。在小池塘里当大鱼，比在大海里当小鱼战略价值高得多。</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">04</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">撰写定位声明</div>
+          <div class="step-time">1 小时</div>
+        </div>
+        <div class="step-desc">用模板填写定位声明，确保每个词都经过推敲：<br><br>
+        「[产品名] 是为 [目标用户] 设计的 [产品类型]，它能帮助他们 [核心功能/价值]，与 [竞争对手] 不同的是，[独特差异化]。」<br><br>
+        写完后，把定位声明念给你的目标用户听——如果他们不能在 10 秒内理解并产生共鸣，就继续修改。好的定位声明应该让目标用户说「这就是为我做的」，让非目标用户说「这不是为我做的」。</div>
+        <div class="step-tip"><strong>验证方法：</strong>把竞品名字替换进你的定位声明——如果换了名字后声明依然成立，说明你的差异化不够清晰，需要重新审视独特价值主张。</div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">05</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">验证定位与产品的一致性</div>
+          <div class="step-time">持续迭代</div>
+        </div>
+        <div class="step-desc">定位声明不是一次性文档，而是持续的对齐工具。建立定期审查机制：每个季度对照定位声明，审查过去 3 个月的产品决策——新功能是否服务于目标细分？营销语言是否强化了核心定位？销售线索质量是否匹配目标用户？<br><br>
+        如果多个功能决策都与定位声明矛盾，不是功能错了，是定位声明需要更新了——及时修订，同步全团队。</div>
+        <div class="step-tip"><strong>组织机制：</strong>把定位声明贴在产品 Wiki 最显眼的位置，每次 PRD 评审时都问一个问题：「这个功能服务于我们的目标细分吗？」让 STP 成为日常决策的过滤器。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>科特勒将营销科学从艺术带向精准战略的理论基石</h2>
+  <p class="prose">STP（细分Segmentation、目标Targeting、定位Positioning）是现代市场营销战略的核心框架，由菲利普·科特勒（Philip Kotler）在整合艾尔·里斯（Al Ries）与杰克·特劳特（Jack Trout）的定位理论后系统化提出。它将营销决策从凭直觉转向基于数据的市场细分与战略聚焦，奠定了现代产品市场战略的方法论基础。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1956</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">温德尔·史密斯提出市场细分概念</div>
+        <div class="tl-detail">美国营销学者温德尔·史密斯（Wendell Smith）在《营销学杂志》发表论文，首次正式提出"市场细分"概念，主张企业应识别具有不同需求特征的消费者群体并差异化服务。这篇论文从根本上挑战了"大众市场同质化"的传统假设，成为STP框架中S维度的理论起点。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1960年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">科特勒构建现代营销管理体系</div>
+        <div class="tl-detail">菲利普·科特勒在其1967年初版的《营销管理》中构建了系统性的营销战略框架，将市场细分、目标市场选择与定位纳入统一的战略决策流程。科特勒的贡献在于将当时散落在各处的营销思想整合为一套逻辑严密、可操作的管理体系，使STP从概念集合升华为战略工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1972</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">里斯与特劳特提出定位理论</div>
+        <div class="tl-detail">广告人艾尔·里斯与杰克·特劳特在《广告时代》杂志发表系列文章，后整理为《定位》一书，提出"定位是在顾客心智中占据独特位置"的核心命题。定位理论为STP中P维度提供了消费者心理学基础，使"定位"从模糊的品牌感知概念转化为可操作的战略工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">STP三要素整合为完整战略框架</div>
+        <div class="tl-detail">科特勒在《营销管理》历次修订中持续整合市场细分、目标市场选择与定位三个要素，明确阐述三者的逻辑递进关系：先细分市场（S），再评估并选择目标市场（T），最后制定差异化的定位策略（P）。这一三段式框架在全球商学院的市场营销课程中迅速成为标准教学内容。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000年代至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字时代赋予STP新的精准内涵</div>
+        <div class="tl-detail">大数据与精准营销技术的兴起使STP的执行精度发生质变：企业从人口统计学细分转向行为数据细分，从大众广告定位转向个性化内容定位。互联网产品的用户分层、A/B测试与精准推荐系统，本质上是STP逻辑在算法驱动时代的技术实现。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-competitive-positioning-map.html">
+      <span class="rt-e-name">竞争定位地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将定位结论可视化为竞争地图</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-gtm.html">
+      <span class="rt-e-name">GTM 上市策略</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：以市场定位指导上市策略制定</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-persona.html">
+      <span class="rt-e-name">用户画像（Persona）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将目标细分转化为具体用户画像</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-porter-five-forces.html">
+      <span class="rt-e-name">波特五力模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：先分析行业竞争再确定定位策略</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ansoff-matrix.html">
+      <span class="rt-e-name">Ansoff 增长矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结合定位选择合适的增长路径</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='stp';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

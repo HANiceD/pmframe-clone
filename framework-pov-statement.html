@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>POV 陈述 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #183259;
+  --amber-rgb: 24, 50, 89;
+  --amber-light: #eff3fa;
+  --amber-light-rgb: 239, 243, 250;
+  --amber-mid: #647b9e;
+  --amber-mid-rgb: 100, 123, 158;
+  --amber-ink: #162944;
+  --amber-ink-rgb: 22, 41, 68;
+  --teal: #1a3a6b;
+  --teal-rgb: 26, 58, 107;
+  --teal-light: #e8eef8;
+  --teal-light-rgb: 232, 238, 248;
+  --teal-mid: #8b9db9;
+  --teal-mid-rgb: 139, 157, 185;
+  --rose: #172e50;
+  --rose-rgb: 23, 46, 80;
+  --rose-light: #ecf1f9;
+  --rose-light-rgb: 236, 241, 249;
+  --rose-mid: #8194b2;
+  --rose-mid-rgb: 129, 148, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── POV FORMULA VISUALIZATION ── */
+.pov-formula-wrap { margin-top: 40px; }
+
+.pov-formula {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr 40px 1fr;
+  gap: 0;
+  margin-bottom: 32px;
+  align-items: center;
+}
+.pov-block {
+  padding: 24px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.pov-block.user { background: var(--teal-light); border-color: var(--teal-mid); }
+.pov-block.need { background: var(--amber-light); border-color: var(--amber-mid); }
+.pov-block.insight { background: var(--paper2); }
+.pov-block-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.user .pov-block-label { color: var(--teal); }
+.need .pov-block-label { color: var(--amber); }
+.insight .pov-block-label { color: var(--ink3); }
+.pov-block-word {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.user .pov-block-word { color: var(--teal); }
+.need .pov-block-word { color: var(--amber); }
+.insight .pov-block-word { color: var(--ink); }
+.pov-block-desc { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+.pov-connector {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink3);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.pov-connector-word { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pov-connector-line { width: 1px; height: 20px; background: var(--line); }
+
+/* transformation steps */
+.pov-steps { max-width: 680px; }
+.pov-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 20px;
+}
+.pov-transform-row {
+  display: grid; grid-template-columns: 1fr 48px 1fr;
+  gap: 0; align-items: center; margin-bottom: 16px;
+}
+.pov-raw {
+  padding: 16px 18px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px; color: var(--ink3); line-height: 1.6;
+}
+.pov-arrow-col {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--teal);
+}
+.pov-result {
+  padding: 16px 18px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  border-radius: 8px;
+}
+.pov-result-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 8px;
+}
+.pov-result-text { font-size: 13px; color: var(--teal); line-height: 1.6; font-weight: 500; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* journey */
+.hmw-journey {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.hmw-journey-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.journey-step {
+  padding: 16px 14px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.journey-step:last-child { border-right: none; }
+.journey-step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.journey-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 6px;
+}
+.journey-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.journey-step-text strong { color: var(--teal); }
+.journey-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper); padding: 2px 0;
+}
+.journey-step:last-child .journey-arrow { display: none; }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  padding: 16px 20px;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--teal); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--teal); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .pov-formula { grid-template-columns: 1fr; gap: 12px; }
+  .pov-connector { display: none; }
+  .pov-transform-row { grid-template-columns: 1fr; gap: 8px; }
+  .pov-arrow-col { transform: rotate(90deg); }
+  .journey-steps { grid-template-columns: 1fr 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#14 · 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>POV <em>陈述</em></h1>
+  <p class="hero-desc">用「用户 + 需求 + 洞察」三段式精准定义核心设计问题，确保团队对「我们在解决什么」高度一致。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/pov-statement.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>研究做了一堆，但团队对要解决什么问题各执一词</h2>
+  <p class="prose">用户研究结束后，团队往往面临一个棘手的困境：每个人手里都有数据，每个人对「核心问题」的理解却大相径庭。有人认为应该改善 onboarding 流程，有人认为应该增加功能，有人认为是定价问题——大家说的其实是同一批用户，但看到的问题截然不同。</p>
+  <p class="prose">这是因为原始的用户研究数据是开放性的，它需要被主动解读。没有统一的框架，解读就会各自为政。团队在「解决方案」层面争论不休，本质上是因为从未真正对齐「问题」本身。</p>
+  <p class="prose">POV 陈述（Point of View Statement）用一个固定的三段式句型强制对齐：<strong>「[用户画像] 需要 [核心需求]，因为 [意外洞察]」</strong>。这个句式看起来简单，但它要求团队在写出来之前，必须就「谁是我们的用户」「他们真正需要什么」「洞察是什么」三个问题达成共识。共识的建立过程，就是问题定义本身。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三段式公式与研究转化流程</h2>
+  <p class="prose">POV 陈述由三个强制性组件构成，缺少任何一个都会让陈述失去效力。理解每个组件的作用，才能写出真正有用的 POV。</p>
+
+  <div class="pov-formula-wrap">
+    <!-- Formula blocks -->
+    <div class="pov-formula">
+      <div class="pov-block user">
+        <div class="pov-block-label">组件 1</div>
+        <div class="pov-block-word">用户画像</div>
+        <div class="pov-block-desc">具体的人，不是人口统计。带有真实行为特征和生活情境的个体，而非「25–35 岁女性」这类标签。</div>
+      </div>
+      <div class="pov-connector">
+        <div class="pov-connector-line"></div>
+        <div class="pov-connector-word">needs</div>
+        <div class="pov-connector-line"></div>
+      </div>
+      <div class="pov-block need">
+        <div class="pov-block-label">组件 2</div>
+        <div class="pov-block-word">核心需求</div>
+        <div class="pov-block-desc">用户真正需要实现的目标或体验。不是功能，不是解决方案，是人类层面的需求动词。</div>
+      </div>
+      <div class="pov-connector">
+        <div class="pov-connector-line"></div>
+        <div class="pov-connector-word">because</div>
+        <div class="pov-connector-line"></div>
+      </div>
+      <div class="pov-block insight">
+        <div class="pov-block-label">组件 3</div>
+        <div class="pov-block-word">意外洞察</div>
+        <div class="pov-block-desc">让这个问题变得有趣的「为什么」。不是常识，而是研究中发现的出人意料的真相。</div>
+      </div>
+    </div>
+
+    <!-- Transformation example -->
+    <div class="pov-steps">
+      <div class="pov-step-label">从原始研究数据 → POV 陈述的转化示例</div>
+
+      <div class="pov-transform-row">
+        <div class="pov-raw">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;">原始研究发现</div>
+          「非骑车的成年人说他们曾经喜欢骑车，但现在觉得骑车很麻烦，需要很多装备，而且在路上感到不安全。」
+        </div>
+        <div class="pov-arrow-col">→</div>
+        <div class="pov-result">
+          <div class="pov-result-tag">POV 陈述</div>
+          <div class="pov-result-text">「对健身和户外感兴趣但不骑车的成年人，需要体验骑车是轻松自然的，因为他们将自行车与童年自由感关联，而不是与成人世界的装备复杂性关联。」</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; padding: 16px 20px; background: var(--paper2); border-radius: 8px; border: 1px solid var(--line);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">拆解分析</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:600;color:var(--teal);margin-bottom:4px;">用户画像</div>
+            <div style="font-size:12px;color:var(--ink2);">对健身和户外感兴趣但不骑车的成年人（具体行为描述）</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:600;color:var(--amber);margin-bottom:4px;">核心需求</div>
+            <div style="font-size:12px;color:var(--ink2);">体验骑车是轻松自然的（情感体验需求，非功能需求）</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:4px;">意外洞察</div>
+            <div style="font-size:12px;color:var(--ink2);">童年自由感 vs. 成人装备复杂性（出人意料的心理连接）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">POV 陈述是将用户研究转化为可行动设计问题的关键枢纽。它应该在团队需要「对齐问题」而不是「争论方案」的时刻出现。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">用户访谈结束后的洞察提炼</div>
+      <div class="sc-desc">将 5–10 次访谈中浮现的关键洞察，用 POV 格式固化为可以驱动设计的问题陈述，防止洞察停留在便利贴上。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">头脑风暴开始之前</div>
+      <div class="sc-desc">在发散创意之前，先用 POV 确认团队在解决同一个问题。没有对齐的 POV，头脑风暴会产生无法比较的方向。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧭</div>
+      <div class="sc-title">团队对核心问题存在分歧时</div>
+      <div class="sc-desc">当产品、设计、研究各自对「用户真正需要什么」理解不同，写 POV 的过程本身就是建立共识的仪式。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">项目启动（Kickoff）阶段</div>
+      <div class="sc-desc">在项目开始时写一个临时 POV，哪怕基于有限的假设。这个 POV 会随着研究深入被不断修正，但它为团队提供了起点方向。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">产品方向调整（Pivot）决策</div>
+      <div class="sc-desc">当数据显示现有方向需要调整，用新的 POV 陈述定义新方向。这能防止 pivot 变成「我们要做什么功能」的讨论。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">Design Sprint 启动阶段</div>
+      <div class="sc-desc">Google 的 Design Sprint 方法要求在 Sprint 第一天结束前完成 POV 陈述，这是整个 Sprint 方向的北极星。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>IDEO × Shimano<br>重新定义骑车体验（2006）</h2>
+  <p class="prose">2006 年，日本自行车零件巨头 Shimano 聘请 IDEO 帮助他们拓展美国自行车市场。市场数据显示，美国有 1.6 亿人拥有自行车，但超过 90% 的成年人已经不骑车了。</p>
+  <p class="prose">IDEO 的研究团队没有访谈骑车者，而是专门去找那些「曾经骑过但不再骑」的成年人。他们在人们的车库里、后院里找到了蒙尘的自行车。研究团队发现了一个出人意料的核心洞察：这些人并非不喜欢骑车，而是将成年人骑车这件事与复杂的装备、骑行服、头盔、变速档位紧密关联，认为「认真骑车」是一件需要大量准备的事情。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Shimano × IDEO</div>
+        <div class="case-subtitle">Coasting 自行车项目 · 重新定义美国骑行体验</div>
+      </div>
+      <div class="case-year-badge">2006</div>
+    </div>
+
+    <!-- The POV statement -->
+    <div class="case-panel" style="grid-column: 1 / -1; background: var(--teal-light); border-color: var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📌</div>
+        <div class="panel-title" style="color: var(--teal); font-size: 15px;">IDEO 为此项目写出的 POV 陈述</div>
+      </div>
+      <div style="font-family:'Fraunces',serif; font-size:20px; font-weight:300; color:var(--teal); line-height:1.5; margin-bottom: 16px;">
+        「对健身和户外活动感兴趣、但已停止骑车的美国成年人，需要体验骑车是轻松自由的——因为他们将骑车与童年的无拘无束关联，而成人骑车文化中的装备崇拜和专业主义让他们望而却步。」
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;">
+        <div style="padding:10px 12px;background:rgba(var(--teal-rgb),0.08);border-radius:6px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">用户画像</div>
+          <div style="font-size:12px;color:var(--teal);">对健身和户外感兴趣、但已停止骑车的成年人（非骑车者，而非现有骑车群体）</div>
+        </div>
+        <div style="padding:10px 12px;background:rgba(var(--teal-rgb),0.08);border-radius:6px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">核心需求</div>
+          <div style="font-size:12px;color:var(--teal);">体验骑车是轻松自由的（情感体验，而非功能诉求）</div>
+        </div>
+        <div style="padding:10px 12px;background:rgba(var(--teal-rgb),0.08);border-radius:6px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">意外洞察</div>
+          <div style="font-size:12px;color:var(--teal);">童年骑车记忆 vs. 成人骑车文化的装备复杂性——这个对比是洞察，不是常识</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journey -->
+    <div class="hmw-journey">
+      <div class="hmw-journey-title">从 POV 陈述到产品设计：Coasting 诞生记</div>
+      <div class="journey-steps">
+        <div class="journey-step">
+          <div class="journey-step-num">01</div>
+          <div class="journey-step-label">研究发现</div>
+          <div class="journey-step-text">90% 美国成年人不骑车。IDEO 专门访谈<strong>非骑车者</strong>，而不是现有用户。在车库里发现了一代人遗忘的自行车。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">02</div>
+          <div class="journey-step-label">POV 确立</div>
+          <div class="journey-step-text">写出 POV 陈述后，团队对齐在「<strong>让骑车感觉像童年</strong>」这个方向，而非「让骑车更高效」。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">03</div>
+          <div class="journey-step-label">设计原则</div>
+          <div class="journey-step-text">POV 驱动出三个设计原则：<strong>无变速档位、无需专业装备、直立舒适坐姿</strong>——降低所有进入门槛。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">04</div>
+          <div class="journey-step-label">产品落地</div>
+          <div class="journey-step-text">「Coasting」概念车发布，采用自动变速、倒踩刹车、无需维护设计。<strong>Trek、Raleigh、Giant 三大品牌采用此设计</strong>推出系列产品。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">为什么这个 POV 有效</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>用户是「非骑车者」——这个选择本身就是洞察，颠覆了客户的原始假设</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>需求是情感体验（「轻松自由」），而非功能改进，让设计方向完全不同</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>洞察揭示了心理障碍的根源（童年记忆 vs. 成人文化对立），不是表面问题</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Shimano 最初想改善「骑车者」体验，IDEO 的 POV 把目标换成了「非骑车者」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>同样的研究数据，错误的 POV 会导向「更轻的车架」或「更多档位」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这个 POV 最终影响了整个行业的「休闲骑行」品类定义</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 常见误区 -->
+<section>
+  <div class="section-label"><span>05</span> 常见误区</div>
+  <h2>写 POV 陈述的五个常见错误</h2>
+  <p class="prose">POV 陈述看似简单，但每个组件都有容易踩的坑。以下是在工作坊中最常见的五个错误，以及如何识别和修正它们。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>在 POV 中藏入解决方案。</strong>「用户需要一个能自动同步数据的 App」不是 POV，是功能描述。需求部分应该是人类行为层面的动词，比如「随时了解」「感到安全」「轻松分享」，而不是技术功能。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>用户写成人口统计标签，而非真实个体。</strong>「25–35 岁城市女性」是人口统计，不是用户画像。好的用户描述带有行为特征：「在职场全力冲刺但每周仍坚持两次健身课的职业妈妈」——这样的描述会让团队脑海中出现具体的人。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>POV 太宽泛，无法驱动设计。</strong>「用户需要更好的体验，因为现有产品不够好」这个 POV 毫无用处——什么都可以回答它。一个好的 POV 应该能让某些设计方向变得明显正确，同时让另一些方向变得明显错误。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>洞察只是陈述常识，而非真正意外的发现。</strong>「用户因为流程太复杂而放弃」是常识，不是洞察。真正的洞察令人意外：「用户放弃不是因为流程复杂，而是因为他们担心一旦开始就无法回头修改——他们需要的是可逆性，不是简单性。」</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>一个项目只写一个 POV 就停止。</strong>同一批研究数据通常可以支持 3–5 个不同的 POV，每个针对不同的用户细分或问题角度。在选定最终 POV 之前，先写出多个候选 POV，让团队讨论哪个最有价值、最具可行性。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从同理心到洞见：斯坦福 d.school 如何将"谁的问题"变成设计起点</h2>
+  <p class="prose">POV 陈述（Point of View Statement）是斯坦福大学 d.school（Hasso Plattner Institute of Design）设计思维课程体系中的核心方法工具，在设计思维五步流程中处于"定义（Define）"阶段的中心位置。它以"[用户] 需要 [需求]，因为 [深层洞见]"的结构化句式，将用户研究的原始素材转化为可驱动创意生成的行动性问题陈述。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1987</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IDEO 与斯坦福合作奠定设计思维教育基础</div>
+        <div class="tl-detail">IDEO 联合创始人 David Kelley 在斯坦福工程学院开设设计课程，将 IDEO 的以人为中心设计方法引入学术环境。早期课程强调"从用户需求出发"的问题定义，为 POV 方法的正式化提供了实践土壤。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">d.school 成立，设计思维五步流程系统化</div>
+        <div class="tl-detail">在 SAP 联合创始人 Hasso Plattner 的资助下，斯坦福 d.school 正式成立，将设计思维提炼为同理（Empathize）、定义（Define）、构思（Ideate）、原型（Prototype）、测试（Test）的五步流程。POV 陈述作为定义阶段的核心输出物被纳入标准课程体系。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2007–2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">d.school 免费发布工具包，POV 模板全球传播</div>
+        <div class="tl-detail">斯坦福 d.school 通过官网免费发布设计思维工具包（Bootcamp Bootleg），其中包含 POV 句式模板和填写指南。这一开放策略使 POV 方法以极低门槛在全球高校、企业创新中心和非营利组织中广泛传播。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IDEO 出版《设计思维手册》，POV 实践案例系统化</div>
+        <div class="tl-detail">IDEO 与斯坦福 d.school 合作出版面向教育者的设计思维手册，包含 POV 陈述的详细教学案例和常见错误分析。手册指出 POV 最常见的失误是停留在"用户需要一个更好的 X"的功能层面，而非揭示更深层的未被表达的需求。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2015–至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">从设计工具延伸为产品需求定义的标准实践</div>
+        <div class="tl-detail">随着设计思维渗透进产品管理领域，POV 陈述被广泛用于 PRD 和产品策略文档的问题定义部分，与 How Might We（HMW）问题和 Jobs-to-be-Done 形成互补的问题框架工具链。Google、IBM 等大型科技公司的内部创新项目均将 POV 作为定义产品机会的标准方法。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-hmw.html">
+      <span class="rt-e-name">HMW 问题框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将用户洞察转化为设计问题</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-design-thinking.html">
+      <span class="rt-e-name">设计思维</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：作为定义阶段的核心产出</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-empathy-map.html">
+      <span class="rt-e-name">同理心地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：提供用户洞察的原始素材</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-jtbd.html">
+      <span class="rt-e-name">JTBD（任务驱动）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：从任务驱动角度验证用户陈述</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-journey-map.html">
+      <span class="rt-e-name">用户旅程地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将陈述扩展为完整用户旅程</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='pov-statement';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

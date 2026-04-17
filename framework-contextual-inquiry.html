@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>情境调研 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184e30;
+  --amber-rgb: 24, 78, 48;
+  --amber-light: #eff8f3;
+  --amber-light-rgb: 239, 248, 243;
+  --amber-mid: #64937a;
+  --amber-mid-rgb: 100, 147, 122;
+  --amber-ink: #163e25;
+  --amber-ink-rgb: 22, 62, 37;
+  --teal: #1a5c38;
+  --teal-rgb: 26, 92, 56;
+  --teal-light: #e8f5ee;
+  --teal-light-rgb: 232, 245, 238;
+  --teal-mid: #8bb09c;
+  --teal-mid-rgb: 139, 176, 156;
+  --rose: #17472b;
+  --rose-rgb: 23, 71, 43;
+  --rose-light: #ecf7f1;
+  --rose-light-rgb: 236, 247, 241;
+  --rose-mid: #81a893;
+  --rose-mid-rgb: 129, 168, 147;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 56px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+h1 em { font-style: italic; color: var(--amber); }
+.hero-desc {
+  font-size: 17px; color: var(--ink2);
+  line-height: 1.75; max-width: 480px;
+}
+
+.meta-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+}
+.meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.meta-value { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+.timeline { margin-top: 40px; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 80px; top: 0; bottom: 0;
+  width: 1px; background: var(--line);
+}
+.tl-item {
+  display: flex; gap: 32px; margin-bottom: 36px;
+  position: relative;
+}
+.tl-year {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--amber); width: 80px; flex-shrink: 0;
+  text-align: right; padding-top: 2px;
+}
+.tl-dot {
+  position: absolute; left: 74px;
+  top: 10px; width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--amber-mid);
+  z-index: 2;
+}
+.tl-content { padding-top: 2px; }
+.tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.case-vpc-full {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px; background: var(--paper);
+}
+.cvf-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
+.cvf-grid {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 0; align-items: center;
+}
+.cvf-half { display: flex; flex-direction: column; gap: 0; }
+.cvf-section {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+}
+.cvf-section:first-child { border-radius: 8px 8px 0 0; }
+.cvf-section:last-child { border-radius: 0 0 8px 8px; border-top: none; }
+.cvf-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cvf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 4px; line-height: 1.4;
+}
+.chip-teal { background: var(--teal-light); color: var(--teal); }
+.chip-rose { background: var(--rose-light); color: var(--rose); }
+.chip-amber { background: var(--amber-light); color: var(--amber); }
+.cvf-arrow {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; font-size: 18px; color: var(--amber-mid);
+}
+.cvf-match-row {
+  grid-column: 1 / -1;
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px; border: 1px solid var(--amber-mid);
+  display: flex; align-items: center; gap: 16px;
+}
+.cmr-icon { font-size: 20px; }
+.cmr-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.cmr-text strong { color: var(--amber); font-weight: 600; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 32px; }
+.step-item {
+  padding: 20px 16px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.step-item:last-child { border-right: none; }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.step-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+.step-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px; color: var(--line);
+  z-index: 2; background: var(--paper);
+  padding: 2px 0;
+}
+.step-item:last-child .step-arrow { display: none; }
+
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+.tip-card {
+  padding: 20px;
+  border-radius: 8px; border: 1px solid var(--line);
+}
+.tip-card.do { background: var(--teal-light); border-color: var(--teal-mid); }
+.tip-card.dont { background: var(--rose-light); border-color: var(--rose-mid); }
+.tip-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 12px; font-weight: 500;
+}
+.do .tip-badge { color: var(--teal); }
+.dont .tip-badge { color: var(--rose); }
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.5; }
+.do .tip-row { color: var(--teal); }
+.dont .tip-row { color: var(--rose); }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: repeat(3,1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cvf-grid { grid-template-columns: 1fr; }
+  .cvf-arrow { display: none; }
+  .ci-diagram { flex-direction: column; }
+  .ci-models { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── CONTEXTUAL INQUIRY CASE STUDY ── */
+.ci-setup { margin-top: 32px; padding: 20px 24px; background: var(--paper2); border-radius: 10px; border: 1px solid var(--line); }
+.ci-setup-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; }
+.ci-setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 32px; }
+.ci-setup-item { display: flex; flex-direction: column; gap: 3px; }
+.ci-setup-key { font-size: 12px; color: var(--ink3); }
+.ci-setup-val { font-size: 13px; color: var(--ink); font-weight: 500; }
+.ci-obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.ci-obs { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.ci-obs-1 { background: var(--teal-light); border-color: var(--teal-mid); }
+.ci-obs-2 { background: var(--amber-light); border-color: var(--amber-mid); }
+.ci-obs-3 { background: var(--rose-light); border-color: var(--rose-mid); }
+.ci-obs-4 { background: var(--paper2); }
+.ci-obs-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+.ci-obs-1 .ci-obs-label { color: var(--teal); }
+.ci-obs-2 .ci-obs-label { color: var(--amber); }
+.ci-obs-3 .ci-obs-label { color: var(--rose); }
+.ci-obs-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.ci-obs-body { font-size: 13px; color: var(--ink2); line-height: 1.65; font-style: italic; }
+.ci-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.ci-compare-col { padding: 20px; border-radius: 8px; border: 1px solid var(--line); }
+.ci-compare-lab { background: var(--paper); }
+.ci-compare-ci { background: var(--teal-light); border-color: var(--teal-mid); }
+.ci-compare-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+.ci-compare-lab .ci-compare-label { color: var(--ink3); }
+.ci-compare-ci .ci-compare-label { color: var(--teal); }
+.ci-compare-item { font-size: 13px; color: var(--ink2); line-height: 1.6; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.ci-compare-item:last-child { border-bottom: none; }
+.ci-impact { margin-top: 24px; padding: 24px 28px; background: var(--ink); border-radius: 10px; }
+.ci-impact-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+.ci-impact-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.75; }
+.ci-impact-text strong { color: var(--amber-mid); }
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">用户洞察 · #08</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>情境<br><em>调研</em></h1>
+  <p class="hero-desc">走进用户的世界，而不是把他们带到你的会议室。真实场景里发生的，才是设计真正的原材料。</p>
+  <div class="meta-inline">
+    <div class="m-item"><span class="m-label">提出者</span><span class="m-value">Hugh Beyer & Karen Holtzblatt</span>    </div>
+    <div class="m-item"><span class="m-label">来源</span><span class="m-value">1993年论文 · 1998年《Contextual Design》</span></div>
+    <div class="m-item"><span class="m-label">适合阶段</span><span class="m-value">产品早期定义期 · 深度用户研究</span></div>
+    <div class="m-item"><span class="m-label">使用时长</span><span class="m-value">单次调研 2–4 小时 · 系列 1–2 周</span>
+  </div>
+  
+      <a class="skill-btn-meta" href="skills/contextual-inquiry.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SCENARIOS -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">情境调研特别适合那些「用户说的」与「用户做的」差距很大的领域——复杂工作流、专业工具、日常习惯性行为。当问卷和访谈无法捕捉真实使用模式时，情境调研是最有力的答案。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">复杂工作流理解</div>
+      <div class="sc-desc">当用户工作涉及多步骤、多工具协作，在真实工作环境中观察远比访谈更能揭示隐性流程。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏢</div>
+      <div class="sc-title">B2B 企业软件</div>
+      <div class="sc-desc">企业用户的实际使用方式往往与理想路径相差甚远，情境调研能发现"变通方案"和非官方工作流。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏥</div>
+      <div class="sc-title">医疗健康产品</div>
+      <div class="sc-desc">医疗场景中的细节决策、信息流转和环境因素，只有在真实临床或家庭环境中才能被完整记录。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">👶</div>
+      <div class="sc-title">儿童/老人产品</div>
+      <div class="sc-desc">这两类用户难以准确表达自身需求，通过观察其自然使用行为获取设计洞察是最有效的方式。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔨</div>
+      <div class="sc-title">硬件与环境设计</div>
+      <div class="sc-desc">物理产品的使用受环境约束极大，观察用户在真实空间中的行为是不可替代的研究手段。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌍</div>
+      <div class="sc-title">跨文化产品设计</div>
+      <div class="sc-desc">不同文化背景的用户有独特的使用习惯与隐性规则，只有进入其日常环境才能理解这些差异。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK VIZ -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>师徒关系与四大原则</h2>
+  <p class="prose">情境调研的核心隐喻是「师徒关系」：用户是师傅，研究员是学徒。学徒在师傅的工作现场学习，而不是把师傅请到教室讲课。这一关系奠定了整个方法的基本姿态。</p>
+
+  <style>
+  .ci-wrap { margin-top: 40px; }
+  .ci-diagram {
+    display: flex; align-items: center; gap: 40px;
+    padding: 40px; background: var(--paper2);
+    border-radius: 12px; border: 1px solid var(--line);
+    max-width: 760px;
+  }
+  .ci-figure {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    flex: 1;
+  }
+  .ci-avatar {
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    border: 2px solid var(--line);
+  }
+  .ci-avatar-user {
+    width: 80px; height: 80px;
+    background: var(--teal-light);
+    border-color: var(--teal);
+    font-size: 32px;
+  }
+  .ci-avatar-res {
+    width: 60px; height: 60px;
+    background: var(--amber-light);
+    border-color: var(--amber);
+    font-size: 24px;
+  }
+  .ci-fig-label {
+    font-family: 'Fraunces', serif;
+    font-size: 15px; font-weight: 400; color: var(--ink);
+    text-align: center;
+  }
+  .ci-fig-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink3);
+    letter-spacing: 0.08em; text-align: center;
+  }
+  .ci-relationship {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    flex-shrink: 0;
+  }
+  .ci-rel-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--teal), var(--amber));
+  }
+  .ci-rel-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink3);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  /* Four principles */
+  .ci-principles {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+    margin-top: 24px; max-width: 760px;
+  }
+  .ci-principle {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  .ci-principle-icon {
+    font-size: 20px; margin-bottom: 8px;
+  }
+  .ci-principle-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.08em;
+    color: var(--amber); margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .ci-principle-zh {
+    font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px;
+  }
+  .ci-principle-desc { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+  /* Four models 2x2 */
+  .ci-models {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+    margin-top: 32px; max-width: 760px;
+  }
+  .ci-model {
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .ci-model-seq { background: var(--teal-light); border: 1px solid var(--teal-mid); }
+  .ci-model-cul { background: var(--amber-light); border: 1px solid var(--amber-mid); }
+  .ci-model-flo { background: var(--rose-light); border: 1px solid var(--rose-mid); }
+  .ci-model-phy { background: var(--paper2); border: 1px solid var(--line); }
+  .ci-model-icon { font-size: 24px; margin-bottom: 8px; }
+  .ci-model-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .ci-model-desc { font-size: 11px; color: var(--ink2); line-height: 1.5; }
+  .ci-models-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink3); margin-top: 32px; margin-bottom: 12px;
+  }
+  </style>
+
+  <div class="ci-wrap">
+    <div class="ci-diagram">
+      <div class="ci-figure">
+        <div class="ci-avatar ci-avatar-user">👩‍💼</div>
+        <div class="ci-fig-label">用户（师傅）</div>
+        <div class="ci-fig-sub">在真实工作场景中<br>展示实际使用方式</div>
+      </div>
+      <div class="ci-relationship">
+        <div class="ci-rel-line"></div>
+        <div class="ci-rel-label">师徒关系</div>
+        <div class="ci-rel-line"></div>
+      </div>
+      <div class="ci-figure">
+        <div class="ci-avatar ci-avatar-res">🔍</div>
+        <div class="ci-fig-label">研究员（学徒）</div>
+        <div class="ci-fig-sub">观察、提问、记录<br>不打断用户工作节奏</div>
+      </div>
+    </div>
+
+    <div class="ci-principles">
+      <div class="ci-principle">
+        <div class="ci-principle-icon">📍</div>
+        <div class="ci-principle-en">Context</div>
+        <div class="ci-principle-zh">情境</div>
+        <div class="ci-principle-desc">在用户真实工作或生活环境中进行，不在实验室或会议室。</div>
+      </div>
+      <div class="ci-principle">
+        <div class="ci-principle-icon">🤝</div>
+        <div class="ci-principle-en">Partnership</div>
+        <div class="ci-principle-zh">伙伴关系</div>
+        <div class="ci-principle-desc">研究员与用户共同探索，不是单向的观察者与被观察者关系。</div>
+      </div>
+      <div class="ci-principle">
+        <div class="ci-principle-icon">💬</div>
+        <div class="ci-principle-en">Interpretation</div>
+        <div class="ci-principle-zh">诠释</div>
+        <div class="ci-principle-desc">研究员的解读要当场与用户确认，避免私自假设行为含义。</div>
+      </div>
+      <div class="ci-principle">
+        <div class="ci-principle-icon">🎯</div>
+        <div class="ci-principle-en">Focus</div>
+        <div class="ci-principle-zh">聚焦</div>
+        <div class="ci-principle-desc">带着研究目标进入，不漫无目的地观察，有意识地引导调研深度。</div>
+      </div>
+    </div>
+
+    <div class="ci-models-label">情境调研产出的四大数据模型</div>
+    <div class="ci-models">
+      <div class="ci-model ci-model-seq">
+        <div class="ci-model-icon">➡️</div>
+        <div class="ci-model-name">顺序模型</div>
+        <div class="ci-model-desc">记录用户完成任务的步骤顺序与触发条件</div>
+      </div>
+      <div class="ci-model ci-model-cul">
+        <div class="ci-model-icon">🌐</div>
+        <div class="ci-model-name">文化模型</div>
+        <div class="ci-model-desc">揭示影响用户行为的组织规范、价值观与隐性规则</div>
+      </div>
+      <div class="ci-model ci-model-flo">
+        <div class="ci-model-icon">🔄</div>
+        <div class="ci-model-name">流程模型</div>
+        <div class="ci-model-desc">描述信息、工件和责任在人与人之间如何流转</div>
+      </div>
+      <div class="ci-model ci-model-phy">
+        <div class="ci-model-icon">🗂️</div>
+        <div class="ci-model-name">物理模型</div>
+        <div class="ci-model-desc">记录用户工作环境的物理空间布局与工具摆放</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>03</span> 来源与历史</div>
+  <h2>从人类学田野调查到用户研究方法</h2>
+  <p class="prose">情境调研的根源在于社会学家 Lucy Suchman 对「计划与情境行动」的研究，由 Beyer 和 Holtzblatt 在工业界实践中转化为系统化的 UX 研究方法。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1985</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Lucy Suchman《Plans and Situated Actions》</div>
+        <div class="tl-detail">施乐 PARC 研究员 Lucy Suchman 的博士研究发现：人类实际行动很少按预设计划进行，而是随情境即时适应。这一发现颠覆了当时 AI 与 HCI 领域对用户行为的假设，成为情境调研的理论基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1988</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Beyer & Holtzblatt 在 DEC 公司实践</div>
+        <div class="tl-detail">Hugh Beyer 和 Karen Holtzblatt 在数字设备公司（DEC）软件开发项目中首次系统实践情境调研，将人类学田野方法引入产品设计流程，发展出可操作的研究协议与数据记录规范。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1993</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">ACM SIGCHI 论文正式发表</div>
+        <div class="tl-detail">Beyer 和 Holtzblatt 在人机交互顶级会议 CHI 发表情境调研方法论论文，为学术界和工业界提供了可复制的方法框架，引发广泛关注，标志着 CI 作为独立方法的确立。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1998</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《Contextual Design》出版</div>
+        <div class="tl-detail">Beyer 和 Holtzblatt 出版完整方法论书籍，将情境调研嵌入更大的「情境设计」体系中，涵盖从调研到设计的完整流程，成为 UX 领域经典教材。2017 年出版更新版，加入敏捷与移动时代内容。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Agile CI 快速版本兴起</div>
+        <div class="tl-detail">随着敏捷开发普及，传统情境调研耗时长的问题引发改良需求。Rapid CI、Flash Studies 等快速版本出现，将单次调研压缩到 1–2 小时，并发展出远程情境调研方法，适应分布式团队需求。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Microsoft — Office 2003 可用性危机研究</h2>
+  <p class="prose">随着 Office 功能越来越多，微软发现用户花大量时间在菜单里找功能，满意度持续下滑。传统的实验室测试无法复现真正的工作场景。微软于是派出研究人员深入用户的真实办公环境，进行了为期 6 个月的情境调研，最终诞生了 Office 2007 的 Ribbon 界面革命。</p>
+
+  <div class="case-header" style="margin-top:40px; border-radius:10px; display:flex; align-items:center; justify-content:space-between; padding:28px; background:var(--ink); color:white;">
+    <div>
+      <div class="case-company">Microsoft Office</div>
+      <div class="case-subtitle">企业生产力软件 · Office 2003 可用性情境调研</div>
+    </div>
+    <div class="case-year-badge">2003–2004</div>
+  </div>
+
+  <div class="ci-setup">
+    <div class="ci-setup-label">研究配置</div>
+    <div class="ci-setup-grid">
+      <div class="ci-setup-item">
+        <span class="ci-setup-key">研究持续时长</span>
+        <span class="ci-setup-val">6 个月（2003年9月–2004年3月）</span>
+      </div>
+      <div class="ci-setup-item">
+        <span class="ci-setup-key">访问用户数量</span>
+        <span class="ci-setup-val">238 名真实办公场景用户（非实验室招募）</span>
+      </div>
+      <div class="ci-setup-item">
+        <span class="ci-setup-key">研究员角色</span>
+        <span class="ci-setup-val">师徒关系——研究员作为「学徒」向用户「学习」如何工作</span>
+      </div>
+      <div class="ci-setup-item">
+        <span class="ci-setup-key">覆盖场景</span>
+        <span class="ci-setup-val">律师事务所、会计师事务所、医院行政、中小学教室、新闻编辑室</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ci-obs-grid">
+    <div class="ci-obs ci-obs-1">
+      <div class="ci-obs-label">观察①</div>
+      <div class="ci-obs-title">功能使用分布极度不均</div>
+      <div class="ci-obs-body">"238 名用户中，超过 90% 的实际操作只使用了 Office 所有功能的 5% 以下。大量功能从未被触达，但用户反复抱怨'找不到某个功能'。"</div>
+    </div>
+    <div class="ci-obs ci-obs-2">
+      <div class="ci-obs-label">观察②</div>
+      <div class="ci-obs-title">工具栏被个人定制到无法辨认</div>
+      <div class="ci-obs-body">"用户会把最常用功能拖入工具栏，导致每个人的界面完全不同。新来的实习生或接手他人电脑时，完全不知道如何操作。"</div>
+    </div>
+    <div class="ci-obs ci-obs-3">
+      <div class="ci-obs-label">观察③</div>
+      <div class="ci-obs-title">'我知道有这个功能但找不到'是高频行为</div>
+      <div class="ci-obs-body">"研究员记录了超过 4000 次'功能寻找失败'事件。用户通常会放弃并用低效替代方式完成任务，而不是继续搜索。"</div>
+    </div>
+    <div class="ci-obs ci-obs-4">
+      <div class="ci-obs-label">观察④</div>
+      <div class="ci-obs-title">帮助文档几乎从不被使用</div>
+      <div class="ci-obs-body">"只有 3% 的用户在遇到困难时选择查看帮助文档。97% 的人要么放弃、要么问同事、要么用错误方式完成任务。"</div>
+    </div>
+  </div>
+
+  <div class="ci-compare">
+    <div class="ci-compare-col ci-compare-lab">
+      <div class="ci-compare-label">传统实验室测试结论</div>
+      <div class="ci-compare-item">用户能完成基本任务</div>
+      <div class="ci-compare-item">帮助文档被使用</div>
+      <div class="ci-compare-item">功能满意度尚可</div>
+    </div>
+    <div class="ci-compare-col ci-compare-ci">
+      <div class="ci-compare-label">情境调研发现的真相</div>
+      <div class="ci-compare-item">用户通过记住菜单位置完成，换了版本立即失效</div>
+      <div class="ci-compare-item">帮助文档在真实压力下从不使用</div>
+      <div class="ci-compare-item">真实场景下大量功能根本无法被发现</div>
+    </div>
+  </div>
+
+  <div class="ci-impact">
+    <div class="ci-impact-label">设计影响</div>
+    <div class="ci-impact-text">这次情境调研的发现驱动了 Office 2007 最大的一次界面革命——<strong>Ribbon（功能区）</strong>的诞生。Ribbon 将所有功能按任务场景分组展示，消除了"功能隐藏在深层菜单"的核心问题。上线后，首月用户的<strong>功能发现率提升 3 倍</strong>，「找不到功能」的支持工单减少 60%。</div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>五步完成一次情境调研</h2>
+  <p class="prose">情境调研不是简单的「去用户家里看看」，它需要系统化的准备、有技巧的观察与访谈，以及严格的数据整理流程。研究质量高度依赖研究员的现场判断力。</p>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-title">选择典型用户</div>
+      <div class="step-desc">针对研究目标选择 8–12 名代表性用户，涵盖核心场景。确保用户在调研期间有实际工作/使用任务可观察。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-title">进入真实场景</div>
+      <div class="step-desc">前往用户的工作或生活环境。提前说明研究目的和保密承诺，建立信任，让用户以正常方式工作。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-title">观察与同步访谈</div>
+      <div class="step-desc">用「边做边说」的方式请用户解释其行为。在关键时刻提问：「你刚才为什么这么做？」「这步骤你怎么判断的？」</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-title">记录关键行为</div>
+      <div class="step-desc">用笔记、录音（需授权）记录观察到的行为、用户的解释、工作工件（文件/便签/工具）和环境细节。</div>
+      <div class="step-arrow">›</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-title">提炼行为洞察</div>
+      <div class="step-desc">将多次调研数据进行整合分析，绘制顺序模型、流程模型等，提炼出可指导设计的行为洞察与设计机会。</div>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card do">
+      <div class="tip-badge">✓ 这样做</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>带着好奇心进入，不带任何「我知道用户需要什么」的预设</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>当用户说「我一般都会……」，追问「你能现在演示给我看吗？」</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>记录工作工件（便签、打印件、自制模板），它们是隐性需求的外化</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>调研后 24 小时内完成笔记整理，记忆细节会快速消退</span></div>
+      </div>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-badge">✗ 避免这些</div>
+      <div class="tip-list">
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要打断用户的工作节奏，观察优先于访谈</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要问「你觉得理想的功能是什么」——用户会说梦话而非真实需求</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要只在顺利的时候观察，故障、出错、变通方案才是金矿</span></div>
+        <div class="tip-row"><span class="tip-icon">→</span><span>不要独自进行调研，双人组合（一人观察一人记录）效果更好</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-diary-study.html">
+      <span class="rt-e-name">日记研究法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：日记法捕捉单次观察无法覆盖的行为</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-affinity-diagram.html">
+      <span class="rt-e-name">亲和图（KJ 法）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将现场观察数据聚类提炼洞察</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-empathy-map.html">
+      <span class="rt-e-name">同理心地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将情境观察转化为用户共情理解</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-interview-five-questions.html">
+      <span class="rt-e-name">用户访谈五问法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：访谈深挖观察中发现的行为动机</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='contextual-inquiry';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

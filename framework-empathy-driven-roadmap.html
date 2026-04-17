@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Empathy-Driven Roadmap · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #184d17;
+  --amber-rgb: 24, 77, 23;
+  --amber-light: #effaef;
+  --amber-light-rgb: 239, 250, 239;
+  --amber-mid: #649364;
+  --amber-mid-rgb: 100, 147, 100;
+  --amber-ink: #163c13;
+  --amber-ink-rgb: 22, 60, 19;
+  --teal: #1a5a1a;
+  --teal-rgb: 26, 90, 26;
+  --teal-light: #e8f8e8;
+  --teal-light-rgb: 232, 248, 232;
+  --teal-mid: #8bb18b;
+  --teal-mid-rgb: 139, 177, 139;
+  --rose: #174515;
+  --rose-rgb: 23, 69, 21;
+  --rose-light: #ecf9ec;
+  --rose-light-rgb: 236, 249, 236;
+  --rose-mid: #81a981;
+  --rose-mid-rgb: 129, 169, 129;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── MAP COMPONENTS ── */
+.map-triple {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.map-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map-card.accent-amber {
+  border-color: var(--teal-mid);
+  background: var(--amber-light);
+}
+.map-card-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.map-card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.map-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.map-card-sub {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--ink3); line-height: 1.55;
+}
+
+/* ── THREE-LAYER STRUCTURE VISUAL ── */
+.layer-stack {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 680px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.layer-item {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+.layer-item:last-child { border-bottom: none; }
+.layer-num {
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--amber);
+  background: var(--amber-light);
+  border-right: 1px solid var(--teal-mid);
+  flex-shrink: 0;
+}
+.layer-content {
+  flex: 1;
+  padding: 20px 24px;
+  background: var(--paper);
+}
+.layer-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.layer-title-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-bottom: 8px;
+  display: block;
+}
+.layer-desc {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+.layer-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.layer-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  color: var(--ink3);
+}
+
+/* ── CALLOUT BOX ── */
+.callout-box {
+  margin-top: 32px;
+  padding: 28px 32px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  max-width: 680px;
+}
+.callout-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 16px;
+}
+.roadmap-entry {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.roadmap-entry-header {
+  padding: 12px 16px;
+  background: var(--ink);
+  color: white;
+  font-size: 13px; font-weight: 600;
+}
+.roadmap-entry-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.re-cell {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  font-size: 12px;
+}
+.re-cell:last-child { border-right: none; }
+.re-cell-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 6px;
+}
+.re-cell-value { color: var(--ink2); line-height: 1.55; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-amber { background: var(--amber-light); }
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── STEP GUIDE ── */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 760px;
+}
+.step-card {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+  flex-shrink: 0; width: 64px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; font-weight: 300;
+  line-height: 1;
+  color: var(--amber);
+}
+.step-connector {
+  width: 2px;
+  flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--teal-mid), transparent);
+  margin-top: 4px;
+}
+.step-body {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--paper);
+  margin-bottom: 8px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.step-title {
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 3px 9px; border-radius: 3px;
+  border: 1px solid var(--teal-mid);
+}
+.step-desc {
+  font-size: 14px; color: var(--ink2); line-height: 1.75;
+  margin-bottom: 16px;
+}
+.step-tip {
+  padding: 12px 16px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px; color: var(--ink2); line-height: 1.6;
+}
+.step-tip strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .map-triple { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+  .roadmap-entry-body { grid-template-columns: 1fr; }
+  .re-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .re-cell:last-child { border-bottom: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#70 · 增长策略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1><em>同理心</em>驱动路线图</h1>
+  <p class="hero-desc">Empathy-Driven Roadmap。让路线图每一个条目都承载用户洞察、机会假设和验证计划——从「功能清单」升级为可以说服工程师、销售和 CEO 的战略承诺文件。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/empathy-driven-roadmap.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么你的路线图不能说服任何人？</h2>
+  <p class="prose">传统产品路线图是功能和时间的排列——Q1 做 A，Q2 做 B，Q3 做 C。这样的路线图解答了「做什么」，却从未回答「为什么」。当工程师问「为什么要做这个」，当销售说「我的客户要这个功能」，当 CEO 问「这个季度的重心是什么」，功能清单式路线图都无力回答。</p>
+  <p class="prose">Empathy-Driven Roadmap 的出发点是：路线图应该是一个「承诺体系」，每一个条目都必须能回答：这个用户是谁？他有什么深层痛苦？我们的解法有什么证据支撑？当路线图有了这三层结构，它就从「TODO 清单」变成了可以说服所有人的战略文件。</p>
+  <p class="prose">Teresa Torres 和 Melissa Perri 的研究表明，最优秀的产品团队不是那些路线图排得最满的团队，而是那些每个条目背后都有清晰用户同理心证据的团队。这个框架就是建立这种连接的方法论。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>三层结构：从用户洞察到产品承诺</h2>
+  <p class="prose">Empathy-Driven Roadmap 把每个路线图条目拆解为三个递进层次。这三层必须保持内部一致性——上层洞察驱动中层机会定义，中层机会定义约束下层解决方案选择。</p>
+
+  <div class="map-triple">
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">1</div>
+      <div class="map-card-title">用户洞察层 User Insight</div>
+      <div class="map-card-desc">明确的用户画像 + 深度痛苦描述 + 证据来源。不是「用户想要功能 X」，而是「[具体用户类型] 在 [情境] 下，因为 [根本原因] 而痛苦，证据来自 [访谈/数据]」。</div>
+      <div class="map-card-sub">洞察层是整个条目的地基。如果洞察层薄弱（「用户希望更方便」），后面的机会和方案就都是空中楼阁。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">2</div>
+      <div class="map-card-title">机会定义层 Opportunity</div>
+      <div class="map-card-desc">可量化的机会描述 + 假设验证状态 + 影响力估算。「如果我们帮助 [用户] 解决 [痛点]，则 [可量化指标] 会提升 X%，目前验证状态为 [已验证/假设/待验证]」。</div>
+      <div class="map-card-sub">机会层让路线图可以被优先级排序——不是按「哪个功能需求量大」排，而是按「哪个机会影响力最高且假设最可信」排。</div>
+    </div>
+    <div class="map-card accent-amber">
+      <div class="map-card-letter">3</div>
+      <div class="map-card-title">解决方案层 Solution</div>
+      <div class="map-card-desc">产品方案 + 成功指标 + 验证计划。这一层解答「做什么」，但它必须服从于前两层。成功指标应该与机会定义中的影响力估算直接挂钩。</div>
+      <div class="map-card-sub">解决方案层是传统路线图唯一有的层次。Empathy-Driven Roadmap 的创新在于：让解决方案层有了「理由」。</div>
+    </div>
+  </div>
+
+  <!-- Layer Stack Visualization -->
+  <div class="layer-stack" style="margin-top: 40px;">
+    <div class="layer-item">
+      <div class="layer-num">L1</div>
+      <div class="layer-content">
+        <span class="layer-title-en">USER INSIGHT LAYER · 用户洞察层</span>
+        <div class="layer-title">谁在痛？为什么痛？有什么证据？</div>
+        <div class="layer-desc">用户画像（具体可识别的细分）+ 痛苦场景（发生在什么情境下）+ 根本原因（不是表面症状）+ 证据强度（访谈数量、数据显著性）</div>
+        <div class="layer-tags">
+          <span class="layer-tag">用户访谈</span>
+          <span class="layer-tag">行为数据</span>
+          <span class="layer-tag">支持工单分析</span>
+          <span class="layer-tag">NPS 定性反馈</span>
+        </div>
+      </div>
+    </div>
+    <div class="layer-item">
+      <div class="layer-num" style="color:var(--teal);">L2</div>
+      <div class="layer-content" style="background:var(--teal-light);">
+        <span class="layer-title-en" style="color:var(--teal);">OPPORTUNITY LAYER · 机会定义层</span>
+        <div class="layer-title">如果解决了，影响有多大？假设可信度多高？</div>
+        <div class="layer-desc">机会规模（受影响用户数 × 影响深度）+ 假设状态（已通过用户测试验证 / 逻辑推断 / 纯假设）+ 优先级分（影响力 × 可信度 ÷ 开发成本）</div>
+        <div class="layer-tags">
+          <span class="layer-tag" style="background:var(--paper);border-color:var(--teal-mid);color:var(--teal);">可量化目标</span>
+          <span class="layer-tag" style="background:var(--paper);border-color:var(--teal-mid);color:var(--teal);">假设验证状态</span>
+          <span class="layer-tag" style="background:var(--paper);border-color:var(--teal-mid);color:var(--teal);">影响力估算</span>
+        </div>
+      </div>
+    </div>
+    <div class="layer-item">
+      <div class="layer-num" style="color:var(--ink3);">L3</div>
+      <div class="layer-content">
+        <span class="layer-title-en">SOLUTION LAYER · 解决方案层</span>
+        <div class="layer-title">做什么？怎么验证成功？验证计划是什么？</div>
+        <div class="layer-desc">具体产品方案描述 + 成功指标（直接挂钩 L2 的影响力估算）+ 最小化验证方式（在投入全量开发前如何快速验证方向）</div>
+        <div class="layer-tags">
+          <span class="layer-tag">产品方案</span>
+          <span class="layer-tag">成功指标</span>
+          <span class="layer-tag">MVP 验证计划</span>
+          <span class="layer-tag">发布策略</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roadmap Entry Template -->
+  <div class="callout-box">
+    <div class="callout-label">路线图条目模板 · Roadmap Entry Template</div>
+    <div class="roadmap-entry">
+      <div class="roadmap-entry-header">Q2 · 功能名称：智能分配建议</div>
+      <div class="roadmap-entry-body">
+        <div class="re-cell">
+          <div class="re-cell-label">L1 · 用户洞察</div>
+          <div class="re-cell-value">中型团队的项目经理（5–20人团队），在资源分配时花费大量时间手动平衡，因为没有可见的团队负载视图，常常导致部分成员过载。证据：访谈 12 位用户，9 位提及此痛点。</div>
+        </div>
+        <div class="re-cell">
+          <div class="re-cell-label">L2 · 机会定义</div>
+          <div class="re-cell-value">影响 38% 的付费用户。假设：如果提供智能分配建议，项目经理每周可节省 2–3 小时，留存率预计提升 8%。假设状态：概念测试已验证，未做功能验证。</div>
+        </div>
+        <div class="re-cell">
+          <div class="re-cell-label">L3 · 解决方案</div>
+          <div class="re-cell-value">在任务分配界面展示团队实时负载指标，并基于历史数据提供分配建议。MVP：先做只读的负载可视化，验证用户参与度后再加建议功能。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候需要这个框架？</h2>
+  <p class="prose">Empathy-Driven Roadmap 在组织内跨部门沟通成本高、路线图频繁被挑战或研发资源浪费严重时最有价值。它不是工具的问题，而是思维方式的问题。</p>
+
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🗓️</div>
+      <div class="sc-title">季度产品路线图规划</div>
+      <div class="sc-desc">每次季度路线图刷新时，用三层结构重新审视每个候选条目——没有 L1 支撑的条目不能进入路线图，哪怕需求声音很大。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">OKR 分解到产品计划</div>
+      <div class="sc-desc">OKR 设定了「要实现什么」，Empathy-Driven Roadmap 提供了「为什么这些路线图条目能实现 OKR」的完整论证链，让 OKR 与执行之间不再断层。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨部门路线图对齐会议</div>
+      <div class="sc-desc">销售和 CS 提来的功能需求可以被纳入框架审视——「这个需求背后的用户洞察是什么？规模多大？」让需求讨论有了共同语言。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">用户研究结果转化为产品计划</div>
+      <div class="sc-desc">用户研究完成后，洞察往往停留在报告里没有被执行。这个框架提供了从「用户洞察」到「路线图条目」的标准化转化路径。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">产品决策透明度提升</div>
+      <div class="sc-desc">当团队需要向管理层解释「为什么做 A 不做 B」时，三层结构提供了可审计的决策依据，而不是 PM 的主观判断。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">利益相关者路线图 Review</div>
+      <div class="sc-desc">每次路线图 Review 会议，用 L1/L2/L3 结构呈现每个条目，让利益相关者的反馈聚焦在「证据是否充分」而非「我觉得应该做 X」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Atlassian 重构 Jira 路线图<br>规划方式（2017–2019）</h2>
+  <p class="prose">Atlassian 是全球最大的协作软件公司之一，旗下 Jira 拥有数百万付费用户。2017 年，Jira 产品团队面临一个典型的大公司问题：多个产品线路线图互相矛盾，销售端的功能承诺与研发优先级严重脱节，工程资源在返工中大量消耗。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Atlassian · Jira</div>
+        <div class="case-subtitle">引入 Empathy-Driven Roadmap 重构路线图规划文化</div>
+      </div>
+      <div class="case-year-badge">2017–2019</div>
+    </div>
+
+    <!-- Context Panel -->
+    <div class="case-panel" style="grid-column:1/-1;background:var(--amber-light);border-color:var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">⚠️</div>
+        <div class="panel-title" style="color:var(--amber);font-size:15px;">变革前的核心问题</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">路线图条目缺少用户洞察</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">大量路线图条目来自「销售反馈客户要」或「PM 觉得应该有」，没有系统性的用户研究支撑，导致做完发现采用率极低。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">跨团队路线图无法对齐</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">Jira Software、Jira Service Management、Jira Work Management 三条产品线各自规划，共享用户群的痛点被重复解决或互相矛盾。</div>
+        </div>
+        <div style="padding:16px;background:white;border-radius:8px;border:1px solid var(--teal-mid);">
+          <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">返工成本居高不下</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.6;">功能开发完成后才发现方向不对，需要大幅修改甚至重做。工程团队对路线图的信任度下降，执行效率严重受损。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">⚡</div>
+        <div class="panel-title">变革举措</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">1</div><span><strong>强制要求三层结构：</strong>从 2017 年起，所有路线图条目进入季度规划前，必须完成 L1（用户研究证据）和 L2（机会假设）的填写。没有 L1 的条目不允许排入开发队列。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">2</div><span><strong>建立「机会评估会议」：</strong>用跨职能「机会评估会议」替代传统功能规划会。参会者聚焦讨论「这个用户洞察可信吗？」而非「我们应该做哪个功能」。</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">3</div><span><strong>推行用户问题优先文化：</strong>明确要求 PM 在任何功能讨论中先描述用户问题，再讨论解决方案。「先说用户，再说方案」成为产品会议的基本规范。</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">📈</div>
+        <div class="panel-title">文化变革的深层影响</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>工程师开始主动问「这个功能对应的用户洞察是什么」——L1/L2 结构给了工程团队质疑路线图的合法语言</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>销售反馈的处理方式改变：不再是「客户要，就做」，而是「找 5 个有相同问题的用户访谈，写成 L1 洞察再评估」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Jira Cloud 在 2018–2019 年加速增长，产品主管 Noah Wasmer 在多次公开演讲中将「用户洞察驱动的路线图文化」列为关键成功因素</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">-40%</div>
+        <div class="metric-label">路线图返工率下降</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">+35%</div>
+        <div class="metric-label">新功能 90 天采用率提升</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">-50%</div>
+        <div class="metric-label">跨团队路线图对齐时间缩短</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何建立 Empathy-Driven Roadmap 体系</h2>
+  <p class="prose">这个框架不是一次性的工具应用，而是一套需要逐步建立的团队工作方式。从最小的切入点开始——哪怕先在下一个路线图条目上试用三层结构，也能立刻感受到不同。</p>
+
+  <div class="steps-flow">
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">01</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">建立用户洞察库</div>
+          <div class="step-time">持续进行</div>
+        </div>
+        <div class="step-desc">路线图质量的上限取决于用户洞察的质量。建立一个持续运转的洞察收集机制：定期用户访谈（每个 PM 每月至少 4 次）、产品内用户反馈收集、支持工单定期聚类分析、NPS 定性反馈归纳。<br><br>
+        把所有洞察标准化存储，每条记录包含：用户类型、痛苦场景、根本原因（用「5 个为什么」追问）、证据类型和强度。洞察库越丰富，路线图填写 L1 层就越快、越有说服力。</div>
+        <div class="step-tip"><strong>起步建议：</strong>如果现在洞察库是空的，从「找 5 个刚流失的用户做 30 分钟离职访谈」开始。流失用户的洞察密度往往是活跃用户的 3–4 倍，是建立洞察库最高效的起点。</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">02</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">为每个路线图条目填写洞察层</div>
+          <div class="step-time">每个条目 30 分钟</div>
+        </div>
+        <div class="step-desc">对当前路线图中的每一个条目，用以下三个问题填写 L1：<br><br>
+        <strong>这个用户是谁？</strong>（不是「所有用户」，而是一个具体可识别的细分群体）<br>
+        <strong>他的痛苦有多深？</strong>（用用户原话描述痛苦，不要 PM 转述）<br>
+        <strong>证据是什么？</strong>（引用具体访谈片段或数据，而非泛泛而谈）<br><br>
+        完成后做一个诚实的评估：如果你无法回答这三个问题，这个条目就还没有进入路线图的资格——先去做用户研究，再回来填写。</div>
+        <div class="step-tip"><strong>抗阻技巧：</strong>团队初期常见阻力是「没时间做用户访谈」。反驳逻辑：不访谈做出的功能，返工成本是访谈成本的 10 倍以上。把这个 ROI 算给利益相关者看，通常能获得时间投入支持。</div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">03</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">定义机会和成功指标</div>
+          <div class="step-time">每个条目 20 分钟</div>
+        </div>
+        <div class="step-desc">基于 L1 洞察填写 L2 机会层：<br><br>
+        <strong>机会描述：</strong>「如果我们帮助 [L1 用户] 解决 [L1 痛苦]，则 [指标] 会提升」<br>
+        <strong>假设可信度：</strong>标注这个机会是「已验证」「逻辑推断」还是「纯假设」<br>
+        <strong>影响力估算：</strong>受影响用户占比 × 预期指标改善幅度<br><br>
+        L2 机会层使路线图可以被客观排序：用「影响力 × 可信度 ÷ 开发成本」公式计算优先级分，替代 PM 主观的重要性判断。</div>
+        <div class="step-tip"><strong>成功指标设计原则：</strong>每个条目应该有且只有一个「北极星指标」——这个指标如果提升了，能直接说明用户的痛苦被缓解了。避免把「功能使用率」当成成功指标，用户用了但痛苦没减少，不算成功。</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">04</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">方案设计与验证计划</div>
+          <div class="step-time">Sprint 规划时</div>
+        </div>
+        <div class="step-desc">填写 L3 解决方案层，关键原则：方案是 L1+L2 的推论，不是起点。<br><br>
+        同时制定最小化验证计划——在投入全量开发前，用最低成本验证方向正确：原型测试（能否在用户访谈中观察到预期行为？）、灰度发布（小范围用户的指标是否朝预期方向移动？）、Wizard of Oz 测试（手动模拟功能，观察用户反应）。<br><br>
+        验证计划的目标是「在开发成本最低的阶段发现假设错误」。一个好的验证计划能在 1–2 周内给出方向性结论。</div>
+        <div class="step-tip"><strong>「方案多样性」原则：</strong>Teresa Torres 强调，每个机会（L2）至少应该有 3 个备选解决方案（L3）进行比较。只想一个方案就开始开发，往往是锚定偏差的结果——第一个想到的方案不一定是最优的。</div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+      <div class="step-left">
+        <div class="step-num">05</div>
+      </div>
+      <div class="step-body">
+        <div class="step-header">
+          <div class="step-title">定期路线图 Review 和证据更新</div>
+          <div class="step-time">每月一次</div>
+        </div>
+        <div class="step-desc">路线图是动态文件，应随证据变化而更新。建立月度路线图 Review 机制：<br><br>
+        <strong>假设验证更新：</strong>上月完成的验证实验，结论是什么？对应条目的 L2 假设状态应从「待验证」更新为「已验证」或「假设错误（从路线图移除）」。<br>
+        <strong>新洞察整合：</strong>本月新访谈带来的洞察，有没有改变某个路线图条目的 L1 层理解？有没有产生新的 L2 机会？<br>
+        <strong>优先级重排：</strong>基于更新后的影响力评分，重新排列路线图优先级，并同步给所有利益相关者。</div>
+        <div class="step-tip"><strong>路线图透明度机制：</strong>每次更新都记录「为什么这个条目被移动或移除」——这让路线图的变化有迹可查，减少「PM 拍脑袋改方向」的信任危机。当利益相关者看到每次调整背后都有新证据支撑，对路线图的信任度会显著提升。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>当路线图从功能清单变成用户故事</h2>
+  <p class="prose">同理心驱动路线图并非某一机构或个人的单一发明，而是 2010 年代设计思维与敏捷产品管理融合的产物。它的核心理念是：路线图的排序依据不应是商业假设或内部政治，而应来自对用户真实处境的深度理解，将用户的痛点、期望和情感旅程直接映射到功能优先级决策中。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2000s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">传统路线图的局限暴露</div>
+        <div class="tl-detail">企业软件时代的路线图以功能列表为主，按季度或年度交付计划排布。随着互联网产品迭代加速，这种以「输出物」为中心而非以「用户结果」为中心的路线图被越来越多团队质疑其有效性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2011</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Jobs-to-be-Done 理论普及</div>
+        <div class="tl-detail">克莱顿·克里斯滕森的 JTBD 理论通过《创新者的窘境》等著作广泛传播，强调用户雇用产品完成的「任务」而非功能本身。这一视角成为同理心路线图的重要理论基础，推动团队将用户任务和痛点纳入优先级框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">结果驱动路线图兴起</div>
+        <div class="tl-detail">Janna Bastow 等产品思想家开始倡导「以结果而非输出物」规划路线图，Now/Next/Later 等格式开始流行。与此同时，用户同理心地图（Empathy Map）被引入路线图规划工作坊，形成同理心与优先级决策的直接连接。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2017</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品发现方法论成熟</div>
+        <div class="tl-detail">Marty Cagan 的《启示录》修订版和 Teresa Torres 的「持续发现习惯」框架相继流行，将用户访谈、机会方案树等同理心工具正式整合进路线图规划流程，同理心驱动路线图从理念演变为可操作的产品实践。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-user-journey-map.html">
+      <span class="rt-e-name">用户旅程地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：旅程地图提供情感节点作为排期依据</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-empathy-map.html">
+      <span class="rt-e-name">同理心地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：同理心地图提供用户洞察输入</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-now-next-later.html">
+      <span class="rt-e-name">NOW-NEXT-LATER 路线图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将同理心优先级转化为路线图排期</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-persona.html">
+      <span class="rt-e-name">用户画像（Persona）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用户画像定义路线图服务的对象</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='empathy-driven-roadmap';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

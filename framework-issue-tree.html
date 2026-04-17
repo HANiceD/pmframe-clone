@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>问题树（Issue Tree） · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #183259;
+  --amber-rgb: 24, 50, 89;
+  --amber-light: #eff3fa;
+  --amber-light-rgb: 239, 243, 250;
+  --amber-mid: #647b9e;
+  --amber-mid-rgb: 100, 123, 158;
+  --amber-ink: #162944;
+  --amber-ink-rgb: 22, 41, 68;
+  --teal: #1a3a6b;
+  --teal-rgb: 26, 58, 107;
+  --teal-light: #e8eef8;
+  --teal-light-rgb: 232, 238, 248;
+  --teal-mid: #8b9db9;
+  --teal-mid-rgb: 139, 157, 185;
+  --rose: #172e50;
+  --rose-rgb: 23, 46, 80;
+  --rose-light: #ecf1f9;
+  --rose-light-rgb: 236, 241, 249;
+  --rose-mid: #8194b2;
+  --rose-mid-rgb: 129, 148, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── ISSUE TREE VISUALIZATION ── */
+.tree-wrap { margin-top: 40px; overflow-x: auto; }
+
+/* Tree SVG-style layout using CSS */
+.tree-diagram {
+  position: relative;
+  padding: 0 0 8px 0;
+}
+
+.tree-root {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.tree-node {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  position: relative;
+}
+.tree-node.root-node {
+  background: var(--ink);
+  color: white;
+  font-size: 14px;
+  padding: 14px 24px;
+  border-radius: 10px;
+}
+.tree-node.branch-a {
+  background: var(--teal-light);
+  color: var(--teal);
+  border: 1px solid var(--teal-mid);
+}
+.tree-node.branch-b {
+  background: var(--amber-light);
+  color: var(--amber);
+  border: 1px solid var(--amber-mid);
+}
+.tree-node.leaf {
+  background: var(--paper2);
+  color: var(--ink2);
+  border: 1px solid var(--line);
+  font-size: 12px; font-weight: 400;
+}
+.tree-node.leaf.highlight {
+  background: var(--teal-light);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  font-weight: 600;
+}
+
+/* tree structure layout */
+.tree-level {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  margin-top: 0;
+}
+.tree-level-0 { margin-bottom: 4px; }
+.tree-level-1 { margin-bottom: 4px; }
+.tree-level-2 { margin-bottom: 4px; }
+
+.tree-connector-v {
+  width: 2px;
+  height: 28px;
+  background: var(--line);
+  margin: 0 auto;
+}
+.tree-connector-h-wrap {
+  display: flex;
+  position: relative;
+  justify-content: center;
+}
+
+/* branch group */
+.branch-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.branch-children {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+.branch-children::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 60px);
+  height: 2px;
+  background: var(--line);
+}
+.branch-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.branch-child-vline {
+  width: 2px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 auto;
+}
+
+/* Full tree structure */
+.full-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 640px;
+}
+
+.level-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tree-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.h-bar {
+  height: 2px;
+  background: var(--line);
+  align-self: stretch;
+}
+
+/* mece badge */
+.mece-check {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+}
+.mece-badge {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--line);
+}
+.mece-badge.ok { background: var(--teal-light); color: var(--teal); border-color: var(--teal-mid); }
+.mece-badge.warn { background: var(--rose-light); color: var(--rose); border-color: var(--rose-mid); }
+
+/* tree types */
+.tree-types { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tree-type-card {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.tree-type-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.type-why .tree-type-badge { color: var(--rose); }
+.type-how .tree-type-badge { color: var(--teal); }
+.tree-type-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.tree-type-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.hmw-journey {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.hmw-journey-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.journey-step {
+  padding: 16px 14px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.journey-step:last-child { border-right: none; }
+.journey-step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.journey-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 6px;
+}
+.journey-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.journey-step-text strong { color: var(--teal); }
+.journey-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper); padding: 2px 0;
+}
+.journey-step:last-child .journey-arrow { display: none; }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--teal); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--teal); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tree-types { grid-template-columns: 1fr; }
+  .journey-steps { grid-template-columns: 1fr 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#15 · 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>问题树<br><em>Issue Tree</em></h1>
+  <p class="hero-desc">用 MECE 原则将复杂问题逐层分解为子问题树，确保分析不重叠、不遗漏，找到最有价值的解决切入点。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/issue-tree.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>复杂问题像一团乱麻，从哪里入手？</h2>
+  <p class="prose">面对复杂的业务问题，团队往往会陷入两种困境：要么被问题的规模压倒，不知从何下手；要么过于聚焦某一个局部，忽略了全局，最终解决了表面问题，却遗漏了更深层的根因。</p>
+  <p class="prose">问题树（Issue Tree，也称逻辑树 Logic Tree）是麦肯锡等顶级咨询公司的核心思考工具。它基于 <strong>MECE 原则</strong>（Mutually Exclusive, Collectively Exhaustive，相互独立、完全穷尽），将任何一个复杂问题分解为结构清晰的子问题树，确保分析：</p>
+  <p class="prose">• <strong>不重叠</strong>：每个子问题只属于一个分支，避免重复分析浪费资源。<br>• <strong>不遗漏</strong>：所有可能的子问题都被覆盖，不会因为遗漏某个分支而错过真正的根因。</p>
+  <p class="prose">这个工具让团队能够像外科医生一样，系统性地「定位」问题所在，而非凭直觉猜测或随机试错。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>MECE 树状分解 · 两种核心类型</h2>
+  <p class="prose">问题树从一个根问题出发，向下分解为 2–4 个主分支，每个主分支再向下分解，直到找到可以直接用数据验证的叶节点。以下是一个典型的利润下滑问题分解示例。</p>
+
+  <div class="tree-wrap">
+    <!-- Visual tree diagram -->
+    <div style="background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:32px 24px;overflow-x:auto;">
+
+      <!-- Root -->
+      <div style="display:flex;justify-content:center;margin-bottom:4px;">
+        <div style="padding:12px 28px;background:var(--ink);color:white;border-radius:10px;font-weight:600;font-size:14px;text-align:center;">
+          利润为何下滑？
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.5);margin-top:4px;font-weight:400;">根问题（Root Issue）</div>
+        </div>
+      </div>
+
+      <!-- Connector to level 1 -->
+      <div style="display:flex;justify-content:center;"><div style="width:2px;height:24px;background:var(--line);"></div></div>
+
+      <!-- Level 1 horizontal bar and branches -->
+      <div style="display:flex;justify-content:center;position:relative;margin-bottom:0;">
+        <div style="position:absolute;top:0;left:calc(50% - 160px);width:320px;height:2px;background:var(--line);"></div>
+        <div style="display:flex;gap:80px;margin-top:0;padding-top:0;">
+          <!-- Branch A -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+            <div style="width:2px;height:24px;background:var(--line);"></div>
+            <div style="padding:10px 20px;background:var(--teal-light);color:var(--teal);border:1px solid var(--teal-mid);border-radius:8px;font-weight:600;font-size:13px;text-align:center;white-space:nowrap;">
+              收入下降
+            </div>
+          </div>
+          <!-- Branch B -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+            <div style="width:2px;height:24px;background:var(--line);"></div>
+            <div style="padding:10px 20px;background:var(--amber-light);color:var(--amber);border:1px solid var(--amber-mid);border-radius:8px;font-weight:600;font-size:13px;text-align:center;white-space:nowrap;">
+              成本上升
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 2 - Revenue sub-branches -->
+      <div style="display:flex;gap:80px;justify-content:center;margin-top:0;">
+
+        <!-- Revenue sub-tree -->
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:20px;background:var(--teal-light);"></div>
+          <!-- Horizontal connector -->
+          <div style="position:relative;display:flex;gap:8px;">
+            <div style="position:absolute;top:0;left:calc(50% - 100px);width:200px;height:2px;background:var(--teal-light);"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:2px;height:20px;background:var(--teal-light);"></div>
+              <div style="padding:8px 12px;background:var(--paper);color:var(--ink2);border:1px solid var(--line);border-radius:6px;font-size:11px;text-align:center;max-width:100px;">销量<br>减少</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:2px;height:20px;background:var(--teal-light);"></div>
+              <div style="padding:8px 12px;background:var(--paper);color:var(--ink2);border:1px solid var(--line);border-radius:6px;font-size:11px;text-align:center;max-width:100px;">单价<br>下降</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:2px;height:20px;background:var(--teal-light);"></div>
+              <div style="padding:8px 12px;background:var(--paper);color:var(--ink2);border:1px solid var(--line);border-radius:6px;font-size:11px;text-align:center;max-width:100px;">产品<br>结构</div>
+            </div>
+          </div>
+
+          <!-- Drill into 销量 - Level 3 -->
+          <div style="display:flex;gap:8px;margin-top:4px;padding-left:0;">
+            <div style="display:flex;flex-direction:column;align-items:center;margin-top:0;">
+              <div style="width:2px;height:18px;background:var(--teal-light);"></div>
+              <div style="position:relative;display:flex;gap:6px;">
+                <div style="position:absolute;top:0;left:calc(50% - 68px);width:136px;height:2px;background:var(--teal-light);"></div>
+                <div style="display:flex;flex-direction:column;align-items:center;">
+                  <div style="width:2px;height:16px;background:var(--teal-light);"></div>
+                  <div style="padding:6px 10px;background:var(--paper);color:var(--ink3);border:1px solid var(--line);border-radius:6px;font-size:10px;text-align:center;max-width:80px;">新客获取<br>下降</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;">
+                  <div style="width:2px;height:16px;background:var(--teal);"></div>
+                  <div style="padding:6px 10px;background:var(--teal-light);color:var(--teal);border:2px solid var(--teal);border-radius:6px;font-size:10px;text-align:center;max-width:80px;font-weight:600;">老客消费<br>频次下降 ★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cost sub-tree -->
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:2px;height:20px;background:var(--amber-light);"></div>
+          <div style="position:relative;display:flex;gap:8px;">
+            <div style="position:absolute;top:0;left:calc(50% - 90px);width:180px;height:2px;background:var(--amber-light);"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:2px;height:20px;background:var(--amber-light);"></div>
+              <div style="padding:8px 12px;background:var(--paper);color:var(--ink2);border:1px solid var(--line);border-radius:6px;font-size:11px;text-align:center;max-width:90px;">商品成本<br>(COGS)</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:2px;height:20px;background:var(--amber-light);"></div>
+              <div style="padding:8px 12px;background:var(--paper);color:var(--ink2);border:1px solid var(--line);border-radius:6px;font-size:11px;text-align:center;max-width:90px;">运营费用<br>(SG&A)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MECE indicator -->
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:28px;">
+        <div style="padding:8px 14px;background:var(--teal-light);color:var(--teal);border:1px solid var(--teal-mid);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">✓ 不重叠：收入和成本互不重叠</div>
+        <div style="padding:8px 14px;background:var(--teal-light);color:var(--teal);border:1px solid var(--teal-mid);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">✓ 不遗漏：利润 = 收入 − 成本，覆盖完整</div>
+        <div style="padding:8px 14px;background:var(--amber-light);color:var(--amber);border:1px solid var(--amber-mid);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">★ 数据验证：老客消费频次为关键发现</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two tree types -->
+  <div class="tree-types">
+    <div class="tree-type-card type-why">
+      <div class="tree-type-badge">诊断树（Diagnostic Tree）</div>
+      <div class="tree-type-title">Why — 问题在哪里？</div>
+      <div class="tree-type-desc">从「现象」出发，向下拆解原因。用于根因分析：为什么利润下滑？为什么用户流失？每个分支回答「造成上层问题的子因素是什么」。适合诊断阶段，帮助团队找到最值得解决的问题节点。</div>
+    </div>
+    <div class="tree-type-card type-how">
+      <div class="tree-type-badge">解决树（Solution Tree）</div>
+      <div class="tree-type-title">How — 解决方案有哪些？</div>
+      <div class="tree-type-desc">从「目标」出发，向下拆解实现路径。用于方案设计：如何提升利润？如何降低流失率？每个分支回答「实现上层目标的子方法是什么」。适合确认根因后，系统性地列举所有可能的解决路径。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">问题树在任何需要「系统性」而非「直觉性」分析的场合都有价值。它特别适合团队对问题的理解存在分歧，或者问题本身包含多个相互关联的变量。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">战略咨询分析</div>
+      <div class="sc-desc">麦肯锡、BCG 在每一个项目开始时都会构建问题树，将客户的大问题拆解为可以逐一验证的小问题，分配给团队成员独立研究。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📉</div>
+      <div class="sc-title">产品增长问题诊断</div>
+      <div class="sc-desc">当 DAU 或收入指标出现异常波动，用问题树系统性地拆解可能的原因：是获客、激活、留存还是变现环节出了问题？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔧</div>
+      <div class="sc-title">技术债务优先级判断</div>
+      <div class="sc-desc">将「性能问题」拆解为数据库查询、网络延迟、缓存策略、代码优化等子问题，避免凭感觉决定「先改哪个」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨部门根因分歧</div>
+      <div class="sc-desc">当产品、运营、销售对「问题在哪里」各执一词，用共同构建问题树的过程代替争论——让数据说话，而非职级说话。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💼</div>
+      <div class="sc-title">投资人 Pitch 问题框架</div>
+      <div class="sc-desc">用问题树向投资人展示你对市场问题的理解深度：你不仅知道「有个问题存在」，你还知道问题的结构、规模和你的切入点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">季度 OKR 问题对齐</div>
+      <div class="sc-desc">在制定季度目标之前，先用问题树明确「公司最关键的问题是什么」，确保 OKR 解决的是真实的、高价值的问题节点。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>McKinsey × 大型零售商<br>利润下滑根因分析</h2>
+  <p class="prose">2010 年代，麦肯锡受一家美国大型零售连锁商委托，诊断其持续两年的利润下滑问题。管理层最初的假设是「新客获取成本太高」，准备加大营销投入。</p>
+  <p class="prose">麦肯锡团队拒绝了直接验证这个假设的做法——他们首先构建了一棵完整的问题树，从利润下滑出发，按照 MECE 原则逐层拆解。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">McKinsey × 美国零售商</div>
+        <div class="case-subtitle">利润下滑诊断项目 · MECE 问题树分析</div>
+      </div>
+      <div class="case-year-badge">2010s</div>
+    </div>
+
+    <!-- Tree breakdown highlight -->
+    <div class="case-panel" style="grid-column: 1 / -1; background: var(--teal-light); border-color: var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🌳</div>
+        <div class="panel-title" style="color: var(--teal); font-size: 15px;">问题树拆解路径：从「利润下滑」到「真正根因」</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
+        <div style="padding:8px 14px;background:rgba(var(--teal-rgb),0.12);color:var(--teal);border-radius:6px;font-size:13px;font-weight:600;">利润下滑</div>
+        <div style="color:var(--teal);font-size:18px;">→</div>
+        <div style="padding:8px 14px;background:rgba(var(--teal-rgb),0.08);color:var(--teal);border-radius:6px;font-size:13px;">收入下降分支</div>
+        <div style="color:var(--teal);font-size:18px;">→</div>
+        <div style="padding:8px 14px;background:rgba(var(--teal-rgb),0.08);color:var(--teal);border-radius:6px;font-size:13px;">销量减少子节点</div>
+        <div style="color:var(--teal);font-size:18px;">→</div>
+        <div style="padding:8px 14px;background:rgba(var(--teal-rgb),0.08);color:var(--teal);border-radius:6px;font-size:13px;">门店流量子节点</div>
+        <div style="color:var(--teal);font-size:18px;">→</div>
+        <div style="padding:10px 16px;background:var(--teal);color:white;border-radius:6px;font-size:13px;font-weight:600;">忠实客户每次消费金额下降 ★</div>
+      </div>
+      <div style="margin-top:16px;font-size:13px;color:var(--teal);">数据验证发现：不是「新客越来越少」，而是「老客每次购物的购物篮金额在过去 18 个月持续缩小」——这个发现彻底改变了解决方向。</div>
+    </div>
+
+    <!-- journey -->
+    <div class="hmw-journey">
+      <div class="hmw-journey-title">问题树如何改变了解决方向</div>
+      <div class="journey-steps">
+        <div class="journey-step">
+          <div class="journey-step-num">01</div>
+          <div class="journey-step-label">初始假设</div>
+          <div class="journey-step-text">管理层认为是<strong>新客获取成本太高</strong>，计划追加 2000 万美元营销预算。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">02</div>
+          <div class="journey-step-label">MECE 拆解</div>
+          <div class="journey-step-text">问题树显示收入问题可分为：<strong>销量、单价、产品结构</strong>。销量再拆为：新客获取、老客频次、老客消费金额。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">03</div>
+          <div class="journey-step-label">数据验证</div>
+          <div class="journey-step-text">对每个叶节点用数据验证。结果：新客数量<strong>实际稳定</strong>，但老客每次购物的<strong>购物篮金额下降了 23%</strong>。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">04</div>
+          <div class="journey-step-label">解决方案转向</div>
+          <div class="journey-step-text">方案从「加大新客营销」转为「提升购物篮大小」——捆绑销售、个性化推荐、陈列优化，<strong>成本不到原计划 1/5</strong>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">问题树在此案例中的关键作用</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>MECE 拆解迫使团队检验所有可能原因，而非只验证「已有的假设」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>树状结构使得「新客获取」和「老客消费」明确分开，消除了混淆</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>叶节点可以直接对应可量化的数据指标，使验证高效且客观</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>最贵的错误不是找错解决方案，而是解决了错误的问题</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>没有问题树，团队会把时间花在「说服对方」上，而非「找到真相」上</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>MECE 原则不是追求「完美分类」，而是防止「重要类别被遗漏」</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 常见误区 -->
+<section>
+  <div class="section-label"><span>05</span> 常见误区</div>
+  <h2>问题树分析的五个常见错误</h2>
+  <p class="prose">问题树的价值在于严格执行 MECE 原则，以及用数据驱动分析而不是用分析装点门面。以下是团队在使用问题树时最容易陷入的错误。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>分支之间相互重叠，违反「不重叠」原则。</strong>典型例子：将「用户流失」拆分为「产品体验差」和「客服响应慢」——但「客服响应慢」本身可能是「产品体验差」的子集。重叠的分支会导致资源被重复分配。正确做法是找到互斥的分解维度。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>刚开始分解就跳到第四层、第五层，跳过了关键的中间层。</strong>深度和宽度需要平衡。在还没有数据支持的情况下过度细化，会浪费大量分析资源在无关紧要的分支上。正确做法是先验证一二层分支，根据数据决定哪些分支值得继续深挖。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>在同一棵树里混用「Why 诊断树」和「How 解决树」。</strong>「利润为何下滑？」是诊断问题，「如何提升利润？」是解决问题。两棵树的逻辑完全不同，混用会导致分支杂乱，既不能诊断清楚，也不能规划清楚。先用诊断树找到根因，再用解决树设计方案。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>把问题树当做汇报装饰，而非真正的分析工具。</strong>画出一棵漂亮的树形图发给管理层，但没有对每个叶节点进行数据验证——这是问题树最常见的滥用方式。没有数据验证的问题树只是意见的结构化展示，不是分析。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>忘记验证「不遗漏」——以为画完所有想到的分支就算完整了。</strong>完成问题树后，必须做「完整性检查」：如果所有子分支都不是根因，根问题是否仍然可能存在？如果答案是「是」，说明有分支被遗漏。MECE 的「完全穷尽」不是靠「想尽力」，而是靠「结构性验证」。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>麦肯锡思维方式的可视化结晶</h2>
+  <p class="prose">问题树（Issue Tree）是麦肯锡等顶级战略咨询公司长期使用的核心分析工具，以MECE（相互独立、完全穷尽）原则为基础，将复杂问题逐层分解为可独立分析和解决的子问题。这一方法论根植于芭芭拉·明托（Barbara Minto）在麦肯锡开发的金字塔原理，并在数十年的咨询实践中演化为问题诊断、战略规划与产品分析的通用框架。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1963</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">芭芭拉·明托加入麦肯锡，开始开发结构化思维工具</div>
+        <div class="tl-detail">芭芭拉·明托（Barbara Minto）作为麦肯锡首批女性顾问加入公司，并开始研究如何提升咨询报告的逻辑清晰度。她开发的金字塔原理强调"结论先行、逐层支撑"，为问题树的逻辑结构提供了核心框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1978</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《金字塔原理》出版，MECE思想正式确立</div>
+        <div class="tl-detail">明托出版《金字塔原理》（The Minto Pyramid Principle），系统阐述了结构化写作与思维的MECE原则——Mutually Exclusive, Collectively Exhaustive（相互独立，完全穷尽）。这一原则成为问题树分解逻辑的核心约束，确保分析不重叠、不遗漏。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980s至1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">麦肯锡内部将问题树标准化为咨询流程</div>
+        <div class="tl-detail">麦肯锡将议题树（Issue Tree）与假设树（Hypothesis Tree）作为项目启动阶段的标准工具，用于快速界定问题范围、分配分析任务。这套方法通过密集的顾问培训体系在全球咨询行业传播，并逐渐向企业内部战略团队渗透。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">《麦肯锡方法》等书籍推动工具外部传播</div>
+        <div class="tl-detail">艾森·拉塞尔（Ethan Rasiel）的《麦肯锡方法》等商业书籍将原本封闭于咨询公司内部的分析工具公开化，问题树因其直观的可视化形式获得广泛认可。商学院课程也开始将其纳入战略与商业分析教学内容。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品管理与数据分析领域的广泛采用</div>
+        <div class="tl-detail">随着数据驱动产品管理的兴起，问题树被产品经理用于指标下降归因、用户流失诊断与功能优先级分析。与此同时，在线思维导图工具使问题树的绘制与协作变得更加便捷，进一步降低了使用门槛，成为产品与业务分析师的日常工具。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-five-why.html">
+      <span class="rt-e-name">5 Why 分析</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：对各分支节点深挖根本原因</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-rca.html">
+      <span class="rt-e-name">根本原因分析（RCA）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结构拆解后进行系统根因分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-first-principles.html">
+      <span class="rt-e-name">第一性原理</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：拆解问题后重构底层逻辑</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-musk-five-steps.html">
+      <span class="rt-e-name">马斯克五步法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：确认问题根源后优化解决路径</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='issue-tree';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

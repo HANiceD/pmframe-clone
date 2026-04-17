@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>HMW 问题框架 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #183259;
+  --amber-rgb: 24, 50, 89;
+  --amber-light: #eff3fa;
+  --amber-light-rgb: 239, 243, 250;
+  --amber-mid: #647b9e;
+  --amber-mid-rgb: 100, 123, 158;
+  --amber-ink: #162944;
+  --amber-ink-rgb: 22, 41, 68;
+  --teal: #1a3a6b;
+  --teal-rgb: 26, 58, 107;
+  --teal-light: #e8eef8;
+  --teal-light-rgb: 232, 238, 248;
+  --teal-mid: #8b9db9;
+  --teal-mid-rgb: 139, 157, 185;
+  --rose: #172e50;
+  --rose-rgb: 23, 46, 80;
+  --rose-light: #ecf1f9;
+  --rose-light-rgb: 236, 241, 249;
+  --rose-mid: #8194b2;
+  --rose-mid-rgb: 129, 148, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── HMW SPECTRUM ── */
+.hmw-wrap { margin-top: 40px; }
+
+.spectrum-bar {
+  position: relative;
+  height: 8px;
+  background: linear-gradient(to right, var(--rose-light), var(--teal-light), var(--paper3));
+  border-radius: 4px;
+  margin: 28px 0 48px;
+}
+.spectrum-labels {
+  display: flex; justify-content: space-between;
+  margin-top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.spec-label-bad { color: var(--rose); }
+.spec-label-good { color: var(--teal); text-align: center; }
+.spec-label-broad { color: var(--ink3); text-align: right; }
+
+.spectrum-examples { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+.spec-ex {
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.spec-ex.narrow { background: var(--rose-light); border-color: var(--rose-mid); }
+.spec-ex.just-right { background: var(--teal-light); border-color: var(--teal-mid); }
+.spec-ex.broad { background: var(--paper2); }
+.spec-ex-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.narrow .spec-ex-badge { color: var(--rose); }
+.just-right .spec-ex-badge { color: var(--teal); }
+.broad .spec-ex-badge { color: var(--ink3); }
+.spec-ex-text { font-size: 13px; line-height: 1.6; }
+.narrow .spec-ex-text { color: var(--rose); }
+.just-right .spec-ex-text { color: var(--teal); font-weight: 500; }
+.broad .spec-ex-text { color: var(--ink3); }
+
+/* conversion flow */
+.conv-flow { margin-top: 16px; max-width: 640px; }
+.conv-step {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 0;
+}
+.conv-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 36px; flex-shrink: 0;
+}
+.conv-badge {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--teal);
+  flex-shrink: 0;
+}
+.conv-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.conv-content { flex: 1; padding-bottom: 20px; }
+.conv-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3); margin-bottom: 4px;
+}
+.conv-text { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+.conv-text strong { color: var(--teal); }
+
+.hmw-variants { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.hmw-variant-item {
+  padding: 10px 14px;
+  background: var(--teal-light);
+  border-radius: 6px;
+  font-size: 13px; color: var(--teal);
+  border-left: 3px solid var(--teal);
+}
+
+/* starter table */
+.starter-table { margin-top: 32px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; max-width: 640px; }
+.starter-head {
+  display: grid; grid-template-columns: 1fr 2fr;
+  background: var(--paper2);
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+}
+.starter-row {
+  display: grid; grid-template-columns: 1fr 2fr;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.starter-row:last-child { border-bottom: none; }
+.starter-keyword { color: var(--teal); font-weight: 600; }
+.starter-example { color: var(--ink2); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* HMW journey */
+.hmw-journey {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  background: var(--paper);
+}
+.hmw-journey-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+.journey-step {
+  padding: 16px 14px;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.journey-step:last-child { border-right: none; }
+.journey-step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--paper3); line-height: 1;
+  margin-bottom: 8px;
+}
+.journey-step-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 6px;
+}
+.journey-step-text { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.journey-step-text strong { color: var(--teal); }
+.journey-arrow {
+  position: absolute; right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--line);
+  z-index: 2; background: var(--paper); padding: 2px 0;
+}
+.journey-step:last-child .journey-arrow { display: none; }
+
+/* metric highlight */
+.metric-row {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  padding: 16px 20px;
+  background: var(--teal-light);
+  border-radius: 8px;
+  border: 1px solid var(--teal-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--teal); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--teal); }
+.metric-divider { width: 1px; background: var(--teal-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--teal); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .spectrum-examples { grid-template-columns: 1fr; }
+  .journey-steps { grid-template-columns: 1fr 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#13 · 问题定义</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>HMW <em>问题框架</em></h1>
+  <p class="hero-desc">「我们如何能够……？」（How Might We）把用户研究洞察转化为设计机会，触发创意发散。HMW 问题的艺术在于宽窄适中——太窄变成了解决方案，太宽失去了聚焦。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/hmw.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>用户研究做完了，然后呢？</h2>
+  <p class="prose">做完用户研究之后，团队往往陷入一个尴尬的中间地带：手里有一堆洞察，却不知道如何转化为可以行动的设计方向。</p>
+  <p class="prose">原始洞察如「用户觉得 onboarding 流程很复杂」并不能触发创意思考——它是一个诊断，不是一个邀请。直接从洞察跳到解决方案，团队往往会固守第一个想到的方案，陷入过早收敛的陷阱。</p>
+  <p class="prose">HMW 充当了洞察与创意之间的桥梁。把「用户在注册时感到困惑」转化为「我们如何能够让新用户在 5 分钟内体验到核心价值，就像有个私人向导陪同？」——这个问题打开了无数可能的解决方向，激活了团队的发散思维。<strong>好的 HMW 问题不是解决方案，而是发现解决方案的邀请。</strong></p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>宽窄适中的艺术</h2>
+  <p class="prose">一个 HMW 问题的质量取决于它在「太窄」和「太宽」之间的位置。太窄意味着你已经预设了解决方案；太宽意味着无从下手。</p>
+
+  <div class="hmw-wrap">
+    <div class="spectrum-examples">
+      <div class="spec-ex narrow">
+        <div class="spec-ex-badge">太窄 — 已是解决方案</div>
+        <div class="spec-ex-text">「我们如何能够将注册步骤从 7 步减少到 3 步？」<br><br>这已经是一个设计决策，不是问题。它关闭了其他可能性。</div>
+      </div>
+      <div class="spec-ex just-right">
+        <div class="spec-ex-badge">恰到好处</div>
+        <div class="spec-ex-text">「我们如何能够让新用户在 5 分钟内体验到核心价值？」<br><br>足够聚焦，又留有足够空间。每个人都想立刻动手画方案。</div>
+      </div>
+      <div class="spec-ex broad">
+        <div class="spec-ex-badge">太宽 — 无法聚焦</div>
+        <div class="spec-ex-text">「我们如何能够让产品更好？」<br><br>什么都可以回答这个问题，也就意味着什么都不能真正被激发。</div>
+      </div>
+    </div>
+
+    <!-- Insight to HMW conversion -->
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:20px;">洞察 → HMW 转化流程</div>
+
+    <div class="conv-flow">
+      <div class="conv-step">
+        <div class="conv-left">
+          <div class="conv-badge">01</div>
+          <div class="conv-vline"></div>
+        </div>
+        <div class="conv-content">
+          <div class="conv-label">用户洞察 (POV)</div>
+          <div class="conv-text">「忙碌的父母没有时间追踪孩子的学习进度，他们在焦虑与忙碌之间感到无力。」</div>
+        </div>
+      </div>
+
+      <div class="conv-step">
+        <div class="conv-left">
+          <div class="conv-badge">02</div>
+          <div class="conv-vline"></div>
+        </div>
+        <div class="conv-content">
+          <div class="conv-label">主 HMW 问题</div>
+          <div class="conv-text"><strong>「我们如何能够让父母不费力地随时了解孩子今天学了什么？」</strong></div>
+        </div>
+      </div>
+
+      <div class="conv-step">
+        <div class="conv-left">
+          <div class="conv-badge">03</div>
+        </div>
+        <div class="conv-content">
+          <div class="conv-label">同一洞察的多角度 HMW</div>
+          <div class="hmw-variants">
+            <div class="hmw-variant-item">「我们如何能够让孩子自己想要分享今天的学习？」（从孩子角度）</div>
+            <div class="hmw-variant-item">「我们如何能够把学习摘要融入父母已有的日常习惯中？」（减少摩擦）</div>
+            <div class="hmw-variant-item">「我们如何能够让了解孩子学习进度变成一件有趣的事？」（情感角度）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Starters table -->
+    <div class="starter-table">
+      <div class="starter-head">
+        <div>HMW 常用开头</div>
+        <div>适用方向</div>
+      </div>
+      <div class="starter-row">
+        <div class="starter-keyword">帮助…</div>
+        <div class="starter-example">聚焦于赋能用户完成他们的目标</div>
+      </div>
+      <div class="starter-row">
+        <div class="starter-keyword">消除…</div>
+        <div class="starter-example">直接针对用户痛点，移除阻碍</div>
+      </div>
+      <div class="starter-row">
+        <div class="starter-keyword">减少…的摩擦</div>
+        <div class="starter-example">降低使用门槛，让行为自然发生</div>
+      </div>
+      <div class="starter-row">
+        <div class="starter-keyword">让…更有趣</div>
+        <div class="starter-example">从情感和动机角度重新定义问题</div>
+      </div>
+      <div class="starter-row">
+        <div class="starter-keyword">借助…的力量</div>
+        <div class="starter-example">利用现有资源或行为习惯，减少改变成本</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">HMW 是研究与创意之间的转换器。任何需要从「理解问题」跨越到「生成方案」的节点，都是 HMW 的战场。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">用户研究结束后的洞察转化</div>
+      <div class="sc-desc">把用户访谈中发现的每一个重要洞察，转化为可以触发创意发散的 HMW 问题集。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-title">Design Sprint 前的准备</div>
+      <div class="sc-desc">Sprint 的第一天通常以定义 HMW 并投票选出最重要的问题开始，这决定了整个 Sprint 的方向。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">功能规划时重新定义设计目标</div>
+      <div class="sc-desc">在开始设计之前，用 HMW 把「要做什么功能」转化为「要解决什么用户问题」，避免功能堆砌。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧠</div>
+      <div class="sc-title">团队头脑风暴前的启动仪式</div>
+      <div class="sc-desc">在发散会议开始时朗读 HMW 问题，立刻让每个人的思维切换到「解决问题」而非「防御立场」的模式。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">当团队对方案争论不休时退回到 HMW</div>
+      <div class="sc-desc">方案争论通常是因为团队对「要解决什么问题」理解不一致，退回 HMW 层面可以重建共识。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧭</div>
+      <div class="sc-title">产品战略重新定位时的方向重置</div>
+      <div class="sc-desc">当产品遭遇增长瓶颈或市场变化，用全新的 HMW 视角重新审视核心问题，打破路径依赖。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>IDEO × Bank of America<br>「Keep the Change」(2005)</h2>
+  <p class="prose">2005 年，美国银行（Bank of America）聘请 IDEO 帮助他们吸引新的支票账户客户，特别是发现储蓄很难的职业妈妈群体。</p>
+  <p class="prose">用户研究发现了一个关键洞察：「妈妈们在记账时习惯把价格四舍五入，因为整数更好记。」这个行为洞察如果直接转化为解决方案，团队可能设计出一个「更好的记账 App」。但 IDEO 的做法不同——他们先把洞察转化为一个 HMW 问题。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Bank of America × IDEO</div>
+        <div class="case-subtitle">Keep the Change 储蓄产品 · 2005 年</div>
+      </div>
+      <div class="case-year-badge">2004–2005</div>
+    </div>
+
+    <!-- The HMW question -->
+    <div class="case-panel" style="grid-column: 1 / -1; background: var(--teal-light); border-color: var(--teal-mid);">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">💬</div>
+        <div class="panel-title" style="color: var(--teal); font-size: 15px;">那个改变一切的 HMW 问题</div>
+      </div>
+      <div style="font-family:'Fraunces',serif; font-size:22px; font-weight:300; color:var(--teal); line-height:1.4; margin-bottom: 16px;">
+        「我们如何能够帮助人们在不思考的情况下自然储蓄？」
+      </div>
+      <div style="font-size: 13px; color: var(--teal); opacity: 0.8;">
+        既不太窄（没有预设「四舍五入」方案）· 也不太宽（聚焦在「储蓄行为」这个具体问题上）
+      </div>
+    </div>
+
+    <!-- journey steps -->
+    <div class="hmw-journey">
+      <div class="hmw-journey-title">从一个 HMW 问题到一款改变行业的产品</div>
+      <div class="journey-steps">
+        <div class="journey-step">
+          <div class="journey-step-num">01</div>
+          <div class="journey-step-label">用户研究洞察</div>
+          <div class="journey-step-text">妈妈们在记账时<strong>习惯四舍五入</strong>，整数更好记。这个无意识行为暗示了一个天然的储蓄节点。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">02</div>
+          <div class="journey-step-label">HMW 转化</div>
+          <div class="journey-step-text">「我们如何能够让人们<strong>在不思考的情况下</strong>自然储蓄？」打开了多个设计方向。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">03</div>
+          <div class="journey-step-label">多个创意方向</div>
+          <div class="journey-step-text">团队产生了数十个方案：自动四舍五入、储蓄罐模型、行为奖励机制……</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">04</div>
+          <div class="journey-step-label">胜出方案</div>
+          <div class="journey-step-text">每次刷卡消费自动<strong>四舍五入到整元</strong>，差额自动转入储蓄账户，用户无需主动操作。</div>
+          <div class="journey-arrow">›</div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-step-num">05</div>
+          <div class="journey-step-label">产品上线</div>
+          <div class="journey-step-text">2005 年推出 "Keep the Change"，成为当年<strong>最成功的银行新产品之一</strong>。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- metrics -->
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">250万</div>
+        <div class="metric-label">上线 1 年内的注册用户</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">10亿</div>
+        <div class="metric-label">1 年内转入储蓄的美元总额</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1个</div>
+        <div class="metric-label">改变一切的 HMW 问题</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">为什么这个 HMW 有效</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>聚焦于人的行为（「不思考」），而非技术实现</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>没有预设解决方案，让团队可以探索多个创意方向</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>对应真实的用户洞察（四舍五入习惯），而非臆测</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>同样的洞察，错误的 HMW（「如何做四舍五入功能？」）会直接变成解决方案</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>正确的 HMW 让团队跳出了「记账软件」的思维定式</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>这个 HMW 让 10 年后的 Acorns 等 FinTech 产品成为可能</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让 HMW 真正有效的五个关键</h2>
+  <p class="prose">HMW 看起来只是改写句子，但写出真正有效的 HMW 需要练习。以下是区分好 HMW 与平庸 HMW 的关键实践。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>从 POV 陈述开始转化，确保 HMW 对应真实用户问题。</strong>没有洞察支撑的 HMW 只是猜测。先完成用户研究，再写 HMW，顺序不能颠倒。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>每个洞察写 5–10 个 HMW 才有足够的创意空间。</strong>第一个 HMW 通常是最显而易见的，往往也是最平庸的。继续写，第 7、第 8 个往往才是真正有趣的。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>用 HMW 投票来对齐团队：哪个问题值得用一周去解决？</strong>让每个人用贴纸投票选出最重要的 HMW，这个过程本身就是建立共识的仪式，比任何 PPT 讨论都有效。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>HMW 不是最终答案，是创意阶段的入口——不要过早固化。</strong>在发散阶段结束前，不要把某个 HMW 定为「官方版本」，允许团队修改和重新框架，直到进入收敛阶段。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>一个好的 HMW 能让每个人都想立刻动手画方案。</strong>这是最简单的质量测试：读出你的 HMW，如果有人立刻说「我有个想法！」——这就是对的。如果大家沉默，重写它。</div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从宝洁的问题卡片到 IDEO 的创意引擎</h2>
+  <p class="prose">「我们可以如何……？」（How Might We，HMW）问题框架的历史根源可追溯至 1970 年代宝洁公司内部的创意实践，后经 IDEO 和斯坦福 d.school 在设计思维工作坊中系统推广，成为全球最广泛使用的创意发散引导工具之一。三个词的精心选择并非偶然：「如何」代表有解法，「我们」代表协作，「可以」代表开放的可能性。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1970s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">宝洁公司内部发明「HMW」措辞</div>
+        <div class="tl-detail">宝洁公司的创新顾问 Min Basadur 在研发创意方法论时，发现以「How Might We」开头提出问题能显著提升团队的发散思维质量。相较于「如何解决……」，HMW 措辞降低了思维防御，打开了更多可能性空间。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IDEO 将其纳入设计思维工作坊</div>
+        <div class="tl-detail">IDEO 在其以人为中心的设计实践中，将 HMW 问题作为从用户洞察过渡到创意发散的核心桥接工具。工作坊主持人将用户研究中的关键洞察重新表述为 HMW 问题，引导团队在约束中发散，形成了沿用至今的标准操作流程。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">斯坦福 d.school 系统化教学</div>
+        <div class="tl-detail">斯坦福 d.school 创立后，HMW 成为设计思维五步法中「定义」阶段的核心输出物。数以万计的设计思维学员通过 d.school 课程学习 HMW 的撰写规则：既不能太宽泛（失去方向），也不能太具体（限制创意），这一平衡艺术成为创意引导的教学核心。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Google 与 IDEO 大规模推广</div>
+        <div class="tl-detail">Google 在 Design Sprint 流程中将 HMW 问题作为第一天「理解与定义」阶段的主要工具，通过便利贴投票机制将发散的 HMW 问题收敛为 Sprint 的核心挑战。IDEO 同年发布 HMW 工具包，使其在全球企业创新部门中迅速普及。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s—至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">进入产品管理主流实践</div>
+        <div class="tl-detail">HMW 问题框架从设计圈扩散至产品管理、商业创新和组织变革领域，成为需求定义、机会探索和战略规划工作坊的通用引导工具。Atlassian、Spotify 等公司将其纳入季度规划和 OKR 定义流程。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-pov-statement.html">
+      <span class="rt-e-name">POV 陈述</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用POV陈述为HMW问题锚定设计视角</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-affinity-diagram.html">
+      <span class="rt-e-name">亲和图（KJ 法）</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：归类用户洞察以确定HMW问题焦点</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：用SCAMPER对HMW问题进行创意发散</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-crazy-eights.html">
+      <span class="rt-e-name">Crazy 8s</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：围绕HMW问题快速生成8个解决方案</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-reverse-brainstorming.html">
+      <span class="rt-e-name">逆向头脑风暴</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：反向思考让HMW问题的答案更全面</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='hmw';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

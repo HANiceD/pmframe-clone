@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>框架地图 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/main.css">
+<script src="svgs/favorites.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --surface: #f8f7f4;
+  --surface2: #f0ede8;
+  --border: #e8e4de;
+  --border-dark: #d4cfc8;
+  --text: #1a1916;
+  --text-secondary: #6b6660;
+  --text-muted: #9b9590;
+
+  --cat-discovery: #e8f5ee;
+  --cat-discovery-text: #1a5c38;
+  --cat-discovery-border: #b8dfc8;
+  --cat-define: #e8eef8;
+  --cat-define-text: #1a3a6b;
+  --cat-define-border: #b8cce8;
+  --cat-ideation: #fdf3e3;
+  --cat-ideation-text: #7a4a0a;
+  --cat-ideation-border: #f0d4a0;
+  --cat-validation: #fce8e8;
+  --cat-validation-text: #7a1a1a;
+  --cat-validation-border: #f0b8b8;
+  --cat-execution: #ede8f8;
+  --cat-execution-text: #3a1a6b;
+  --cat-execution-border: #c8b8e8;
+  --cat-growth: #e8f8e8;
+  --cat-growth-text: #1a5a1a;
+  --cat-growth-border: #b8dbb8;
+  --cat-system: #f8e8f3;
+  --cat-system-text: #6b1a52;
+  --cat-system-border: #e8b8d8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* PAGE MAX WIDTH */
+nav, .controls {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── NAV ── */
+nav {
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  z-index: 50;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-muted);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--text); }
+.nav-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--text);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── CONTROLS — match index.html filter-btn style ── */
+.controls {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+.controls::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+.legend-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.legend-btn .dot-icon {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend-btn:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.legend-btn.active {
+  background: var(--text);
+  color: #ffffff;
+  border-color: var(--text);
+}
+.legend-btn.active .dot-icon {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.4);
+}
+.legend-btn.dimmed {
+  opacity: 0.4;
+  background: var(--bg);
+}
+.legend-btn.dimmed:hover { opacity: 0.7; }
+
+.controls-right {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── CANVAS ── */
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  height: calc(100vh - 52px - 44px);
+  overflow: hidden;
+  background: var(--bg);
+}
+.canvas-area {
+  position: absolute;
+  top: 32px;
+  left: 72px;
+  right: 24px;
+  bottom: 80px;
+  /* very subtle grid */
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 10% 10%;
+  background-position: 0 0;
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Axis labels */
+.axis-x {
+  position: absolute;
+  bottom: 10px;
+  left: 72px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+.axis-y-top, .axis-y-bottom {
+  position: absolute;
+  left: 76px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+.axis-y-top { top: 18px; }
+.axis-y-bottom { bottom: 56px; }
+
+/* Quadrant labels */
+.quadrant-label {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--border-dark);
+  pointer-events: none;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+.q-tl { top: 12px; left: 12px; }
+.q-tr { top: 12px; right: 12px; text-align: right; }
+.q-bl { bottom: 12px; left: 12px; }
+.q-br { bottom: 12px; right: 12px; text-align: right; }
+
+/* ── DOTS ── */
+.fw-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  transform: translate(-50%, 50%);
+  z-index: 2;
+  border: 1.5px solid;
+  text-decoration: none;
+}
+.fw-dot:hover {
+  transform: translate(-50%, 50%) scale(1.8);
+  z-index: 10;
+  opacity: 1 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+}
+.fw-dot.is-fav {
+  box-shadow: 0 0 0 3px rgba(200, 150, 10, 0.3);
+  opacity: 0.85 !important;
+}
+.fw-dot.is-fav:hover {
+  opacity: 1 !important;
+}
+.fw-dot.cat-dimmed {
+  opacity: 0.08 !important;
+  transform: translate(-50%, 50%) scale(0.7);
+}
+.fw-dot.cat-dimmed:hover {
+  opacity: 0.4 !important;
+  transform: translate(-50%, 50%) scale(1.2);
+}
+
+/* dot name label (shown on hover via JS) */
+.fw-dot .dot-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.fw-dot:hover .dot-label {
+  opacity: 1;
+}
+
+/* ── TOOLTIP ── */
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  max-width: 280px;
+}
+.tooltip.visible { opacity: 1; }
+.tooltip-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.tooltip-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.tooltip-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.tooltip-fav {
+  font-size: 11px;
+  color: #b88010;
+  margin-top: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .controls { padding: 0 24px; overflow-x: auto; }
+  .canvas-area { left: 56px; right: 16px; top: 28px; bottom: 56px; }
+  .axis-x { left: 56px; right: 16px; bottom: 8px; }
+  .axis-y-top { top: 14px; }
+  .axis-y-bottom { bottom: 60px; }
+  .quadrant-label { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <span class="nav-title">框架地图</span>
+  <span></span>
+</nav>
+
+<div class="controls" id="controls"></div>
+
+<div class="canvas-wrap">
+  <!-- Y axis -->
+  <div class="axis-y-top">↑ 高杠杆 High Leverage</div>
+  <div class="axis-y-bottom">↓ 低杠杆 Low Leverage</div>
+  <!-- X axis -->
+  <div class="axis-x">
+    <span>← 早期 Early</span>
+    <span>晚期 Late →</span>
+  </div>
+  <!-- Canvas -->
+  <div class="canvas-area" id="canvas">
+    <div class="quadrant-label q-tl">高杠杆 · 早期</div>
+    <div class="quadrant-label q-tr">高杠杆 · 晚期</div>
+    <div class="quadrant-label q-bl">低杠杆 · 早期</div>
+    <div class="quadrant-label q-br">低杠杆 · 晚期</div>
+  </div>
+</div>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-name" id="tt-name"></div>
+  <span class="tooltip-cat" id="tt-cat"></span>
+  <div class="tooltip-desc" id="tt-desc"></div>
+  <div class="tooltip-fav" id="tt-fav"></div>
+</div>
+
+<script>
+(function () {
+  /* ── Category config ── */
+  var CATS = {
+    discovery:   { label: '用户洞察', bg: '#e8f5ee', text: '#1a5c38', border: '#b8dfc8' },
+    define:      { label: '问题定义', bg: '#e8eef8', text: '#1a3a6b', border: '#b8cce8' },
+    ideation:    { label: '创意生成', bg: '#fdf3e3', text: '#7a4a0a', border: '#f0d4a0' },
+    validation:  { label: '验证测试', bg: '#fce8e8', text: '#7a1a1a', border: '#f0b8b8' },
+    execution:   { label: '执行落地', bg: '#ede8f8', text: '#3a1a6b', border: '#c8b8e8' },
+    growth:      { label: '增长策略', bg: '#e8f8e8', text: '#1a5a1a', border: '#b8dbb8' },
+    system:      { label: '系统思维', bg: '#f8e8f3', text: '#6b1a52', border: '#e8b8d8' }
+  };
+  var CAT_ORDER = ['discovery','define','ideation','validation','execution','growth','system'];
+
+  /* ── Framework data: slug, name, category, desc, x (stage 0-100), y (leverage 0-100) ── */
+  var DATA = [
+    // ─── Discovery 用户洞察 ───
+    { s:'design-thinking',            n:'设计思维',           c:'discovery',   d:'以人为中心的五步创新方法论', x:15, y:88 },
+    { s:'user-journey-map',           n:'用户旅程地图',       c:'discovery',   d:'可视化用户全程体验，识别痛点与机会', x:18, y:62 },
+    { s:'empathy-map',                n:'同理心地图',         c:'discovery',   d:'从说/想/做/感四维度理解用户', x:12, y:38 },
+    { s:'jtbd',                       n:'JTBD（任务驱动）',   c:'discovery',   d:'关注用户要完成的任务而非产品特性', x:14, y:85 },
+    { s:'user-interview-five-questions', n:'用户访谈五问法',  c:'discovery',   d:'结构化深度访谈，层层递进挖掘需求', x:10, y:30 },
+    { s:'kano-model',                 n:'Kano 模型',          c:'discovery',   d:'将功能分为必备型、期望型和惊喜型', x:22, y:58 },
+    { s:'service-blueprint',          n:'服务蓝图',           c:'discovery',   d:'前台接触 + 后台支撑全流程可视化', x:20, y:65 },
+    { s:'contextual-inquiry',         n:'情境调查法',         c:'discovery',   d:'深入真实场景边观察边访谈', x:8, y:25 },
+    { s:'affinity-diagram',           n:'亲和图（KJ 法）',    c:'discovery',   d:'便利贴聚类，从混乱中发现规律', x:16, y:22 },
+    { s:'diary-study',                n:'日记研究法',         c:'discovery',   d:'长周期记录用户自然行为与心理', x:11, y:18 },
+    { s:'empathy-driven-roadmap',     n:'同理心路线图',       c:'discovery',   d:'以用户情感为锚点规划产品方向', x:25, y:55 },
+    { s:'persona',                    n:'用户画像（Persona）',c:'discovery',   d:'典型用户的虚构人物模型', x:13, y:42 },
+
+    // ─── Define 问题定义 ───
+    { s:'musk-five-steps',            n:'马斯克五步法',       c:'define',      d:'质疑需求→删除多余→简化→加速→自动化', x:20, y:82 },
+    { s:'five-why',                   n:'5 Why 分析',         c:'define',      d:'连问五个为什么直达根因', x:22, y:35 },
+    { s:'hmw',                        n:'HMW 问题框架',       c:'define',      d:'用"我们如何…"重构问题为机会', x:18, y:52 },
+    { s:'pov-statement',              n:'POV 陈述',           c:'define',      d:'[用户] 需要 [需求] 因为 [洞察]', x:17, y:28 },
+    { s:'issue-tree',                 n:'问题树',             c:'define',      d:'MECE 原则分解复杂问题', x:25, y:55 },
+    { s:'iceberg-model',              n:'冰山模型',           c:'define',      d:'事件→模式→结构→心智模型四层分析', x:23, y:72 },
+    { s:'double-diamond',             n:'双钻模型',           c:'define',      d:'发散→收敛→发散→收敛的设计流程', x:20, y:78 },
+    { s:'rca',                        n:'根本原因分析',       c:'define',      d:'系统化追溯问题根源', x:30, y:42 },
+    { s:'cynefin',                    n:'Cynefin 框架',       c:'define',      d:'按复杂度分类选择应对策略', x:22, y:75 },
+    { s:'jobs-scoping',               n:'任务界定法',         c:'define',      d:'精确定义待解决任务的边界', x:19, y:35 },
+    { s:'mental-models',              n:'心智模型',           c:'define',      d:'理解用户如何理解世界的认知框架', x:15, y:70 },
+    { s:'circles',                    n:'CIRCLES 方法',       c:'define',      d:'七步结构化产品问题分析', x:28, y:45 },
+    { s:'working-backwards',          n:'反向工作法',         c:'define',      d:'从理想结果倒推所需步骤', x:30, y:68 },
+    { s:'event-storming',             n:'事件风暴',           c:'define',      d:'团队协作建模业务领域事件流', x:32, y:48 },
+    { s:'pestle',                     n:'PESTLE 分析',        c:'define',      d:'政治经济社会技术法律环境六维扫描', x:18, y:45 },
+    { s:'swot',                       n:'SWOT 分析',          c:'define',      d:'优势劣势机会威胁四象限', x:25, y:32 },
+    { s:'competitive-analysis',       n:'竞品分析框架',       c:'define',      d:'系统化拆解竞争对手策略', x:28, y:30 },
+
+    // ─── Ideation 创意生成 ───
+    { s:'scamper',                    n:'SCAMPER',            c:'ideation',    d:'替代·合并·调整·修改·他用·消除·反转', x:30, y:30 },
+    { s:'six-thinking-hats',          n:'六顶思考帽',         c:'ideation',    d:'六种思维角色切换，避免群体思维', x:32, y:52 },
+    { s:'reverse-brainstorming',      n:'逆向头脑风暴',       c:'ideation',    d:'反过来想"如何让问题更糟"', x:28, y:25 },
+    { s:'crazy-eights',               n:'Crazy 8s',           c:'ideation',    d:'8 分钟画 8 个方案快速发散', x:33, y:18 },
+    { s:'analogical-thinking',        n:'类比思维',           c:'ideation',    d:'从其他领域借鉴解决方案', x:30, y:48 },
+    { s:'value-proposition-canvas',   n:'价值主张画布',       c:'ideation',    d:'匹配用户任务/痛点与产品价值', x:35, y:78 },
+    { s:'how-now-wow',                n:'How Now Wow 矩阵',   c:'ideation',    d:'按可行性和创新性分类创意', x:38, y:38 },
+    { s:'opportunity-solution-tree',  n:'机会解决方案树',     c:'ideation',    d:'将机会拆解为可测试的方案', x:36, y:70 },
+    { s:'story-spine',                n:'故事骨架法',         c:'ideation',    d:'用叙事结构串联产品故事', x:34, y:15 },
+    { s:'triz',                       n:'TRIZ 创新矩阵',      c:'ideation',    d:'40 条发明原理系统解决矛盾', x:32, y:62 },
+    { s:'pain-solution-matrix',       n:'痛苦解决方案矩阵',   c:'ideation',    d:'匹配用户痛点与解决方案', x:37, y:32 },
+    { s:'morphological-chart',        n:'形态图法',           c:'ideation',    d:'系统化组合各维度的方案选项', x:35, y:22 },
+    { s:'innovation-diffusion-curve', n:'创新扩散曲线',       c:'ideation',    d:'创新采纳从先驱到落后者的 S 曲线', x:42, y:55 },
+    { s:'elevator-pitch',             n:'电梯演讲模板',       c:'ideation',    d:'30 秒结构化表达产品核心价值', x:40, y:28 },
+
+    // ─── Validation 验证测试 ───
+    { s:'lean-startup-mvp',           n:'精益创业 MVP',       c:'validation',  d:'最小可行产品验证核心假设', x:45, y:82 },
+    { s:'ab-testing',                 n:'A/B 测试框架',       c:'validation',  d:'对照实验验证设计决策', x:55, y:35 },
+    { s:'assumption-validation-board',n:'假设验证板',         c:'validation',  d:'系统管理和验证关键假设', x:42, y:55 },
+    { s:'usability-testing-five-users',n:'用户测试五法则',    c:'validation',  d:'5 名用户发现 85% 可用性问题', x:48, y:30 },
+    { s:'wizard-of-oz',               n:'Wizard of Oz 测试',  c:'validation',  d:'人工模拟系统功能测试概念', x:44, y:28 },
+    { s:'north-star-metric',          n:'北极星指标框架',     c:'validation',  d:'找到一个统领全局的核心指标', x:50, y:78 },
+    { s:'validated-learning-loop',    n:'验证学习循环',       c:'validation',  d:'构建→测量→学习的迭代闭环', x:46, y:65 },
+    { s:'lean-canvas',                n:'精益画布',           c:'validation',  d:'一页纸梳理商业模式核心假设', x:40, y:72 },
+    { s:'problem-solution-fit',       n:'问题-方案契合',      c:'validation',  d:'验证问题真实存在且方案可行', x:43, y:68 },
+    { s:'task-completion-rate',       n:'任务完成率测试',     c:'validation',  d:'衡量用户能否顺利完成核心任务', x:52, y:20 },
+    { s:'threshold-of-viable-ideas',  n:'创意可行性门槛',     c:'validation',  d:'筛选创意的最低可行性标准', x:44, y:25 },
+    { s:'heart',                      n:'HEART 框架',         c:'validation',  d:'愉悦·参与·采纳·留存·成功五维度量', x:56, y:52 },
+    { s:'pure',                       n:'PURE 可用性评估',    c:'validation',  d:'可用性启发式快速评估', x:50, y:22 },
+    { s:'lean-ux-canvas',             n:'Lean UX 画布',       c:'validation',  d:'将精益方法应用于用户体验设计', x:42, y:58 },
+
+    // ─── Execution 执行落地 ───
+    { s:'user-story-map',             n:'用户故事地图',       c:'execution',   d:'二维排列用户故事规划交付范围', x:58, y:62 },
+    { s:'rice',                       n:'RICE 优先级模型',    c:'execution',   d:'影响力×信心×触达÷工作量', x:60, y:38 },
+    { s:'moscow',                     n:'MoSCoW 方法',        c:'execution',   d:'必须有·应该有·可以有·不要', x:62, y:28 },
+    { s:'impact-effort-matrix',       n:'Impact Effort 矩阵', c:'execution',   d:'按影响和工作量四象限排优先级', x:61, y:35 },
+    { s:'sprint',                     n:'Sprint 冲刺框架',    c:'execution',   d:'固定周期迭代交付', x:58, y:55 },
+    { s:'google-design-sprint',       n:'Google Design Sprint',c:'execution',  d:'五天内完成设计验证全流程', x:55, y:68 },
+    { s:'shape-up',                   n:'Shape Up',           c:'execution',   d:'六周周期塑形→交付→冷却', x:63, y:65 },
+    { s:'now-next-later',             n:'NOW-NEXT-LATER',     c:'execution',   d:'三列路线图动态调整优先级', x:65, y:42 },
+    { s:'daci',                       n:'DACI 决策框架',      c:'execution',   d:'驱动者·批准者·贡献者·知情者', x:64, y:38 },
+    { s:'ice',                        n:'ICE 评分模型',       c:'execution',   d:'影响力·信心·容易度三维评分', x:60, y:25 },
+    { s:'ogsm',                       n:'OGSM 战略规划',      c:'execution',   d:'目标→目的→策略→衡量指标', x:68, y:68 },
+    { s:'snap',                       n:'SNAP 决策框架',      c:'execution',   d:'速度·必要性·分析·优先级快速决策', x:64, y:20 },
+    { s:'feature-priority-pyramid',   n:'特性优先级金字塔',   c:'execution',   d:'基础→性能→愉悦三层优先级', x:62, y:45 },
+    { s:'priority-quadrant',          n:'需求优先级四象限',   c:'execution',   d:'紧急重要二维矩阵排序需求', x:59, y:30 },
+    { s:'user-feedback-loop',         n:'用户反馈闭环',       c:'execution',   d:'收集→分析→行动→验证持续改进', x:57, y:32 },
+
+    // ─── Growth 增长策略 ───
+    { s:'aarrr',                      n:'AARRR 海盗指标',     c:'growth',      d:'获取·激活·留存·收入·推荐五阶段', x:72, y:68 },
+    { s:'growth-flywheel',            n:'增长飞轮',           c:'growth',      d:'自增强循环驱动持续增长', x:78, y:85 },
+    { s:'hook-model',                 n:'Hook 上钩模型',      c:'growth',      d:'触发→行动→奖励→投入成瘾循环', x:70, y:65 },
+    { s:'pmf',                        n:'PMF 框架',           c:'growth',      d:'产品与市场需求的契合验证', x:52, y:90 },
+    { s:'competitive-positioning-map',n:'竞争定位地图',       c:'growth',      d:'二维地图可视化竞争格局', x:68, y:35 },
+    { s:'blue-ocean-errc',            n:'蓝海策略（ERRC）',   c:'growth',      d:'消除·减少·提升·创造开辟新市场', x:65, y:80 },
+    { s:'ltv-cac',                    n:'LTV-CAC 框架',       c:'growth',      d:'用户终身价值与获客成本比', x:80, y:42 },
+    { s:'gtm',                        n:'GTM 上市策略',       c:'growth',      d:'产品进入市场的系统化策略', x:73, y:70 },
+    { s:'network-effects',            n:'网络效应',           c:'growth',      d:'用户越多价值越大的正反馈', x:82, y:88 },
+    { s:'storybrand',                 n:'StoryBrand 故事品牌',c:'growth',      d:'用故事结构塑造品牌叙事', x:70, y:30 },
+    { s:'stp',                        n:'STP 市场定位',       c:'growth',      d:'细分→选择→定位三步市场策略', x:67, y:45 },
+    { s:'fogg-behavior-model',        n:'Fogg 行为模型',      c:'growth',      d:'行为 = 动机 × 能力 × 触发', x:68, y:52 },
+    { s:'jtbd-growth-matrix',         n:'JTBD 增长矩阵',     c:'growth',      d:'基于任务发现增长机会', x:75, y:58 },
+    { s:'four-actions-framework',     n:'四行动框架',         c:'growth',      d:'消除·减少·提升·创造价值重塑', x:66, y:55 },
+    { s:'ansoff-matrix',              n:'Ansoff 增长矩阵',    c:'growth',      d:'市场/产品新旧组合四种增长路径', x:78, y:48 },
+
+    // ─── System 系统思维 ───
+    { s:'first-principles',           n:'第一性原理',         c:'system',      d:'回归基本事实重新推导', x:15, y:90 },
+    { s:'systems-thinking',           n:'系统思维',           c:'system',      d:'看整体而非部分，理解反馈回路', x:35, y:88 },
+    { s:'wardley-mapping',            n:'Wardley 战略地图',   c:'system',      d:'按进化阶段映射价值链组件', x:45, y:82 },
+    { s:'three-horizons',             n:'Three Horizons',     c:'system',      d:'三个时间视野管理创新组合', x:55, y:78 },
+    { s:'platform-ecosystem-canvas',  n:'平台生态系统画布',   c:'system',      d:'设计多边平台的价值交换', x:72, y:75 },
+    { s:'business-model-canvas',      n:'商业模式画布',       c:'system',      d:'九格画布描述商业模式全貌', x:38, y:85 },
+    { s:'product-lifecycle',          n:'产品生命周期管理',   c:'system',      d:'导入→成长→成熟→衰退四阶段', x:65, y:48 },
+    { s:'antifragile-design',         n:'反脆弱设计',         c:'system',      d:'在压力中变得更强的系统设计', x:60, y:72 },
+    { s:'theory-of-constraints',      n:'约束理论',           c:'system',      d:'找到系统瓶颈集中突破', x:58, y:58 },
+    { s:'systems-archetypes',         n:'系统基模',           c:'system',      d:'识别反复出现的系统行为模式', x:40, y:68 },
+    { s:'jobs-portfolio',             n:'创新组合平衡',       c:'system',      d:'管理核心·相邻·颠覆创新比例', x:62, y:55 },
+    { s:'porter-five-forces',         n:'波特五力模型',       c:'system',      d:'五种竞争力量分析行业结构', x:25, y:68 },
+    { s:'value-chain-analysis',       n:'价值链分析',         c:'system',      d:'拆解企业活动识别价值创造环节', x:50, y:45 }
+  ];
+
+  /* ── State ── */
+  var activeFilter = null; // null = show all
+
+  /* ── Build controls (legend) ── */
+  var controlsEl = document.getElementById('controls');
+  CAT_ORDER.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'legend-btn';
+    btn.dataset.cat = cat;
+    btn.innerHTML = '<span class="dot-icon" style="background:' + CATS[cat].text + '"></span>' + CATS[cat].label;
+    btn.onclick = function() {
+      if (activeFilter === cat) {
+        activeFilter = null; // toggle off
+      } else {
+        activeFilter = cat;
+      }
+      updateFilter();
+    };
+    controlsEl.appendChild(btn);
+  });
+  // count label
+  var countSpan = document.createElement('span');
+  countSpan.className = 'controls-right';
+  countSpan.textContent = DATA.length + ' 个框架';
+  controlsEl.appendChild(countSpan);
+
+  /* ── Render dots ── */
+  var canvas = document.getElementById('canvas');
+  var tooltip = document.getElementById('tooltip');
+  var ttName = document.getElementById('tt-name');
+  var ttCat = document.getElementById('tt-cat');
+  var ttDesc = document.getElementById('tt-desc');
+  var ttFav = document.getElementById('tt-fav');
+
+  DATA.forEach(function(fw) {
+    var dot = document.createElement('a');
+    dot.href = 'framework-' + fw.s + '.html';
+    dot.className = 'fw-dot';
+    dot.dataset.cat = fw.c;
+    dot.dataset.slug = fw.s;
+    dot.style.left = fw.x + '%';
+    dot.style.bottom = fw.y + '%';
+    dot.style.background = CATS[fw.c].text;
+    dot.style.borderColor = CATS[fw.c].text;
+    dot.style.opacity = '0.65';
+
+    // fav state
+    if (typeof isFav === 'function' && isFav(fw.s)) {
+      dot.classList.add('is-fav');
+    }
+
+    // name label on hover
+    var label = document.createElement('span');
+    label.className = 'dot-label';
+    label.textContent = fw.n;
+    dot.appendChild(label);
+
+    // tooltip events
+    dot.addEventListener('mouseenter', function(e) {
+      ttName.textContent = fw.n;
+      ttCat.textContent = CATS[fw.c].label;
+      ttCat.style.background = CATS[fw.c].bg;
+      ttCat.style.color = CATS[fw.c].text;
+      ttDesc.textContent = fw.d;
+      ttFav.textContent = (typeof isFav === 'function' && isFav(fw.s)) ? '★ 已收藏' : '';
+      tooltip.classList.add('visible');
+      positionTooltip(e);
+    });
+    dot.addEventListener('mousemove', positionTooltip);
+    dot.addEventListener('mouseleave', function() {
+      tooltip.classList.remove('visible');
+    });
+
+    canvas.appendChild(dot);
+  });
+
+  function positionTooltip(e) {
+    var tx = e.clientX + 16;
+    var ty = e.clientY - 10;
+    // keep in viewport
+    var tw = tooltip.offsetWidth;
+    var th = tooltip.offsetHeight;
+    if (tx + tw > window.innerWidth - 16) tx = e.clientX - tw - 16;
+    if (ty + th > window.innerHeight - 16) ty = window.innerHeight - th - 16;
+    if (ty < 8) ty = 8;
+    tooltip.style.left = tx + 'px';
+    tooltip.style.top = ty + 'px';
+  }
+
+  /* ── Filter ── */
+  function updateFilter() {
+    // update buttons
+    var btns = controlsEl.querySelectorAll('.legend-btn');
+    btns.forEach(function(btn) {
+      if (activeFilter === null) {
+        btn.className = 'legend-btn';
+      } else if (btn.dataset.cat === activeFilter) {
+        btn.className = 'legend-btn active';
+      } else {
+        btn.className = 'legend-btn dimmed';
+      }
+    });
+    // update dots
+    var dots = canvas.querySelectorAll('.fw-dot');
+    dots.forEach(function(dot) {
+      if (activeFilter === null || dot.dataset.cat === activeFilter) {
+        dot.classList.remove('cat-dimmed');
+      } else {
+        dot.classList.add('cat-dimmed');
+      }
+    });
+    // update count
+    if (activeFilter === null) {
+      countSpan.textContent = DATA.length + ' 个框架';
+    } else {
+      var c = 0;
+      DATA.forEach(function(fw) { if (fw.c === activeFilter) c++; });
+      countSpan.textContent = c + ' / ' + DATA.length + ' 个框架';
+    }
+  }
+
+})();
+</script>
+</body>
+</html>

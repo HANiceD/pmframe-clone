@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>SWOT 分析 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── SWOT MATRIX VISUAL ── */
+.swot-wrap { margin-top: 40px; }
+
+/* axis labels */
+.swot-axis-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 8px;
+}
+.swot-axis-spacer { width: 48px; flex-shrink: 0; }
+.swot-axis-labels {
+  flex: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.swot-axis-label {
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  padding: 6px;
+  border-radius: 4px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+}
+
+/* left axis labels */
+.swot-main-row { display: flex; gap: 8px; }
+.swot-side-labels {
+  width: 40px; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  gap: 8px;
+}
+.swot-side-label {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.swot-side-label-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+.swot-matrix {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.swot-quadrant {
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  min-height: 180px;
+}
+.swot-quadrant.sq-s { background: rgba(var(--teal-light-rgb), 0.88); border-color: rgba(var(--teal-rgb), 0.28); }
+.swot-quadrant.sq-w { background: rgba(var(--amber-light-rgb), 0.84); border-color: rgba(var(--amber-rgb), 0.28); }
+.swot-quadrant.sq-o { background: rgba(var(--paper3-rgb, 232,229,222), 0.5); border-color: rgba(var(--teal-rgb), 0.18); }
+.swot-quadrant.sq-t { background: rgba(var(--rose-light-rgb), 0.82); border-color: rgba(var(--rose-rgb), 0.24); }
+
+.swot-q-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.swot-q-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  line-height: 1;
+}
+.sq-s .swot-q-letter { color: var(--teal); }
+.sq-w .swot-q-letter { color: var(--amber); }
+.sq-o .swot-q-letter { color: var(--teal); }
+.sq-t .swot-q-letter { color: var(--rose); }
+
+.swot-q-meta { display: flex; flex-direction: column; gap: 2px; }
+.swot-q-name {
+  font-size: 13px; font-weight: 600;
+  line-height: 1.2;
+}
+.sq-s .swot-q-name { color: var(--teal); }
+.sq-w .swot-q-name { color: var(--amber); }
+.sq-o .swot-q-name { color: var(--teal); }
+.sq-t .swot-q-name { color: var(--rose); }
+
+.swot-q-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink3);
+}
+
+.swot-q-items {
+  display: flex; flex-direction: column; gap: 5px;
+}
+.swot-q-item {
+  display: flex; align-items: flex-start; gap: 7px;
+  font-size: 12px; line-height: 1.5;
+  color: var(--ink2);
+}
+.swot-q-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 5px;
+}
+.sq-s .swot-q-dot { background: var(--teal); }
+.sq-w .swot-q-dot { background: var(--amber); }
+.sq-o .swot-q-dot { background: var(--teal); }
+.sq-t .swot-q-dot { background: var(--rose); }
+.sq-o .swot-q-letter,
+.sq-o .swot-q-name { color: var(--amber-ink); }
+.sq-o .swot-q-dot { background: var(--amber-mid); }
+
+/* strategy cross matrix */
+.strategy-matrix {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.strategy-matrix-header {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--line);
+}
+.sm-header-cell {
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+  border-right: 1px solid var(--line);
+}
+.sm-header-cell:last-child { border-right: none; }
+.strategy-matrix-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.strategy-matrix-row:last-child { border-bottom: none; }
+.sm-cell {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  font-size: 13px;
+}
+.sm-cell:last-child { border-right: none; }
+.sm-strategy-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.sm-desc { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+.sm-badge-so { color: var(--teal); background: rgba(var(--teal-light-rgb), 0.9); border-color: rgba(var(--teal-rgb), 0.18); }
+.sm-badge-st { color: var(--teal); background: rgba(var(--teal-light-rgb), 0.72); border-color: rgba(var(--teal-rgb), 0.18); }
+.sm-badge-wo { color: var(--amber-ink); background: rgba(var(--amber-light-rgb), 0.88); border-color: rgba(var(--amber-rgb), 0.18); }
+.sm-badge-wt { color: var(--rose); background: rgba(var(--rose-light-rgb), 0.88); border-color: rgba(var(--rose-rgb), 0.18); }
+.sm-factor { font-size: 12px; color: var(--ink3); font-style: italic; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+.swot-case-matrix {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.swot-case-q {
+  padding: 18px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.swot-case-q.case-s { background: rgba(var(--teal-light-rgb), 0.88); border-color: rgba(var(--teal-rgb), 0.28); }
+.swot-case-q.case-w { background: rgba(var(--amber-light-rgb), 0.84); border-color: rgba(var(--amber-rgb), 0.28); }
+.swot-case-q.case-o { background: rgba(var(--paper3-rgb, 232,229,222), 0.5); border-color: rgba(var(--teal-rgb), 0.18); }
+.swot-case-q.case-t { background: rgba(var(--rose-light-rgb), 0.82); border-color: rgba(var(--rose-rgb), 0.24); }
+.case-q-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.case-q-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; line-height: 1;
+}
+.case-s .case-q-letter { color: var(--teal); }
+.case-w .case-q-letter { color: var(--amber); }
+.case-o .case-q-letter { color: var(--amber-ink); }
+.case-t .case-q-letter { color: var(--rose); }
+.case-q-label {
+  font-size: 12px; font-weight: 600;
+}
+.case-s .case-q-label { color: var(--teal); }
+.case-w .case-q-label { color: var(--amber); }
+.case-o .case-q-label { color: var(--amber-ink); }
+.case-t .case-q-label { color: var(--rose); }
+.case-q-items { display: flex; flex-direction: column; gap: 4px; }
+.case-q-item { font-size: 12px; line-height: 1.5; padding-left: 12px; position: relative; color: var(--ink2); }
+.case-q-item::before {
+  content: '·'; position: absolute; left: 0;
+}
+.strategy-highlight {
+  grid-column: 1 / -1;
+  padding: 24px;
+  background: rgba(var(--teal-light-rgb), 0.68);
+  border: 1px solid rgba(var(--teal-rgb), 0.22);
+  border-radius: 10px;
+}
+.strategy-highlight-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 12px;
+}
+.strategy-highlight-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--teal); line-height: 1.4;
+  margin-bottom: 10px;
+}
+.strategy-highlight-body { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.strategy-highlight-body strong { color: var(--teal); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.45);
+  border-radius: 8px;
+  border: 1px solid rgba(var(--teal-rgb), 0.16);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber-ink); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--ink2); }
+.metric-divider { width: 1px; background: rgba(var(--teal-rgb), 0.16); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid rgba(var(--teal-rgb), 0.14);
+  border-radius: 8px;
+  background: rgba(var(--paper3-rgb, 232,229,222), 0.32);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--teal); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .swot-main-row { flex-direction: column; }
+  .swot-side-labels { width: 100%; flex-direction: row; height: 40px; }
+  .swot-side-label-text { writing-mode: horizontal-tb; transform: none; }
+  .strategy-matrix-header { grid-template-columns: 1fr; }
+  .strategy-matrix-row { grid-template-columns: 1fr; }
+  .swot-case-matrix { grid-template-columns: 1fr; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#90 · 系统思维</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>SWOT <em>分析</em></h1>
+  <p class="hero-desc">从优势、劣势、机会、威胁四个维度系统审视产品或企业现状，建立战略决策的共同语言。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/swot.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>战略讨论总是偏向一端</h2>
+  <p class="prose">产品战略讨论有两种常见的失真：过于乐观的团队只看机会，拒绝承认弱点；过于焦虑的团队只看威胁，迟迟不敢行动。SWOT 通过强制要求同时审视四个象限，打破了这种单一视角的偏见。</p>
+  <p class="prose">SWOT 真正的价值不是那个 2×2 矩阵本身，而是它强迫团队进行的那场诚实对话：优势是真实的还是自我感觉良好？劣势是可以改变的结构性弱点，还是暂时的资源限制？机会是已经存在的，还是我们希望它存在？威胁是迫在眉睫的，还是五年后才会到来的？</p>
+  <p class="prose"><strong>填完 SWOT 矩阵只是开始，真正的战略来自跨象限的组合分析：用优势抓机会（SO），用优势抵威胁（ST），用机会弥补劣势（WO），识别最危险的劣势加威胁组合（WT）。</strong></p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四个象限，四种战略组合</h2>
+  <p class="prose">SWOT 按两个维度分类：内部/外部，以及正面/负面。内部因素是我们可以控制和改变的；外部因素是市场和环境决定的。以 Apple 2007 年 iPhone 发布为例：</p>
+
+  <div class="swot-wrap">
+    <!-- top axis labels -->
+    <div class="swot-axis-row">
+      <div class="swot-axis-spacer"></div>
+      <div class="swot-axis-labels">
+        <div class="swot-axis-label">正面因素</div>
+        <div class="swot-axis-label">负面因素</div>
+      </div>
+    </div>
+
+    <div class="swot-main-row">
+      <!-- side labels -->
+      <div class="swot-side-labels">
+        <div class="swot-side-label">
+          <div class="swot-side-label-text">内部因素</div>
+        </div>
+        <div class="swot-side-label">
+          <div class="swot-side-label-text">外部因素</div>
+        </div>
+      </div>
+
+      <div class="swot-matrix">
+        <!-- S -->
+        <div class="swot-quadrant sq-s">
+          <div class="swot-q-header">
+            <div class="swot-q-letter">S</div>
+            <div class="swot-q-meta">
+              <div class="swot-q-name">优势 Strengths</div>
+              <div class="swot-q-sub">内部 · 正面</div>
+            </div>
+          </div>
+          <div class="swot-q-items">
+            <div class="swot-q-item"><div class="swot-q-dot"></div>品牌忠诚度与溢价能力</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>iTunes 生态系统（1 亿曲库）</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>工业设计能力领先全行业</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>零售门店直销渠道</div>
+          </div>
+        </div>
+        <!-- W -->
+        <div class="swot-quadrant sq-w">
+          <div class="swot-q-header">
+            <div class="swot-q-letter">W</div>
+            <div class="swot-q-meta">
+              <div class="swot-q-name">劣势 Weaknesses</div>
+              <div class="swot-q-sub">内部 · 负面</div>
+            </div>
+          </div>
+          <div class="swot-q-items">
+            <div class="swot-q-item"><div class="swot-q-dot"></div>无手机硬件制造经验</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>依赖运营商（AT&T 独家）</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>仅限美国市场首发</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>无第三方 App 支持（v1）</div>
+          </div>
+        </div>
+        <!-- O -->
+        <div class="swot-quadrant sq-o">
+          <div class="swot-q-header">
+            <div class="swot-q-letter">O</div>
+            <div class="swot-q-meta">
+              <div class="swot-q-name">机会 Opportunities</div>
+              <div class="swot-q-sub">外部 · 正面</div>
+            </div>
+          </div>
+          <div class="swot-q-items">
+            <div class="swot-q-item"><div class="swot-q-dot"></div>移动互联网用量快速增长</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>现有智能机 UX 极差</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>手机音乐播放需求强劲</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>触屏技术成熟度提升</div>
+          </div>
+        </div>
+        <!-- T -->
+        <div class="swot-quadrant sq-t">
+          <div class="swot-q-header">
+            <div class="swot-q-letter">T</div>
+            <div class="swot-q-meta">
+              <div class="swot-q-name">威胁 Threats</div>
+              <div class="swot-q-sub">外部 · 负面</div>
+            </div>
+          </div>
+          <div class="swot-q-items">
+            <div class="swot-q-item"><div class="swot-q-dot"></div>Nokia 占全球手机市场 40%</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>Microsoft Windows Mobile</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>运营商对软件升级的控制权</div>
+            <div class="swot-q-item"><div class="swot-q-dot"></div>RIM BlackBerry 企业市场</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strategy cross matrix -->
+    <div class="strategy-matrix">
+      <div class="strategy-matrix-header">
+        <div class="sm-header-cell">组合策略</div>
+        <div class="sm-header-cell">S 优势 + ?</div>
+        <div class="sm-header-cell">W 劣势 + ?</div>
+      </div>
+      <div class="strategy-matrix-row">
+        <div class="sm-cell">
+          <div class="sm-factor">+ O 机会</div>
+        </div>
+        <div class="sm-cell">
+          <div class="sm-strategy-badge sm-badge-so">SO — 进攻策略</div>
+          <div class="sm-desc">用设计优势 + iTunes 生态攻占智能机 UX 机会。iPhone = 最好用的互联网手机。</div>
+        </div>
+        <div class="sm-cell">
+          <div class="sm-strategy-badge sm-badge-wo">WO — 补短策略</div>
+          <div class="sm-desc">AT&T 独家换取软件控制权，以劣势换取长期核心优势：控制升级通道。</div>
+        </div>
+      </div>
+      <div class="strategy-matrix-row">
+        <div class="sm-cell">
+          <div class="sm-factor">+ T 威胁</div>
+        </div>
+        <div class="sm-cell">
+          <div class="sm-strategy-badge sm-badge-st">ST — 防御策略</div>
+          <div class="sm-desc">完全控制软件层（iOS），避免运营商碎片化。用品牌溢价定价 499 美元对抗 Nokia。</div>
+        </div>
+        <div class="sm-cell">
+          <div class="sm-strategy-badge sm-badge-wt">WT — 收缩策略</div>
+          <div class="sm-desc">v1 不开放 App Store，聚焦核心体验，避免在最弱环节（软件生态）暴露给竞争对手。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">SWOT 是战略规划工具箱里最通用的那把锤子——几乎在任何需要做重要决策的场合都能用，但要真正发挥价值，需要正确的参与者和真实的对话。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📅</div>
+      <div class="sc-title">年度产品战略规划</div>
+      <div class="sc-desc">在制定下一年 OKR 之前，先做 SWOT，确保战略目标是基于对内外部现实的清醒认识，而不是拍脑袋的愿望清单。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🌍</div>
+      <div class="sc-title">进入新市场前的竞品分析</div>
+      <div class="sc-desc">对比己方和主要竞争对手各自的 SWOT，找到最可能赢的切入点：在哪些维度我们有优势，对手有劣势？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">融资前的战略梳理</div>
+      <div class="sc-desc">投资人最关心的四个问题，恰好对应 SWOT 的四个象限。用它来准备融资叙事，确保能回答「为什么你们能赢」。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">👥</div>
+      <div class="sc-title">团队招聘的技能缺口分析</div>
+      <div class="sc-desc">当前团队的技能缺口是「内部劣势」——用 SWOT 识别哪些能力缺失正在制约增长，决定下一个关键招聘。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">合作伙伴评估</div>
+      <div class="sc-desc">分析潜在合作方的 SWOT，判断合作是否能弥补彼此的劣势、放大各自的优势，还是只是表面互利实则单向输出。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔀</div>
+      <div class="sc-title">产品转型（Pivot）决策</div>
+      <div class="sc-desc">当前市场萎缩时，用 SWOT 评估：哪些优势可以迁移到新市场？哪些威胁会跟随我们？转型后的机会是否足以抵消弱势。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>Apple 2007 年<br>iPhone 发布前的 SWOT 决策</h2>
+  <p class="prose">iPhone 的发布是商业史上最经典的战略决策之一。Steve Jobs 的传记（Walter Isaacson, 2011）和多位当时参与者的回忆录，都记录了 Apple 在决策过程中对自身处境的清醒认识——他们清楚地知道自己的优势在哪里，威胁是什么，以及哪些劣势是可以接受的权衡。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Apple — iPhone 发布决策</div>
+        <div class="case-subtitle">2007 年 · Walter Isaacson《Steve Jobs》记录</div>
+      </div>
+      <div class="case-year-badge">2004–2007</div>
+    </div>
+
+    <div class="swot-case-matrix">
+      <div class="swot-case-q case-s">
+        <div class="case-q-header">
+          <div class="case-q-letter">S</div>
+          <div class="case-q-label">Apple 的真实优势</div>
+        </div>
+        <div class="case-q-items">
+          <div class="case-q-item">品牌忠诚度：Mac 用户愿意为设计溢价</div>
+          <div class="case-q-item">iTunes 生态：1 亿注册账户，已有支付信息</div>
+          <div class="case-q-item">工业设计：Johnny Ive 团队全球顶尖</div>
+          <div class="case-q-item">零售直销：可控制完整的购买体验</div>
+        </div>
+      </div>
+      <div class="swot-case-q case-w">
+        <div class="case-q-header">
+          <div class="case-q-letter">W</div>
+          <div class="case-q-label">被刻意接受的劣势</div>
+        </div>
+        <div class="case-q-items">
+          <div class="case-q-item">无手机制造经验（通过收购解决）</div>
+          <div class="case-q-item">AT&T 独家协议限制市场覆盖</div>
+          <div class="case-q-item">v1 无第三方 App（主动选择，非能力限制）</div>
+          <div class="case-q-item">仅 2G 网络（3G 芯片功耗太高）</div>
+        </div>
+      </div>
+      <div class="swot-case-q case-o">
+        <div class="case-q-header">
+          <div class="case-q-letter">O</div>
+          <div class="case-q-label">Apple 识别到的机会</div>
+        </div>
+        <div class="case-q-items">
+          <div class="case-q-item">所有智能机 UX 都很糟糕</div>
+          <div class="case-q-item">消费者对手机上网有强烈需求</div>
+          <div class="case-q-item">音乐手机市场已被 iPod 预热</div>
+          <div class="case-q-item">多点触控技术已成熟（收购 FingerWorks）</div>
+        </div>
+      </div>
+      <div class="swot-case-q case-t">
+        <div class="case-q-header">
+          <div class="case-q-letter">T</div>
+          <div class="case-q-label">真实面对的威胁</div>
+        </div>
+        <div class="case-q-items">
+          <div class="case-q-item">Nokia 占全球市场 40%，品牌极强</div>
+          <div class="case-q-item">运营商习惯控制手机软件</div>
+          <div class="case-q-item">Motorola RAZR 当时最畅销</div>
+          <div class="case-q-item">RIM BlackBerry 企业市场牢固</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-highlight">
+      <div class="strategy-highlight-label">反直觉的 WT 决策 — AT&T 独家背后的战略逻辑</div>
+      <div class="strategy-highlight-title">「把最大的劣势（AT&T 独家）变成最重要的优势（软件控制权）」</div>
+      <div class="strategy-highlight-body">Jobs 最重要的 SWOT 决策不是如何强化优势，而是如何处理最大的劣势：运营商对软件的控制权。他提供给 AT&T 独家销售权，换取 Apple 保留对 iOS 更新的完全控制——其他手机厂商从未做到这一点。表面看，AT&T 独家是市场覆盖的劣势（W）；实质上，它是应对运营商威胁（T）的 <strong>ST 策略</strong>，也为后来的 App Store 奠定了基础，成为最大的 SO 优势。</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">SO 策略：如何用优势抓机会</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>iTunes 账户 + 差劲的竞争对手 UX = 「最好用的互联网手机」定位</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>工业设计能力 + 触屏机会 = 革命性的触控交互体验</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>零售直销 + 高溢价定位 = 499 美元定价，建立高端智能机品类</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">SWOT 的最大启示：主动选择劣势</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>「v1 不支持第三方 App」是刻意的 WT 策略，不是能力限制</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>聚焦核心体验比追求完整功能更重要——SWOT 帮助识别什么劣势可以接受</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>最好的战略往往是「这个劣势我们选择承担，因为它换来了更大的优势」</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">4×4</div>
+        <div class="metric-label">SWOT 跨象限组合策略矩阵</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">1个</div>
+        <div class="metric-label">反直觉的劣势换优势决策（AT&T 独家）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">2007</div>
+        <div class="metric-label">重新定义智能手机行业的年份</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让 SWOT 真正有效的六个关键</h2>
+  <p class="prose">SWOT 是最被滥用的框架之一——大多数 SWOT 分析都停留在填满四个格子，而不是真正指导决策。以下是让它真正有价值的实践。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>每个象限只列出最重要的 3–5 项。</strong>列出 20 个优势意味着你没有真正分析过轻重。强迫团队投票选出「如果只能保留三个优势，是哪三个？」——这才是真正有意义的对话。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>SWOT 不是一次性文档。</strong>每个重大战略节点（融资、进入新市场、季度战略）都应该更新 SWOT。6 个月前的优势可能已经消失，6 个月前的威胁可能已经成为现实。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>劣势要真实，不能用「我们在某些地方还不够强」打马虎眼。</strong>SWOT 的劣势区是最难填诚实的。带着「如果竞争对手写我们的劣势，他们会写什么？」这个问题，往往能得到更真实的答案。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>区分内部因素和外部因素，不要混淆。</strong>「我们的产品知名度不高」是内部劣势（可以改变）；「市场上有更知名的竞争对手」是外部威胁（我们控制不了）。这个区分影响对策的方向。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>必须有跨越两人以上的团队参与。</strong>一个人的 SWOT 是偏见，团队的 SWOT 才是洞察。不同职能的人（产品、技术、销售、用户研究）对同一个公司的 SWOT 认知差异，往往就是你最需要看到的盲区。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">06</div>
+      <div class="tip-text"><strong>SWOT 后必须做 SO/WO/ST/WT 策略矩阵，否则等于白做。</strong>填完四个象限只是诊断，真正的战略价值来自：哪个 SO 组合是我们最应该投入的？哪个 WT 风险是我们最应该防御的？没有这步，SWOT 只是一张漂亮的表格。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>斯坦福研究室的企业规划课题如何演变为全球最知名的战略工具</h2>
+  <p class="prose">SWOT分析（优势Strengths、劣势Weaknesses、机会Opportunities、威胁Threats）起源于1960至70年代斯坦福研究所（SRI）的一项大型企业规划研究项目，由阿尔伯特·汉弗莱（Albert Humphrey）主导开发。这套简单的四象限框架经过半个世纪的传播，已成为商学院最普及、企业战略规划中使用频率最高的分析工具。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1960年代初</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">斯坦福研究所启动企业规划研究项目</div>
+        <div class="tl-detail">斯坦福研究所（SRI）接受来自《财富》500强企业的资助，启动了一项旨在解释"为什么企业长期规划总是失败"的大规模研究。阿尔伯特·汉弗莱领导的研究团队访谈了超过五千名企业高管，收集了大量关于企业战略制定与执行脱节的一手数据，为后来SWOT框架的诞生积累了丰富的实证基础。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1965</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">汉弗莱团队开发出SOFT分析雏形</div>
+        <div class="tl-detail">研究团队最初将企业内外部因素归纳为SOFT框架：满意（Satisfactory）、机会（Opportunity）、失误（Fault）、威胁（Threat）。这一框架帮助研究团队将企业规划失败的原因归类分析，并为各类企业提供了对号入座的诊断工具，奠定了后来SWOT框架的逻辑结构。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1970年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">SOFT演变为SWOT，框架走向成熟</div>
+        <div class="tl-detail">在后续研究与咨询实践中，团队将SOFT中的"满意"拆分为"优势"（Strengths）与"劣势"（Weaknesses），"失误"调整为"劣势"，形成了更具对称性与操作性的SWOT四象限。内部因素（S/W）与外部因素（O/T）的对称结构，使SWOT成为一个既可自上而下又可自下而上使用的通用战略分析框架。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">商学院课程推动全球普及</div>
+        <div class="tl-detail">哈佛商学院、沃顿商学院等顶级机构将SWOT纳入战略管理课程，将其与麦克尔·波特的五力模型配合使用，成为战略分析的标准入门工具。商学院毕业生将SWOT带入各行各业，使其跨越学术边界进入政府、非营利机构与各类企业的日常规划实践。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000年代至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">从企业战略工具延伸至产品与个人决策</div>
+        <div class="tl-detail">互联网产品时代，SWOT被广泛应用于竞品分析、功能规划、市场进入评估等产品决策场景，并进一步延伸至个人职业规划领域。尽管学界对SWOT的简化性有所批评，其直观的结构化思维价值确保了它在数字时代依然是产品经理与战略分析师最常使用的入门分析框架。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-porter-five-forces.html">
+      <span class="rt-e-name">波特五力模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：五力深化SWOT外部威胁与机会分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-pestle.html">
+      <span class="rt-e-name">PESTLE 分析</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：PESTLE为SWOT提供宏观环境依据</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-competitive-analysis.html">
+      <span class="rt-e-name">竞品分析框架</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将SWOT洞察落实为竞品比较分析</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-competitive-positioning-map.html">
+      <span class="rt-e-name">竞争定位地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将优劣势可视化为竞争定位坐标</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='swot';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

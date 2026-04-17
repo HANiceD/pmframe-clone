@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>电梯演讲模板 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --amber: #c8860a;
+  --amber-light: #fdf3e0;
+  --amber-mid: #f5d080;
+  --teal: #7a4a0a;
+  --teal-light: #fdf3e3;
+  --rose: #b83a2e;
+  --rose-light: #fbeae8;
+  --line: #dedad2;
+}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body { background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 15px; line-height: 1.65; }
+
+/* ── NAV ── */
+nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.nav-back { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink3); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.15s; }
+.nav-back:hover { color: var(--ink); }
+.nav-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); background: var(--teal-light); padding: 3px 10px; border-radius: 3px; letter-spacing: 0.05em; }
+
+/* ── HERO ── */
+.hero { background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%); padding: 48px 48px 40px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.hero .float-svg { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 160px; height: 160px; color: var(--teal); opacity: 0.25; pointer-events: none; }
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; position: relative; z-index: 1; }
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc { font-size: 16px; color: var(--ink2); line-height: 1.75; max-width: 520px; margin-bottom: 20px; position: relative; z-index: 1; }
+.meta-inline { display: flex; gap: 24px; flex-wrap: wrap; position: relative; z-index: 1; }
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); }
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 32px; display: flex; align-items: center; gap: 16px; }
+.section-label span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+h2 { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px; }
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── TEMPLATE BLOCK ── */
+.pitch-template { margin-top: 32px; max-width: 680px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pt-header { background: var(--teal); padding: 16px 24px; }
+.pt-header-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.pt-header-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: white; }
+.pt-row { display: flex; border-bottom: 1px solid var(--line); }
+.pt-row:last-child { border-bottom: none; }
+.pt-num { width: 44px; flex-shrink: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--teal); font-weight: 500; }
+.pt-body { flex: 1; padding: 16px 16px 16px 0; }
+.pt-slot { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.pt-fill { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink3); line-height: 1.6; }
+.pt-example { margin-top: 8px; font-size: 12px; color: var(--teal); font-style: italic; line-height: 1.55; background: var(--teal-light); padding: 8px 10px; border-radius: 5px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); opacity: 0; transform: translateY(12px); animation: fadeUp 0.4s ease forwards; }
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── STEPS ── */
+.steps-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; max-width: 680px; }
+.step-item { display: flex; gap: 16px; align-items: flex-start; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+.step-badge { width: 28px; height: 28px; border-radius: 6px; background: var(--teal-light); border: 1px solid var(--teal); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); flex-shrink: 0; }
+.step-vline { width: 1.5px; height: 20px; background: var(--teal-light); }
+.step-content { flex: 1; padding-bottom: 24px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: var(--teal-light); padding: 2px 8px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.step-text { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.step-text strong { color: var(--teal); }
+
+/* ── CASE STUDY ── */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.case-header { grid-column: 1 / -1; padding: 28px; background: var(--ink); border-radius: 10px; color: white; display: flex; align-items: center; justify-content: space-between; }
+.case-company { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 300; letter-spacing: -0.02em; }
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 4px; color: rgba(255,255,255,0.7); }
+.case-panel { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.panel-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pi-teal { background: var(--teal-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink2); }
+.pi-bullet { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; margin-top: 2px; }
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* ── TIPS ── */
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tip-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); display: flex; gap: 14px; }
+.tip-icon { flex-shrink: 0; font-size: 14px; }
+.tip-body { display: flex; flex-direction: column; gap: 4px; }
+.tip-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tip-text { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer { padding: 48px 48px 40px; text-align: center; border-top: 1px solid var(--line); background: var(--paper); }
+.fc-progress-row { display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 24px; flex-wrap: wrap; }
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin: 0 4px; }
+.fc-progress-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); margin-bottom: 20px; letter-spacing: 0.08em; }
+.fc-next-link { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 40px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal-light); transition: all 0.2s; text-decoration: none; }
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title, .fc-next-link:hover .fc-nl-label, .fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); transition: color 0.2s; }
+.fc-nl-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s; }
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink3); opacity: 0.5; }
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item {
+    display: flex; gap: 32px; margin-bottom: 36px;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px;
+    top: 10px; width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+  
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">&larr; 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#93 &middot; 创意生成</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>电梯<em>演讲</em>模板</h1>
+  <p class="hero-desc">用 30 秒内能说完的结构化模板，清晰传递产品的目标用户、核心痛点、解决方案和差异化价值。让你在任何场合都能快速对齐理解、赢得兴趣。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/elevator-pitch.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+<!-- SECTION 1: 为什么需要电梯演讲 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>30 秒，决定对方是否继续听你说</h2>
+  <p class="prose">「你们产品是做什么的？」这个问题每个产品人都会遇到，但能在 30 秒内回答清楚的人却少得令人惊讶。大多数人要么说了一大堆功能，要么直接抛出行话，让对方摸不到头脑。电梯演讲（Elevator Pitch）模板，正是为了解决这个沟通效率问题而存在。</p>
+  <p class="prose">它的名字来源于一个假设：如果你和一位潜在投资人同乘电梯，只有从 1 楼到 10 楼的时间来介绍你的产品，你会说什么？这个约束迫使你把产品思考压缩到最本质的逻辑——谁的问题、多严重、我怎么解决、为什么是我。</p>
+  <p class="prose">对产品经理来说，电梯演讲不只用于融资场合。它是内部对齐最快的工具：新人入职时的产品介绍、跨团队协作时的定位说明、向高管汇报时的背景设定——所有这些场合都需要一段经过打磨的简短表达。一旦写好，它也是对产品核心逻辑清晰度的一次诚实检验。</p>
+</section>
+
+<!-- SECTION 2: 标准模板结构 -->
+<section>
+  <div class="section-label"><span>02 · 模板结构</span></div>
+  <h2>六个填空，构成完整的产品叙事</h2>
+  <p class="prose">经典的电梯演讲模板由 Geoffrey Moore 在《跨越鸿沟》中提出，此后被广泛使用和改进。以下是适合产品经理使用的版本：</p>
+  <div class="pitch-template">
+    <div class="pt-header">
+      <div class="pt-header-label">Elevator Pitch Template</div>
+      <div class="pt-header-title">30 秒产品叙事框架</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-num">01</div>
+      <div class="pt-body">
+        <div class="pt-slot">目标用户：「针对……的人」</div>
+        <div class="pt-fill">用一句话定义核心用户群体，越具体越好，避免「所有人」这类无效描述。</div>
+        <div class="pt-example">例：「针对独立管理 10 人以下团队的创业公司 CEO」</div>
+      </div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-num">02</div>
+      <div class="pt-body">
+        <div class="pt-slot">核心痛点：「他们面临的问题是……」</div>
+        <div class="pt-fill">描述用户正在经历的具体困境，用他们自己会说的语言，而非产品视角的分析。</div>
+        <div class="pt-example">例：「他们面临的问题是，每周要花 5 小时以上在 Excel 中整理团队进度，信息却总是过时的」</div>
+      </div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-num">03</div>
+      <div class="pt-body">
+        <div class="pt-slot">产品名称与类别：「我们的产品是……」</div>
+        <div class="pt-fill">用一个听众能理解的产品类别锚定认知，再加上产品名称。</div>
+        <div class="pt-example">例：「我们的产品是一款轻量级团队协作工具，叫 TeamPulse」</div>
+      </div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-num">04</div>
+      <div class="pt-body">
+        <div class="pt-slot">核心价值：「它能帮你……」</div>
+        <div class="pt-fill">说明产品能给用户带来的具体改变，最好能量化，聚焦结果而非功能。</div>
+        <div class="pt-example">例：「它能让你用 10 分钟完成以前需要一天的进度汇总，并自动同步给所有人」</div>
+      </div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-num">05</div>
+      <div class="pt-body">
+        <div class="pt-slot">差异化：「不像……我们……」</div>
+        <div class="pt-fill">与最知名的替代方案做对比，突出你的核心差异，一个就够，不要列举多个。</div>
+        <div class="pt-example">例：「不像 Jira 那样需要专人维护，我们的上手时间不超过 15 分钟」</div>
+      </div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-num">06</div>
+      <div class="pt-body">
+        <div class="pt-slot">行动号召（可选）：「我们希望……」</div>
+        <div class="pt-fill">根据场景，提出具体的下一步：体验试用、安排深聊、或者只是「你觉得这个问题你身边也有吗？」</div>
+        <div class="pt-example">例：「我们现在开放了 Beta 内测，如果你感兴趣，可以明天试用并给我们反馈」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: 适用场景 -->
+<section>
+  <div class="section-label"><span>03 · 适用场景</span></div>
+  <h2>什么场合需要用到电梯演讲？</h2>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🛗</div>
+      <div class="sc-title">投资人与媒体沟通</div>
+      <div class="sc-desc">最经典的使用场景。一段打磨好的演讲能迅速建立信任，引导进入更深入的对话。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">跨团队对齐</div>
+      <div class="sc-desc">当工程、设计、市场团队对产品目标理解不一致时，一段统一的表达能快速建立共同认知基础。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧪</div>
+      <div class="sc-title">早期用户招募</div>
+      <div class="sc-desc">在用户访谈和 Beta 招募时，清晰的产品定位表达能帮你招募到真正符合目标画像的早期用户。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📋</div>
+      <div class="sc-title">PRD 产品背景段落</div>
+      <div class="sc-desc">每份 PRD 的开头都应该有一段电梯演讲，帮助所有阅读者快速建立产品全局认知，再进入细节。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎤</div>
+      <div class="sc-title">新员工入职介绍</div>
+      <div class="sc-desc">让新加入的团队成员在第一天就能清晰复述产品核心逻辑，是文化建设的重要一步。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🏆</div>
+      <div class="sc-title">竞赛与 Demo Day</div>
+      <div class="sc-desc">在黑客马拉松、Demo Day、行业评选等场合，清晰的演讲是评委能记住你的关键。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: 打磨步骤 -->
+<section>
+  <div class="section-label"><span>04 · 打磨方法</span></div>
+  <h2>从初稿到脱口而出的五步打磨</h2>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">01</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">先写长版，再压缩</div>
+        <div class="step-time">30 分钟</div>
+        <div class="step-text">不要一开始就追求简短。先把产品的完整逻辑写成 300-500 字的自然语言描述，确保每个核心要素都被覆盖。然后像剪辑视频一样，一刀一刀删减，直到<strong>保留最不能删的部分</strong>。删减过程本身会暴露哪些信息是核心，哪些是「以为重要」的冗余。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">02</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">大声朗读，计时测试</div>
+        <div class="step-time">15 分钟</div>
+        <div class="step-text">把写好的演讲稿大声念出来，用手机计时。理想的节奏是<strong>自然语速下 25-40 秒</strong>。如果超时，说明信息密度过高；如果太短，可能遗漏了重要信息。读的过程中注意：是否有让你自己都觉得「绕」的句子——那里就是需要改写的地方。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">03</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">对「门外汉」测试</div>
+        <div class="step-time">20 分钟</div>
+        <div class="step-text">找一个完全不了解你产品所在行业的朋友，念给他听，然后让他用自己的话复述。<strong>他复述的版本</strong>，就是你演讲真正传达出去的内容。如果和你的意图偏差很大，说明存在认知跳跃。这个测试往往比内部评审更有效，因为内部人员已经填补了你没说出口的信息。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">04</div>
+        <div class="step-vline"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">准备多个版本，按场景切换</div>
+        <div class="step-time">1 小时</div>
+        <div class="step-text">同一个产品，面向不同听众需要不同的表达重点：面向<strong>投资人</strong>强调市场规模和商业逻辑；面向<strong>潜在用户</strong>强调痛点共鸣和解决效果；面向<strong>技术合作伙伴</strong>强调架构能力和集成友好性。建议为每种主要场景各准备一个 30 秒版本和一个 2 分钟版本。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-left">
+        <div class="step-badge">05</div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">定期更新，跟随产品演进</div>
+        <div class="step-time">每季度</div>
+        <div class="step-text">产品定位会随时间迭代，电梯演讲也应该同步更新。建议在每次重大功能发布或定位调整后，重新检查演讲是否仍然准确。<strong>过时的演讲比没有演讲更危险</strong>——它会固化外部对产品的错误认知，让后续的纠正更加困难。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: 案例 -->
+<section>
+  <div class="section-label"><span>05 · 案例拆解</span></div>
+  <h2>Slack 早期的电梯演讲逻辑</h2>
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Slack</div>
+        <div class="case-subtitle">团队沟通工具 · 2013 年公开测试阶段</div>
+      </div>
+      <div class="case-year-badge">2013–2014</div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">💬</div>
+        <div class="panel-title">他们实际使用的核心表达</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">1</div>
+          <div>用户：「需要跨职能协作的技术团队，尤其是远程和混合工作场景」</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">2</div>
+          <div>痛点：「公司内部沟通被割裂在邮件、即时消息和文件系统三个孤岛里，信息找不到、对话无上下文」</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-teal">3</div>
+          <div>差异化：「不像邮件那样需要抄送转发，Slack 让所有相关人员的上下文永远在同一个频道里可搜索」</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">📊</div>
+        <div class="panel-title">为什么这段演讲有效？</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">A</div>
+          <div>聚焦「沟通体验」而非「功能列表」，每个技术人听到「邮件 CC 地狱」都会有强烈共鸣</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">B</div>
+          <div>「可搜索的历史记录」这一差异化点极具体，听众能立刻想象具体使用场景</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-bullet bullet-amber">C</div>
+          <div>没有过度承诺——没有说「解决所有沟通问题」，而是聚焦在「上下文」这个清晰的价值点</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: 常见陷阱 -->
+<section>
+  <div class="section-label"><span>06 · 注意事项</span></div>
+  <h2>让演讲失效的常见错误</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">用行业术语代替用户语言</div>
+        <div class="tip-text">「我们是一个 B2B SaaS 平台，基于 AI 赋能企业数字化转型」——这段话没有告诉听众任何有意义的信息。用听众自己会说的话描述问题。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">痛点太宏大，用户感受不到</div>
+        <div class="tip-text">「帮助企业提升效率」不是痛点，「每天早上花 40 分钟整理昨天的销售数据」才是。越具体，共鸣越强。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">列出所有功能而非核心价值</div>
+        <div class="tip-text">产品经理最常见的错误——把功能清单当演讲。听众需要的是「它能让我的生活/工作变成什么样」，而不是功能列表。</div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-body">
+        <div class="tip-title">忽视场景，使用同一版本</div>
+        <div class="tip-text">向 CEO 和向开发者介绍同一款产品时，关注点完全不同。使用千篇一律的演讲，往往让两种听众都不满意。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>02</span> 来源与历史</div>
+  <h2>从三十秒电梯偶遇到创业标配口号</h2>
+  <p class="prose">电梯演讲的概念最早可追溯至 1980 年代质量管理顾问菲利普·克劳斯比（Philip Crosby）的轶事，后经硅谷风险投资文化的浸染，演变为创业者、产品经理和销售人员必须掌握的核心沟通技能。核心假设永恒不变：如果你无法在电梯关门前讲清楚你的价值，你就还没想清楚。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1980s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">克劳斯比的「电梯测试」</div>
+        <div class="tl-detail">质量管理顾问菲利普·克劳斯比在其咨询实践中要求客户能在极短时间内清晰陈述核心价值主张，被认为是「电梯演讲」概念的早期雏形，强调简洁表达对业务的战略意义。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">好莱坞与风投圈流行</div>
+        <div class="tl-detail">好莱坞编剧圈率先将「电梯推销」概念系统化，编剧必须在制片人进电梯到出电梯的时间里讲完故事梗概。硅谷风险投资人随后借用这一隐喻，要求创业者随时准备好简明的融资故事。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">成为创业教育核心模块</div>
+        <div class="tl-detail">Y Combinator 等加速器和斯坦福商学院将电梯演讲纳入创业课程必修内容，提炼出「问题—解决方案—目标用户—商业模式—团队」的黄金结构，使其从口耳相传的技巧升级为可教授的方法论。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">扩展至产品管理与内部汇报</div>
+        <div class="tl-detail">随着产品经理职业化发展，电梯演讲被引入产品提案、路线图汇报和跨团队对齐场景。向 CEO 汇报新功能、向工程师解释用户价值、向投资人介绍增长策略，都开始套用这一结构化表达框架。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-storybrand.html">
+      <span class="rt-e-name">StoryBrand 故事品牌</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">深化延伸：用品牌叙事强化演讲说服力</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-story-spine.html">
+      <span class="rt-e-name">故事骨架法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：用故事结构丰富演讲内容层次</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-circles.html">
+      <span class="rt-e-name">CIRCLES 方法</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">上游输入：用结构化框架打磨演讲逻辑</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-gtm.html">
+      <span class="rt-e-name">GTM 上市策略</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将演讲核心主张转化为上市策略</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='elevator-pitch';
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var d=MODAL_META[slug];
+    mi.insertAdjacentHTML('afterbegin','<div class="m-item"><span class="m-label">提出者</span><span class="m-value">'+d.by+'</span></div>'
+      +'<div class="m-item"><span class="m-label">类型</span><span class="m-value">'+d.type+'</span></div>'
+      +'<div class="m-item"><span class="m-label">适合</span><span class="m-value">'+d.fit+'</span></div>'
+      +'<div class="m-item"><span class="m-label">年份</span><span class="m-value">'+d.year+'</span></div>');
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

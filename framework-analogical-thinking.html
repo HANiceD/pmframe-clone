@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>类比思维 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #67400a;
+  --amber-rgb: 103, 64, 10;
+  --amber-light: #fef7eb;
+  --amber-light-rgb: 254, 247, 235;
+  --amber-mid: #a98758;
+  --amber-mid-rgb: 169, 135, 88;
+  --amber-ink: #50330a;
+  --amber-ink-rgb: 80, 51, 10;
+  --teal: #7a4a0a;
+  --teal-rgb: 122, 74, 10;
+  --teal-light: #fdf3e3;
+  --teal-light-rgb: 253, 243, 227;
+  --teal-mid: #c2a781;
+  --teal-mid-rgb: 194, 167, 129;
+  --rose: #5d3a0a;
+  --rose-rgb: 93, 58, 10;
+  --rose-light: #fdf5e7;
+  --rose-light-rgb: 253, 245, 231;
+  --rose-mid: #bc9e76;
+  --rose-mid-rgb: 188, 158, 118;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── ANALOGY TYPES ── */
+.analogy-types {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+  max-width: 680px;
+}
+.analogy-type-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.at-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 8px;
+}
+.at-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.at-subtitle { font-size: 12px; color: var(--ink3); margin-bottom: 10px; }
+.at-example {
+  font-size: 13px; color: var(--ink2);
+  background: var(--amber-light);
+  border-radius: 6px;
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+
+/* ── ANALOGY CARDS ── */
+.analogy-cards { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+.analogy-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ac-header {
+  padding: 16px 20px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--line);
+}
+.ac-problem-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 6px;
+}
+.ac-problem {
+  font-size: 15px; font-weight: 500; color: var(--ink);
+}
+.ac-body {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.ac-domain {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+}
+.ac-domain:last-child { border-right: none; }
+.ac-domain-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 6px;
+}
+.ac-domain-name {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+}
+.ac-domain-insight { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+.ac-insight {
+  padding: 14px 20px;
+  background: var(--amber-light);
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.ac-insight-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--amber); flex-shrink: 0; margin-top: 2px;
+}
+.ac-insight-text { font-size: 13px; color: var(--amber); line-height: 1.6; }
+
+/* ── MAPPING TABLE ── */
+.mapping-table {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 680px;
+}
+.mt-header {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--line);
+}
+.mt-cell {
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3);
+  border-right: 1px solid var(--line);
+}
+.mt-cell:last-child { border-right: none; }
+.mt-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.mt-row:last-child { border-bottom: none; }
+.mt-data {
+  padding: 12px 16px;
+  font-size: 13px; color: var(--ink2);
+  border-right: 1px solid var(--line);
+  line-height: 1.5;
+}
+.mt-data:last-child { border-right: none; }
+.mt-data.source { color: var(--ink3); font-style: italic; }
+.mt-data.insight { color: var(--teal); font-weight: 500; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* iPhone analogy chain */
+.analogy-chain {
+  grid-column: 1 / -1;
+  border: 1px solid var(--amber-mid);
+  border-radius: 10px;
+  background: var(--amber-light);
+  padding: 28px;
+}
+.ac-chain-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 16px;
+}
+.ac-chain-items {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.ac-chain-item {
+  display: grid;
+  grid-template-columns: 180px 24px 1fr;
+  gap: 12px; align-items: center;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+}
+.ac-chain-source {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+}
+.ac-chain-arrow {
+  font-size: 16px; color: var(--amber); text-align: center;
+}
+.ac-chain-result { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .analogy-types { grid-template-columns: 1fr; }
+  .ac-body { grid-template-columns: repeat(2, 1fr); }
+  .ac-domain:nth-child(2) { border-right: none; }
+  .ac-domain:nth-child(3) { border-right: 1px solid var(--line); }
+  .mt-header, .mt-row { grid-template-columns: 1fr; }
+  .mt-cell, .mt-data { border-right: none; border-bottom: 1px solid var(--line); }
+  .ac-chain-item { grid-template-columns: 1fr; }
+  .ac-chain-arrow { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#26 · 创意生成</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>类比<em>思维</em></h1>
+  <p class="hero-desc">「鸟类如何飞行？」——这个问题催生了飞机。类比思维的核心是：你领域里的难题，在另一个完全不同的领域里可能早已被解决。跨领域迁移解法，是最高效的创新捷径之一。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/analogical-thinking.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01: 它解决什么问题 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>领域内思维的隐形牢笼</h2>
+  <p class="prose">产品团队最常见的创意困境不是缺乏想法，而是想法的同质化——所有人研究同类竞品，参考同类设计规范，用同类框架思考，最终产出的方案自然也高度相似。</p>
+  <p class="prose">类比思维（Analogical Thinking）打破了这个闭环。它的核心逻辑来自 Gordon 在 1961 年 Synectics 体系中的发现：人类最具突破性的创新，绝大多数都来自跨领域的结构性类比，而非领域内的线性迭代。</p>
+  <p class="prose">当你的问题是「如何展示系统状态不让用户不知所措」，交通灯、天气 App、飞机驾驶舱、医院监护仪已经在各自领域解决过无数次类似问题。你不需要从零发明——你只需要发现正确的类比，并把它映射回你的领域。</p>
+</section>
+
+<!-- SECTION 02: 框架结构 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四种类比类型 · 一张映射表</h2>
+  <p class="prose">Gordon 的 Synectics 体系定义了四种类比操作模式，从具体到抽象，适用于不同的创意深度需求。</p>
+
+  <div class="analogy-types">
+    <div class="analogy-type-card">
+      <div class="at-num">类型 01 · 直接类比</div>
+      <div class="at-title">Direct Analogy</div>
+      <div class="at-subtitle">直接从另一个领域借用解法</div>
+      <div class="at-example">鸟类飞行 → 飞机机翼；蝙蝠声纳 → 雷达</div>
+    </div>
+    <div class="analogy-type-card">
+      <div class="at-num">类型 02 · 拟人类比</div>
+      <div class="at-title">Personal Analogy</div>
+      <div class="at-subtitle">把自己代入成产品或用户的角色</div>
+      <div class="at-example">「如果我是这个按钮，我在等待什么？」</div>
+    </div>
+    <div class="analogy-type-card">
+      <div class="at-num">类型 03 · 象征类比</div>
+      <div class="at-title">Symbolic Analogy</div>
+      <div class="at-subtitle">用诗意的比喻压缩核心矛盾</div>
+      <div class="at-example">「等候室就像一个压力锅」→ 揭示等待焦虑</div>
+    </div>
+    <div class="analogy-type-card">
+      <div class="at-num">类型 04 · 幻想类比</div>
+      <div class="at-title">Fantasy Analogy</div>
+      <div class="at-subtitle">在完全理想的世界里，解法是什么？</div>
+      <div class="at-example">「完美的 App 会读心术」→ 推导出最小干预设计原则</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink3); margin-bottom:16px;">
+    实际案例：「如何展示系统状态而不让用户不知所措？」
+  </div>
+
+  <div class="analogy-cards">
+    <div class="analogy-card">
+      <div class="ac-header">
+        <div class="ac-problem-label">产品问题</div>
+        <div class="ac-problem">如何展示系统状态，不让用户被信息淹没？</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-domain">
+          <div class="ac-domain-label">交通灯</div>
+          <div class="ac-domain-name">三态简洁</div>
+          <div class="ac-domain-insight">红/黄/绿三种状态覆盖所有情境，无需文字解释</div>
+        </div>
+        <div class="ac-domain">
+          <div class="ac-domain-label">天气 App</div>
+          <div class="ac-domain-name">可扫视设计</div>
+          <div class="ac-domain-insight">一眼获取关键信息，需要时再深入查看</div>
+        </div>
+        <div class="ac-domain">
+          <div class="ac-domain-label">飞机驾驶舱</div>
+          <div class="ac-domain-name">信息层级</div>
+          <div class="ac-domain-insight">正常状态隐身，异常状态自动突显</div>
+        </div>
+        <div class="ac-domain">
+          <div class="ac-domain-label">医院监护仪</div>
+          <div class="ac-domain-name">阈值告警</div>
+          <div class="ac-domain-insight">只在超出安全范围时才触发提醒</div>
+        </div>
+      </div>
+      <div class="ac-insight">
+        <div class="ac-insight-label">产品洞察</div>
+        <div class="ac-insight-text">用三态渐进展开的状态指示器——正常时极简，异常时聚焦，危急时不可忽视。信息密度与用户需求精确匹配。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mapping-table">
+    <div class="mt-header">
+      <div class="mt-cell">参考领域</div>
+      <div class="mt-cell">他们的解法</div>
+      <div class="mt-cell">我们的等价物</div>
+    </div>
+    <div class="mt-row">
+      <div class="mt-data source">交通灯设计</div>
+      <div class="mt-data">三种颜色状态，全球通用，无需文字</div>
+      <div class="mt-data insight">3 态状态指示器：绿（正常）/ 黄（注意）/ 红（需行动）</div>
+    </div>
+    <div class="mt-row">
+      <div class="mt-data source">天气 App</div>
+      <div class="mt-data">首屏一个数字+图标，详细数据折叠</div>
+      <div class="mt-data insight">状态首屏极简，点击展开完整诊断信息</div>
+    </div>
+    <div class="mt-row">
+      <div class="mt-data source">医院监护仪</div>
+      <div class="mt-data">设定安全阈值，越界才响警报</div>
+      <div class="mt-data insight">正常范围静默，超阈值才推送通知</div>
+    </div>
+    <div class="mt-row">
+      <div class="mt-data source">飞机驾驶舱</div>
+      <div class="mt-data">正常飞行时仪表盘几乎不吸引注意力</div>
+      <div class="mt-data insight">系统健康时 UI 退到背景，问题时前景化</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">类比思维最有价值的场景，是当你发现自己在同一个领域兜圈子、越研究竞品越没有新想法的时候。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">产品从零到一的定义阶段</div>
+      <div class="sc-desc">在没有竞品可参考的新品类中，类比其他行业的已有解法是最快的创意起点。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔄</div>
+      <div class="sc-title">打破行业惯例</div>
+      <div class="sc-desc">当整个行业都在做同一件事，类比其他行业的颠覆案例往往能提供全新视角。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎨</div>
+      <div class="sc-title">交互模式的创新探索</div>
+      <div class="sc-desc">「其他领域是如何解决相同的人机交互问题的？」——游戏、医疗、工业设计都有宝藏。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🧩</div>
+      <div class="sc-title">功能命名与定位</div>
+      <div class="sc-desc">产品功能的命名类比对应的实体世界概念，大幅降低认知门槛（「文件夹」「桌面」「购物车」）。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💡</div>
+      <div class="sc-title">商业模式创新</div>
+      <div class="sc-desc">「Costco 的会员模式能不能用在 SaaS 产品上？」——类比不只用于功能，也用于商业逻辑。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔬</div>
+      <div class="sc-title">解决长期未解的体验问题</div>
+      <div class="sc-desc">当一个体验问题在自己领域反复出现却没有好解法，换领域找类比往往能一击即中。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>iPhone 触控物理学<br>与 IDEO 设计第一代苹果鼠标</h2>
+  <p class="prose">Steve Jobs 在介绍 iPhone 时明确使用了类比组合的方式定义产品：「一部 iPod + 一部手机 + 一个互联网通信设备」。但 iPhone 最深层的类比创新来自 UI 设计层面。</p>
+  <p class="prose">Bas Ording，iPhone 原始 UI 团队的核心设计师，研究了物理世界中物体的运动规律——滚动的球因摩擦力减速停止，橡皮筋因弹性拉伸后回弹——然后把这些物理行为精确地翻译成了触控界面的交互语言。橡皮筋滚动（rubber-band scrolling）和动量滚动（momentum scrolling）就此诞生，成为此后十年所有触控界面的标准。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Apple × IDEO</div>
+        <div class="case-subtitle">iPhone 触控物理学 · 第一代苹果鼠标 · 1980–2007</div>
+      </div>
+      <div class="case-year-badge">1980 &amp; 2007</div>
+    </div>
+
+    <div class="analogy-chain">
+      <div class="ac-chain-title">iPhone 触控交互 · 类比链溯源</div>
+      <div class="ac-chain-items">
+        <div class="ac-chain-item">
+          <div class="ac-chain-source">滚动的球（物理世界）</div>
+          <div class="ac-chain-arrow">→</div>
+          <div class="ac-chain-result">动量滚动（Momentum Scrolling）：手指离屏后内容继续减速滚动，符合物理直觉</div>
+        </div>
+        <div class="ac-chain-item">
+          <div class="ac-chain-source">橡皮筋（弹性材料）</div>
+          <div class="ac-chain-arrow">→</div>
+          <div class="ac-chain-result">橡皮筋回弹（Rubber-band Scrolling）：滚动到边界时拉伸回弹，传达「到头了」的边界感知</div>
+        </div>
+        <div class="ac-chain-item">
+          <div class="ac-chain-source">摄影师处理照片（实体灯箱）</div>
+          <div class="ac-chain-arrow">→</div>
+          <div class="ac-chain-result">捏合缩放（Pinch-to-Zoom）：类比摄影师在灯箱上用双手处理底片照片的手势</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">🖱</div>
+        <div class="panel-title">IDEO 设计第一代苹果鼠标（1980）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>问题：如何让鼠标在任何方向都能自由滚动？</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>类比问题：「什么东西能在任何方向平滑滚动？」</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>类比来源：滚珠止汗剂（Ball deodorant stick）——球形设计可以360°自由滚动</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>第一个鼠标原型直接使用了止汗剂的滚球零件，后来演变为标准的鼠标滚球结构</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>最好的类比来自完全无关的领域——止汗剂和电脑鼠标，没有任何表面关联</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>类比的核心是「结构对应」，不是「外形相似」——「球体自由滚动」是结构，不是外观</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>物理世界的行为规律是最丰富的类比来源库，因为人类对物理直觉的认知已内化为本能</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>五个让类比思维真正产生创新的关键</h2>
+  <p class="prose">类比思维的最大陷阱是流于表面——找到了一个「听起来像」的类比，却没有真正完成「结构映射」这个核心步骤。以下是避免无效类比的关键实践。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>类比来源必须超出自己的行业——同行业的类比是换汤不换药。</strong>如果你的类比来源还是别的 SaaS 产品或消费 App，你只是在做竞品分析。真正的类比思维需要跳出行业：生物学、建筑学、军事、游戏、医疗、运动竞技——这些才是宝矿。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>不要强行套用不贴合的类比——有些类比就是不成立的，放弃它。</strong>类比是发现工具，不是论证工具。如果「映射回产品」那一步很费劲，说明这个类比的结构对应不够深，换一个。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>对每个问题，最少生成 5–10 个来自不同领域的类比，再评估哪个最有迁移价值。</strong>第一个类比通常是最明显的，也往往是迁移价值最低的。像 Crazy 8s 一样，让自己超越「安全类比」，才能找到真正有突破性的类比来源。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>「映射回」步骤必须显式完成，不能停在「找到类比」就结束。</strong>找到「交通灯」作为类比只是开始，真正的工作是明确回答：「交通灯用三态解决了颜色信息压缩的问题，我的产品对应的'三态'是什么？边界条件是什么？」没有映射，类比不产出价值。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>把类比思维用作生成工具，而不是装饰工具。</strong>很多团队找到了漂亮的类比，然后用它来「包装」已经决定的方案。这不是类比思维，这是后验合理化。类比应该在方向决定之前发生，用来探索还不存在的可能性。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从修辞技巧到创新引擎：类比思维的学术溯源</h2>
+  <p class="prose">类比思维作为人类认知的基本机制，在创造力研究领域的系统化始于 20 世纪 60 年代 William Gordon 的 Synectics 方法，随后被认知科学、设计思维与产品创新领域相继吸收，成为跨域创新的核心工具。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1944</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Polya 出版《怎样解题》</div>
+        <div class="tl-detail">匈牙利数学家 George Polya 在《怎样解题》（How to Solve It）中系统论述了类比推理在数学问题解决中的关键作用，首次将类比从文学修辞手法提升为可操作的思维工具，影响了数代工程师与科学家。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1961</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Gordon 出版《Synectics》，建立创意类比方法</div>
+        <div class="tl-detail">William J. J. Gordon 出版《Synectics: The Development of Creative Capacity》，提出将类比分为直接类比（Direct Analogy）、个人类比（Personal Analogy）、幻想类比（Fantasy Analogy）等四种类型。这是第一套将类比思维结构化为可教授创新方法的完整体系。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1979</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">IDEO 将类比思维嵌入设计流程</div>
+        <div class="tl-detail">IDEO 创始人 David Kelley 在斯坦福大学的设计课程和咨询实践中，将类比思维与"如何让体验更像……"的提问方式系统引入设计流程。"医院急诊室像赛车维修站"等类比案例成为设计思维教育的经典素材。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1997</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Dedre Gentner 发表结构映射理论</div>
+        <div class="tl-detail">认知科学家 Dedre Gentner 的结构映射理论（Structure-Mapping Theory）为类比思维提供了神经认知层面的解释，证明人类类比推理的核心在于关系结构的映射而非表面特征的匹配。这一研究将类比从直觉工具推向科学理论。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">产品创新领域将类比思维工具化</div>
+        <div class="tl-detail">随着设计冲刺和创新方法论的普及，类比思维被纳入 How Might We 提问法、类比卡牌工具包等产品创新工具中。Airbnb 借鉴酒店管家服务、Spotify 借鉴广播电台推荐的类比设计案例，成为硅谷产品经理课程的常用教学素材。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-scamper.html">
+      <span class="rt-e-name">SCAMPER</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：将类比启发转化为系统化创新</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-triz.html">
+      <span class="rt-e-name">TRIZ 创新矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：类比之后解决具体技术矛盾</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-first-principles.html">
+      <span class="rt-e-name">第一性原理</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：跨领域类比后重建底层逻辑</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-how-now-wow.html">
+      <span class="rt-e-name">How Now Wow 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：对类比产出的创意进行优先级分类</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='analogical-thinking';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>产品生命周期管理 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  --amber: #5b1845;
+  --amber-rgb: 91, 24, 69;
+  --amber-light: #faeff7;
+  --amber-light-rgb: 250, 239, 247;
+  --amber-mid: #9e648c;
+  --amber-mid-rgb: 158, 100, 140;
+  --amber-ink: #471635;
+  --amber-ink-rgb: 71, 22, 53;
+  --teal: #6b1a52;
+  --teal-rgb: 107, 26, 82;
+  --teal-light: #f8e8f3;
+  --teal-light-rgb: 248, 232, 243;
+  --teal-mid: #b98bab;
+  --teal-mid-rgb: 185, 139, 171;
+  --rose: #52173e;
+  --rose-rgb: 82, 23, 62;
+  --rose-light: #f9ecf5;
+  --rose-light-rgb: 249, 236, 245;
+  --rose-mid: #b281a2;
+  --rose-mid-rgb: 178, 129, 162;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* HERO */
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 56px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+h1 em { font-style: italic; color: var(--amber); }
+.hero-desc {
+  font-size: 17px; color: var(--ink2);
+  line-height: 1.75; max-width: 480px;
+}
+
+.meta-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper2);
+}
+.meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.meta-value { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+/* SECTION */
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* PLC SVG CHART */
+.plc-chart-wrap {
+  margin-top: 40px;
+  padding: 32px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.plc-chart-wrap svg {
+  width: 100%; height: auto; display: block;
+}
+
+/* PHASE CARDS */
+.phase-cards {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-top: 24px;
+}
+.phase-card {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+}
+.pc-intro { background: var(--teal-light); border-color: var(--teal-mid); }
+.pc-growth { background: var(--amber-light); border-color: var(--amber-mid); }
+.pc-mature { background: var(--rose-light); border-color: var(--rose-mid); }
+.pc-decline { background: var(--paper3); border-color: var(--line); }
+
+.pc-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: inline-block;
+  padding: 2px 8px; border-radius: 3px;
+}
+.pcb-intro { background: var(--teal-mid); color: var(--teal); }
+.pcb-growth { background: var(--amber-mid); color: var(--amber-ink); }
+.pcb-mature { background: var(--rose-mid); color: var(--rose); }
+.pcb-decline { background: var(--paper3); color: var(--ink3); border: 1px solid var(--line); }
+
+.pc-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 300;
+  margin-bottom: 6px;
+}
+.pct-intro { color: var(--teal); }
+.pct-growth { color: var(--amber-ink); }
+.pct-mature { color: var(--rose); }
+.pct-decline { color: var(--ink3); }
+
+.pc-goal {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; margin-bottom: 8px;
+  color: var(--ink3);
+}
+.pc-desc { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+/* SCENARIOS */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* CASE STUDY */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace; font-weight: 500;
+}
+.pi-teal { background: var(--teal-light); color: var(--teal); }
+.pi-rose { background: var(--rose-light); color: var(--rose); }
+.pi-amber { background: var(--amber-light); color: var(--amber); }
+.pi-ink { background: var(--paper3); color: var(--ink3); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+.bullet-ink { background: var(--paper3); color: var(--ink3); }
+
+.metric-row {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--amber-mid);
+  border: 1px solid var(--amber-mid);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.metric-cell {
+  padding: 24px;
+  background: var(--amber-light);
+  display: flex; flex-direction: column; gap: 6px;
+  align-items: center; text-align: center;
+}
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber); letter-spacing: -0.02em;
+}
+.metric-label { font-size: 12px; color: var(--ink2); }
+
+/* STEPS FLOW */
+.steps-flow {
+  margin-top: 40px;
+  display: flex; flex-direction: column;
+  gap: 0;
+  max-width: 680px;
+}
+.step-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0;
+  position: relative;
+}
+.step-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 27px; top: 56px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--amber-mid), var(--line));
+}
+.step-num-col {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 20px;
+}
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 300;
+  color: var(--amber);
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; position: relative; z-index: 1;
+  border: 1px solid var(--amber-mid);
+  border-radius: 50%;
+  background: var(--amber-light);
+}
+.step-body {
+  padding: 16px 0 32px 24px;
+}
+.step-header {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.step-title {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+}
+.step-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--amber);
+  background: var(--amber-light);
+  padding: 2px 8px; border-radius: 3px;
+  font-weight: 400;
+}
+.step-desc { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.step-tip {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber-mid);
+  border-radius: 0 6px 6px 0;
+  font-size: 12px; color: var(--ink2); line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .phase-cards { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .metric-row { grid-template-columns: 1fr; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#77 · 系统与战略</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>产品<em>生命周期</em>管理</h1>
+  <p class="hero-desc">Product Lifecycle Management (PLC) 把产品的市场生命分为四个阶段——引入、成长、成熟、衰退——每个阶段有不同的市场特征和最优战略。它是产品组合管理和资源配置决策最基础的诊断工具之一。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/product-lifecycle.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>你的产品现在处于哪个生命阶段？</h2>
+  <p class="prose">每个产品都有其生命弧线——从初生到成长、从成熟到衰退。但大多数产品团队缺乏一个清晰的框架来判断「我们现在在哪里」，结果是：对成熟期产品继续用增长期打法（过度投入增长营销），或者对衰退期产品依然维持大团队（资源浪费）。</p>
+  <p class="prose">Theodore Levitt 在 1965 年的哈佛商业评论中提出产品生命周期（PLC）框架，将产品的市场生命分为四个阶段：引入期（Introduction）、成长期（Growth）、成熟期（Maturity）、衰退期（Decline）。每个阶段对应不同的市场特征、竞争态势和最优战略。</p>
+  <p class="prose">对产品经理，PLC 框架的核心价值是提供「阶段性诊断工具」：通过销售增长率、市场渗透率、竞争者数量、利润率趋势等指标，判断产品所处阶段，并据此选择对应的产品/营销/定价策略。在错误阶段用错误策略，是产品浪费资源最常见的原因之一。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四个阶段：不同阶段，不同打法</h2>
+  <p class="prose">PLC 曲线呈现典型的 S 型增长后的钟形下降。关键不是曲线形状，而是你能准确判断自己处于哪个位置——不同位置需要截然不同的策略组合。</p>
+
+  <!-- SVG Lifecycle Curve -->
+  <div class="plc-chart-wrap">
+    <svg viewBox="0 0 720 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="产品生命周期曲线图">
+      <defs>
+        <linearGradient id="fillIntro" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="var(--teal)" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="var(--teal)" stop-opacity="0.03"/>
+        </linearGradient>
+        <linearGradient id="fillGrowth" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="var(--amber)" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="var(--amber)" stop-opacity="0.03"/>
+        </linearGradient>
+        <linearGradient id="fillMature" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="var(--rose)" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="var(--rose)" stop-opacity="0.03"/>
+        </linearGradient>
+        <linearGradient id="fillDecline" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8a8780" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#8a8780" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Grid lines -->
+      <line x1="60" y1="30" x2="60" y2="240" stroke="#dedad2" stroke-width="1"/>
+      <line x1="60" y1="240" x2="690" y2="240" stroke="#dedad2" stroke-width="1"/>
+      <line x1="60" y1="180" x2="690" y2="180" stroke="#dedad2" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="60" y1="120" x2="690" y2="120" stroke="#dedad2" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+      <!-- Axis labels -->
+      <text x="370" y="270" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8a8780">时间</text>
+      <text x="40" y="138" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8a8780" transform="rotate(-90,40,138)">销售额</text>
+
+      <!-- Phase dividers -->
+      <line x1="200" y1="30" x2="200" y2="240" stroke="#dedad2" stroke-width="1" stroke-dasharray="6,4"/>
+      <line x1="370" y1="30" x2="370" y2="240" stroke="#dedad2" stroke-width="1" stroke-dasharray="6,4"/>
+      <line x1="540" y1="30" x2="540" y2="240" stroke="#dedad2" stroke-width="1" stroke-dasharray="6,4"/>
+
+      <!-- Phase fill areas (under curve) -->
+      <!-- Intro fill -->
+      <path d="M60,230 C80,228 120,220 160,200 C180,190 190,182 200,178 L200,240 L60,240 Z" fill="url(#fillIntro)"/>
+      <!-- Growth fill -->
+      <path d="M200,178 C220,168 260,130 310,90 C340,70 358,62 370,60 L370,240 L200,240 Z" fill="url(#fillGrowth)"/>
+      <!-- Mature fill -->
+      <path d="M370,60 C390,60 430,64 470,72 C500,78 520,84 540,90 L540,240 L370,240 Z" fill="url(#fillMature)"/>
+      <!-- Decline fill -->
+      <path d="M540,90 C560,97 600,120 640,155 C660,170 675,185 690,200 L690,240 L540,240 Z" fill="url(#fillDecline)"/>
+
+      <!-- The main curve -->
+      <!-- Intro segment (teal) -->
+      <path d="M60,230 C80,228 120,220 160,200 C180,190 190,182 200,178" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Growth segment (amber) -->
+      <path d="M200,178 C220,168 260,130 310,90 C340,70 358,62 370,60" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Mature segment (rose) -->
+      <path d="M370,60 C390,60 430,64 470,72 C500,78 520,84 540,90" stroke="var(--rose)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Decline segment (ink3) -->
+      <path d="M540,90 C560,97 600,120 640,155 C660,170 675,185 690,200" stroke="#8a8780" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+      <!-- Phase labels -->
+      <text x="130" y="50" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="12" font-weight="600" fill="var(--teal)">引入期</text>
+      <text x="130" y="64" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--teal)">Introduction</text>
+      <text x="285" y="50" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="12" font-weight="600" fill="var(--amber)">成长期</text>
+      <text x="285" y="64" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--amber)">Growth</text>
+      <text x="455" y="50" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="12" font-weight="600" fill="var(--rose)">成熟期</text>
+      <text x="455" y="64" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--rose)">Maturity</text>
+      <text x="615" y="50" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="12" font-weight="600" fill="var(--teal-mid)">衰退期</text>
+      <text x="615" y="64" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--teal-mid)">Decline</text>
+
+      <!-- Peak marker -->
+      <circle cx="370" cy="60" r="4" fill="var(--rose)" opacity="0.7"/>
+      <text x="380" y="56" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--rose)">峰值</text>
+    </svg>
+  </div>
+
+  <!-- 4 Phase Cards -->
+  <div class="phase-cards">
+    <div class="phase-card pc-intro">
+      <div class="pc-badge pcb-intro">01 · 引入期</div>
+      <div class="pc-title pct-intro">Introduction</div>
+      <div class="pc-goal">目标：建立认知</div>
+      <div class="pc-desc">低销量、高成本、亏损或微利。竞争者少但市场尚未验证。重点投入：用户教育 + 早期采用者获取。策略：定价溢价或渗透定价，集中在核心渠道。</div>
+    </div>
+    <div class="phase-card pc-growth">
+      <div class="pc-badge pcb-growth">02 · 成长期</div>
+      <div class="pc-title pct-growth">Growth</div>
+      <div class="pc-goal">目标：抢占份额</div>
+      <div class="pc-desc">快速增长、利润开始出现、竞争者相继进入。重点投入：渠道扩展 + 产品完善。策略：维持或微降定价，加速市场渗透，建立品牌认知。</div>
+    </div>
+    <div class="phase-card pc-mature">
+      <div class="pc-badge pcb-mature">03 · 成熟期</div>
+      <div class="pc-title pct-mature">Maturity</div>
+      <div class="pc-goal">目标：保持份额</div>
+      <div class="pc-desc">增速放缓、竞争激烈、价格压力增大、利润率承压。重点投入：运营效率 + 差异化。策略：细分市场、产品多元化、降本增效，开始规划下一代产品。</div>
+    </div>
+    <div class="phase-card pc-decline">
+      <div class="pc-badge pcb-decline">04 · 衰退期</div>
+      <div class="pc-title pct-decline">Decline</div>
+      <div class="pc-goal">目标：管理退出或复苏</div>
+      <div class="pc-desc">销量持续下滑、竞争者退出、利润进一步压缩。三种策略选择：收割（维持低投入榨取利润）、转型（寻找新用途）、有序退出（释放资源到新产品）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">PLC 框架最适合在季度战略复盘、产品组合评估、资源预算分配讨论时使用。任何需要回答「这个产品值得继续投入多少资源」的问题，都可以引入这个框架。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">产品战略阶段评估</div>
+      <div class="sc-desc">利用增长率、渗透率、竞争者数量等指标诊断产品所处阶段，作为战略讨论的共同语言。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">功能投入优先级调整</div>
+      <div class="sc-desc">成长期产品优先投入新功能获客；成熟期产品优先投入留存和差异化，而非持续堆砌新功能。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚪</div>
+      <div class="sc-title">产品退出时机决策</div>
+      <div class="sc-desc">当衰退信号持续出现时，用 PLC 框架评估「继续投入」vs「有序退出」的成本收益，避免感情用事。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🔍</div>
+      <div class="sc-title">竞品阶段识别和应对</div>
+      <div class="sc-desc">判断竞品处于哪个阶段——成长期竞品需要正面应对，衰退期竞品则可考虑收割市场份额。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">⚖️</div>
+      <div class="sc-title">产品组合平衡管理</div>
+      <div class="sc-desc">评估公司整体产品组合的阶段分布：是否有足够的引入期和成长期产品为未来储备增长动力？</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">定价策略随阶段调整</div>
+      <div class="sc-desc">不同生命阶段需要不同定价逻辑——引入期溢价或渗透、成熟期稳定、衰退期收割或清仓。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>苹果 iPod 的生命周期管理<br>与 iPhone 的战略过渡</h2>
+  <p class="prose">苹果对 iPod 生命周期的精准判断和主动管理，是 PLC 框架在科技产品中最经典的应用案例之一。苹果没有对衰退期产品过度投入，而是前瞻性地把资源转移到了下一个增长引擎。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">Apple iPod</div>
+        <div class="case-subtitle">产品生命周期管理的教科书案例 · 2001–2015</div>
+      </div>
+      <div class="case-year-badge">2001–2015</div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">引</div>
+        <div class="panel-title">引入期：开创随身音乐市场（2001–2002）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>2001年推出 iPod，定价溢价（$399）主打「口袋里的千首歌」，重点投入市场教育</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>iTunes 同步生态建立护城河，从第一天起就是产品+平台的组合战略</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">长</div>
+        <div class="panel-title">成长期：iTunes 生态扩张（2003–2007）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>iTunes Music Store（2003）把 iPod 变成数字音乐革命的核心，市场份额快速增长</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>iPod 最高时占苹果年营收 40%，成为驱动公司增长的核心引擎</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-rose">熟</div>
+        <div class="panel-title">成熟期：主动转型为细分产品（2008–2010）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-rose">→</div><span>iPhone 2007年发布后，苹果作出关键决策：把 iPod 整合进 iPhone，让 iPod 变成细分产品线（iPod touch/nano/shuffle）</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-rose">→</div><span>成熟期策略执行精准：差异化细分而非全面硬扛，保留利基用户同时释放增长资源</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-ink">退</div>
+        <div class="panel-title">衰退期：有序退出，资源移交（2011–2015）</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-ink">→</div><span>苹果没有对衰退期 iPod 过度投入，而是逐步缩减产品线，停止主要创新迭代</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-ink">→</div><span>资源整体转移到 iPhone 和 iPad 生态，实现了「自我颠覆」而非被动等待被颠覆</span></div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-cell">
+        <div class="metric-num">5400万</div>
+        <div class="metric-label">iPod 2008 年峰值销量</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">1000万</div>
+        <div class="metric-label">iPod 2015 年销量（衰退期）</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">最小化</div>
+        <div class="metric-label">主动过渡管理，资源损耗极低</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section>
+  <div class="section-label"><span>05</span> 使用步骤</div>
+  <h2>如何用 PLC 诊断你的产品阶段？</h2>
+  <p class="prose">PLC 分析最好每季度进行一次，结合定量指标和定性判断。诊断的目的不是贴标签，而是让团队对「当前阶段」形成共识，从而对齐资源配置逻辑。</p>
+
+  <div class="steps-flow">
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-num">1</div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-title">收集产品健康度数据</span>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">获取近 4–8 个季度的核心数据：销售/收入增长率、市场渗透率（用户数/潜在用户数）、利润率趋势、竞争者数量变化。这些是 PLC 阶段判断的原始材料。</div>
+        <div class="step-tip">关键数据：增长率是否在加速/减速/负增长？这是阶段判断最直接的信号。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-num">2</div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-title">用诊断指标判断当前阶段</span>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">对照 PLC 各阶段特征打分：引入期（低渗透率、高增长率波动、少量竞争者），成长期（渗透率快速提升、竞争者涌入），成熟期（增速放缓、竞争白热化），衰退期（负增长、竞争者退出）。</div>
+        <div class="step-tip">注意：同一产品在不同市场可能处于不同阶段（比如成熟市场 vs 新兴市场）。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-num">3</div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-title">评估下一个阶段的时间窗口</span>
+          <span class="step-time">1 小时</span>
+        </div>
+        <div class="step-desc">距离下一个阶段转变还有多久？触发因素是什么？比如：成熟期产品，新技术替代出现的时间线是多长？成长期产品，市场饱和的时间节点？这决定了战略调整的紧迫性。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-num">4</div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-title">制定当前阶段的最优策略组合</span>
+          <span class="step-time">1–2 小时</span>
+        </div>
+        <div class="step-desc">基于阶段判断，调整四个维度的策略：产品（新功能 vs 优化 vs 收割）、定价（溢价 vs 渗透 vs 稳定）、营销（教育市场 vs 品牌建设 vs 效率营销）、渠道（拓展 vs 深化 vs 收缩）。</div>
+        <div class="step-tip">策略选择的核心原则：不同阶段的投资回报率不同，成熟期的边际营销投入回报远低于成长期。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num-col"><div class="step-num">5</div></div>
+      <div class="step-body">
+        <div class="step-header">
+          <span class="step-title">建立预警指标体系</span>
+          <span class="step-time">持续</span>
+        </div>
+        <div class="step-desc">设定「阶段转变预警指标」：当哪些信号出现时，需要重新评估阶段判断并调整策略？比如：季度增长率连续两个季度下降超过 10%，触发成熟期评估；竞争者数量快速增加，触发成长期评估。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从哈佛课堂到全球营销教科书的经典模型</h2>
+  <p class="prose">产品生命周期理论由哈佛商学院教授西奥多·莱维特（Theodore Levitt）于1965年在《哈佛商业评论》发表的论文中正式提出，将生物学中的生命周期概念引入商业世界。六十年来，这一模型历经无数行业的检验与丰富，始终是产品战略规划与市场决策的基础框架。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1950年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">生命周期概念进入管理学视野</div>
+        <div class="tl-detail">二战后消费品市场的快速扩张促使管理学者开始思考产品销量变化的规律。早期市场研究人员注意到许多产品在引入、成长、成熟、衰退四个阶段中呈现出类似的S形曲线特征，但彼时尚无系统的理论框架加以描述。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1965</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">莱维特在《哈佛商业评论》正式提出理论</div>
+        <div class="tl-detail">西奥多·莱维特在题为《利用产品生命周期》（Exploit the Product Life Cycle）的论文中，首次将产品从上市到退市的过程划分为引入期、成长期、成熟期、衰退期四个阶段，并为每个阶段提供了差异化的营销策略建议。该论文迅速在学界与企业界引发广泛反响，奠定了莱维特"现代营销之父"的地位。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1970年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">BCG矩阵与PLC理论形成互补体系</div>
+        <div class="tl-detail">波士顿咨询集团（BCG）提出增长份额矩阵，将产品组合管理与生命周期阶段紧密结合。"明星""现金牛""问题""瘦狗"的分类逻辑与PLC各阶段高度对应，两个框架相互印证，共同构成企业产品组合决策的核心工具体系，被大量商学院纳入课程。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1980年代</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">科技产品迭代挑战传统模型</div>
+        <div class="tl-detail">个人计算机行业的崛起使得产品迭代周期大幅缩短，传统PLC模型在科技领域的适用性受到质疑。学者开始引入"技术采用生命周期"与"跨越鸿沟"等衍生概念，杰弗里·摩尔（Geoffrey Moore）的研究进一步揭示了科技产品在成长期内部存在的特殊断层现象。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2000年代至今</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字时代赋予模型新内涵</div>
+        <div class="tl-detail">SaaS与移动互联网的兴起使产品生命周期管理进入"永续迭代"时代，订阅制产品模糊了传统衰退期的边界。产品经理将PLC与用户留存曲线、NPS指标相结合，使这一半个世纪前的框架在数字产品管理中焕发出新的生命力。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-ansoff-matrix.html">
+      <span class="rt-e-name">Ansoff 增长矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：依据生命周期阶段选择增长策略</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-three-horizons.html">
+      <span class="rt-e-name">Three Horizons 三视野</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：结合三视野规划产品接续与创新</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-jobs-portfolio.html">
+      <span class="rt-e-name">创新组合平衡</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：依据生命周期优化创新投资组合</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-innovation-diffusion-curve.html">
+      <span class="rt-e-name">创新扩散曲线</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">互补使用：对应扩散阶段判断生命周期位置</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='product-lifecycle';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>

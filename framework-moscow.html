@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>MoSCoW 方法 · PMFrame.works</title>
+<link rel="stylesheet" href="fonts/framework.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111009;
+  --ink2: #4a4740;
+  --ink3: #8a8780;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --line: #dedad2;
+
+  /* MoSCoW bucket colors */
+  --must-bg: #fbeae8;
+  --must-border: var(--rose-mid);
+  --must-text: #b83a2e;
+  --should-bg: var(--amber-light);
+  --should-border: var(--amber-mid);
+  --should-text: var(--amber);
+  --could-bg: #e4f4ef;
+  --could-border: var(--teal-mid);
+  --could-text: #0f6e5a;
+  --wont-bg: #f2f0eb;
+  --wont-border: #dedad2;
+  --wont-text: #8a8780;
+
+  --amber: #331859;
+  --amber-rgb: 51, 24, 89;
+  --amber-light: #f2effa;
+  --amber-light-rgb: 242, 239, 250;
+  --amber-mid: #7a649e;
+  --amber-mid-rgb: 122, 100, 158;
+  --amber-ink: #2a1644;
+  --amber-ink-rgb: 42, 22, 68;
+  --teal: #3a1a6b;
+  --teal-rgb: 58, 26, 107;
+  --teal-light: #ede8f8;
+  --teal-light-rgb: 237, 232, 248;
+  --teal-mid: #9c8bb9;
+  --teal-mid-rgb: 156, 139, 185;
+  --rose: #2f1750;
+  --rose-rgb: 47, 23, 80;
+  --rose-light: #f0ecf9;
+  --rose-light-rgb: 240, 236, 249;
+  --rose-mid: #9481b2;
+  --rose-mid-rgb: 148, 129, 178;}
+
+html { scroll-behavior: smooth; }
+/* PAGE MAX WIDTH */
+nav, .hero, section, footer {
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0 48px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-back {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink3);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+.nav-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--teal);
+  background: var(--teal-light);
+  padding: 3px 10px; border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--paper) 60%, var(--teal-light) 100%);
+  padding: 48px 48px 40px;
+  border-bottom: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.hero .float-svg {
+  position: absolute; right: 48px; top: 50%;
+  transform: translateY(-50%);
+  width: 160px; height: 160px;
+  color: var(--teal); opacity: 0.25;
+  pointer-events: none;
+}
+.hero .float-svg svg { width: 100%; height: 100%; display: block; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 12px; position: relative; z-index: 1;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+h1 em { font-style: italic; color: var(--teal); }
+.hero-desc {
+  font-size: 16px; color: var(--ink2);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 20px; position: relative; z-index: 1;
+}
+.meta-inline {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.m-item { display: flex; flex-direction: column; gap: 1px; }
+.m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.m-value { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+/* ── SECTION ── */
+section { padding: 64px 48px; border-bottom: 1px solid var(--line); }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-label span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 16px;
+}
+.prose { font-size: 15px; color: var(--ink2); line-height: 1.8; max-width: 680px; }
+.prose + .prose { margin-top: 12px; }
+
+/* ── SCENARIOS ── */
+.scenarios { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
+.scenario-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  opacity: 0; transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+.scenario-card:nth-child(1) { animation-delay: 0.05s; }
+.scenario-card:nth-child(2) { animation-delay: 0.12s; }
+.scenario-card:nth-child(3) { animation-delay: 0.19s; }
+.scenario-card:nth-child(4) { animation-delay: 0.26s; }
+.scenario-card:nth-child(5) { animation-delay: 0.33s; }
+.scenario-card:nth-child(6) { animation-delay: 0.40s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.sc-icon { font-size: 22px; margin-bottom: 10px; }
+.sc-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.sc-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ── MOSCOW BUCKETS ── */
+.moscow-buckets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+.bucket {
+  border-radius: 10px;
+  border: 1.5px solid;
+  overflow: hidden;
+}
+.bucket.must { border-color: var(--must-border); }
+.bucket.should { border-color: var(--should-border); }
+.bucket.could { border-color: var(--could-border); }
+.bucket.wont { border-color: var(--wont-border); }
+
+.bucket-head {
+  padding: 14px 16px 12px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.bucket.must .bucket-head { background: var(--must-bg); }
+.bucket.should .bucket-head { background: var(--should-bg); }
+.bucket.could .bucket-head { background: var(--could-bg); }
+.bucket.wont .bucket-head { background: var(--wont-bg); }
+
+.bucket-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300; line-height: 1;
+}
+.bucket.must .bucket-letter { color: var(--must-text); }
+.bucket.should .bucket-letter { color: var(--should-text); }
+.bucket.could .bucket-letter { color: var(--could-text); }
+.bucket.wont .bucket-letter { color: var(--wont-text); }
+
+.bucket-title {
+  font-size: 13px; font-weight: 600;
+}
+.bucket.must .bucket-title { color: var(--must-text); }
+.bucket.should .bucket-title { color: var(--should-text); }
+.bucket.could .bucket-title { color: var(--could-text); }
+.bucket.wont .bucket-title { color: var(--wont-text); }
+
+.bucket-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  margin-top: 6px;
+}
+.bucket.must .bucket-subtitle { color: var(--must-text); opacity: 0.7; }
+.bucket.should .bucket-subtitle { color: var(--should-text); opacity: 0.7; }
+.bucket.could .bucket-subtitle { color: var(--could-text); opacity: 0.7; }
+.bucket.wont .bucket-subtitle { color: var(--wont-text); opacity: 0.7; }
+
+.bucket-pct {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 300;
+  margin-top: 4px;
+}
+.bucket.must .bucket-pct { color: var(--must-text); }
+.bucket.should .bucket-pct { color: var(--should-text); }
+.bucket.could .bucket-pct { color: var(--could-text); }
+.bucket.wont .bucket-pct { color: var(--wont-text); }
+
+.bucket-body {
+  padding: 12px 16px;
+  background: var(--paper);
+}
+.bucket-def {
+  font-size: 12px; color: var(--ink2); line-height: 1.55;
+  margin-bottom: 12px;
+}
+.bucket-features {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.feature-tag {
+  font-size: 11px; padding: 4px 8px; border-radius: 4px;
+  line-height: 1.4;
+}
+.bucket.must .feature-tag { background: var(--must-bg); color: var(--must-text); }
+.bucket.should .feature-tag { background: var(--should-bg); color: var(--should-text); }
+.bucket.could .feature-tag { background: var(--could-bg); color: var(--could-text); }
+.bucket.wont .feature-tag { background: var(--wont-bg); color: var(--wont-text); }
+
+/* ── DISTRIBUTION BAR ── */
+.distribution-wrap {
+  margin-top: 40px;
+  max-width: 680px;
+}
+.dist-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 14px;
+}
+.dist-bar {
+  display: flex;
+  height: 36px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.dist-seg {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+}
+.dist-seg.must { width: 60%; background: var(--must-bg); color: var(--must-text); }
+.dist-seg.should { width: 20%; background: var(--should-bg); color: var(--should-text); }
+.dist-seg.could { width: 10%; background: var(--could-bg); color: var(--could-text); }
+.dist-seg.wont { width: 10%; background: var(--wont-bg); color: var(--wont-text); }
+.dist-legend {
+  display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap;
+}
+.dist-legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--ink3);
+}
+.dist-dot {
+  width: 10px; height: 10px; border-radius: 3px;
+  flex-shrink: 0;
+}
+.dist-dot.must { background: var(--must-text); }
+.dist-dot.should { background: var(--should-text); }
+.dist-dot.could { background: var(--could-text); }
+.dist-dot.wont { background: var(--wont-text); }
+
+/* ── CASE STUDY ── */
+.case-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 40px;
+}
+.case-header {
+  grid-column: 1 / -1;
+  padding: 28px;
+  background: var(--ink);
+  border-radius: 10px;
+  color: white;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.case-company {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.case-subtitle { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.case-year-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px; border-radius: 4px;
+  color: rgba(255,255,255,0.7);
+}
+.case-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.panel-icon {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pi-teal { background: var(--teal-light); }
+.pi-rose { background: var(--rose-light); }
+.pi-amber { background: var(--amber-light); }
+.panel-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.panel-items { display: flex; flex-direction: column; gap: 8px; }
+.pi-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--ink2);
+}
+.pi-bullet {
+  width: 18px; height: 18px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+.bullet-teal { background: var(--teal-light); color: var(--teal); }
+.bullet-rose { background: var(--rose-light); color: var(--rose); }
+.bullet-amber { background: var(--amber-light); color: var(--amber); }
+
+/* GDS MoSCoW table */
+.gds-table {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gds-table-head {
+  display: grid; grid-template-columns: 120px 1fr 1fr;
+  background: var(--paper2);
+  padding: 10px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink3); gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.gds-row {
+  display: grid; grid-template-columns: 120px 1fr 1fr;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px; align-items: start;
+}
+.gds-row:last-child { border-bottom: none; }
+.gds-badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 4px;
+  font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace;
+}
+.gds-badge.must { background: var(--must-bg); color: var(--must-text); }
+.gds-badge.should { background: var(--should-bg); color: var(--should-text); }
+.gds-badge.could { background: var(--could-bg); color: var(--could-text); }
+.gds-badge.wont { background: var(--wont-bg); color: var(--wont-text); }
+.gds-area { font-size: 13px; font-weight: 600; color: var(--ink); }
+.gds-detail { font-size: 12px; color: var(--ink2); line-height: 1.55; }
+
+/* metric row amber */
+.metric-row {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  background: var(--amber-light);
+  border-radius: 8px;
+  border: 1px solid var(--amber-mid);
+  display: flex; align-items: flex-start; gap: 24px;
+}
+.metric-item { display: flex; flex-direction: column; gap: 4px; }
+.metric-num {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 300;
+  color: var(--amber); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--amber); }
+.metric-divider { width: 1px; background: var(--amber-mid); align-self: stretch; }
+
+/* ── TIPS ── */
+.tips-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+.tip-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.tip-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--amber); flex-shrink: 0;
+  line-height: 1;
+}
+.tip-text { font-size: 14px; color: var(--ink2); line-height: 1.65; padding-top: 2px; }
+.tip-text strong { color: var(--ink); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 48px 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.fc-progress-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.fc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); flex-shrink: 0; }
+.fc-dot.visited { background: var(--teal); opacity: 0.4; }
+.fc-dot.current { background: var(--teal); width: 20px; border-radius: 3px; }
+.fc-ell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); margin: 0 4px;
+}
+.fc-progress-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  margin-bottom: 20px; letter-spacing: 0.08em;
+}
+.fc-next-link {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 24px 40px;
+  border: 1px solid var(--teal); border-radius: 10px;
+  background: var(--teal-light); transition: all 0.2s;
+  text-decoration: none;
+}
+.fc-next-link:hover { background: var(--teal); }
+.fc-next-link:hover .fc-nl-title,
+.fc-next-link:hover .fc-nl-label,
+.fc-next-link:hover .fc-nl-arrow { color: white; }
+.fc-nl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); transition: color 0.2s;
+}
+.fc-nl-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 300; color: var(--ink); transition: color 0.2s;
+}
+.fc-nl-arrow { font-size: 18px; color: var(--teal); transition: color 0.2s, transform 0.2s; }
+.fc-next-link:hover .fc-nl-arrow { transform: translateX(4px); }
+.fc-bottom {
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3); opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 32px 20px 28px; }
+  h1 { font-size: 38px; }
+  section { padding: 40px 20px; }
+  nav { padding: 0 20px; }
+  footer { padding: 32px 20px 28px; }
+  .fc-next-link { padding: 20px 24px; }
+  .fc-nl-title { font-size: 18px; }
+  .scenarios { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr; }
+  .moscow-buckets { grid-template-columns: 1fr 1fr; }
+  .gds-table-head, .gds-row { grid-template-columns: 80px 1fr; }
+  .gds-table-head > *:last-child, .gds-row > *:last-child { display: none; }
+  .metric-row { flex-direction: column; gap: 12px; }
+  .metric-divider { display: none; }
+}
+
+    .skill-btn-meta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid rgba(var(--teal-rgb),0.2);
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      margin-left: auto;
+      align-self: center;
+    }
+    .skill-btn-meta:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .skill-btn-meta svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+  
+/* Nav fav button */
+.nav-fav-group { display: flex; align-items: center; gap: 8px; }
+.nav-fav-btn {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  color: var(--ink3); background: var(--paper2, #f2f0eb); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-fav-btn:hover { background: var(--paper3, #e8e5de); color: var(--ink2); }
+.nav-fav-btn.is-fav { color: #b88010; background: #fdf8ec; border-color: #e8c870; }
+/* SVG Assemble animation */
+.hero .float-svg svg > * {
+  opacity: 0; transform-origin: center;
+  animation: assembleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero .float-svg svg > *:nth-child(odd)  { transform: translate(-30px, -20px) rotate(-90deg); }
+.hero .float-svg svg > *:nth-child(even) { transform: translate(30px, 20px) rotate(90deg); }
+.hero .float-svg svg > *:nth-child(1)  { animation-delay: 0.05s; }
+.hero .float-svg svg > *:nth-child(2)  { animation-delay: 0.11s; }
+.hero .float-svg svg > *:nth-child(3)  { animation-delay: 0.17s; }
+.hero .float-svg svg > *:nth-child(4)  { animation-delay: 0.23s; }
+.hero .float-svg svg > *:nth-child(5)  { animation-delay: 0.29s; }
+.hero .float-svg svg > *:nth-child(6)  { animation-delay: 0.35s; }
+.hero .float-svg svg > *:nth-child(7)  { animation-delay: 0.41s; }
+.hero .float-svg svg > *:nth-child(8)  { animation-delay: 0.47s; }
+.hero .float-svg svg > *:nth-child(9)  { animation-delay: 0.53s; }
+.hero .float-svg svg > *:nth-child(10) { animation-delay: 0.59s; }
+.hero .float-svg svg > *:nth-child(11) { animation-delay: 0.65s; }
+.hero .float-svg svg > *:nth-child(12) { animation-delay: 0.71s; }
+@keyframes assembleIn { to { opacity: 1; transform: translate(0,0) rotate(0deg); } }
+
+  .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .rt-e-list { margin-top: 24px; }
+  .rt-e-item {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--line);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .rt-e-item:last-child { border-bottom: none; }
+  .rt-e-item:hover { background: var(--paper2); margin: 0 -12px; padding: 10px 12px; border-radius: 4px; }
+  .rt-e-name { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .rt-e-sep { font-size: 11px; color: var(--line); flex-shrink: 0; }
+  .rt-e-rel { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .rt-e-arrow { font-size: 11px; color: var(--ink3); opacity: 0.3; margin-left: auto; flex-shrink: 0; }
+  .rt-e-item:hover .rt-e-arrow { opacity: 1; color: var(--amber); }
+
+  .timeline { margin-top: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 80px; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .tl-item { display: flex; gap: 32px; margin-bottom: 36px; position: relative; }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--amber); width: 80px; flex-shrink: 0;
+    text-align: right; padding-top: 2px;
+  }
+  .tl-dot {
+    position: absolute; left: 74px; top: 10px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--amber-mid);
+    z-index: 2;
+  }
+  .tl-content { padding-top: 2px; }
+  .tl-event { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tl-detail { font-size: 13px; color: var(--ink3); line-height: 1.6; max-width: 520px; }
+
+  
+  @media (max-width: 768px) {
+    .skill-btn-meta { display: none !important; }
+    .nav-fav-btn { display: none !important; }
+    .nav-badge { display: none !important; }
+  }
+
+  </style>
+<script src="svgs/modal-data.js"></script>
+<script src="svgs/pmf-logo.js"></script>
+<script src="svgs/progress-dots.js"></script>
+<script src="svgs/favorites.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← 返回框架列表</a>
+  <div class="nav-fav-group">
+
+    <span class="nav-badge">#45 · 执行落地</span>
+
+    <button class="nav-fav-btn" id="nav-fav-btn"></button>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-svg" id="hero-svg"></div>
+  <div class="hero-tag">Framework Deep Dive</div>
+  <h1>MoSCoW <em>方法</em></h1>
+  <p class="hero-desc">将需求分为必须有、应该有、可以有、这次不做四类，快速在团队内建立优先级共识，避免功能范围蔓延。</p>
+  <div class="meta-inline">
+    
+      <a class="skill-btn-meta" href="skills/moscow.md">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载 Skill
+      </a>
+  </div>
+</div>
+
+
+<!-- SECTION 01 -->
+<section>
+  <div class="section-label"><span>01</span> 它解决什么问题</div>
+  <h2>为什么 Sprint 总是延期？</h2>
+  <p class="prose">失败的 Sprint 和延期上线，最常见的根本原因是范围蔓延——那些看起来「只要加一下」的功能，不断积累，直到没有任何东西能按时交付。</p>
+  <p class="prose">范围蔓延的背后是一个更深层的问题：团队回避了那个最难的问题——<strong>「如果这个功能没做，会怎样？」</strong>当所有人都说「这个也很重要」时，实际上没有任何东西是真正重要的。</p>
+  <p class="prose">MoSCoW 强制团队回答这个问题。它不只是分级——它要求每个需求都经过「如果不做这个，产品是否无法运作/交付价值」的审视。这个问题很难回答，但它是所有优先级工作的核心。</p>
+</section>
+
+<!-- SECTION 02 -->
+<section>
+  <div class="section-label"><span>02</span> 框架结构</div>
+  <h2>四个桶，一个关键问题</h2>
+  <p class="prose">MoSCoW 把所有需求分入四个桶。字母中的小写 o 只是为了拼写成可记忆的单词，不代表任何类别。</p>
+
+  <div class="moscow-buckets">
+    <div class="bucket must">
+      <div class="bucket-head">
+        <div class="bucket-letter">M</div>
+        <div class="bucket-title">Must Have</div>
+        <div class="bucket-subtitle">必须有 · 不可妥协</div>
+        <div class="bucket-pct">~60%</div>
+      </div>
+      <div class="bucket-body">
+        <div class="bucket-def">没有它产品无法运作，MVP 的底线。缺少这些需求意味着发布无意义或不可能。</div>
+        <div class="bucket-features">
+          <div class="feature-tag">用户可以注册和登录</div>
+          <div class="feature-tag">核心交易流程可完成</div>
+          <div class="feature-tag">基本安全合规满足</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bucket should">
+      <div class="bucket-head">
+        <div class="bucket-letter">S</div>
+        <div class="bucket-title">Should Have</div>
+        <div class="bucket-subtitle">应该有 · 可以延迟</div>
+        <div class="bucket-pct">~20%</div>
+      </div>
+      <div class="bucket-body">
+        <div class="bucket-def">重要但非绝对必要。可以延期，但会明显影响产品价值或用户满意度。</div>
+        <div class="bucket-features">
+          <div class="feature-tag">邮件通知系统</div>
+          <div class="feature-tag">搜索过滤功能</div>
+          <div class="feature-tag">账单历史记录</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bucket could">
+      <div class="bucket-head">
+        <div class="bucket-letter">C</div>
+        <div class="bucket-title">Could Have</div>
+        <div class="bucket-subtitle">可以有 · 锦上添花</div>
+        <div class="bucket-pct">~10%</div>
+      </div>
+      <div class="bucket-body">
+        <div class="bucket-def">只有时间充裕才做。对产品体验有提升，但缺少它不会造成明显损失。</div>
+        <div class="bucket-features">
+          <div class="feature-tag">深色模式</div>
+          <div class="feature-tag">导出 PDF 报告</div>
+          <div class="feature-tag">个性化推荐</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bucket wont">
+      <div class="bucket-head">
+        <div class="bucket-letter">W</div>
+        <div class="bucket-title">Won't Have</div>
+        <div class="bucket-subtitle">这次不做 · 明确拒绝</div>
+        <div class="bucket-pct">~10%</div>
+      </div>
+      <div class="bucket-body">
+        <div class="bucket-def">明确声明这次不做，但不代表永远不做。帮助所有人停止讨论某些话题。</div>
+        <div class="bucket-features">
+          <div class="feature-tag">多语言支持</div>
+          <div class="feature-tag">移动端 App</div>
+          <div class="feature-tag">API 对外开放</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Distribution bar -->
+  <div class="distribution-wrap">
+    <div class="dist-label">典型需求分布比例</div>
+    <div class="dist-bar">
+      <div class="dist-seg must">Must 60%</div>
+      <div class="dist-seg should">Should 20%</div>
+      <div class="dist-seg could">Could 10%</div>
+      <div class="dist-seg wont">Won't 10%</div>
+    </div>
+    <div class="dist-legend">
+      <div class="dist-legend-item"><div class="dist-dot must"></div>如果 Must 超过 60%，说明范围过大，必须重新讨论</div>
+      <div class="dist-legend-item"><div class="dist-dot wont"></div>Won't 清单同样重要——它让团队停止争论某些话题</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: 适用场景 -->
+<section>
+  <div class="section-label"><span>03</span> 适用场景</div>
+  <h2>什么时候该用它？</h2>
+  <p class="prose">MoSCoW 在任何需要在约束条件下做取舍的场合都能发挥作用——时间约束、资源约束或战略约束。</p>
+  <div class="scenarios">
+    <div class="scenario-card">
+      <div class="sc-icon">🏃</div>
+      <div class="sc-title">Sprint 计划会</div>
+      <div class="sc-desc">在 Sprint 开始前，用 MoSCoW 对待办事项进行分层，确保 Must Have 总是被优先完成，避免「什么都做一半」的局面。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🚀</div>
+      <div class="sc-title">MVP 范围定义</div>
+      <div class="sc-desc">在新产品立项时，MoSCoW 帮助团队区分「最小可行」和「最小可欲」，避免第一版就做成完整产品。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🎯</div>
+      <div class="sc-title">产品上线范围决策</div>
+      <div class="sc-desc">面对即将到来的发布日期和过长的功能列表，MoSCoW 提供一个客观标准，决定什么进、什么出。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">🤝</div>
+      <div class="sc-title">利益相关者需求对齐</div>
+      <div class="sc-desc">当不同部门对产品方向有不同诉求时，MoSCoW 提供一个共同语言，让优先级讨论变得可操作而非情绪化。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">📊</div>
+      <div class="sc-title">季度路线图评审</div>
+      <div class="sc-desc">在 OKR 设定或路线图规划时，用 MoSCoW 对季度目标内的功能集进行分层，建立明确的优先级序列。</div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-icon">💰</div>
+      <div class="sc-title">预算削减时的需求重排</div>
+      <div class="sc-desc">当工程资源突然减少，MoSCoW 允许快速重新评估哪些功能必须保留，哪些可以推迟，而不需要从零开始讨论。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: 真实案例 -->
+<section>
+  <div class="section-label"><span>04</span> 真实案例</div>
+  <h2>UK Government Digital Service<br>GOV.UK 重建 (2011–2013)</h2>
+  <p class="prose">2011 年，玛莎·莱恩·福克斯的报告呼吁英国政府对数字服务进行根本性重构。政府数字服务（GDS）团队面临一个令人窒息的任务：将 650 多个分散的政府网站整合为一个统一的平台。</p>
+  <p class="prose">历史上，英国政府 IT 项目平均需要数年，预算超支，功能臃肿。GDS 团队决定采用完全不同的方式——用 MoSCoW 对需求进行严苛的分层，只做真正必须做的事。</p>
+
+  <div class="case-grid">
+    <div class="case-header">
+      <div>
+        <div class="case-company">GOV.UK · GDS</div>
+        <div class="case-subtitle">英国政府数字服务重建 · 650+ 网站整合为一</div>
+      </div>
+      <div class="case-year-badge">2011–2013</div>
+    </div>
+
+    <div class="gds-table">
+      <div class="gds-table-head">
+        <div>优先级</div>
+        <div>需求领域</div>
+        <div>具体内容</div>
+      </div>
+      <div class="gds-row">
+        <div><span class="gds-badge must">Must Have</span></div>
+        <div class="gds-area">核心公民事务</div>
+        <div class="gds-detail">报税、申领福利、驾照更新——市民最高频使用的政府交易，必须在第一版正常运作</div>
+      </div>
+      <div class="gds-row">
+        <div><span class="gds-badge must">Must Have</span></div>
+        <div class="gds-area">统一域名与导航</div>
+        <div class="gds-detail">所有政府内容通过 gov.uk 统一访问，消除 650+ 个分散域名带来的混乱</div>
+      </div>
+      <div class="gds-row">
+        <div><span class="gds-badge should">Should Have</span></div>
+        <div class="gds-area">综合内容覆盖</div>
+        <div class="gds-detail">将各部门的大量信息内容迁移整合，可在发布后分批完成，不阻塞上线</div>
+      </div>
+      <div class="gds-row">
+        <div><span class="gds-badge could">Could Have</span></div>
+        <div class="gds-area">个性化体验</div>
+        <div class="gds-detail">根据用户历史记录提供个性化政府服务推荐，提升体验但非必要</div>
+      </div>
+      <div class="gds-row">
+        <div><span class="gds-badge wont">Won't Have</span></div>
+        <div class="gds-area">遗留系统全量整合</div>
+        <div class="gds-detail">将所有后台遗留系统完全打通——技术复杂度极高，明确标记为「本次不做」，防止无休止讨论</div>
+      </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-item">
+        <div class="metric-num">10个月</div>
+        <div class="metric-label">从立项到上线（政府项目通常需要数年）</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">650+</div>
+        <div class="metric-label">被整合替代的分散政府网站</div>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <div class="metric-num">2013</div>
+        <div class="metric-label">年度设计奖得主（Design of the Year）</div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-amber">💡</div>
+        <div class="panel-title">为什么 MoSCoW 在这里起关键作用</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>明确的 Won't Have 列表让团队停止了对遗留系统整合的无休止争论</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>Must Have 的严格限定迫使团队抵抗来自各部委的「也要加入我们的内容」压力</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-amber">→</div><span>10 个月完工证明：纪律性的范围控制比技术能力更决定项目成败</span></div>
+      </div>
+    </div>
+
+    <div class="case-panel">
+      <div class="panel-head">
+        <div class="panel-icon pi-teal">✓</div>
+        <div class="panel-title">关键启示</div>
+      </div>
+      <div class="panel-items">
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>Won't Have 不是失败，而是保护 Must Have 能被完美交付的盾牌</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>MoSCoW 需要外部压力（截止日期、预算约束）才能真正发挥效力</span></div>
+        <div class="pi-item"><div class="pi-bullet bullet-teal">→</div><span>GDS 的成功成为全球政府数字化转型的参考模板</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: 使用建议 -->
+<section>
+  <div class="section-label"><span>05</span> 使用建议</div>
+  <h2>让 MoSCoW 真正有效的五个关键</h2>
+  <p class="prose">MoSCoW 看起来只是给需求贴标签，但在实践中，它的有效性完全取决于执行质量。以下是最常见的陷阱和对应方法。</p>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>当 Must Have 超过 60% 时，是危险信号——必须重新讨论。</strong>如果所有东西都是「必须有」，等于没有优先级。一个健康的 MoSCoW 结果，Must 应该是令团队感到「有些痛苦」的精简列表，而不是大家都舒服的妥协。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>一定要让工程师参与 MoSCoW，而不只是 PM 和业务方。</strong>可行性影响优先级。某个功能可能在业务上是 Should Have，但工程复杂度极高，实际上应该是 Won't Have（this time）。没有工程师输入的 MoSCoW 经常产生不切实际的优先级序列。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>明确定义「这次」的时间范围，否则每个讨论都会失焦。</strong>MoSCoW 是时间敏感的——「Won't Have（this time）」中的「this time」指的是这个 Sprint、这个季度、还是这个版本？时间窗口不同，优先级可能完全不同。在开始前对齐时间范围。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>Won't Have 列表需要被定期回顾，但不是随时可以推翻。</strong>Won't Have 不是永久拒绝，但也不是随时可以重新谈的。建立一个明确的机制——比如每个 Sprint Review 后可以把 Won't Have 的某些条目升级为 Should Have——防止它变成个人情绪的缓冲器。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>MoSCoW 的输出必须有利益相关者的签字认可，否则它没有约束力。</strong>一份没有被相关方确认的 MoSCoW 文档，在第一次有人说「这个功能很重要，能不能加进来？」时就会崩溃。让所有关键决策者确认分层结果，是 MoSCoW 能真正防止范围蔓延的前提。</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HISTORY -->
+<section>
+  <div class="section-label"><span>06</span> 来源与历史</div>
+  <h2>从快速交付到全球标配：MoSCoW 的优先级革命</h2>
+  <p class="prose">MoSCoW 方法诞生于 1990 年代英国敏捷运动的前沿，由甲骨文 UK 的软件开发顾问 Dai Clegg 在 DSDM（动态系统开发方法）中首次提出，以一种简单到极致的四桶分类，帮助团队在时间箱压力下做出清晰的范围决策。这套方法从英国金融和政府项目出发，随着敏捷浪潮席卷全球，成为产品经理、项目经理和业务分析师共同的优先级通用语言。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1994</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">Dai Clegg 在 Oracle UK 内部提出原型</div>
+        <div class="tl-detail">Dai Clegg 在为甲骨文 UK 咨询期间，面对 DSDM 项目中反复出现的范围蔓延问题，创造了 Must/Should/Could/Won't 四级分类框架。缩写 MoSCoW 中插入小写字母 o 纯粹是为了便于发音记忆，这个设计细节后来证明极大促进了方法的口耳相传。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1995</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">随 DSDM 1.0 正式发布走向业界</div>
+        <div class="tl-detail">DSDM 联盟（后更名为 Agile Business Consortium）将 MoSCoW 纳入 DSDM 1.0 方法论体系，使其获得了正式的方法论背书。英国政府 IT 项目率先大规模采用，验证了该方法在复杂多方干系人环境下管理需求的有效性。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2001</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">敏捷宣言发布加速了 MoSCoW 的传播</div>
+        <div class="tl-detail">《敏捷宣言》的发布在全球范围内掀起敏捷转型浪潮，MoSCoW 因其与迭代、时间箱理念的天然契合而被大量 Scrum 和 XP 团队借鉴采用。它逐渐超越 DSDM 的边界，成为独立流通的优先级工具。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2007</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">进入 BABOK 知识体系，确立业务分析标准地位</div>
+        <div class="tl-detail">国际商业分析协会（IIBA）将 MoSCoW 收录进《业务分析知识体系指南》（BABOK），标志着它从工程实践升格为跨行业的专业标准工具。此后，在产品管理、项目管理、UX 设计等领域均可见其身影。</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2010s</div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-event">数字产品时代：从需求管理到用户故事优先级</div>
+        <div class="tl-detail">随着 SaaS 和移动互联网产品的兴起，MoSCoW 被产品团队广泛用于 Sprint 规划和发布计划，"Must Have" 演变为 MVP 定义的核心工具。众多产品管理培训课程和认证（如 CSPO、PMI-ACP）将其列为必学方法，进一步巩固了其全球影响力。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED TOOLS -->
+<section>
+  <div class="section-label"><span>配合使用</span></div>
+  <h2>与这些工具搭配效果更好</h2>
+  <div class="rt-e-list">
+    <a class="rt-e-item" href="framework-rice.html">
+      <span class="rt-e-name">RICE 优先级模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">深化量化：在分类基础上对需求做精细打分</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-ice.html">
+      <span class="rt-e-name">ICE 评分模型</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">深化量化：用ICE对Must/Should项快速评分排序</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-impact-effort-matrix.html">
+      <span class="rt-e-name">Impact Effort 矩阵</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">可视化补充：将分类结果映射到影响与投入矩阵</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-priority-quadrant.html">
+      <span class="rt-e-name">需求优先级四象限</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">同类比较：四象限与分类法双视角校验优先级</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+    <a class="rt-e-item" href="framework-user-story-map.html">
+      <span class="rt-e-name">用户故事地图</span>
+      <span class="rt-e-sep">—</span>
+      <span class="rt-e-rel">下游承接：将优先级分类落地为故事地图排期</span>
+      <span class="rt-e-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="fc-progress-row"></div>
+  <div class="fc-progress-label"></div>
+  <a class="fc-next-link" href="" style="display:none">
+    <span class="fc-nl-label">继续阅读下一个</span>
+    <span class="fc-nl-title"></span>
+    <span class="fc-nl-arrow">→</span>
+  </a>
+  <div class="fc-bottom">pmframe.works · © 2026</div>
+</footer>
+
+<script>
+(function(){
+  var slug='moscow';
+  // Inject hero SVG
+  var svgEl=document.getElementById('hero-svg');
+  if(svgEl&&typeof MODAL_SVGS!=='undefined'&&MODAL_SVGS[slug]){
+    svgEl.innerHTML=MODAL_SVGS[slug];
+  }
+  // Fill meta-inline from MODAL_META if empty
+  var mi=document.querySelector('.meta-inline');
+  if(mi&&!mi.querySelector('.m-item')&&typeof MODAL_META!=='undefined'&&MODAL_META[slug]){
+    var m=MODAL_META[slug];
+    var fields=[['提出者',m.by],['类型',m.type],['适合',m.fit],['年份',m.year]];
+    mi.insertAdjacentHTML('afterbegin',fields.filter(function(f){return f[1];}).map(function(f){
+      return '<div class="m-item"><span class="m-label">'+f[0]+'</span><span class="m-value">'+f[1]+'</span></div>';
+    }).join(''));
+  }
+
+  // Favorites
+  var favBtn=document.getElementById('nav-fav-btn');
+  if(favBtn&&typeof isFav==='function'){
+    function updateFavBtn(){
+      var f=isFav(slug);
+      favBtn.className='nav-fav-btn'+(f?' is-fav':'');
+      favBtn.textContent=f?'\u2605 \u5df2\u6536\u85cf':'\u2606 \u6536\u85cf';
+    }
+    favBtn.onclick=function(){toggleFav(slug);updateFavBtn();};
+    updateFavBtn();
+  }
+})();
+</script>
+</body>
+</html>
